@@ -2377,7 +2377,7 @@
     "href": "about/authors.html#elizabeth-teas",
     "title": "About the authors",
     "section": "Elizabeth Teas",
-    "text": "Elizabeth Teas\nBiography of Elizabeth Teas, from the book’s About the Authors page",
+    "text": "Elizabeth Teas",
     "crumbs": [
       "Start here",
       "About",
@@ -3274,7 +3274,7 @@
     "href": "digital/d01-reliability-floors/index.html",
     "title": "D1. Reliability and reporting floors for your own quality measures",
     "section": "",
-    "text": "In this chapter you take a quality measure that your program reports by site, measure how much each site’s rate can be trusted, and write down the caseload a site needs before its rate is ranked or flagged. You need this before a board or funder reads a site ranking, because a ranking built on raw rates puts small sites at the bottom by chance and gives no way to tell them apart from sites with a real problem.\nChapter 7 shows how empirical-Bayes shrinkage steadies the rates of small sites, and Applied Example 7.1 turns those rates into a reporting rule for a county quality measure. This digital chapter applies the same tools to your own measures. You fit a beta-binomial prior to a set of sites, read each site’s reliability, compare it with the Adams statistic that many quality programs use, and set a minimum caseload below which a site’s rate is reported with a caution or not ranked at all.\nRead D1 (PDF), DOI · Download the PDF of this chapter",
+    "text": "In this chapter you take a quality measure that your program reports by site, measure how much each site’s rate can be trusted, and write down the caseload a site needs before its rate is ranked or flagged. You need this before a board or funder reads a site ranking, because a ranking built on raw rates puts small sites at the bottom by chance and gives no way to tell them apart from sites with a real problem.\nChapter 7 shows how empirical-Bayes shrinkage steadies the rates of small sites, and Applied Example 7.1 turns those rates into a reporting rule for a county quality measure. This digital chapter applies the same tools to your own measures. You fit a beta-binomial prior to a set of sites, read each site’s reliability, compare it with the Adams statistic that many quality programs use, and set a minimum caseload below which a site’s rate is reported with a caution or not ranked at all.\nDownload the PDF of this chapter",
     "crumbs": [
       "Start here",
       "Digital chapters",
@@ -3287,7 +3287,7 @@
     "href": "digital/d01-reliability-floors/index.html#what-this-chapter-does",
     "title": "D1. Reliability and reporting floors for your own quality measures",
     "section": "",
-    "text": "In this chapter you take a quality measure that your program reports by site, measure how much each site’s rate can be trusted, and write down the caseload a site needs before its rate is ranked or flagged. You need this before a board or funder reads a site ranking, because a ranking built on raw rates puts small sites at the bottom by chance and gives no way to tell them apart from sites with a real problem.\nChapter 7 shows how empirical-Bayes shrinkage steadies the rates of small sites, and Applied Example 7.1 turns those rates into a reporting rule for a county quality measure. This digital chapter applies the same tools to your own measures. You fit a beta-binomial prior to a set of sites, read each site’s reliability, compare it with the Adams statistic that many quality programs use, and set a minimum caseload below which a site’s rate is reported with a caution or not ranked at all.\nRead D1 (PDF), DOI · Download the PDF of this chapter",
+    "text": "In this chapter you take a quality measure that your program reports by site, measure how much each site’s rate can be trusted, and write down the caseload a site needs before its rate is ranked or flagged. You need this before a board or funder reads a site ranking, because a ranking built on raw rates puts small sites at the bottom by chance and gives no way to tell them apart from sites with a real problem.\nChapter 7 shows how empirical-Bayes shrinkage steadies the rates of small sites, and Applied Example 7.1 turns those rates into a reporting rule for a county quality measure. This digital chapter applies the same tools to your own measures. You fit a beta-binomial prior to a set of sites, read each site’s reliability, compare it with the Adams statistic that many quality programs use, and set a minimum caseload below which a site’s rate is reported with a caution or not ranked at all.\nDownload the PDF of this chapter",
     "crumbs": [
       "Start here",
       "Digital chapters",
@@ -3417,7 +3417,7 @@
     "href": "digital/d01-reliability-floors/index.html#changelog-and-citation",
     "title": "D1. Reliability and reporting floors for your own quality measures",
     "section": "Changelog and citation",
-    "text": "Changelog and citation\n\n\n\nVersion\nDate\nChange\n\n\n\n\n1.0\nrelease date\nFirst release\n\n\n\nBooth, E. A., and Teas, E. (2027). D1: Reliability and reporting floors for your own quality measures. Digital chapter, companion to Applied Program Evaluation Using Stata. Applied Evidence Press. DOI",
+    "text": "Changelog and citation\n\n\n\nVersion\nDate\nChange\n\n\n\n\n1.0\n19 January 2027\nFirst release\n\n\n\nBooth, E. A., and Teas, E. (2027). D1: Reliability and reporting floors for your own quality measures. Digital chapter, companion to Applied Program Evaluation Using Stata. Applied Evidence Press. https://ericabooth.github.io/applied-evaluation-stata/digital/d01-reliability-floors/",
     "crumbs": [
       "Start here",
       "Digital chapters",
@@ -4800,18 +4800,7 @@
     "href": "reviews.html",
     "title": "Reviews",
     "section": "",
-    "text": "Blurb from an evaluation practitioner\nName, title, organization\n\n\nBlurb from a methods reviewer\nName, title, organization",
-    "crumbs": [
-      "Start here",
-      "Reviews"
-    ]
-  },
-  {
-    "objectID": "reviews.html#reviews",
-    "href": "reviews.html#reviews",
-    "title": "Reviews",
-    "section": "Reviews",
-    "text": "Reviews\nFour colleagues reviewed the book: an evaluation practitioner, a methods academic who teaches evaluation, an experienced Stata user and package author, and a research director who would adopt the book for a team. Their reviews appear here in full and as written. Any close tie between a reviewer and the authors is stated with the review.\n\nTitle of the first review\nReviewer’s name and affiliation\nText of the first review\n\n\nTitle of the second review\nReviewer’s name and affiliation\nText of the second review\n\n\nTitle of the third review\nReviewer’s name and affiliation\nText of the third review\n\n\nTitle of the fourth review\nReviewer’s name and affiliation\nText of the fourth review",
+    "text": "Reviews of the book will appear on this page as they are published.",
     "crumbs": [
       "Start here",
       "Reviews"

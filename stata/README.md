@@ -4,6 +4,8 @@ Each chapter's worked examples, and the Appendix E capstone, are do-files here.
 They use public downloads that need no login (most with a single
 `import delimited` from a URL), example datasets that come with Stata, or data
 the do-file simulates with a fixed seed. These files produced the chapters' figures.
+The companion website, <https://ericabooth.github.io/applied-evaluation-stata/>, has a page for each chapter
+that lists its do-files, and worked answers to the exercises.
 
 ## Setup (once)
 
