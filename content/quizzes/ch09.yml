@@ -1,0 +1,32 @@
+- q: "An observed-versus-fitted plot climbs neatly along the 45-degree line. What does the chapter say to look at before you trust the fit?"
+  options:
+    - "The spread of points around the line, since the upward tilt appears even when the fit is poor"
+    - "The upward trend, since a rising cloud shows that the model fits well"
+    - "Whether the cloud looks shapeless, as a residual scatter should"
+    - "The steepness of the climb, since a steeper cloud means a better fit"
+  answer: 0
+  why: "A variable plotted against a prediction of itself trends upward whatever the fit. For least squares with an intercept, the observed and fitted values correlate at R, so the cloud tightens as the fit improves and fans out as it worsens."
+  section: "Spend ink on the data"
+  source: "41_ch09.tex:49"
+
+- q: "A program director asks why the dashboard uses sorted bars instead of the pie chart a previous consultant delivered. What reason does the chapter give?"
+  options:
+    - "Readers prefer the look of bars, and the field follows that taste"
+    - "Angles are read most accurately, but pie slices are harder to sort"
+    - "Bars show each value as a position on a common scale, read more accurately than angles and areas"
+    - "Color, which separates pie slices, is the most accurately read encoding"
+  answer: 2
+  why: "In the Cleveland and McGill ranking, position along a common scale is the most accurately read encoding, while angle and area rank lower and color ranks last. A sorted bar uses position, and a pie asks readers to compare angles and areas."
+  section: "Why bars beat pies in the ranking of visual encodings"
+  source: "41_ch09.tex:83"
+
+- q: "Separate regressions for women and for men give a coefficient whose 95 percent interval excludes zero for women and crosses zero for men. What does the chapter say about whether the two groups differ?"
+  options:
+    - "They differ, because one interval excludes zero and the other does not"
+    - "The question is unsettled; estimate the difference directly, for example with an interaction, and report its interval"
+    - "They do not differ, because the interval for men includes zero"
+    - "Drawing both on one panel with a zero line settles the question by eye"
+  answer: 1
+  why: "An interval that crosses zero in one group and excludes it in another does not establish a difference between the groups. The chapter suggests estimating the difference itself, for example with an interaction term in a combined regression, before a board targets services at one group."
+  section: "Coefficients as pictures"
+  source: "41_ch09.tex:255"

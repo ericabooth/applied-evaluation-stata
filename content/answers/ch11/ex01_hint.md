@@ -1,0 +1,1 @@
+Follow the `putexcel` block in [Section 11.2.2](../chapters/ch11.qmd): restore the stored model first, then give every value cell an expression in parentheses such as `(_b[x])` or `(e(N))`. To confirm nothing was typed, read the tab back with `import excel` and `assert` that each cell equals the stored result.

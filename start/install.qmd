@@ -1,0 +1,83 @@
+---
+title: "Install and set up"
+subtitle: "From Appendix A of the book, kept current here"
+---
+
+Begin with the setup for the example you intend to run. After setup, run that example from its first line and keep a log, so that you can see where a problem started. Appendix A of the book gives the full reasoning; this page gives the steps.
+
+## What you need
+
+- **Stata 16 or later.** The few blocks that need a newer release are marked on the chapter pages. Each companion do-file sets a `version` near its top, from 16 to 18: run it on that release or a newer one.
+- **Stata 17 or later** for three of our packages: `googlechart`, `googlesheets`, and `sparkta2`. The control file `00_control.do` needs Stata 18 or later.
+- **Python 3** only for the chapters that call it (see [Python](#python) below).
+- **An internet connection** for the blocks that download data.
+
+Example datasets that ship with Stata change between releases. Stata 16.1's copy of `nlsw88`, for example, labels `union` in lowercase, so output that prints those labels differs from the book's in case.
+
+## Get the companion files
+
+**From inside Stata.** The site is a Stata download location:
+
+```{.stata}
+net from https://ericabooth.github.io/applied-evaluation-stata/stata/
+net describe apeus          // every companion do-file
+net get apeus_ch04          // or one chapter at a time
+```
+
+`net get` copies the files into your current working folder. The data files and the subfolders of `code/` (the Appendix D worked examples and the ten companion commands) come with the full download below.
+
+**The whole folder.** Download the [book repository](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata) as a zip from GitHub, or clone it:
+
+```{.bash}
+git clone https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata.git
+```
+
+Then start Stata in the `code/` folder, so the do-files find their data and helpers by relative path.
+
+## Install the packages
+
+Run the companion file once per machine:
+
+```{.stata}
+do 01_install.do
+```
+
+It installs our packages and the community-contributed packages the chapters use. Each package is free, and `capture` lets the file rerun without error. The [Packages](../packages/index.qmd) page lists every command with its install line and the chapters that use it.
+
+## Store API keys outside your do-files
+
+Some sources need a free key. Request each key once (Census at `api.census.gov/data/key_signup.html`), then store it where Stata loads it at startup:
+
+```{.stata}
+* in your profile.do, which Stata runs at startup
+global censuskey "YOUR_KEY"
+```
+
+Never paste a key into a do-file you will commit to a repository. Git keeps every past commit, so deleting the key in a later commit does not remove it from the history. If a key does reach a repository, revoke it at the provider and issue a new one. Chapter 3 explains the pattern, and Appendix A covers key hygiene.
+
+## Python {#python}
+
+Two kinds of tools in the book use Python, with different requirements.
+
+- **Stata's built-in Python integration** (the LLM examples, `dashboardbuilder`, and the streaming example in Chapter 4). Type `python query` to see which interpreter Stata uses. The interpreter must be a shared-library build; if it fails to load, point Stata at a working one with `python set exec`. Chapter 4's sieve also needs `pip install ijson` in that Python.
+- **A `python3` on the system path** (`webapi` and `googlesheets`). The only requirement is that `shell python3 --version` answers. `webapi` needs nothing beyond Python's standard library; `googlesheets` builds its own private environment on first run.
+
+## Google Sheets
+
+`googlesheets` reads and writes documents that belong to you, so Google must know the commands act on your behalf. The one-time setup (a Google Cloud project, the Sheets and Drive APIs, a desktop credential file, and the `GS_CLIENT` global) is in Appendix A of the book, step by step.
+
+## Check that it worked
+
+Run this from the `code/` folder. Each line prints a version or a path; a line that errors names the step to revisit.
+
+```{.stata}
+display c(stata_version)
+which webapi
+which combineall
+which datadictionary
+python query
+shell python3 --version
+display "Census key set: " cond("$censuskey" != "", "yes", "no")
+```
+
+If a line fails, see [Troubleshooting](troubleshooting.qmd).

@@ -1,0 +1,1 @@
+Reread the three decisions in [Section 10.7](../chapters/ch10.qmd): who reruns, on what trigger, and what gets archived. To find the one line, ask what you would have to edit to add next quarter, and check the figure title as well as the loop.

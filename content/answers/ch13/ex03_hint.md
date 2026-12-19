@@ -1,0 +1,1 @@
+Edit only the number in `assert r(N) == 757` and run the file with `stata-mp -b do 120_clean.do`. Then read the last lines of `120_clean.log` with `tail`, because the shell's exit status does not show the failure.

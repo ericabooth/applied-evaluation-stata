@@ -1,0 +1,1 @@
+Use the install lines from the `rateshrink` box in [Section 15.4.1](../chapters/ch15.qmd), then `which rateshrink` for the version line and `net describe` for the package file. Walk the seven rows of Table 15.1 in order and note where you found each one.

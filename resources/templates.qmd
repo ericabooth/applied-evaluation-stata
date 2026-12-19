@@ -1,0 +1,24 @@
+---
+title: "Templates and checklists"
+subtitle: "The working documents the book teaches, and where to find them"
+---
+
+The book describes each of these working documents in the chapter that teaches it, and prints many of them as a table or a figure you can copy into your own project. The Afterword names five of them as the records that let you show a skeptical reader which choices you made before the analysis: the scoping note, the extraction contract, the analysis plan, the deliverable spec, and the disclosure-review checklist.
+
+| Document | Where the book teaches it |
+|---|---|
+| The scoping note | [Chapter 1](../chapters/ch01.qmd), Section 1.3 |
+| The four-principles pass/fail table | [Chapter 1](../chapters/ch01.qmd), Section 1.2 |
+| The one-page charter | [Chapter 1](../chapters/ch01.qmd), Section 1.4 |
+| The handoff test | [Chapter 2](../chapters/ch02.qmd), Section 2.1 |
+| The extraction contract | [Chapter 3](../chapters/ch03.qmd), Section 3.2 |
+| The robustness ledger | [Chapter 8](../chapters/ch08.qmd), Section 8.3 |
+| The pre-registered analysis plan, a one-page memo | [Chapter 8](../chapters/ch08.qmd), Section 8.5 |
+| The deliverable spec | [Chapter 11](../chapters/ch11.qmd), Section 11.1 |
+| The release checklist | [Chapter 12](../chapters/ch12.qmd), Section 12.6 |
+| The evidence ledger | [Chapter 13](../chapters/ch13.qmd), Section 13.2 |
+| The AI privacy gate, `ai_privacy_gate` | [Chapter 13](../chapters/ch13.qmd), Section 13.4 |
+| The one-page AI-use procedure | [Chapter 13](../chapters/ch13.qmd), Section 13.9 |
+| The disclosure-review checklist | [Chapter 14](../chapters/ch14.qmd), Section 14.4 |
+| The tool-hardening checklist | [Chapter 15](../chapters/ch15.qmd), Section 15.4 |
+| The replication-archive manifest | [Chapter 15](../chapters/ch15.qmd), Section 15.7 |

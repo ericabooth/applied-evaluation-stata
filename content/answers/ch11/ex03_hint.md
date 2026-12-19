@@ -1,0 +1,1 @@
+Add one more `googlesheets put` line with `cell(O3)` and the `formula()` option right after the `N3` line in section 5 of the do-file, and use the table in [Section 11.3.3](../chapters/ch11.qmd) that sorts `value()` and `formula()` by whether the cell stays live.

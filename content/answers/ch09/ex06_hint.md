@@ -1,0 +1,1 @@
+Name the comparison the reader must make first (a ranking, a change, a part of a whole), then look it up in Table 9.1 in [Section 9.2](../chapters/ch09.qmd). If the chart uses angle, area, or color for that comparison, redraw it as a sorted bar or dot chart from the same numbers.

@@ -1,0 +1,18 @@
+---
+title: "Updates and errata"
+subtitle: "Every change to the book, its code, and this site, by date"
+listing:
+  contents: "posts/*.qmd"
+  sort: "date desc"
+  type: table
+  fields: [date, title, categories]
+  categories: true
+  feed: true
+  date-format: "D MMMM YYYY"
+  filter-ui: true
+  sort-ui: false
+---
+
+Each entry is tagged by chapter and by type: **Erratum** (a correction to the printed text or output), **Software change** (a Stata release or package update that changes output), **Data source** (a source that moved or changed), **Book change** (new material in a printing), and **Site** (changes to this site). Subscribe with the [RSS feed](index.xml).
+
+Errata list the printing they apply to and, if the reader agrees, who reported them. [Report a problem](../about/report.qmd).

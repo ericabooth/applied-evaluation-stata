@@ -1,0 +1,28 @@
+---
+title: "Digital chapters"
+subtitle: "New chapter-length material between editions"
+listing:
+  - id: digital-listing
+    contents: "d*/index.qmd"
+    sort: "order"
+    type: grid
+    fields: [title, subtitle, categories, description]
+    sort-ui: false
+    filter-ui: false
+    grid-columns: 2
+---
+
+A digital chapter extends the printed book with chapter-length material on a topic that has changed since the book went to print: a new Stata release, a new package, a published method, a conference talk, or a change in how AI assistants can be used with protected data. Each one has code, a worked example, and exercises with answers. The strongest become chapters of the next edition.
+
+::: {#digital-listing}
+:::
+
+## How a topic becomes a digital chapter
+
+A topic qualifies when it changes how a reader of the book would do the work, and when it needs more than an update note: new code, a new decision, or a new tool to learn. One of the authors must also have used it on real work, so the chapter can say where the method holds and where it fails. Smaller news goes to [Updates](../updates/index.qmd).
+
+Digital chapters are numbered D1, D2, and so on in the order they appear, and each keeps its number. When a later edition absorbs one, its page stays here with a pointer to the new chapter.
+
+## Suggest a topic
+
+[Open an issue](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Digital%20chapter%20idea) with the topic, the printed chapter it extends, and how it would change the work.

@@ -1,0 +1,32 @@
+- q: "A `webdoc` report regenerates its table and graph from the data each quarter. The report's `webdoc put` lines say that completion is highest at the two urban sites. Next quarter, a rural site leads. What happens when you rebuild the report?"
+  options:
+    - "`webdoc` stops with an error because the prose no longer matches the table"
+    - "`webdoc` rewrites the sentence to match the refreshed table"
+    - "The graph keeps last quarter's data so that it agrees with the sentence"
+    - "The report builds without error, and the fixed sentence is now wrong"
+  answer: 3
+  why: "The commands in the report rerun, but text in a `webdoc put` line is fixed. The chapter suggests inserting computed values from stored results and comparing each interpretive sentence with the refreshed output, because building the report and approving its interpretation are separate tasks."
+  section: "From do-file to web page"
+  source: "44_ch12.tex:67"
+
+- q: "To build a national reference row from state rows for a dashboard, you run `collapse (sum) pop [aw=pop]`. What does the chapter report, and what is the fix?"
+  options:
+    - "Stata rejects analytic weights with `(sum)`, so switch to frequency weights"
+    - "The total comes out about half the true population, so drop the weights"
+    - "The total comes out more than double the true population, so use `(rawsum)` for totals"
+    - "The total is correct, but the median age is biased, so use `(median)` instead"
+  answer: 2
+  why: "With analytic weights, `collapse` rescales every `(sum)` to the sample count times the weighted mean, which returned 467,012,262 for the 1980 United States instead of the true 225,907,472. The `(rawsum)` statistic leaves totals unweighted, and an `assert` on the known total caught the error before it reached a KPI tile."
+  section: "The dashboard you rebuild instead of maintain"
+  source: "44_ch12.tex:283"
+
+- q: "Your portal footer already records the version tag and the commit hash of the code that built it. Why does the chapter also ask you to record the data vintage?"
+  options:
+    - "A build at the same commit against a refreshed extract produces different numbers"
+    - "A commit hash stops identifying the code once someone deletes the version tag"
+    - "Board members cannot read a commit hash, so they need a date instead"
+    - "GitHub Pages will not publish a portal whose footer lacks a data date"
+  answer: 0
+  why: "The commit hash identifies the code that ran. A rebuild at that commit against a refreshed extract gives different numbers, so the footer also needs the date the data were pulled and the source's release version, which let a successor pull the same vintage."
+  section: "Versioning the artifacts you hand over"
+  source: "44_ch12.tex:436"

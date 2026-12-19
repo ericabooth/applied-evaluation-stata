@@ -1,0 +1,16 @@
+---
+# Copy into learn/workshops/, learn/modules/, or learn/talks/ and fill in. Files starting with _ are not published.
+title: "Title"
+description: "One or two sentences shown on the listing."
+date: 2027-01-01        # talks: the date given
+order: 9                # workshops and modules: position in the list
+categories: [Chapter N]   # for example: the chapters used, or the format (Five days, In person or online)
+---
+
+**Where and when:**
+
+**Abstract or summary:**
+
+**Materials:** slides (PDF), do-file, data or the line that fetches it, recording.
+
+**Uses from the book:** chapters, worked examples, exercises.

@@ -1,0 +1,1 @@
+Copy the two files printed in [Section 15.3](../chapters/ch15.qmd). To test the install on one machine, point `sysdir set PLUS` and `sysdir set PERSONAL` at empty folders first, so no other copy of `dsload` can be found, then `net install` from the folder (or the raw GitHub URL) and run `which dsload`.

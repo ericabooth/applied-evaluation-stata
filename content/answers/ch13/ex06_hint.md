@@ -1,0 +1,1 @@
+Use the five fields of [Section 13.6.1](../chapters/ch13.qmd): date, exact LLM version identifier, prompt file, output file, and check result. Your sources are the chat history (or its export), the modification dates of the files the task produced, and any logs; mark every field you cannot document as "not recoverable" instead of filling it from memory.

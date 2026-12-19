@@ -1,0 +1,1 @@
+Work in part (f) of a copy of `ch09_graphs.do`. Run `regress tenure union age collgrad south` once to see where the interval falls, so the `x4` ticks include zero and cover the interval. Shorten a panel title if four panels in one row clip it.

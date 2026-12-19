@@ -1,0 +1,1 @@
+Point the `root` global at a folder name that does not exist, for example by adding a typo to your real path, and run the control file. Read the last lines of the log or Results window for the message and the return code.

@@ -1,0 +1,26 @@
+---
+title: "About"
+---
+
+::: {.card-grid}
+::: {}
+### [About the book](book.qmd)
+How the book and its code were reviewed, accessibility, and licenses.
+:::
+::: {}
+### [About the authors](authors.qmd)
+Eric A. Booth and Elizabeth Teas.
+:::
+::: {}
+### [For librarians and adopters](librarians.qmd)
+Publisher, ISBN, DOI, and a catalog-ready description.
+:::
+::: {}
+### [How to cite](cite.qmd)
+The book, a chapter, and the code, in APA and Chicago, with BibTeX and RIS.
+:::
+::: {}
+### [Report a problem or ask a question](report.qmd)
+Errata, broken code, and questions.
+:::
+:::

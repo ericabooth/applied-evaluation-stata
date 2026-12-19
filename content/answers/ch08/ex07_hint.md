@@ -1,0 +1,1 @@
+Write the ledger with `postfile` and one `post` per `csdid` run, taking the estimate and standard error from `r(table)` after `estat simple`, as `ch08_did.do` does. Check that your placebo outcome changes over time within units; if it does not, `csdid` returns zeros and the test is empty.

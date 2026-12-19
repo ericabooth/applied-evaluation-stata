@@ -1,0 +1,1 @@
+Build the cohort with `bysort unit: egen cohort = min(cond(treated, period, .))` and set it to 0 for units never treated, then check that it is constant within each unit and that the unit-period key is unique. Before you read `estat simple`, write down the sign and rough size you expect, in the outcome's own units.

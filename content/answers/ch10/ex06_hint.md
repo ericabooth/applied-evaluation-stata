@@ -1,0 +1,1 @@
+Reread [Section 10.5.1](../chapters/ch10.qmd) and its spectrum figure for the three positions. For one page, write down what a reader sees before touching anything, what one click or hover reveals, and the name of a person who will make that click.

@@ -1,0 +1,1 @@
+Save `r(alpha)` and `r(beta)` right after `rateshrink`, generate `n/(n + alpha + beta)`, and `assert` that it equals the `rel()` column. Sort by the absolute move from raw to shrunken rate to find the site with the largest shrinkage, and reread Equation 7.2 in [Section 7.3.1](../chapters/ch07.qmd).

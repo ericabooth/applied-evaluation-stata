@@ -1,0 +1,1 @@
+Rebuild the three simulated classifiers from parts (b) and (e) of `ch13_validation.do`, keep the notes with `n_agree == 1`, and compare each classifier's label with `truth`. Ask first how many classifiers can possibly match the gold label when all three labels differ.

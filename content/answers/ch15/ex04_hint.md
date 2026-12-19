@@ -1,0 +1,1 @@
+Change only the `set obs` line of `ch15_bench.do`. For the prediction, ask how each method's time should grow with the number of rows: the loop runs one `replace` per row, and `gen` makes one pass over the column.

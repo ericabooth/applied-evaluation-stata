@@ -1,0 +1,13 @@
+---
+title: "M1. From an API to a checked panel"
+description: "Pull three public sources by script, harmonize them into one county panel, and check the numbers with assertions before charting them."
+order: 1
+categories: ["Chapters 3, 4, and 6"]
+---
+
+**Deliverable:** a county panel built from three APIs, with a manifest of every pull and a source tag on every variable.
+
+1. Read [Chapter 3](../../chapters/ch03.qmd) and work [Applied Example 3.1](../../worked-examples/ae-ch03-countypanel.qmd).
+2. Build the download loop of [Chapter 4](../../chapters/ch04.qmd) and its manifest.
+3. Tag sources and check the joins with the tools of [Chapter 6](../../chapters/ch06.qmd).
+4. Work the exercises for [Chapter 3](../../exercises/ch03.qmd) and [Chapter 6](../../exercises/ch06.qmd).

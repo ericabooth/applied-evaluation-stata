@@ -1,0 +1,1 @@
+Use the four elements [Section 9.6](../chapters/ch09.qmd) lists: plot type, the encoding to decode, the takeaway, and a cross-reference. Take the before and after means from Table 9.2, and end with what the reader should conclude or do.

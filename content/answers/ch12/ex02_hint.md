@@ -1,0 +1,1 @@
+In Part E of `ch12_portal.do`, read the first line of each chart stage: it loads a file. Then compare the variables each chart command names with the variables the stage 1 `webapi` pull returns (`describe` after the pull).

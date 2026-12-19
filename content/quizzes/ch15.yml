@@ -1,0 +1,32 @@
+- q: "Colleagues' projects have pinned version 1.2 of your shared command. You fix a bug, and the fix changes the command's output. How does the chapter suggest you release the fix?"
+  options:
+    - "Republish it as 1.2, because a fix restores the intended behavior"
+    - "Overwrite 1.2 and email colleagues asking them to rerun their analyses"
+    - "Release it under a new version number and keep 1.2 retrievable as a tagged commit"
+    - "Wait to release it until enough changes accumulate for version 2.0"
+  answer: 2
+  why: "Once a project pins v1.2, that version string names a specific behavior. Every change a user can see, including a fix that alters output, goes out under a new number, and the old release stays retrievable so any project can reinstall it."
+  section: "Distributing through GitHub and net install"
+  source: "53_ch15.tex:157"
+
+- q: "The tests for `rateshrink` 0.1.2 asserted properties such as 'each shrunken rate lies between the raw rate and the mean.' Why did they miss a planted fault that dropped the denominator from the sampling variance?"
+  options:
+    - "The fault made the command stop with an error before any test ran"
+    - "`tripcheck` plants faults in the help file, so the code never changed"
+    - "The tests ran under `set varabbrev off`, which hid the fault"
+    - "A wrongly estimated prior still produces rates with those properties"
+  answer: 3
+  why: "The fault changed how the command estimated the prior, and the shrunken rates still had every property the tests checked. Version 0.1.3 added a test against reference values computed separately in Python, which fails whenever an edit changes a computed value."
+  section: "Taking one tool all the way through the checklist"
+  source: "53_ch15.tex:300"
+
+- q: "An R colleague reads your survey `.dta` file with the `haven` package. According to the chapter, what do they lose?"
+  options:
+    - "The variable labels and the value labels"
+    - "The notes and characteristics, where survey exports usually store question wording"
+    - "Numeric precision beyond the display format of each variable"
+    - "Every observation that has a missing value"
+  answer: 1
+  why: "`haven` keeps the variable and value labels but drops notes and characteristics, and a code such as `.d` for Don't know often arrives as an ordinary missing value. A `datadeposit` folder adds setup scripts that rebuild the labeled data, question wording included, in R and Python."
+  section: "Handing the file to colleagues who work in other statistical software"
+  source: "53_ch15.tex:366"

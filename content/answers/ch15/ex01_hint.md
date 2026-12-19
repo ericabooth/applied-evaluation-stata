@@ -1,0 +1,1 @@
+Start from the `dsload` skeleton in [Section 15.1](../chapters/ch15.qmd): `program define`, `version 16`, a `syntax` line with `using/`, the body, and `end`. To compare the two versions, save the dataset the pasted block produces and run `cf _all using` after the new command.

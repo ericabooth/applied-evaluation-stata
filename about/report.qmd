@@ -1,0 +1,17 @@
+---
+title: "Report a problem or ask a question"
+---
+
+## Something in the book is wrong
+
+[Open an issue on the book repository](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new). It helps to include:
+
+- the chapter and PDF page, or the block name shown above the block on the chapter page (for example `32_ch_03`, the third block of Chapter 8, whose source file is `32_ch08.tex`);
+- your Stata release (`display c(stata_version)`) and operating system;
+- what you ran, what you expected, and what you got, with the error code.
+
+Every block on a chapter page has a **report a problem** link that fills in the block name for you. Corrections are listed on [Updates](../updates/index.qmd), with credit if you agree.
+
+## A question about the material
+
+Questions are welcome as issues too. Before asking, check [Troubleshooting](../start/troubleshooting.qmd), which collects the errors readers meet most often.

@@ -1,0 +1,1 @@
+Drop the label row and `destring` the premature-death column, then run `summarize` three times: on all rows, with `if countyfipscode != "000"`, and with `if countyfipscode == "000"`. Ask what kind of average each summary row already is.

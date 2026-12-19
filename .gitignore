@@ -1,0 +1,15 @@
+_site/
+.venv/
+.quarto/
+__pycache__/
+*.pyc
+.DS_Store
+/.luarc.json
+
+/.quarto/
+**/*.quarto_ipynb
+
+# local machine paths and working files
+tools/paths.yml
+.claude/
+_retired/

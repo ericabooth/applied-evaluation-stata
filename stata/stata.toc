@@ -1,0 +1,23 @@
+v 3
+d Companion files for Applied Program Evaluation Using Stata
+d Eric A. Booth and Elizabeth Teas. Files: https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata
+d
+p apeus every companion do-file
+p apeus_ch01 Chapter 1: The embedded evaluator
+p apeus_ch02 Chapter 2: Setting up a project that survives deadlines
+p apeus_ch03 Chapter 3: Downloading public data through APIs
+p apeus_ch04 Chapter 4: Harvesting data when there is no API
+p apeus_ch05 Chapter 5: Working with survey platforms
+p apeus_ch06 Chapter 6: Building longitudinal data you can trust
+p apeus_ch07 Chapter 7: Making numbers trustworthy
+p apeus_ch08 Chapter 8: From differences to defensible claims
+p apeus_ch09 Chapter 9: Graphing for busy readers
+p apeus_ch10 Chapter 10: Building interactive charts and infographics
+p apeus_ch11 Chapter 11: Delivering through spreadsheets
+p apeus_ch12 Chapter 12: Publishing self-contained reports and portals
+p apeus_ch13 Chapter 13: Using AI in a reproducible evaluation workflow
+p apeus_ch14 Chapter 14: Sharing data and results safely
+p apeus_ch15 Chapter 15: Turning scripts into shared tools
+p apeus_appa Appendix A: The setup guide
+p apeus_appc Appendix C: The book's toolkit
+p apeus_appe Appendix E: A replicable capstone from ingest to deliverable

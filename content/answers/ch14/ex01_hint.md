@@ -1,0 +1,1 @@
+Copy the two lines of [Section 14.1.1](../chapters/ch14.qmd): `egen cell = group(...), missing` and `bysort cell: gen k = _N`. Pick the four columns with the blunt test of Section 14.1: could a coworker, a neighbor, or a public record supply this value for a specific person?

@@ -1,0 +1,1 @@
+Reread the pre-mortem paragraph in [Section 13.3](../chapters/ch13.qmd): a reason is worth keeping only if it names something you can test in your data or your process. For each reason you keep, write the one observable check (a count, an assertion, a comparison) before you write the checklist line.

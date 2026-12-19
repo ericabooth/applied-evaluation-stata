@@ -1,0 +1,1 @@
+Use the 200-row extract from [Section 6.11](../chapters/ch06.qmd) and add `misstable summarize` to see the counts per variable. Then mark the rows that casewise deletion would drop with `missing(...)` and compare that flag with a variable that is never missing, such as `year` or `ln_wage`.

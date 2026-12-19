@@ -1,0 +1,1 @@
+Reread Section 1.3.2, where the Thursday email becomes a four-line note. If you cannot fill in the decision line, your first step is a question back to the requester. The smallest complete answer is the one number (or one number per unit) the decision needs, with its caveat attached.

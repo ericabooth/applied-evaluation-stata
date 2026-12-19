@@ -1,0 +1,12 @@
+---
+title: "Self-paced modules"
+listing:
+  contents: "*.qmd"
+  type: grid
+  fields: [title, description, categories]
+  sort: "order"
+  sort-ui: false
+  filter-ui: false
+---
+
+Each module follows one stretch of the workflow and ends in a deliverable you can check against the answer.

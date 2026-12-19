@@ -1,0 +1,1 @@
+Use `file open ... write append` so the header row of `map.csv` survives, and add one line in the same `oldname,newname,firstyear,lastyear` form. After the rerun, read the year columns of the harmonization table and the `char list` output.

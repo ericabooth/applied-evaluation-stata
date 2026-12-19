@@ -1,0 +1,12 @@
+---
+title: "Workshops"
+listing:
+  contents: "*.qmd"
+  type: grid
+  fields: [title, description, categories]
+  sort: "order"
+  sort-ui: false
+  filter-ui: false
+---
+
+Workshops led by the authors. Each uses the book's chapters, worked examples, and exercises; participants work on their own data where the workshop allows. [Ask about a workshop](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Workshop%20request).

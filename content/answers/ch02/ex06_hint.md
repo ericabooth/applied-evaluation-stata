@@ -1,0 +1,1 @@
+Put the three logging lines and the spine fragment in one do-file, with `global output` pointing at your project's `output` folder. Run it, then change the item and decision text in the second `file write` line and run it again. The header is written only on the run that creates the file.

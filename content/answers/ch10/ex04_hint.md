@@ -1,0 +1,1 @@
+Remove two things from the loop: the word `capture` and the line `if _rc continue`. Then set the year range so it reaches a quarter that has not posted (on our test date that was 2026q3), and read the last lines of the log.

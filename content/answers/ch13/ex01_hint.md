@@ -1,0 +1,1 @@
+Reread the `120_clean.do` block in [Section 13.1.5](../chapters/ch13.qmd), and copy its pattern: one `assert` for missing values, one for the allowed set, and one for a count you justify before the run. If the source variable already has missing values, write the first assertion so that it compares missingness before and after the recode.

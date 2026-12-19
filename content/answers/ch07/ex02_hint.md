@@ -1,0 +1,1 @@
+Ask which people NHANES II oversampled and whether those people are more or less likely to have high blood pressure. Then run `mean age` and `svy: mean age` to check the reason behind your prediction.

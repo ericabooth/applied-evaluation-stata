@@ -1,0 +1,1 @@
+Start from the two `graph hbar` commands in [Section 9.1](../chapters/ch09.qmd) and swap in your variable; for a categorical outcome, `(percent)` replaces `(mean) wage`. The clean version needs `sort(1) descending` inside `over()`, `blabel(bar)`, and `ylabel(none) yscale(off)`.

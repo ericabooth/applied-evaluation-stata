@@ -1,0 +1,1 @@
+Write the guesses down before you run anything. Then time each command five times with `timer on` and `timer off`, keep `preserve` and `restore` outside the timers, and run `timer list`. Read Section 2.11 on why the Stata release changes the `collapse` result.

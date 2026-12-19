@@ -1,0 +1,1 @@
+Think about how a job's length is recorded: if it is stored in months and shown in years, the number of distinct values can be much larger than the number of whole years. For the `Obs` gap, run `count if missing(tenure)`.

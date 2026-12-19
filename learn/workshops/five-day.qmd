@@ -1,0 +1,18 @@
+---
+title: "The full workflow in five days"
+description: "One part of the book a day, from setting up a project folder to delivering a portal."
+order: 1
+categories: [Five days, In person or online]
+---
+
+| Day | Chapters | Participants leave with |
+|---|---|---|
+| 1. Foundations | [1](../../chapters/ch01.qmd), [2](../../chapters/ch02.qmd) | A scoping note and a project folder that rebuilds from one command |
+| 2. Getting the data | [3](../../chapters/ch03.qmd), [4](../../chapters/ch04.qmd) | A county panel pulled from three APIs, and a download loop with a manifest |
+| 3. Building data you can trust | [5](../../chapters/ch05.qmd), [6](../../chapters/ch06.qmd), [7](../../chapters/ch07.qmd) | A survey monitor, a linked panel with source tags, and a reporting floor |
+| 4. Claims | [8](../../chapters/ch08.qmd), [9](../../chapters/ch09.qmd) | A difference-in-differences estimate with its checks, and the chart for the board |
+| 5. Delivering | [10](../../chapters/ch10.qmd), [11](../../chapters/ch11.qmd), [12](../../chapters/ch12.qmd) | A formatted workbook and a portal that opens without a server |
+
+**Before day 1:** Stata 16 or later (17 or later for day 5's `googlechart`, `sparkta2`, and `googlesheets`) with the packages from [Install and set up](../../start/install.qmd), the Google Sheets setup from Appendix A, a free Census API key, and Python 3 for days 2 and 5.
+
+The authors run this workshop for a team or an open group. [Ask about a workshop](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Workshop%20request).

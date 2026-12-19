@@ -1,0 +1,1 @@
+Follow the clean, block, score pattern of [Section 6.1.1](../chapters/ch06.qmd). Store `_N` of each file in a local before the `joinby`, multiply them for the full cross-product, and compare that number with `_N` right after the `joinby`.

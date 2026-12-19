@@ -1,0 +1,1 @@
+Rebuild the coaching battery from [Section 5.4](../chapters/ch05.qmd), then run `alpha q1 q2 q3 q4 q5, item`: the last column shows alpha with each item left out. Reread the formula for alpha before you write the sentence about what the change means.

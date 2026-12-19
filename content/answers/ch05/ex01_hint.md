@@ -1,0 +1,1 @@
+Reread [Section 5.3](../chapters/ch05.qmd). Choose a slot name such as `question`, write one `char define varname[question] "..."` line per item (or loop over the platform's codebook export), save the file, reload it, and only then run `char list`.

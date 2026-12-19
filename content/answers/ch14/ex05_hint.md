@@ -1,0 +1,1 @@
+Coarsen the column with the most categories first, as the margin note in [Section 14.1.2](../chapters/ch14.qmd) suggests, and recount `k==1` after each step. If the last singletons do not go away, list them: the column that keeps them alone may not be the one you are coarsening.

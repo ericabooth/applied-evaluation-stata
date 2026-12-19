@@ -1,0 +1,1 @@
+You need two commits: tag the first `v1.3`, change the analysis, commit, and tag the second `v1.4` while the footer string still says "v1.3". Then build at each tag with `git checkout` and compare the numbers in the two pages.

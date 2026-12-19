@@ -1,0 +1,7 @@
+v 3
+d 'apeus_ch12': companion do-files for Chapter 12, Publishing self-contained reports and portals
+d Applied Program Evaluation Using Stata (Booth and Teas, 2027)
+d Distribution-Date: 20261219
+d Support: https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues
+f ch12_dashboardbuilder.do
+f ch12_portal.do

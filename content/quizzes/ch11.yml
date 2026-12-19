@@ -1,0 +1,32 @@
+- q: "A chapter calculation assumes each of 200 formula cells in a workbook has a 2 percent chance of being wrong, independently of the others, and finds a probability of about 98 percent. What does that 98 percent describe?"
+  options:
+    - "The probability that the workbook's final reported result is wrong"
+    - "The probability that at least one formula cell is wrong, under those assumptions"
+    - "The share of the workbook's formula cells that contain an error"
+    - "The share of audited real-world spreadsheets that contained at least one error"
+  answer: 1
+  why: "The formula 1 - (1 - e)^n gives the chance of at least one wrong cell. The chapter adds that this figure does not estimate the chance that a final result is wrong, because errors may be related and some do not affect reported numbers, so you check the reported numbers as well as the formulas."
+  section: "Meeting practitioners where they work"
+  source: "43_ch11.tex:17"
+
+- q: "Your do-file writes a client workbook after `putexcel set ..., replace`. A colleague then bolds the headers by hand in Excel. Why does the chapter say that formats you want to keep belong in the do-file?"
+  options:
+    - "Hand-applied formats vanish at the next `replace`, while `putexcel` options are reapplied on every rerun"
+    - "Hand formatting in Excel changes the stored values, so the numbers drift from the log"
+    - "Bold headers block `putexcel` from writing new values into the cells below them"
+    - "Stata refuses to overwrite a workbook that contains formats it did not write"
+  answer: 0
+  why: "Bold headers applied by hand after the run vanish at the next `replace`. Formats written as `putexcel` options come back with every rerun, which is part of passing the next-quarter test, in which a colleague reruns your do-file and every tab comes back current with no cell touched by hand."
+  section: "Formatted tables from esttab and putexcel"
+  source: "43_ch11.tex:145"
+
+- q: "After writing 51 state rows to a Google Sheet tab, you import the tab back into Stata and run `assert _N == 51`. Which problem can this check not detect?"
+  options:
+    - "A state row that failed to write"
+    - "A read-back of a different tab that holds 30 rows"
+    - "A changed value in one cell, with the row count unchanged"
+    - "An import that returned an empty tab"
+  answer: 2
+  why: "The chapter calls the row count a first check for missing or extra rows. It cannot detect a changed value, a duplicated state replacing another state, or a write to an old tab with the expected dimensions, so you also compare identifiers and values with a saved copy of the export."
+  section: "Google Sheets as a live channel"
+  source: "43_ch11.tex:348"

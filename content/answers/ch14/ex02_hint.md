@@ -1,0 +1,1 @@
+Make the three edits the exercise names in a copy of `ch14_kanon.do`, run it, and read the `DISTINCT_CELLS` and `K1_PEOPLE` lines. To judge finer or coarser, compare cells and unique records with industry's 103 and 24, and look at `tab occupation` to see how the people spread across categories.

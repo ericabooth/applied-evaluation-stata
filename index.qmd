@@ -1,0 +1,120 @@
+---
+pagetitle: "Companion site"
+page-layout: full
+toc: false
+title-block-style: none
+listing:
+  - id: latest-updates
+    contents: "updates/posts/*.qmd"
+    sort: "date desc"
+    type: table
+    max-items: 4
+    fields: [date, title]
+    sort-ui: false
+    filter-ui: false
+    date-format: "D MMMM YYYY"
+  - id: newest-digital
+    contents: "digital/d*/index.qmd"
+    sort: "order desc"
+    type: table
+    max-items: 3
+    fields: [title, subtitle]
+    sort-ui: false
+    filter-ui: false
+---
+
+```{=html}
+<section class="home-hero">
+  <img src="assets/img/cover-front-sm.jpg" alt="Front cover of Applied Program Evaluation Using Stata">
+  <div>
+    <div class="home-title" role="heading" aria-level="1">Applied Program Evaluation Using Stata</div>
+    <div class="home-sub">A Practical Workflow from Data to Deliverables</div>
+    <div class="home-authors">Eric A. Booth and Elizabeth Teas</div>
+    <p>The book teaches the whole job of an analyst who works with a nonprofit, foundation, school district,
+    or public agency. It starts with an empty project folder and ends with a result the client can open and trust:
+    you pull public data from APIs and from agencies that offer only a download button, link records that share no
+    identifier, make a claim at the level of rigor the data support, and deliver it as a workbook, a live Google
+    Sheet, or a dashboard that opens without a server. The last part covers using an AI assistant safely, sharing
+    data without identifying anyone, and turning a one-off do-file into a tool others can use.</p>
+    <div class="home-actions">
+      <a class="btn btn-primary" href="get-the-book.html#zenodo">Read the free PDF</a>
+      <a class="btn btn-outline" href="get-the-book.html">Buy the paperback</a>
+      <a class="textlink" href="start/index.html">New to the book? Start here</a>
+    </div>
+  </div>
+</section>
+```
+
+## On this site
+
+::: {.contents}
+::: {}
+[Chapters](chapters/index.qmd)
+
+The code of every chapter in book order, with the output the book prints, its figures, and the page each block is on.
+:::
+::: {}
+[Worked examples](worked-examples/index.qmd)
+
+The book's Applied Examples and the Appendix D walk-throughs, with their code and output.
+:::
+::: {}
+[Exercises and answers](exercises/index.qmd)
+
+The {{< var stats.exercises >}} end-of-chapter exercises, each with a hint and a worked answer.
+:::
+::: {}
+[Digital chapters](digital/index.qmd)
+
+Chapter-length material on Stata and AI, added between editions.
+:::
+::: {}
+[Workshops and modules](learn/index.qmd)
+
+Course maps for a five-day workshop and a short course, and self-paced modules that end in a deliverable.
+:::
+::: {}
+[Packages](packages/index.qmd)
+
+The commands the book teaches, where to get them, and the chapters that use them.
+:::
+::: {}
+[Start here](start/index.qmd)
+
+Install the packages and companion files, store API keys safely, and choose a reading path for your role.
+:::
+:::
+
+## The workflow, chapter by chapter
+
+The book follows the data from the form it arrives in to the form a client can use. Select an item to open the chapter that handles it.
+
+```{=html}
+<div class="journey" role="group" aria-label="What arrives and what you deliver, with the chapter that handles each">
+<div class="j-hd j-l">what arrives</div><div></div><div class="j-hd">what you deliver</div>
+<div class="j-col j-l"><a href="chapters/ch03.html">Census API</a><a href="chapters/ch03.html">BLS economic series</a><a href="chapters/ch04.html">A download button, eighty-four times</a><a href="chapters/ch05.html">Live survey data</a><a href="chapters/ch06.html">Administrative panels</a><a href="chapters/ch06.html">Partner records with no shared ID</a></div>
+<svg viewBox="0 0 200 264" preserveAspectRatio="none" aria-hidden="true"><path d="M8,22.0 C90.0,22.0 110.00000000000001,154.0 192,154.0" fill="none" stroke="#B9BEC4" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M8,66.0 C90.0,66.0 110.00000000000001,110.0 192,110.0" fill="none" stroke="#B9BEC4" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M8,110.0 C90.0,110.0 110.00000000000001,198.0 192,198.0" fill="none" stroke="#B9BEC4" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M8,242.0 C90.0,242.0 110.00000000000001,242.0 192,242.0" fill="none" stroke="#B9BEC4" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M8,154.0 C90.0,154.0 110.00000000000001,22.0 192,22.0" fill="none" stroke="#14776A" stroke-width="1.8" vector-effect="non-scaling-stroke"/><path d="M8,198.0 C90.0,198.0 110.00000000000001,66.0 192,66.0" fill="none" stroke="#14776A" stroke-width="1.8" vector-effect="non-scaling-stroke"/><rect x="0" y="18.5" width="7" height="7" fill="#1C1F23"/><rect x="193" y="18.5" width="7" height="7" fill="#1C1F23"/><rect x="0" y="62.5" width="7" height="7" fill="#1C1F23"/><rect x="193" y="62.5" width="7" height="7" fill="#1C1F23"/><rect x="0" y="106.5" width="7" height="7" fill="#1C1F23"/><rect x="193" y="106.5" width="7" height="7" fill="#1C1F23"/><rect x="0" y="150.5" width="7" height="7" fill="#1C1F23"/><rect x="193" y="150.5" width="7" height="7" fill="#1C1F23"/><rect x="0" y="194.5" width="7" height="7" fill="#1C1F23"/><rect x="193" y="194.5" width="7" height="7" fill="#1C1F23"/><rect x="0" y="238.5" width="7" height="7" fill="#1C1F23"/><rect x="193" y="238.5" width="7" height="7" fill="#1C1F23"/></svg>
+<div class="j-col"><a href="chapters/ch05.html">Response-rate monitoring</a><a href="chapters/ch08.html">Event study and return on investment</a><a href="chapters/ch09.html">A chart a busy reader can read</a><a href="chapters/ch10.html">Interactive charts and maps</a><a href="chapters/ch11.html">A formatted workbook or live Google Sheet</a><a href="chapters/ch12.html">A dashboard or client-owned portal</a></div>
+</div>
+```
+
+:::: {.home-two}
+::: {}
+## Digital chapters
+
+::: {#newest-digital}
+:::
+:::
+::: {}
+## Updates
+
+::: {#latest-updates}
+:::
+
+[All updates and errata](updates/index.qmd) · [RSS feed](updates/index.xml)
+:::
+::::
+
+::: {.cite-line}
+**How to cite.** Booth, E. A., & Teas, E. (2027). *Applied Program Evaluation Using Stata: A Practical Workflow from Data to Deliverables*. Applied Evidence Press. [Other formats](about/cite.qmd)
+:::

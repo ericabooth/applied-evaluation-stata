@@ -1,0 +1,1 @@
+Start from the quickstart in [Section 12.2.2](../chapters/ch12.qmd): `wdinit`, a heading, one `wd` ... `wdclose` block with a `tabstat ..., by()` table, and `webdoc close`. Put the number in your prose through a local filled from `r()`, and build with `webdoc2 yourfile.do`, not `do`.

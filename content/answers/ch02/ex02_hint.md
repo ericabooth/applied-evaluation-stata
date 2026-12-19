@@ -1,0 +1,1 @@
+Change the text inside the quotation marks of `global root` and nothing else, then run the file and list the project folder. On Stata 16 or 17, the book also tells you to change `version 18` and the `stcolor` scheme (Section 2.5). To find literal paths, search every do-file for a quoted path that starts with a drive letter, `/Users/`, `/home/`, or `~/`.

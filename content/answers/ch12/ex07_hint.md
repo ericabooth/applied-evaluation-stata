@@ -1,0 +1,1 @@
+`git rev-parse --short HEAD` prints the short hash; run it with `shell`, send the output to a file, and read it into a local. Keep the extract's path (with its pull date) in one place outside the build code, so a second extract does not change the commit you are building.

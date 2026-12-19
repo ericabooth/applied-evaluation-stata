@@ -1,0 +1,1 @@
+Read the simulation lines in [Section 5.2.1](../chapters/ch05.qmd): which sites does the `replace rate = rate - 14` line change, and from which week? Then run `ch05_monitoring.do` from the `code/` folder and read its alert list and the `FLAGGED_SITES` line.

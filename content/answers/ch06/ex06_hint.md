@@ -1,0 +1,1 @@
+Start from the four lines in [Section 6.8.1](../chapters/ch06.qmd) and add `bysort idcode (year): gen onlyone = (_N == 1)`. Compare the size of the gaps and the *t*-statistics under the two definitions, and keep in mind how much smaller the new leaver group is.

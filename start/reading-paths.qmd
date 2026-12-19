@@ -1,0 +1,60 @@
+---
+title: "Reading paths"
+subtitle: "Four orders through the book, by the work you do"
+---
+
+The chapters build on each other, but most readers arrive with one job in mind. Pick the path closest to yours; each lists the chapters in the order we suggest and what you will be able to do at the end.
+
+::: {.card-grid}
+::: {}
+### New to evaluation work
+You are an analyst who has been handed an evaluation question.
+
+1. [The embedded evaluator](../chapters/ch01.qmd)
+2. [Setting up a project that survives deadlines](../chapters/ch02.qmd)
+3. [Making numbers trustworthy](../chapters/ch07.qmd)
+4. [From differences to defensible claims](../chapters/ch08.qmd)
+5. [Graphing for busy readers](../chapters/ch09.qmd)
+6. [Delivering through spreadsheets](../chapters/ch11.qmd)
+
+**You will be able to** turn a funder's question into a scoped analysis, make a claim at the rigor the data support, and deliver it in a form the client uses.
+:::
+::: {}
+### Already an evaluator, new to APIs and dashboards
+You know the methods and want the data to arrive and the results to leave by script.
+
+1. [Setting up a project that survives deadlines](../chapters/ch02.qmd)
+2. [Downloading public data through APIs](../chapters/ch03.qmd)
+3. [Harvesting data when there is no API](../chapters/ch04.qmd)
+4. [Building interactive charts and infographics](../chapters/ch10.qmd)
+5. [Publishing self-contained reports and portals](../chapters/ch12.qmd)
+
+**You will be able to** pull public data on a schedule and publish a portal or dashboard that opens without a server.
+:::
+::: {}
+### Maintaining a pipeline
+You keep data flowing for a team, and others rerun your work.
+
+1. [Setting up a project that survives deadlines](../chapters/ch02.qmd)
+2. [Harvesting data when there is no API](../chapters/ch04.qmd)
+3. [Working with survey platforms](../chapters/ch05.qmd)
+4. [Building longitudinal data you can trust](../chapters/ch06.qmd)
+5. [Sharing data and results safely](../chapters/ch14.qmd)
+6. [Turning scripts into shared tools](../chapters/ch15.qmd)
+
+**You will be able to** document where every number came from, link records that share no identifier, and package repeated code as a tested command.
+:::
+::: {}
+### Working with an AI assistant
+You use or plan to use an LLM in analysis and need the work to stay reproducible.
+
+1. [Setting up a project that survives deadlines](../chapters/ch02.qmd)
+2. [Making numbers trustworthy](../chapters/ch07.qmd)
+3. [Using AI in a reproducible evaluation workflow](../chapters/ch13.qmd)
+4. [Turning scripts into shared tools](../chapters/ch15.qmd)
+
+**You will be able to** keep protected data away from the assistant, check every number and reference it gives you, and rerun the analysis after the assistant changes.
+:::
+:::
+
+Teaching a course? [For instructors](../instructors.qmd) has course maps for a semester, a five-day workshop, and a short course.

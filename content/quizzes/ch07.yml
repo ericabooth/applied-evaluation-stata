@@ -1,0 +1,32 @@
+- q: "Dropping a weak item turns a six-item engagement scale into a five-item scale with a Cronbach's alpha of 0.79. What use does the chapter say that reliability supports?"
+  options:
+    - "Flagging individual caregivers for follow-up, because 0.79 clears the 0.70 floor"
+    - "Comparing averages across cohorts or quarters; decisions about individuals need closer to 0.90"
+    - "No use yet, because every use of a scale requires an alpha of at least 0.90"
+    - "A claim that the five items measure engagement accurately and work the same in every cohort"
+  answer: 1
+  why: "The chapter treats an alpha of 0.79 as enough for group-level comparisons, such as this quarter's average against last quarter's. Decisions about individual caregivers call for a floor closer to 0.90, and a higher alpha does not by itself show that the items measure engagement accurately."
+  section: "From items to reliable scales"
+  source: "31_ch07.tex:92"
+
+- q: "A dashboard will publish empirical Bayes (shrunken) completion rates for 50 sites, most of them small, with each site's reliability in the next column. How does the chapter suggest you handle the list of the five lowest sites?"
+  options:
+    - "Rank sites on their raw rates, since shrinkage hides real failures"
+    - "Remove every site with fewer than 30 cases from the dashboard"
+    - "Let each site decide whether its rate appears on the list"
+    - "Keep a site off the list until its reliability clears a floor agreed with the program team in advance"
+  answer: 3
+  why: "Reliability is the share of weight the estimate puts on a site's own data. Holding low-reliability sites off the bottom-five list, under a floor such as 0.5 negotiated before the first release, keeps a thin denominator from deciding a site's rank."
+  section: "Stabilizing noisy small-site rates"
+  source: "31_ch07.tex:256"
+
+- q: "A study has 41 percent power to detect a true two-point gain, yet it reports a statistically significant effect. What does the chapter say you should expect about that estimate?"
+  options:
+    - "It probably overstates the true gain, because only draws large enough cross the significance threshold"
+    - "It is unbiased, because reaching significance shows the design was adequate"
+    - "It probably understates the gain, because low power pulls estimates toward zero"
+    - "Its sign is probably wrong, because sign errors are common at any power below 0.80"
+  answer: 0
+  why: "In an underpowered design, only estimates that happen to come out large reach significance, a kind of winner's curse; Gelman and Carlin call the resulting exaggeration a Type M (magnitude) error. At 41 percent power, only estimates above about 2.3 points reach significance, so a significant result overstates a true two-point gain."
+  section: "Power and the smallest effect you can see"
+  source: "31_ch07.tex:354"

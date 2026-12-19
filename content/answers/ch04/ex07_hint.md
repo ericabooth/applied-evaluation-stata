@@ -1,0 +1,1 @@
+Build the manifest once as a small dataset with one `pending` row per year, save it with `export delimited`, and have every run read it back and loop over its rows. `checksum` returns the file size in `r(filelen)`, and `continue` skips a row that is already `done`.

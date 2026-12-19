@@ -1,0 +1,1 @@
+Reuse the `twoway line ..., by()` listing from [Section 10.2.1](../chapters/ch10.qmd) with your own outcome, time, and site variables. Before you draw, count the sites that have at least one nonmissing outcome value; that count is the number of panels you should see.

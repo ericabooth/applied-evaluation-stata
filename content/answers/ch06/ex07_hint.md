@@ -1,0 +1,1 @@
+Write the CSV header once with `file open ... write replace`, then add each run's row with `write append`. To widen the block to plus or minus one year, `expand 3` the first file and give each copy a blocking year of `byear - 1`, `byear`, or `byear + 1` before the `joinby`.

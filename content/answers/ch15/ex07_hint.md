@@ -1,0 +1,1 @@
+Write the syntax line first and read it aloud, as [Section 15.1](../chapters/ch15.qmd) suggests. Then write five assertions that each pin one behavior, including at least one input the command must refuse (use `rcof` for the expected error code), and run the battery once before the `.ado` exists so you see it fail.

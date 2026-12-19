@@ -1,0 +1,166 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: tools/prerender.py
+  post-render: tools/postrender.py
+  render:
+    - "*.qmd"
+    - "!content/"
+    - "!README.md"
+    - "!digital/_template/"
+    - "!learn/_template.qmd"
+  resources:
+    - "stata/**"
+    - "assets/**"
+    - "about/*.bib"
+    - "about/*.ris"
+    - "resources/book.bib"
+
+website:
+  title: "Applied Program Evaluation Using Stata"
+  description: "Companion site for the book by Eric A. Booth and Elizabeth Teas: the code by chapter, worked examples, exercise answers, and digital chapters."
+  site-url: "https://ericabooth.github.io/applied-evaluation-stata/"
+  image: assets/img/social-card.jpg
+  favicon: assets/img/favicon.png
+  open-graph: true
+  search:
+    location: navbar
+    type: overlay
+  page-navigation: true
+  back-to-top-navigation: true
+  bread-crumbs: true
+  navbar:
+    title: "Applied Program Evaluation Using Stata"
+    collapse-below: lg
+    left:
+      - text: "Start here"
+        href: start/index.qmd
+      - text: "Chapters"
+        href: chapters/index.qmd
+      - text: "Worked examples"
+        href: worked-examples/index.qmd
+      - text: "Exercises"
+        href: exercises/index.qmd
+      - text: "Digital chapters"
+        href: digital/index.qmd
+      - text: "Workshops"
+        href: learn/index.qmd
+    right:
+      - text: "Get the book"
+        href: get-the-book.qmd
+        aria-label: "Get the book"
+      - icon: rss
+        href: updates/index.xml
+        aria-label: "Updates feed"
+      - icon: github
+        href: "https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata"
+        aria-label: "The book's GitHub repository"
+  sidebar:
+    style: docked
+    collapse-level: 1
+    contents:
+      - text: "Home"
+        href: index.qmd
+      - section: "Start here"
+        href: start/index.qmd
+        contents:
+          - start/install.qmd
+          - start/reading-paths.qmd
+          - start/troubleshooting.qmd
+      - section: "Chapters"
+        href: chapters/index.qmd
+        contents:
+          - chapters/ch01.qmd
+          - chapters/ch02.qmd
+          - chapters/ch03.qmd
+          - chapters/ch04.qmd
+          - chapters/ch05.qmd
+          - chapters/ch06.qmd
+          - chapters/ch07.qmd
+          - chapters/ch08.qmd
+          - chapters/ch09.qmd
+          - chapters/ch10.qmd
+          - chapters/ch11.qmd
+          - chapters/ch12.qmd
+          - chapters/ch13.qmd
+          - chapters/ch14.qmd
+          - chapters/ch15.qmd
+          - section: "Appendices"
+            contents:
+              - chapters/appa.qmd
+              - chapters/appb.qmd
+              - chapters/appc.qmd
+              - chapters/appd.qmd
+              - chapters/appe.qmd
+              - chapters/appf.qmd
+      - section: "Worked examples"
+        href: worked-examples/index.qmd
+        contents: "worked-examples/a*.qmd"
+      - section: "Exercises and answers"
+        href: exercises/index.qmd
+        contents: "exercises/ch*.qmd"
+      - section: "Digital chapters"
+        href: digital/index.qmd
+        contents: "digital/d*/index.qmd"
+      - section: "Workshops and modules"
+        href: learn/index.qmd
+        contents:
+          - learn/workshops/index.qmd
+          - learn/modules/index.qmd
+          - learn/talks/index.qmd
+      - section: "Resources"
+        href: resources/index.qmd
+        contents:
+          - resources/code-and-data.qmd
+          - resources/figures.qmd
+          - resources/commands.qmd
+          - resources/templates.qmd
+          - resources/glossary.qmd
+          - resources/references.qmd
+      - packages/index.qmd
+      - updates/index.qmd
+      - instructors.qmd
+      - get-the-book.qmd
+      - reviews.qmd
+      - section: "About"
+        href: about/index.qmd
+        contents:
+          - about/book.qmd
+          - about/authors.qmd
+          - about/librarians.qmd
+          - about/cite.qmd
+          - about/report.qmd
+  page-footer:
+    left: |
+      © 2027 Eric A. Booth and Elizabeth Teas. Text [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), code MIT.
+      Stata is a registered trademark of StataCorp LLC.
+    center: |
+      Published by [Applied Evidence Press](https://appliedevidencepress.org)
+    right: |
+      [Report a problem](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new) · [How to cite](/about/cite.qmd)
+
+format:
+  html:
+    theme:
+      light: [default, styles/theme.scss]
+    css: styles/site.css
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    code-copy: true
+    code-overflow: wrap
+    anchor-sections: true
+    smooth-scroll: true
+    link-external-newwindow: false
+    lightbox: true
+    syntax-definitions:
+      - styles/stata.xml
+    highlight-style: styles/aep.theme
+    include-after-body: styles/quiz.html
+    grid:
+      sidebar-width: 270px
+      body-width: 860px
+      margin-width: 280px
+
+execute:
+  enabled: false

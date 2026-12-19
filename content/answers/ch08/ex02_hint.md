@@ -1,0 +1,1 @@
+Run the file from the `code/` folder with the packages from `01_install.do` and an internet connection (part (e) downloads `peerpick` example files). The file sets `set seed 20260704` three times; change only the one under the part (c) heading that simulates the staggered rollout.

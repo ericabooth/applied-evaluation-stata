@@ -1,0 +1,1 @@
+Add `12` to the `foreach s in 48 06 36` list and change nothing else. Then check the count with `count` and `count if missing(urate)`. The BLS API answers only 25 keyless requests a day, so run the block once and save the panel before you try the `reshape`.

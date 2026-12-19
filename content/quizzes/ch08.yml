@@ -1,0 +1,32 @@
+- q: "Your state reports each student as proficient or not proficient, and you are estimating a program's effect on test performance. What does the chapter suggest you analyze?"
+  options:
+    - "The proficiency label, since that is the measure the state publishes"
+    - "Both measures, reporting whichever shows the larger effect"
+    - "The label, after dropping students whose scores fall near the cut"
+    - "The continuous score, converting to proficiency rates only when you report"
+  answer: 3
+  why: "A label squeezes most of the score's information out, and near the cut it is largely measurement error. Estimating on the score counts movement by any student, and you can still convert to the rates accountability audiences plan in. When the two disagree, the chapter says to trust the scores."
+  section: "Comparisons first"
+  source: "32_ch08.tex:40"
+
+- q: "A Blinder-Oaxaca decomposition of a wage gap finds that about four-fifths of the gap is unexplained. How does the chapter say you should describe that part?"
+  options:
+    - "As an estimate of discrimination against the lower-paid group"
+    - "As the gap left after the controls you have, including anything you did not measure"
+    - "As the causal effect of group membership on wages"
+    - "As sampling noise that a larger sample would remove"
+  answer: 1
+  why: "The unexplained term absorbs every wage-relevant factor you did not measure, such as school quality or field of study. Calling it discrimination attaches a label the decomposition cannot support, and the decomposition is descriptive, so it does not give a causal effect either."
+  section: "Decomposing a gap into composition and structure"
+  source: "32_ch08.tex:51"
+
+- q: "A policy rolls out to different units at different times, and its effect grows the longer a unit has it. What does a plain two-way fixed-effects regression on a treatment dummy tend to report?"
+  options:
+    - "The true average effect, provided standard errors are clustered by unit"
+    - "Too large an effect, because late adopters inflate the post-period mean"
+    - "Too small an effect, because already-treated early adopters serve as controls and their rising trend is subtracted"
+    - "No estimate, because staggered timing makes the treatment dummy collinear"
+  answer: 2
+  why: "Under staggered timing the regression compares late adopters with units already treated, and their still-growing effect is subtracted as if it were a common trend. In the chapter's simulation the regression reports 3.40 against a true effect of 4.83, while `csdid` recovers 4.62."
+  section: "A working DiD kit for when you need a causal claim"
+  source: "32_ch08.tex:179"

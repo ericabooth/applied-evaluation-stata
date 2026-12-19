@@ -1,0 +1,1 @@
+Use the pattern from [Section 7.1](../chapters/ch07.qmd): the number and what it shows, then what the program officer may and may not do with it. The license clause is the half that changes a decision, so write it as an action.

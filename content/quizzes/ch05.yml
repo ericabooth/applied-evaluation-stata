@@ -1,0 +1,32 @@
+- q: "Before a survey opens, the chapter asks the program team to fix in writing the target rate, the control-limit multiplier k, the pull cadence, and the response plan. Why settle these in advance?"
+  options:
+    - "So the limits can be recomputed each week as new responses arrive"
+    - "So the pull can run daily, whatever the team's meeting schedule"
+    - "So no one can loosen a limit in a site's favor after that site trips it"
+    - "So the platform can send alarms without a separate notification step"
+  answer: 2
+  why: "When the team agrees on the threshold before launch, an alarm is a trigger they have already agreed to act on. A limit negotiated after site 3 has tripped it will be negotiated in site 3's favor, and the alarm turns into a debate."
+  section: "Watching response rates while the survey is open"
+  source: "23_ch05.tex:61"
+
+- q: "A Likert battery includes one negatively worded item, and you forget to reverse-code it before running `likertscale`. What does the chapter warn can happen?"
+  options:
+    - "Alpha can still look respectable while the index is distorted"
+    - "The command stops with an error that names the unreversed item"
+    - "The command reverse-codes the item for you in both alpha and the index"
+    - "Alpha falls close to zero, which flags the problem at once"
+  answer: 0
+  why: "`likertscale` calls `alpha` without the `asis` option, so Stata reverses a negatively correlated item when it computes alpha, while the index averages that item as coded. Reverse-code such items before the call."
+  section: "Building scales from Likert batteries"
+  source: "23_ch05.tex:288"
+
+- q: "A reach check leaves you suspecting that respondents differ from nonrespondents on a trait nobody measured, such as households whose phone numbers changed. What does the chapter say the deliverable is?"
+  options:
+    - "Raking weights to the frame margins, with the weighted headline estimate"
+    - "A level-of-effort trend from `loebias`, reported as the verdict on bias"
+    - "A note that the response rate is high enough to rule out bias"
+    - "A caveat beside the response rate, with a bounded sensitivity check"
+  answer: 3
+  why: "You cannot weight on a variable you do not have, so raking cannot repair this gap. The chapter calls for a caveat next to the response rate, plus a sensitivity check showing how far the missing group would have to differ to move the main finding."
+  section: "Checking who did not answer and whether it matters"
+  source: "23_ch05.tex:342"

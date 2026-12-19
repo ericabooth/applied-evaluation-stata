@@ -1,0 +1,1 @@
+Put the `drop` line directly after `replace rate = min(max(rate,0),100)` in a copy of the do-file and run it once without a guard. Then put the guard on the next line, before `summarize rate`, so the run stops before any limit is computed.

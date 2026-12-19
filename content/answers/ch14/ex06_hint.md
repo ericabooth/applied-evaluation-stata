@@ -1,0 +1,1 @@
+Use the install idiom of the `riskscan` box in Section 14.1, then `return list` after the scan to see `r(below)` and, with `sensitive()`, `r(l1_cells)`. Remember that every cell with $k=1$ also has $l=1$, so compare the $l=1$ count with the 24 singleton cells.

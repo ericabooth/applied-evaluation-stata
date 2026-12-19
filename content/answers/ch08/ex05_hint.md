@@ -1,0 +1,1 @@
+The present value of the benefits is a sum of discounted gains, so it is linear in the gain. Ask what a wider, still symmetric, gain distribution does to the center of the ROI distribution and what it does to both tails, then compare the 50th, 10th, and 90th percentiles and `count if roi < 0` across the two runs.

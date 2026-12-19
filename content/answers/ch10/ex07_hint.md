@@ -1,0 +1,1 @@
+On a Mac, Preview's Adjust Color panel (or any image editor) can remove saturation from a screenshot. For the ratios, the formula in [Section 10.6.1](../chapters/ch10.qmd) needs only the hex codes of the two colors that meet, which you can read from the page's HTML.

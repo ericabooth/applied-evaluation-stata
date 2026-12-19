@@ -1,0 +1,1 @@
+The setup script reads the labels from the `metadata` tables each time it runs, so an edited label arrives. For the second part, reread what `datadeposit verify` compares in [Section 15.6.2](../chapters/ch15.qmd), and what the chapter says to do instead of editing a deposit in place.

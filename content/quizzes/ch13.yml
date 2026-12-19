@@ -1,0 +1,32 @@
+- q: "Your checks on raw wage data include `assert wage > 0`. When `tripcheck` plants a missing wage in a copy of the data, the check still passes. Why?"
+  options:
+    - "`assert` skips observations with missing values by default"
+    - "Stata treats a missing value as larger than any number"
+    - "Stata drops rows with a missing wage before it evaluates an `assert`"
+    - "The `isid idcode` check earlier in the file removes incomplete rows"
+  answer: 1
+  why: "Because a missing value counts as larger than any number, `wage > 0` is true for a missing wage, and it is also true for a wage of $42,000 an hour. Replacing the line with `assert inrange(wage, 1, 50)` catches both defects, because `inrange()` returns 0 for a missing value and for a value above 50."
+  section: "Stata computes and the language model proposes"
+  source: "51_ch13.tex:234"
+
+- q: "An LLM's labels match a human coder's labels on 86 percent of 150 case notes, and `kap` reports a kappa of 0.8241. Why does the chapter judge the LLM by kappa?"
+  options:
+    - "Kappa subtracts the agreement expected by chance, which raw agreement still contains"
+    - "Kappa gives more weight to the categories the LLM uses most often"
+    - "Raw agreement cannot be computed when the notes have five categories"
+    - "Kappa corrects for the LLM's answers changing from one run to the next"
+  answer: 0
+  why: "Two raters will match on some records by luck alone, so raw agreement overstates the LLM's performance. Kappa equals (p_o - p_e) / (1 - p_e). Here the expected agreement was 20.40 percent, so kappa = (0.86 - 0.204) / (1 - 0.204) = 0.8241."
+  section: "Measuring the error in an LLM's labels"
+  source: "51_ch13.tex:519"
+
+- q: "An instruction hidden in survey comments makes the LLM label nearly every note 'none', which is one of the allowed categories. Which defense detects this?"
+  options:
+    - "Wrapping each note in a delimiter that labels the text as data"
+    - "Checking each returned label against the allowlist of categories"
+    - "Re-prompting the LLM on each note that returned 'none'"
+    - "Comparing the distribution of labels with the range you expect"
+  answer: 3
+  why: "Every returned label is still an allowed value, so the allowlist check passes. Only the label distribution shows the problem, for example 'none' jumping from a tenth of the notes to nearly all of them. The chapter treats the delimiter, the allowlist, and the distribution audit as layers and keeps a human-coded validation sample as the final check."
+  section: "Guarding against instructions hidden in untrusted text (prompt injection)"
+  source: "51_ch13.tex:810"

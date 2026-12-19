@@ -1,0 +1,35 @@
+---
+title: "For instructors"
+subtitle: "Course maps, setup notes, and how to order copies"
+---
+
+Students can use the free PDF, and every exercise has a worked answer on this site. The exercise answers are public: if you assess students on the printed exercises, consider changing the data or the question.
+
+## Course maps
+
+### A fifteen-week semester
+
+One chapter a week, with the appendices as reference. Weeks 7 and 8 can be swapped with weeks 5 and 6 for a methods-first course.
+
+| Week | Chapter | Week | Chapter |
+|---|---|---|---|
+| 1 | [1. The embedded evaluator](chapters/ch01.qmd) | 9 | [9. Graphing for busy readers](chapters/ch09.qmd) |
+| 2 | [2. Setting up a project](chapters/ch02.qmd) | 10 | [10. Interactive charts](chapters/ch10.qmd) |
+| 3 | [3. APIs](chapters/ch03.qmd) | 11 | [11. Spreadsheets](chapters/ch11.qmd) |
+| 4 | [4. Data with no API](chapters/ch04.qmd) | 12 | [12. Reports and portals](chapters/ch12.qmd) |
+| 5 | [5. Survey platforms](chapters/ch05.qmd) | 13 | [13. AI in a reproducible workflow](chapters/ch13.qmd) |
+| 6 | [6. Longitudinal data](chapters/ch06.qmd) | 14 | [14. Sharing data safely](chapters/ch14.qmd) |
+| 7 | [7. Making numbers trustworthy](chapters/ch07.qmd) | 15 | [15. Scripts into shared tools](chapters/ch15.qmd), and the capstone of [Appendix E](chapters/appe.qmd) |
+| 8 | [8. Defensible claims](chapters/ch08.qmd) | | |
+
+### Shorter formats
+
+The [five-day workshop](learn/workshops/five-day.qmd) and the [three-session short course](learn/workshops/short-course.qmd) have their own course maps.
+
+## Setup for a class
+
+Students need Stata 16 or later. The control file declares Stata 18, and Chapter 2 shows how to run it on Stata 16 or 17. Three packages, `googlechart`, `googlesheets`, and `sparkta2`, need Stata 17 or later, and each chapter page marks the blocks that need a newer release. Ask students to complete [Install and set up](start/install.qmd) before the first session, including a free Census API key, and to run the check at the end of that page. Python is needed only for Chapters 4, 12, and 13 and for `webapi` and `googlesheets`.
+
+## Copies for a course
+
+Campus bookstores can order the paperback at wholesale through IngramSpark by ISBN 979-8-234-33243-1. For an examination copy, write to the publisher, [Applied Evidence Press](https://appliedevidencepress.org).

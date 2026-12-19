@@ -1,0 +1,1 @@
+Use the `stringcols()` option of `import delimited` (or `allstring` for `import excel`) for the identifier column. Then `generate len = strlen(fips)` and `tabulate len`: a single row with the expected width means no zeros were lost.

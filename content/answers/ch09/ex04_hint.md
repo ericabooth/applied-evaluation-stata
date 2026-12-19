@@ -1,0 +1,1 @@
+Any value above 36 works, for example `if _n >= 40`, because the series has only 36 months. After the plot, compare the mean of `days` before and after July 2024 to confirm in numbers what the plot shows.

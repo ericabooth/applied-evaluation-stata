@@ -1,0 +1,1 @@
+Reread Section 1.4 and borrow one idea per part: Patton's intended users and decision, Coburn and Penuel's problem of practice, and the "link in doubt" of the logic model in Figure 1.3. Write each part as a single sentence that names people, a decision, and a date.

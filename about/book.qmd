@@ -1,0 +1,23 @@
+---
+title: "About the book"
+---
+
+*Applied Program Evaluation Using Stata: A Practical Workflow from Data to Deliverables* teaches the whole job of an analyst who works with a nonprofit, foundation, school district, or public agency. Most statistics texts start after the data are clean. This book starts before the data arrive and continues after the estimates are in. It is written for evaluators, applied researchers, and analysts who already know some Stata and work in nonprofits, agencies, and foundations, where the data are messy and the team is small. The last part covers using an AI assistant safely, sharing data without identifying anyone, and turning a one-off do-file into a tool others can use.
+
+The book is published by [Applied Evidence Press](https://appliedevidencepress.org), the publisher of record. This companion site belongs to the authors.
+
+## The code
+
+Each companion do-file names the Stata release it was written for, from Stata 16 to Stata 18, and runs on that release or a newer one. The control file, `00_control.do`, declares Stata 18, and Chapter 2 shows the two lines to change to run it on Stata 16 or 17. Three of the packages, `googlechart`, `googlesheets`, and `sparkta2`, need Stata 17 or later (Appendix A). On the chapter pages here, each block that needs a release newer than Stata 16 names it. The printed code was run on Stata 16.1 and StataNow 19.5. The companion files, with a do-file for each chapter, are in the [book repository](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata).
+
+Chris Cheng of StataCorp gave the manuscript and the companion code a desk review, as the book's Acknowledgments describe. The Acknowledgments also name the people whose bug reports improved the tools the book teaches.
+
+## Accessibility
+
+Every figure on this site has a text description, and the site's colors meet contrast guidelines for body text. If you need the book in another format, [ask the authors](report.qmd).
+
+## Licenses
+
+- **Text:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may share and adapt the text for noncommercial purposes with credit, under the same license.
+- **Code:** MIT. You may use the companion code in any project, including commercial work.
+- **Trademarks:** Stata and Mata are registered trademarks of StataCorp LLC, and StataNow is a trademark of StataCorp LLC. Applied Evidence Press and the authors are not affiliated with, sponsored by, or endorsed by StataCorp LLC.

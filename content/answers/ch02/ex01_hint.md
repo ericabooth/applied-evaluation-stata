@@ -1,0 +1,1 @@
+Sort files by role, using the one-job-per-folder rule of Section 2.4 (Figure 2.2): anything you downloaded or received goes in `raw`, and anything a do-file wrote goes in `clean`, `output`, or `figures`. Then list each folder from Stata and look for a file name that appears twice.

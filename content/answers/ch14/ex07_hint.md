@@ -1,0 +1,1 @@
+Take the six fields from the checklist in [Section 14.4.1](../chapters/ch14.qmd) and fill each from a number the worked examples computed or a file they wrote. A field whose content is a decision (the threshold's source, the agreed list, the signer) is one the analyst cannot fill alone.

@@ -1,0 +1,1 @@
+Use the four items listed in the second paragraph of [Section 5.2](../chapters/ch05.qmd) as the skeleton, and add the definitions from the paragraph that follows it (eligible roster, what counts as a response, how duplicates are handled). Write the cadence backward from the day the team meets.

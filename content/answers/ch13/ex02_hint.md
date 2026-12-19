@@ -1,0 +1,1 @@
+Before you guess, think about where \$5 an hour falls in the wage distribution: `summarize wage, detail` prints the quartiles. Then run the `120_clean.do` block of [Section 13.1.5](../chapters/ch13.qmd) as printed.

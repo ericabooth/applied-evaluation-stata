@@ -1,0 +1,32 @@
+- q: "You build a `googlechart` page in Stata without an API key or any network call, and it draws correctly on your connected laptop. On a client's office network the chart is blank. What is the most likely cause?"
+  options:
+    - "The page needs an API key, which the client's browser cannot supply"
+    - "The page links to Google's drawing library, which the browser fetches on opening and the network blocks"
+    - "The data were written to a separate file that did not travel with the HTML"
+    - "The client opened the page in a different browser from the one you tested"
+  answer: 1
+  why: "`googlechart` embeds your data and code in the file, but Google's terms do not allow bundling its chart library, so the page links to Google's copy when it opens. If the network blocks that request, the page goes blank; `sparkta2` with its `offline` option avoids this by writing its drawing code into the file."
+  section: "Fourteen chart types from one command"
+  source: "42_ch10.tex:212"
+
+- q: "You are planning an interactive portal. When you list the drill-downs users will perform, you cannot name anyone on the distribution list who will do the clicking. What does the chapter suggest?"
+  options:
+    - "Build every drill-down the tool supports so readers can choose their own"
+    - "Add an introductory story, which reliably increases how much readers explore"
+    - "Switch to an animated chart so readers do not need to click"
+    - "Deliver a static panel and save the interactive budget for deliverables with named clickers"
+  answer: 3
+  why: "A drill-down with no named clicker is a hypothesis nobody will test, and controls beyond the list can confuse readers and break at refresh time. A static panel delivers the finding with less to maintain."
+  section: "Choosing the simplest static, interactive, or animated form that delivers the finding"
+  source: "42_ch10.tex:381"
+
+- q: "You hand a quarterly dashboard rebuild to a scheduler (`cron` or Task Scheduler) that runs the do-file on each data-release date. What job does the chapter say should stay with a named person?"
+  options:
+    - "Reading the log and checking the refreshed pages for problems such as a source revising its history"
+    - "None, because a scheduled rebuild can publish without review"
+    - "Rewriting the do-file each quarter to point at the new data"
+    - "Deleting superseded HTML files so readers see only the latest build"
+  answer: 0
+  why: "A scheduler will publish a bad revision as readily as a good one. A person reading the log and clicking through the pages can notice, for example, that a county's wage series halved because the source revised its history."
+  section: "A live dashboard commits you to keeping the pipeline current"
+  source: "42_ch10.tex:470"

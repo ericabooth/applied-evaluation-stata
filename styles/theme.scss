@@ -1,0 +1,111 @@
+/*-- scss:defaults --*/
+// The site follows the book's interior, not its cover: white pages, Palatino text (TeX Gyre Pagella,
+// the book's newpxtext face), a Bera-style mono for code (DejaVu Sans Mono), hairline rules, and the
+// colors of the book's own boxes and figures (00_preamble.tex): teal vizRule 14776A on vizBg E6F3EF,
+// navy roRule 1A476F on roBg E9EEF5, terracotta aeRule B5651D on aeBg FBF1DF, placeholder gold 8A6D1F.
+$ink: #1C1F23;
+$muted: #5B626B;
+$hair: #DADDE1;
+$teal: #14776A;
+$teal-dark: #0F5C52;
+$teal-pale: #E6F3EF;
+$navy: #1A476F;
+$slate: #E9EEF5;
+$wash: #F5F6F7;
+
+$body-bg: #FFFFFF;
+$body-color: $ink;
+$primary: $teal;
+$secondary: $muted;
+$success: #2E6B3F;
+$warning: #8A6D1F;
+$danger: #9B2C2C;
+$info: $navy;
+$link-color: $teal;
+$link-hover-color: $teal-dark;
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+$font-family-sans-serif: "TeX Gyre Pagella", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+$font-family-monospace: "DejaVu Sans Mono", "Bitstream Vera Sans Mono", Menlo, Consolas, monospace;
+$font-size-root: 17px;
+$line-height-base: 1.6;
+$headings-font-weight: 700;
+$headings-color: $ink;
+$border-radius: 2px;
+$border-radius-sm: 2px;
+$border-radius-lg: 2px;
+$btn-border-radius: 2px;
+
+$navbar-bg: #FFFFFF;
+$navbar-fg: $ink;
+$navbar-hl: $teal;
+$footer-bg: $wash;
+$footer-fg: $muted;
+$sidebar-bg: #FFFFFF;
+$sidebar-fg: #33383E;
+$sidebar-hl: $teal;
+$toc-color: $teal;
+
+$code-color: #6B2E1E;
+$code-bg: transparent;
+$code-block-bg: $wash;
+$code-block-border-color: $hair;
+$border-color: $hair;
+$table-border-color: $hair;
+$card-bg: #FFFFFF;
+$callout-color-note: $teal;
+$callout-color-warning: $navy;
+$callout-color-tip: #2E6B3F;
+
+/*-- scss:rules --*/
+// the @font-face rules are in site.css, whose relative paths resolve from _site/styles/
+
+body { font-variant-numeric: oldstyle-nums proportional-nums; }
+table, .needs, .bmeta, .chapter-meta { font-variant-numeric: lining-nums tabular-nums; }
+code, pre, kbd { font-size: 0.8rem; }
+pre code { font-size: 0.76rem; line-height: 1.5; }
+p code, li code, td code { color: $code-color; }
+
+// headings: the book's bold section heads, ink only
+h1, h2, h3, h4 { letter-spacing: 0; }
+h1.title { font-weight: 400; font-size: 2.2rem; line-height: 1.15; }
+.quarto-title .subtitle { color: $muted; font-style: italic; font-size: 1.15rem; margin-top: .35rem; }
+#title-block-header { border-bottom: 1px solid $hair; padding-bottom: .9rem; margin-bottom: 1.6rem; }
+h2 { font-size: 1.45rem; margin-top: 2.2rem; }
+h3 { font-size: 1.15rem; margin-top: 1.6rem; }
+.quarto-section-identifier, .breadcrumb { font-size: .85rem; }
+.breadcrumb { font-style: italic; }
+
+// navbar: a white running head with a hairline, like the book's page header
+.navbar { border-bottom: 1px solid $hair; box-shadow: none; padding-top: .35rem; padding-bottom: .35rem; }
+.navbar-title { font-size: 1.02rem; font-style: italic; color: $ink !important; }
+.navbar .navbar-nav .nav-link { font-size: .95rem; white-space: nowrap; padding-left: .55rem !important; padding-right: .55rem !important; color: $ink; }
+.navbar .navbar-nav .nav-link:hover { color: $teal; }
+.navbar .navbar-nav .nav-link.active { color: $teal; box-shadow: inset 0 -2px 0 $teal; }
+@media (min-width: 992px) and (max-width: 1400px) { .navbar-brand .navbar-title { display: none; } }
+.navbar .nav-item a[href$="get-the-book.html"] { color: #FFFFFF !important; background: $teal; padding: .3rem .8rem !important; margin: 0 .4rem; box-shadow: none; }
+.navbar .nav-item a[href$="get-the-book.html"]:hover { background: $teal-dark; }
+.navbar .bi { color: $muted; }
+
+// sidebar and on-this-page: small type, small caps for section heads
+.sidebar-navigation .sidebar-item-text, .sidebar-item a { font-size: .9rem; }
+.sidebar-section > .sidebar-item-container .sidebar-item-text { font-variant: small-caps; letter-spacing: .03em; font-size: .95rem; }
+.sidebar-navigation .sidebar-item-container a.active, .sidebar-link.active .menu-text { color: $teal; }
+#TOC h2, .toc-actions { font-variant: small-caps; font-size: .95rem; letter-spacing: .03em; font-weight: 400; }
+#TOC .nav-link { font-size: .85rem; }
+
+// callouts take the book's box colors: notes as the teal figure boxes, warnings as the navy
+// "rests on" boxes
+.callout { border-radius: 0; border-left-width: 3px !important; box-shadow: none; }
+.callout.callout-style-default { border: 1px solid $hair; }
+.callout-note.callout { border-left-color: $teal !important; }
+.callout-note > .callout-header { background: $teal-pale !important; }
+.callout-warning.callout { border-left-color: $navy !important; }
+.callout-warning > .callout-header { background: $slate !important; }
+.callout .callout-title-container { font-weight: 700; }
+.table { font-size: .93rem; }
+.table > thead { border-bottom: 1px solid $ink; }
+.btn { font-size: .95rem; padding: .45rem 1rem; }
+.btn-primary { color: #FFFFFF; }
+.page-footer, .nav-footer { border-top: 1px solid $hair; font-size: .85rem; }

@@ -1,0 +1,1 @@
+Put `replace n = -5 in 1` after the `gen y` line and before `gen praw`, then display `pbar` and `M` along with the first few rows. Put the `assert` on the line right after the `replace`, and look for the `assertion is false` message and return code 9.

@@ -1,0 +1,1 @@
+Give your colleague the do-file and the data only, and say nothing while they run it. Then read both workbooks into Stata with `import excel ..., allstring` and compare them with `cf`, which lists every cell that differs.

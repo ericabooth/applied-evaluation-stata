@@ -1,0 +1,36 @@
+---
+# Copy this folder to digital/dNN-short-name/ to start a digital chapter. Folders starting with _ are not published.
+title: "DNN. Title in sentence case"
+subtitle: "Extends Chapter N, Chapter title"
+description: "One or two sentences a reader sees on the digital chapters page."
+order: NN
+categories: [Chapter N]
+---
+
+## What this chapter does
+
+What the chapter does, what the reader will be able to do, and which printed chapter it extends.
+
+## Sections
+
+Code, output, and figures. Mark any block that needs a release newer than Stata 16.
+
+## Worked example
+
+At least one, using the worked-example template: the problem, what you need, the steps, what to check, variations, downloads.
+
+## Exercises
+
+Four to six, each with a worked answer.
+
+## What this changes in the printed book
+
+The sections this chapter updates or supersedes.
+
+## Changelog and citation
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0 | | First release |
+
+Booth, E. A., and Teas, E. (YEAR). DNN: Title. Digital chapter, companion to *Applied Program Evaluation Using Stata*. https://doi.org/[DOI]

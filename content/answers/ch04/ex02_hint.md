@@ -1,0 +1,1 @@
+Edit the one `local yr` line in a copy of `ch04_chr.do` and run it from the `code/` folder; the do-file downloads the 2025 file only because no copy is on disk. Compare its `list ... in 1/5` output with Table 4.2, and look up the premature-death numerator and confidence interval of any county that is new to the list.

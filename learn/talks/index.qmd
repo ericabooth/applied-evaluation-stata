@@ -1,0 +1,6 @@
+---
+title: "Talks"
+draft: true
+---
+
+Each talk page has the abstract, the slides, and the do-file that produced every number on them. A talk that introduces a method or tool can grow into a [digital chapter](../../digital/index.qmd).

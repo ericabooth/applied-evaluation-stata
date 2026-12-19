@@ -1,0 +1,1 @@
+Use the four columns of [Section 9.1.2](../chapters/ch09.qmd): message, audience and venue, source do-file, and status. Write each message as a full sentence, then apply the so-what test of [Section 9.6](../chapters/ch09.qmd) to that sentence alone.

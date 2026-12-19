@@ -1,0 +1,1 @@
+Count the geographies a national mortality file usually includes: the states, plus any non-state rows. Then run the `webapi get` line from Section 3.8.2 and read the row count that `webapi` prints, or type `count`.

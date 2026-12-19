@@ -1,0 +1,32 @@
+- q: "Your project evaluates fiscal year 2026 and will evaluate 2027 next. Where does the chapter suggest you set the year?"
+  options:
+    - "As a literal 2026 in each do-file that filters by year"
+    - "In a copy of the project folder made for each new year"
+    - "In a local macro defined separately inside each do-file"
+    - "In a global such as `global fy 2026`, beside `root` in the control file"
+  answer: 3
+  why: "Any parameter that changes on a schedule belongs at the top of the control file, and every downstream do-file reads `$fy`. Next year's update is then a one-line edit, and no buried 2026 is left in a filter to return last year's rows."
+  section: "One control file for every path and preference"
+  source: "12_ch02.tex:145"
+
+- q: "A colleague reruns your project on a new machine. Which failure is likely to produce no error at all, only a number that quietly differs?"
+  options:
+    - "A hard-coded path to a folder the new machine does not have"
+    - "A package version that changed since you tested the code"
+    - "A community-contributed command the new machine never installed"
+    - "A `root` global that points to a folder that does not exist"
+  answer: 1
+  why: "An unpinned package version announces itself with nothing: the run is clean and a number quietly differs. A bad path or a missing package stops with a loud error, and the control file's `direxists()` check halts a missing root with error 601."
+  section: 'The failures behind "works on my machine"'
+  source: "12_ch02.tex:352"
+
+- q: "The chapter's logging block runs `capture log close mylog` before `log using ..., name(mylog)`. What does closing the named log first prevent?"
+  options:
+    - 'A rerun stopping on line one with "log file already open" after an earlier crash'
+    - "Dated log files sorting by day of the month instead of by full date"
+    - "Each new run overwriting the logs saved on earlier dates"
+    - "Stata writing the log in smcl markup that other programs cannot render"
+  answer: 0
+  why: "If an earlier run crashed with the log still open, a bare `log using` stops with \"log file already open\" and the script fails on its first line. Closing the log named mylog first makes the do-file safe to rerun and leaves any other open log alone."
+  section: "Logging every run to leave a paper trail"
+  source: "12_ch02.tex:370"

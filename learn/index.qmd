@@ -1,0 +1,35 @@
+---
+title: "Workshops and modules"
+subtitle: "Ways to learn the workflow with others, or at your own pace"
+listing:
+  - id: ws
+    contents: ["workshops/*.qmd", "!workshops/index.qmd"]
+    type: grid
+    fields: [title, description, categories]
+    sort: "order"
+    sort-ui: false
+    filter-ui: false
+  - id: mods
+    contents: ["modules/*.qmd", "!modules/index.qmd"]
+    type: grid
+    fields: [title, description, categories]
+    sort: "order"
+    sort-ui: false
+    filter-ui: false
+---
+
+This section lists two ways to learn the workflow: workshops led by the authors, and self-paced modules that each cover one stretch of the workflow. Each entry links to the chapters, worked examples, and exercises it uses.
+
+## Workshops
+
+Led by the authors, in person or online, for a team or an open group. [Ask about a workshop](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Workshop%20request).
+
+::: {#ws}
+:::
+
+## Self-paced modules
+
+Each module is a sequence of chapter pages, worked examples, and exercises with a stated deliverable at the end.
+
+::: {#mods}
+:::

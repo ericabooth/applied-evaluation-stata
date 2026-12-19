@@ -1,0 +1,1 @@
+Start from the `recode` line of [Section 14.1.2](../chapters/ch14.qmd) and merge the services and public-administration groups into one. Before you run it, list the three people who were still unique with three groups (`list ... if k3==1`) and ask which of them a two-group version can merge.

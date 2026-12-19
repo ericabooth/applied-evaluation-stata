@@ -1,0 +1,17 @@
+# Copy this file to tools/paths.yml and set the paths for your machine.
+book_repo: "/path/to/Book-Manuscript-Applied-Evaluation-Stata"
+blocks_json: "/path/to/book_codecheck/harness/blocks.json"
+# Per-script results written by validation/_runall.do. The generator merges every file that exists,
+# oldest first, so a rerun of a few scripts updates them on top of the last full run. Globs are allowed
+# (vrun.sh range reruns overwrite tmp/vNN/bookval_runall_X.txt, so copy each to rerun_NNNN_X.txt).
+results:
+  "19.5":
+    - "/path/to/book_codecheck/validation_build/tmp/v19/bookval_runall_19.5.txt"
+    - "/path/to/book_codecheck/validation_build/tmp/v19/rerun_*_19.5.txt"
+    - "/path/to/book_codecheck/validation_build/tmp/bookval_runall_19.5.txt"
+    - "/path/to/book_codecheck/validation_build/runall_results_19.5.txt"
+  "16.1":
+    - "/path/to/book_codecheck/validation_build/tmp/v16/bookval_runall_16.1.txt"
+    - "/path/to/book_codecheck/validation_build/tmp/v16/rerun_*_16.1.txt"
+    - "/path/to/book_codecheck/validation_build/tmp/bookval_runall_16.1.txt"
+    - "/path/to/book_codecheck/validation_build/runall_results_16.1.txt"

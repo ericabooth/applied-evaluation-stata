@@ -1,0 +1,1 @@
+Each control and card gets an id, and `calc()` reaches them with `document.getElementById('id')`. The control's current value is in `.value`, and a card's text is in `.innerHTML`; see "How it fits together" in `help statashiny`.

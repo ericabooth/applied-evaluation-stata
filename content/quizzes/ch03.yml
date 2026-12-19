@@ -1,0 +1,32 @@
+- q: "The chapter's two-benchmark habit runs two checks on a fresh `getcensus` pull. What does comparing the full pull with your cached file of the prior vintage reveal?"
+  options:
+    - "A wrong table code"
+    - "A changed geography or a revised series"
+    - "A table that cannot supply the program's eligible-population count"
+    - "An estimate whose margin of error is too wide for a small area"
+  answer: 1
+  why: "The comparison with last vintage's cached file shows whether the geography changed or the series was revised. The other check, matching one county against the published cell on data.census.gov, is the one that catches a wrong table code."
+  section: "Census data with getcensus"
+  source: "21_ch03.tex:78"
+
+- q: "The QCEW download loop imports the county FIPS code and the industry code columns as strings with `stringcols(1 3)`. Why?"
+  options:
+    - "Read as numbers, Travis County's code 48453 would change value"
+    - "They are quantities, and strings keep their decimal places exact"
+    - "They are identifiers: as numbers, leading zeros vanish and codes such as 31-33 break"
+    - "So the weekly wage arrives with thousands commas for the chart"
+  answer: 2
+  why: "FIPS and industry codes are identifiers. Read as numbers, a code such as 06037 loses its leading zero, a code such as 31-33 is not a number at all, and `append` fails if Stata infers a number in one county file and text in another."
+  section: "A worked example: downloading BLS county wages (without an API key)"
+  source: "21_ch03.tex:235"
+
+- q: "You request census-tract estimates for a whole state from a Socrata endpoint such as data.cdc.gov and set no row limit. What risk does the chapter flag?"
+  options:
+    - "The server sends every tract, and the download can take hours"
+    - "The request fails, because Socrata endpoints require an API key"
+    - "The reply arrives as nested JSON that `import delimited` cannot read"
+    - "Only the first 1,000 rows arrive, and the file looks complete"
+  answer: 3
+  why: "Without an explicit row limit, a Socrata endpoint returns only its first 1,000 rows, so a state's tracts arrive truncated with no error. Filter the request and confirm the row count with `count` after import."
+  section: "Health and community data from County Health Rankings and PLACES"
+  source: "21_ch03.tex:303"

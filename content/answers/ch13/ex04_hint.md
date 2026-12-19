@@ -1,0 +1,1 @@
+Wrap the simulation of [Section 13.8](../chapters/ch13.qmd) in a loop over the offset, and put `set seed 20260704` inside the loop, so every offset uses the same random draws. Only Group B's rate should change from one pass to the next.

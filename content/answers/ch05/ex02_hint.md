@@ -1,0 +1,1 @@
+Copy the simulation and limit blocks of [Section 5.2.1](../chapters/ch05.qmd) and replace the `2` in the two limit lines with a local `k` set to 3. Keep `local sd = r(sd)` from the same `summarize rate` line, so only the multiplier changes.

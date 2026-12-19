@@ -1,0 +1,1 @@
+Start from the three `local` lines and the `copy` command in [Section 4.4](../chapters/ch04.qmd). After `import delimited`, run `describe` on two or three measures before you clean anything, and look for a label row in observation 1.

@@ -1,0 +1,14 @@
+---
+title: "Three-session short course"
+description: "Three half days for a team that already runs Stata: getting data by script, defensible claims, and deliverables that rerun."
+order: 2
+categories: [Three half days, In person or online]
+---
+
+| Session | Chapters | Exercises |
+|---|---|---|
+| 1. Data that arrives by script | [3](../../chapters/ch03.qmd), [4](../../chapters/ch04.qmd), [6](../../chapters/ch06.qmd) | [3](../../exercises/ch03.qmd), [4](../../exercises/ch04.qmd) |
+| 2. Claims at the rigor the data support | [7](../../chapters/ch07.qmd), [8](../../chapters/ch08.qmd) | [7](../../exercises/ch07.qmd), [8](../../exercises/ch08.qmd) |
+| 3. Deliverables that rerun | [11](../../chapters/ch11.qmd), [12](../../chapters/ch12.qmd), [15](../../chapters/ch15.qmd) | [11](../../exercises/ch11.qmd), [12](../../exercises/ch12.qmd) |
+
+The authors run this course for a team. [Ask about a workshop](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Workshop%20request).

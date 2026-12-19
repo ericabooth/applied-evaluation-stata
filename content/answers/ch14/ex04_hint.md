@@ -1,0 +1,1 @@
+Use the agriculture column of the cross-tabulation in [Section 14.2.1](../chapters/ch14.qmd): a visible total of 17 and a visible nongraduate cell of 14. With one blank, subtract. With two blanks, ask what a reader who knows the rule can still say about each cell.

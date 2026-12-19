@@ -1,0 +1,1 @@
+Install `roisim` with the `net install` line in [Section 8.4.2](../chapters/ch08.qmd), run the call without `reps()` (the default is 10,000), and read the `swing` column of the tornado sweep it prints. Compare the effect row with the discount row.

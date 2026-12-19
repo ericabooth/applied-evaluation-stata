@@ -1,0 +1,1 @@
+After the four `gen` lines of the shrinkage block, use `set obs 51` and fill in site 51 with `n = 5` and `y = 3`, then run the rest of the block unchanged. Compute the weight the site keeps, `5/(5 + M)`, and compare it with 1.

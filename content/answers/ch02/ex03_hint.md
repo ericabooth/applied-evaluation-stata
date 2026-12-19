@@ -1,0 +1,1 @@
+Add the package name to the first `foreach` list. A package name can differ from the names of the commands it installs, as Section 2.2 explains. Then compare the two logs: `ssc install` prints "installing into" for each package it installs, so count those lines.

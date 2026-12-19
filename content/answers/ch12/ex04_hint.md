@@ -1,0 +1,1 @@
+The marriage rate already exists in the do-file as `marr_rt`. Add it to the `keep` line and the `values()` list of the `panel kpi` call, and compute the United States value from the reference row (it uses `(rawsum)` totals) before you rebuild.

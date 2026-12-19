@@ -1,0 +1,1 @@
+Multiply counties by years by quarters to get the number of attempts, then subtract the quarters that the Bureau of Labor Statistics has not posted yet on the day you run it. Count the failed imports inside the loop so you can compare the two numbers directly.

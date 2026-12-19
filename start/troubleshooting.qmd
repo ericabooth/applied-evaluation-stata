@@ -1,0 +1,118 @@
+---
+title: "Troubleshooting and FAQ"
+subtitle: "Errors readers are likely to meet, with the cause and the fix"
+---
+
+Each entry starts from what you see. Most came up when we ran the book's code on Stata 16.1 and StataNow 19.5 on a fresh machine. If your problem is not here, [ask a question or report it](../about/report.qmd).
+
+## Python
+
+::: {.callout-note collapse="true" icon="false"}
+## Stata 16.1 stops on a `for` loop or `with` block inside `python:` with an IndentationError, r(7102)
+
+**Cause.** Stata 16.1 rejects compound Python statements (`for`, `with`, `if`) typed inside a `python:` block. StataNow 19.5 accepts the same lines.
+
+**Fix.** Save the Python lines in a file and run it with `python script myfile.py, args(...)`, which works on both releases. Chapter 4's streaming example does this for the same reason.
+:::
+
+::: {.callout-note collapse="true" icon="false"}
+## `python query` names an interpreter, but `python:` fails to load it
+
+**Cause.** Stata talks to Python through a shared C library, and some package managers install Pythons built without it.
+
+**Fix.** Point Stata at a shared-library build with `python set exec /path/to/python3`, then restart Stata. Appendix A explains the two ways the book's tools use Python.
+:::
+
+::: {.callout-note collapse="true" icon="false"}
+## `ModuleNotFoundError: No module named 'ijson'` in Chapter 4
+
+**Cause.** The streaming sieve needs the `ijson` package in the Python that Stata uses, which may differ from the `python3` on your path.
+
+**Fix.** Run `python query` to see which interpreter Stata uses, then install the package for that interpreter: `/that/python -m pip install ijson`.
+:::
+
+::: {.callout-note collapse="true" icon="false"}
+## On Windows, the Python link, R, `getcensus`, or `statplot` fails when the user name has a space
+
+**Cause.** The temporary folder path contains a space, and Stata's Python link and R do not start from it; `getcensus` and `statplot` stop at a path without quotes.
+
+**Fix.** Point `TEMP` at a folder such as `C:\statatemp` before you start Stata. Spaces in the book's own folder are fine.
+
+**Chapters:** 3, 4, 9, 12, 15.
+:::
+
+## Packages and versions
+
+::: {.callout-note collapse="true" icon="false"}
+## A command behaves differently from the book, or an option is "not allowed"
+
+**Cause.** An older copy of the package is installed, for example from an earlier SSC release.
+
+**Fix.** Rerun the package's own install line with the `replace` option: `ssc install <name>, replace` for a package from SSC, or the `net install` line on the [Packages](../packages/index.qmd) page for a package from GitHub. `dashboardbuilder` must come from GitHub, because SSC has an older release. `ado update, update` updates every package installed from SSC. Run `which <name>` to see the version you have.
+:::
+
+::: {.callout-note collapse="true" icon="false"}
+## Output matches the book except for capitalization or the layout of a header
+
+**Cause.** Example datasets and some output headers differ between releases. Stata 16.1's `nlsw88` labels are lowercase, and its `describe` lays out the column titles on two lines.
+
+**Fix.** Nothing to fix: the rows below the header match.
+:::
+
+::: {.callout-note collapse="true" icon="false"}
+## `variable not found`, r(111), for a name that is clearly there in short form
+
+**Cause.** The book's control file, `00_control.do` ([Chapter 2](../chapters/ch02.qmd)), sets `varabbrev off`, and your profile may too, so an abbreviated variable name in your own code no longer matches.
+
+**Fix.** Write variable names in full, as the book's code does, or turn abbreviation back on for interactive work. Full names are safer in a do-file that others will rerun.
+:::
+
+## Data sources
+
+::: {.callout-note collapse="true" icon="false"}
+## A Census pull returns an error about the key, or nothing at all
+
+**Cause.** The key is not set in this session, or it was pasted with a stray space.
+
+**Fix.** Run `display "$censuskey"`. If it is blank, add `global censuskey "YOUR_KEY"` to your `profile.do` and restart Stata. See [Install and set up](install.qmd).
+:::
+
+::: {.callout-note collapse="true" icon="false"}
+## A Socrata download stops at exactly 1,000 rows
+
+**Cause.** With no row limit in the request, Socrata returns only the first 1,000 rows, and the file looks complete.
+
+**Fix.** Narrow the request with field filters. For a larger table, add Socrata's row limit with the dollar sign escaped, as in `params("year=2017|\$limit=5000")`, so that Stata does not read it as a global macro. Then check the downloaded row count against the number of matching records. Section 3.8.2 of [Chapter 3](../chapters/ch03.qmd) shows the pattern.
+:::
+
+::: {.callout-note collapse="true" icon="false"}
+## A source changed its columns, and a chapter's code no longer runs
+
+**Cause.** Public sources revise their files and APIs.
+
+**Fix.** Check [Updates](../updates/index.qmd) for the chapter. When a source changes, we post the change and, where the terms allow, a dated extract of the data the chapter used, so you can finish the chapter while the code is revised.
+:::
+
+## Logs and reruns
+
+::: {.callout-note collapse="true" icon="false"}
+## `log file already open`, r(604), when you rerun a do-file after a crash
+
+**Cause.** The earlier run stopped before its `log close`.
+
+**Fix.** Open logs by name and close them first: `capture log close mylog` before `log using ..., name(mylog)`. Chapter 2 explains the pattern.
+:::
+
+## Questions readers ask
+
+::: {.callout-note collapse="true" icon="false"}
+## Do I need StataNow or Stata 19?
+
+No. The book's code runs on Stata 16 or later, and each chapter page marks the few blocks that need a newer release.
+:::
+
+::: {.callout-note collapse="true" icon="false"}
+## Can I use the code at work?
+
+Yes. The code is under the MIT license, and the book's text is under CC BY-NC-SA 4.0. See [About the book](../about/book.qmd).
+:::

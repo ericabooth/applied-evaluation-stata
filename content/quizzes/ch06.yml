@@ -1,0 +1,32 @@
+- q: "You block a name linkage on birth year to cut the number of candidate pairs. What does that choice cost you?"
+  options:
+    - "Common surnames get too much weight in the match score"
+    - "The string comparator stops rewarding agreement in the first few letters"
+    - "A true match whose birth year was mistyped is never compared at all"
+    - "Every pair inside a block is accepted without human review"
+  answer: 2
+  why: "Blocking compares only pairs that agree on the blocking key, so a true pair with a typo in that key is never placed in the same pool. For high-stakes links the chapter suggests blocking on your most reliable field or widening the block to birth year plus or minus one."
+  section: "Merging the unmergeable"
+  source: "24_ch06.tex:15"
+
+- q: "Last year a merge between two agency files matched 78 percent of records. After this year's refresh, the same merge matches 96 percent. What does the chapter say the jump usually signals, and what should you check first?"
+  options:
+    - "Duplicated keys on one side are inflating matches through a many-to-many join; run `isid` on both files"
+    - "Leading zeros were stripped from the key during import; store the key as a string"
+    - "The data owner improved key quality, so you can accept the higher rate as it is"
+    - "Last year's acceptance threshold was too strict; loosen it and rerun last year's merge"
+  answer: 0
+  why: "The chapter asks you to stop as firmly when a match rate improves suspiciously as when it falls. Duplicate keys let one record match several, and `isid` confirms that each key is unique on each side before the join."
+  section: "Linkage error is measurement error in disguise"
+  source: "24_ch06.tex:146"
+
+- q: "A build turns a 2,400-row roster into a 1,293-row analysis file. `mergemap run` reports that a 1:1 earnings merge written with `keep(1 3)` matched 97 percent of the roster, and an m:1 county lookup written with `keep(match)` matched 82 percent. Which join cut the sample?"
+  options:
+    - "The earnings merge, because 73 participants found no earnings record"
+    - "Neither join; the `collapse` of the earnings file removed the participants"
+    - "Both joins equally, since each left some roster rows unmatched"
+    - "The county lookup, which dropped 433 participants in counties the crosswalk does not list"
+  answer: 3
+  why: "`keep(1 3)` keeps unmatched roster rows with a missing outcome, so the earnings merge removed no one. `keep(match)` on the county lookup dropped every participant whose county was missing from the 210-county crosswalk."
+  section: "Where did the rows go?"
+  source: "24_ch06.tex:325"

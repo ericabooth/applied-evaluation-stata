@@ -1,0 +1,1 @@
+Run `alpha` with the `item` option and read the item-rest column first, then the last column, which is alpha with that item dropped. Check the `Sign` column too: `alpha` reverses negatively correlated items unless you add `asis`. If most items fall below 0.30, reread [Section 7.1.1](../chapters/ch07.qmd) before you drop anything.

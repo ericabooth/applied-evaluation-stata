@@ -1,0 +1,1 @@
+Use the four rows of Table 1.2 as the outline, and write each clause as a sentence with a name and a number in it. To find the hardest clause, imagine the result has come back as a null and ask which clause someone would most want to rewrite.

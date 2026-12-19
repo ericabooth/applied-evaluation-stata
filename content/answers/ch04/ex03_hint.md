@@ -1,0 +1,1 @@
+The FIPS columns import as strings because of the label row, so you can count with string conditions such as `countyfipscode == "000"`. Think about how many state rows a national file needs, and remember the District of Columbia.

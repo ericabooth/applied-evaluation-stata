@@ -1,0 +1,1 @@
+Edit two places in the file: the `local counties` line and the block of `replace county = ...` lines. A county code without a label leaves a blank bar label in the figure. The Census county list gives the codes (for example, El Paso is 48141 and Collin is 48085).

@@ -1,0 +1,1 @@
+Copy the whole `code` folder somewhere new, run the build from the top in a fresh Stata session, and then open the landing page and test each link. A small loop that reads `index.html` and runs `confirm file` on every `href` does the link check for you.

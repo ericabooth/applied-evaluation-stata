@@ -1,0 +1,1 @@
+Think about how `south` relates to both union membership and wages before you run anything. Then rerun the three regressions without it and compute each interval with `invttail(e(df_r), .025)`, or read it from the `regress` table.

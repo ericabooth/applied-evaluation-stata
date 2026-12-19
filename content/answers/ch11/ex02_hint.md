@@ -1,0 +1,1 @@
+The seed is set once, in the `set seed 20260704` line of the simulation section. Change that number, rerun the whole file, and compile a short LaTeX file that reads `ch11_wage_table.tex` with `\input`.

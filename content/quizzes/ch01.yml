@@ -1,0 +1,32 @@
+- q: "To test whether a workflow is replicable, the chapter suggests cloning the project into a fresh, empty folder on a machine where you have never run it, and then rebuilding. Why use that setting?"
+  options:
+    - "A fresh machine runs Stata faster, so the rebuild finishes before the deadline"
+    - "Code that works only because a stray file remains in your working directory fails there"
+    - "It checks that a funder without a Stata license can open and read the results"
+    - "It confirms that next year's data fit by changing a parameter"
+  answer: 1
+  why: "A fresh folder exposes code that runs only because a leftover file remains in your own working directory, and you want that failure to show up before a colleague finds it. Opening results without a license is the test for the accessible principle, and fitting next year's data is the test for the extensible principle."
+  section: "Four principles: replicable, extensible, accessible, actionable"
+  source: "11_ch01.tex:42"
+
+- q: "A funder emails on Thursday to ask whether a program reaches rural students. The program officer decides on Wednesday, when the board packet closes. What does the chapter suggest you deliver first?"
+  options:
+    - "A full answer with a Census benchmark, a year-over-year trend, and a map"
+    - "Nothing until the data are complete, so the funder sees one final answer"
+    - "One rural share per site with a caveat attached, ready to go out Friday"
+    - "An explanation of why each site fell short of its target"
+  answer: 2
+  why: "The chapter calls this the smallest complete answer: one number per site with its caveat, sent early. You add a benchmark, a trend, or a map only if the decision needs it, because an answer that arrives after Wednesday cannot inform that decision."
+  section: "Working with partners, handling pressure, and reporting bad news"
+  source: "11_ch01.tex:152"
+
+- q: "An embedded evaluator gives up the distance of an outside auditor in exchange for daily access to the program. According to the chapter, what takes the place of that distance as the basis for independence?"
+  options:
+    - "A dated one-page charter, agreed with the program before the first analysis runs"
+    - "Moving the evaluator's reporting line outside the program once findings arrive"
+    - "Keeping findings confidential until the program director approves their release"
+    - "A written agreement negotiated with the program once the findings are in hand"
+  answer: 0
+  why: "You cannot recreate the distance you gave up, so the evaluation standards ask for a written record in its place. The charter fixes data access, the primary outcome, review and release rights, and the escalation path while nobody yet has a reason to bend them."
+  section: "Embedded evaluation applies the researcher-practitioner model"
+  source: "11_ch01.tex:178"

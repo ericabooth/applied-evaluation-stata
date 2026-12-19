@@ -1,0 +1,1 @@
+Think about which end of the wage distribution has a floor or a ceiling, and where mobility is easiest. Then run the four lines in [Section 6.9.2](../chapters/ch06.qmd) and read the diagonal of the row-percent table.

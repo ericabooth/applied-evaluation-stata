@@ -1,0 +1,1 @@
+Edit only the `assert` line and rerun the block from the `educationdata` call through the `list`. Look at the last lines of the log: `assert` reports how many observations contradict it and stops with a return code.

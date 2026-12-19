@@ -1,0 +1,1 @@
+Add one more label-and-value pair to the summary block, with the value typed as a literal number. Then change a value in the data in memory before the write steps, rerun everything except that pair, and read the block back.

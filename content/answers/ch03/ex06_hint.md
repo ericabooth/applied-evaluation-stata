@@ -1,0 +1,1 @@
+Write the contract as comment lines at the top of a do-file, following the QCEW example in Section 3.2.1. Pick the route by the kind of reply the endpoint returns (Table 3.1), and pull one geography for one period before you write any loop.

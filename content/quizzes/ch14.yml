@@ -1,0 +1,32 @@
+- q: "Four quasi-identifiers (race, marital status, college graduation, and industry) leave 24 people unique in a file you plan to share. Which column does the chapter suggest you coarsen first?"
+  options:
+    - "The column with the most categories, here industry"
+    - "The binary column, because each split halves every cell"
+    - "The column with the most missing values"
+    - "The sensitive outcome column, such as a diagnosis"
+  answer: 0
+  why: "Singleton cells cluster in rare combinations, and those almost always involve the variable with the most categories. Collapsing industry from twelve groups to three cut the number of unique people from 24 to 3."
+  section: "Why removing names is not enough when quasi-identifiers remain"
+  source: "52_ch14.tex:172"
+
+- q: "A published table prints column totals. In one column, you blank the single cell below the threshold and leave the other cell visible. What is the problem?"
+  options:
+    - "None, because the blanked cell is the only one below the threshold"
+    - "A reader can recover the blank by subtracting the visible cell from the total"
+    - "The column total no longer adds up, which makes the table false"
+    - "The blank should show a zero so that the column still adds up"
+  answer: 1
+  why: "In the chapter's table, the agriculture column totals 17 and its other cell is 14, so the hidden cell is 17 - 14 = 3. Complementary suppression blanks the surviving cell too, so the total can no longer be differenced back to a single value."
+  section: "Suppressing small cells without lying"
+  source: "52_ch14.tex:245"
+
+- q: "Source records cannot leave the approved environment, so you generate a synthetic stand-in with `synthgen`. Can the synthetic file go to an outside partner without a disclosure review?"
+  options:
+    - "Yes, because no source record leaves the approved environment"
+    - "Yes, if the worst standardized mean gap is small, such as 0.040"
+    - "No, because the generated file can reproduce source combinations"
+    - "No, because `synthgen` copies string and ID variables from the source"
+  answer: 2
+  why: "In the chapter's run, 421 of the 2,246 synthetic rows exactly matched a source row, and 286 matched a combination that occurs only once in the source. The fidelity scalars that `synthgen` returns do not estimate disclosure risk, so the file still needs its own assessment."
+  section: "Sharing the structure of the data with synthetic stand-ins"
+  source: "52_ch14.tex:325"

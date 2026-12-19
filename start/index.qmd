@@ -1,0 +1,34 @@
+---
+title: "Start here"
+subtitle: "Set up once, then pick the path that fits your work"
+---
+
+The book assumes you have Stata 16 or later and a project folder. Setup takes three steps, and you only need the parts that the chapters you plan to read use: an example that runs on a dataset shipped with Stata needs no API key, no Google account, and no Python.
+
+::: {.card-grid}
+::: {}
+### [1. Install and set up](install.qmd)
+Get the companion files, install the packages, store API keys outside your do-files, and link Python where a chapter needs it.
+:::
+::: {}
+### [2. Pick a reading path](reading-paths.qmd)
+Four orders through the book: new to evaluation work, new to APIs and dashboards, maintaining a pipeline, or working with an AI assistant. Instructors have their own course maps.
+:::
+::: {}
+### [3. When something fails](troubleshooting.qmd)
+The errors readers are most likely to meet, with the cause and the fix for each.
+:::
+:::
+
+## How to use the chapter pages
+
+Each [chapter page](../chapters/index.qmd) follows the same order:
+
+1. **What this chapter does**, in the book's own words.
+2. **What you need** to run its code: Stata release, packages, keys, internet, and Python.
+3. **Before you trust the result**: the chapter's "What this depends on" boxes, each pairing a condition with the symptom you see when it fails.
+4. **Test yourself**: three questions on the chapter's main decisions.
+5. **The code, block by block**, with a copy button, the page in the book, and a note on any block that needs a release newer than Stata 16.
+6. **Figures**, enlarged on click.
+
+Read the book's text in the [free PDF](../get-the-book.qmd) beside the site. The site does not reproduce the chapters.

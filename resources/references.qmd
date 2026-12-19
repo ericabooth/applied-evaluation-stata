@@ -1,0 +1,11 @@
+---
+title: "References"
+subtitle: "Every work the book cites"
+bibliography: book.bib
+nocite: "@*"
+---
+
+[Download the BibTeX file](book.bib).
+
+::: {#refs}
+:::

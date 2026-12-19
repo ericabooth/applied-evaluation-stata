@@ -1,0 +1,1 @@
+Change only the five-digit code in the URL of the `import delimited` line and leave the `keep` line alone. Put the codes in a `foreach` loop if you want all three counties in one run, and add `assert _N == 1` after the `keep` line to confirm that one row remains.

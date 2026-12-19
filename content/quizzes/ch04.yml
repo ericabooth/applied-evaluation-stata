@@ -1,0 +1,32 @@
+- q: "After a long download loop, you sort the manifest by file size. One file marked `done` is about a tenth the size of its siblings. What does the chapter say it usually is, and what do you do?"
+  options:
+    - "A complete file for a small district; keep it, since the manifest says done"
+    - "An error page saved under a data filename; re-pull it before other work"
+    - "A vintage whose columns changed; study it first when building the rename map"
+    - "A file the agency masked under FERPA; decode the masking codes in cleaning"
+  answer: 1
+  why: "In the triage read, a file a tenth the size of its siblings is usually an error page saved under a data filename, and a zero-byte file is a failed download even when the manifest says done. Re-pull any file that fails the size check before you do other work on the tree."
+  section: "A real case: downloading thirteen years of Texas school report cards"
+  source: "22_ch04.tex:51"
+
+- q: "The chapter's county need index is the mean of each county's premature-death and child-poverty z-scores. A county one standard deviation above the Texas mean on premature death and exactly at the mean on child poverty gets what index, and what does it mean?"
+  options:
+    - "1.0, because only one of the two measures needs to be high"
+    - "Missing, because a county must be high on both measures to be scored"
+    - "0.5, an estimate of the benefit a grant to that county would bring"
+    - "0.5, the county's position relative to the other Texas counties"
+  answer: 3
+  why: "The index averages the two z-scores, so (1 + 0) / 2 = 0.5. The chapter reads this value only as relative position among Texas counties, and it warns against treating the index as an estimate of where a grant would have the largest effect."
+  section: "Downloading the County Health Rankings file from its web address"
+  source: "22_ch04.tex:181"
+
+- q: "You stream a 100 GB insurer price file through a parser such as Python's `ijson` and keep only your target billing codes. According to the chapter, what does streaming save you?"
+  options:
+    - "Memory: the parser keeps only a slice, though the full file may still cross the network"
+    - "Network transfer: the server sends only the records that your filter keeps"
+    - "Both memory and network transfer, since the parser never downloads discarded records"
+    - "A restart point: the progress count lets the job resume exactly where it stopped"
+  answer: 0
+  why: "Streaming limits memory use because the parser handles records as they arrive. Unless the server itself supports filtering, you may still transfer the whole document, and a count of records scanned is not a resumable checkpoint on its own."
+  section: "Streaming files too large to download whole"
+  source: "22_ch04.tex:312"

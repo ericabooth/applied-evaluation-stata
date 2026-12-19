@@ -1,0 +1,1 @@
+Look for the address the HTML file loads its drawing code from before you turn off the network, so you know what to expect. For the color question, open the HTML in a text editor and find which colors the `geo` chart passes to Google's `colorAxis`, and which state has the lowest and highest rate.

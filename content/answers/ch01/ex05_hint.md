@@ -1,0 +1,1 @@
+Run each test in Table 1.1 literally: copy the workflow into an empty folder and try to rebuild it with one command, then ask what you would have to edit for next year. The first row that needs a person to remember something is usually the one it fails.

@@ -1,0 +1,1 @@
+Use the workbook in `code/appendix_d/prams/` and open one sheet with `import excel ..., describe` and a small `cellrange()` read with `allstring` to find the block's label, header, and first data row. Then follow the pattern of the Depression block in Section 4.6.1, choosing a different block.

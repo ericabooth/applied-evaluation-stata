@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!-- A small Stata syntax definition for the site's code blocks (KDE syntax-highlighting format). Author: Eric A. Booth. -->
+<language name="Stata" section="Scientific" version="1" kateversion="5.0" extensions="*.do;*.ado" alternativeNames="stata" casesensitive="1">
+  <highlighting>
+    <list name="flow">
+      <item>if</item><item>else</item><item>foreach</item><item>forvalues</item><item>while</item><item>continue</item>
+      <item>exit</item><item>program</item><item>end</item><item>capture</item><item>quietly</item><item>noisily</item>
+      <item>by</item><item>bysort</item><item>version</item><item>local</item><item>global</item><item>tempvar</item>
+      <item>tempname</item><item>tempfile</item><item>syntax</item><item>args</item><item>return</item><item>ereturn</item>
+      <item>preserve</item><item>restore</item><item>frame</item><item>python</item><item>mata</item><item>assert</item>
+      <item>of</item><item>in</item><item>using</item>
+    </list>
+    <list name="commands">
+      <item>use</item><item>save</item><item>clear</item><item>sysuse</item><item>webuse</item><item>import</item><item>export</item>
+      <item>insheet</item><item>infile</item><item>merge</item><item>append</item><item>reshape</item><item>collapse</item>
+      <item>generate</item><item>gen</item><item>replace</item><item>egen</item><item>drop</item><item>keep</item><item>rename</item>
+      <item>label</item><item>format</item><item>destring</item><item>tostring</item><item>encode</item><item>decode</item>
+      <item>sort</item><item>gsort</item><item>order</item><item>list</item><item>display</item><item>di</item><item>describe</item>
+      <item>summarize</item><item>sum</item><item>tabulate</item><item>tab</item><item>table</item><item>tabstat</item>
+      <item>codebook</item><item>count</item><item>duplicates</item><item>isid</item><item>regress</item><item>reg</item>
+      <item>logit</item><item>probit</item><item>margins</item><item>predict</item><item>test</item><item>estimates</item>
+      <item>graph</item><item>twoway</item><item>scatter</item><item>line</item><item>histogram</item><item>putexcel</item>
+      <item>putdocx</item><item>log</item><item>cd</item><item>mkdir</item><item>copy</item><item>erase</item><item>shell</item>
+      <item>net</item><item>ssc</item><item>adopath</item><item>sysdir</item><item>set</item><item>which</item><item>help</item>
+      <item>do</item><item>run</item><item>include</item><item>svy</item><item>svyset</item><item>xtset</item><item>tsset</item>
+      <item>notes</item><item>char</item><item>compress</item><item>recode</item><item>expand</item><item>fillin</item>
+      <item>levelsof</item><item>split</item><item>file</item><item>confirm</item><item>frames</item><item>datasignature</item>
+    </list>
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="BlockComment" char="/" char1="*" beginRegion="c"/>
+        <StringDetect attribute="Comment" context="LineComment" String="///"/>
+        <Detect2Chars attribute="Comment" context="LineComment" char="/" char1="/"/>
+        <RegExpr attribute="Comment" context="LineComment" String="^\s*\*" column="0"/>
+        <RegExpr attribute="Comment" context="LineComment" String="^\s*\*"/>
+        <Detect2Chars attribute="String" context="CompoundString" char="`" char1="&quot;"/>
+        <DetectChar attribute="String" context="String" char="&quot;"/>
+        <RegExpr attribute="Variable" context="#stay" String="`[^'`]*'"/>
+        <RegExpr attribute="Variable" context="#stay" String="\$\{?[A-Za-z_][A-Za-z0-9_]*\}?"/>
+        <keyword attribute="ControlFlow" context="#stay" String="flow"/>
+        <keyword attribute="Keyword" context="#stay" String="commands"/>
+        <Float attribute="Float" context="#stay"/>
+        <Int attribute="DecVal" context="#stay"/>
+      </context>
+      <context name="LineComment" attribute="Comment" lineEndContext="#pop"/>
+      <context name="BlockComment" attribute="Comment" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="#pop" char="*" char1="/" endRegion="c"/>
+      </context>
+      <context name="String" attribute="String" lineEndContext="#pop">
+        <RegExpr attribute="Variable" context="#stay" String="`[^'`]*'"/>
+        <DetectChar attribute="String" context="#pop" char="&quot;"/>
+      </context>
+      <context name="CompoundString" attribute="String" lineEndContext="#pop">
+        <Detect2Chars attribute="String" context="#pop" char="&quot;" char1="'"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword"/>
+      <itemData name="ControlFlow" defStyleNum="dsControlFlow"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+      <itemData name="String" defStyleNum="dsString"/>
+      <itemData name="Variable" defStyleNum="dsVariable"/>
+      <itemData name="Float" defStyleNum="dsFloat"/>
+      <itemData name="DecVal" defStyleNum="dsDecVal"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <comments>
+      <comment name="singleLine" start="//"/>
+      <comment name="multiLine" start="/*" end="*/"/>
+    </comments>
+    <keywords casesensitive="1" weakDeliminator="_"/>
+  </general>
+</language>

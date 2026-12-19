@@ -1,0 +1,12 @@
+---
+title: "M2. Numbers a program officer can act on"
+description: "Check a scale, weight a survey estimate, steady small-site rates, and say what a study could detect before it runs."
+order: 2
+categories: ["Chapter 7"]
+---
+
+**Deliverable:** a one-page note with four sentences a program officer could act on, each with one clause of finding and one of license, as Exercise 7.7 asks.
+
+1. Read [Chapter 7](../../chapters/ch07.qmd) and work [Applied Example 7.1](../../worked-examples/ae-ch07-floor.qmd).
+2. Work the [Chapter 7 exercises](../../exercises/ch07.qmd).
+3. Continue with [digital chapter D1](../../digital/d01-reliability-floors/index.qmd).

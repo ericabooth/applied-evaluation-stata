@@ -1,0 +1,49 @@
+---
+title: "Reviews"
+subtitle: "What colleagues and reviewers say about the book"
+---
+
+::: {.blurbs}
+::: {.blurb}
+[Blurb from an evaluation practitioner]{.fill}
+
+[Name, title, organization]{.fill .who}
+:::
+::: {.blurb}
+[Blurb from a methods reviewer]{.fill}
+
+[Name, title, organization]{.fill .who}
+:::
+:::
+
+## Reviews
+
+Four colleagues reviewed the book: an evaluation practitioner, a methods academic who teaches evaluation, an experienced Stata user and package author, and a research director who would adopt the book for a team. Their reviews appear here in full and as written. Any close tie between a reviewer and the authors is stated with the review.
+
+### [Title of the first review]{.fill}
+
+[Reviewer's name and affiliation]{.fill .who}
+
+[Text of the first review]{.fill}
+
+### [Title of the second review]{.fill}
+
+[Reviewer's name and affiliation]{.fill .who}
+
+[Text of the second review]{.fill}
+
+### [Title of the third review]{.fill}
+
+[Reviewer's name and affiliation]{.fill .who}
+
+[Text of the third review]{.fill}
+
+### [Title of the fourth review]{.fill}
+
+[Reviewer's name and affiliation]{.fill .who}
+
+[Text of the fourth review]{.fill}
+
+## Review copies
+
+Journal book-review editors and course instructors can [request a copy](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Review%20copy%20request). If you review the book in a journal, newsletter, or blog, [let us know](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Published%20review) and we will link to it here.
