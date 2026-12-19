@@ -17,7 +17,7 @@ The PDF is free under CC BY-NC-SA 4.0, and the code is under the MIT license. Th
 
 The open-access PDF, under CC BY-NC-SA 4.0. The link opens the newest version.
 
-[Open at Zenodo](https://doi.org/10.5281/zenodo.25078576){.btn .btn-primary}
+Available 19 January 2027. Until then, the preprint is on GitHub: [Read the preprint PDF](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/blob/main/StataBook_main.pdf){.btn .btn-primary}
 :::
 
 ::: {.store-item #amazon}
@@ -26,7 +26,7 @@ The open-access PDF, under CC BY-NC-SA 4.0. The link opens the newest version.
 
 The paperback, printed by Kindle Direct Publishing.
 
-[Buy at Amazon](https://www.amazon.com/s?k=9798234332431){.btn .btn-primary}
+Available 19 January 2027.
 :::
 
 ::: {.store-item #ingram}
@@ -35,7 +35,7 @@ The paperback, printed by Kindle Direct Publishing.
 
 Distributed by IngramSpark. Any bookstore can order it by ISBN 979-8-234-33243-1.
 
-[Buy at Barnes & Noble](https://www.barnesandnoble.com/s/9798234332431){.btn .btn-primary}
+Available 19 January 2027.
 :::
 
 ::: {.store-item #leanpub}
@@ -44,7 +44,7 @@ Distributed by IngramSpark. Any bookstore can order it by ISBN 979-8-234-33243-1
 
 The same PDF as Zenodo, for readers who want to pay the authors directly.
 
-[Buy at Leanpub: listing link]{.fill}
+Available 19 January 2027.
 :::
 
 ::: {.store-item #googleplay}
@@ -53,7 +53,7 @@ The same PDF as Zenodo, for readers who want to pay the authors directly.
 
 The PDF edition.
 
-[Buy at Google Play Books](https://play.google.com/store/search?q=9798234332431&c=books){.btn .btn-primary}
+Available 19 January 2027.
 :::
 
 ::: {.store-item #publisher}

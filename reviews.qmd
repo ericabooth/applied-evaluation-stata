@@ -3,6 +3,9 @@ title: "Reviews"
 subtitle: "What colleagues and reviewers say about the book"
 ---
 
+Reviews of the book will appear on this page as they are published.
+
+<!-- Template for blurbs and reviews, to restore when they arrive:
 ::: {.blurbs}
 ::: {.blurb}
 [Blurb from an evaluation practitioner]{.fill}
@@ -43,6 +46,8 @@ Four colleagues reviewed the book: an evaluation practitioner, a methods academi
 [Reviewer's name and affiliation]{.fill .who}
 
 [Text of the fourth review]{.fill}
+
+-->
 
 ## Review copies
 

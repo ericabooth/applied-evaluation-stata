@@ -10,4 +10,4 @@ His Stata packages are listed on the [Packages](../packages/index.qmd) page.
 
 ## Elizabeth Teas
 
-[Biography of Elizabeth Teas, from the book's About the Authors page]{.fill}
+<!-- Elizabeth's biography goes here, matching the book's About the Authors page. -->

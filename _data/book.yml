@@ -6,6 +6,7 @@ authors_cover: ["Eric Booth", "Elizabeth Teas"]
 authors_cite: ["Booth, Eric A.", "Teas, Elizabeth"]
 edition: "First edition, version 1.0"
 pubdate: "19 January 2027"
+released: false               # set true on launch day, with each store url below, and rebuild
 year: 2027
 pages: 406
 trim: "8.5 x 11 in, color interior"

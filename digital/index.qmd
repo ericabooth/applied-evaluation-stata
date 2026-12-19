@@ -9,7 +9,8 @@ listing:
     fields: [title, subtitle, categories, description]
     sort-ui: false
     filter-ui: false
-    grid-columns: 2
+    grid-columns: 1
+    max-description-length: 400
 ---
 
 A digital chapter extends the printed book with chapter-length material on a topic that has changed since the book went to print: a new Stata release, a new package, a published method, a conference talk, or a change in how AI assistants can be used with protected data. Each one has code, a worked example, and exercises with answers. The strongest become chapters of the next edition.

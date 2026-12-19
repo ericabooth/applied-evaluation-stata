@@ -12,7 +12,7 @@ In this chapter you take a quality measure that your program reports by site, me
 
 Chapter 7 shows how empirical-Bayes shrinkage steadies the rates of small sites, and Applied Example 7.1 turns those rates into a reporting rule for a county quality measure. This digital chapter applies the same tools to your own measures. You fit a beta-binomial prior to a set of sites, read each site's reliability, compare it with the Adams statistic that many quality programs use, and set a minimum caseload below which a site's rate is reported with a caution or not ranked at all.
 
-[Read D1 (PDF), DOI]{.fill} · [Download the PDF of this chapter](d01.pdf)
+[Download the PDF of this chapter](d01.pdf)
 
 ## Code and sources
 
@@ -592,9 +592,9 @@ Nothing printed is superseded. D1 takes the reliability floor (`minrel()`) and t
 
 | Version | Date | Change |
 |---|---|---|
-| 1.0 | [release date]{.fill} | First release |
+| 1.0 | 19 January 2027 | First release |
 
-Booth, E. A., and Teas, E. (2027). D1: Reliability and reporting floors for your own quality measures. Digital chapter, companion to *Applied Program Evaluation Using Stata*. Applied Evidence Press. [DOI]{.fill}
+Booth, E. A., and Teas, E. (2027). D1: Reliability and reporting floors for your own quality measures. Digital chapter, companion to *Applied Program Evaluation Using Stata*. Applied Evidence Press. <https://ericabooth.github.io/applied-evaluation-stata/digital/d01-reliability-floors/>
 
 ## References
 

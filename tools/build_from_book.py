@@ -1015,7 +1015,16 @@ def write_store():
            f"Published by [{CFG['publisher']['name']}]({CFG['publisher']['url']}), {CFG['pubdate']}. "
            f"ISBN {CFG['isbn_paperback']} (paperback), {CFG['pages']} pages, {CFG['trim']}.", "::::", "",
            ":::: {.store-list}"]
+    released = CFG.get("released", True)
     for s in CFG["stores"]:
+        if not released and s["id"] != "publisher":
+            act = f"Available {CFG['pubdate']}."
+            if s["id"] == "zenodo":
+                act += (f" Until then, the preprint is on GitHub: "
+                        f"[Read the preprint PDF]({CFG['book_repo']}/blob/main/StataBook_main.pdf){{.btn .btn-primary}}")
+            out += [f"::: {{.store-item #{s['id']}}}", f"[{s['name']}]{{.si-name}}\\", f"[{s['where']}]{{.si-where}}", "",
+                    s["note"] or " ", "", act, ":::", ""]
+            continue
         url = store_url(s)
         verb = "Open" if s["price"] in ("Free", "") else "Buy"
         label = s.get("button") or f'{verb} at {s["where"]}'
