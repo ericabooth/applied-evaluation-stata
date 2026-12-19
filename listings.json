@@ -1,0 +1,63 @@
+[
+  {
+    "listing": "/worked-examples/index.html",
+    "items": [
+      "/worked-examples/ae-ch01-funder.html",
+      "/worked-examples/ae-ch03-countypanel.html",
+      "/worked-examples/ae-ch06-lineage.html",
+      "/worked-examples/ae-ch07-floor.html",
+      "/worked-examples/ae-ch07-scorecard.html",
+      "/worked-examples/ae-ch10-threedeliv.html",
+      "/worked-examples/ae-ch11-tracker.html",
+      "/worked-examples/ae-ch12-onefolder.html",
+      "/worked-examples/ae-ch13-reanalysis.html",
+      "/worked-examples/ae-ch13-harness.html",
+      "/worked-examples/ae-ch13-notes.html",
+      "/worked-examples/ae-ch15-sharedtool.html"
+    ]
+  },
+  {
+    "listing": "/updates/index.html",
+    "items": [
+      "/updates/posts/2027-01-19-site-opens.html"
+    ]
+  },
+  {
+    "listing": "/learn/index.html",
+    "items": [
+      "/learn/workshops/five-day.html",
+      "/learn/workshops/short-course.html",
+      "/learn/modules/m1-api-to-panel.html",
+      "/learn/modules/m2-trustworthy-numbers.html",
+      "/learn/modules/m3-ai-workflow.html"
+    ]
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/updates/posts/2027-01-19-site-opens.html",
+      "/digital/d01-reliability-floors/index.html"
+    ]
+  },
+  {
+    "listing": "/digital/index.html",
+    "items": [
+      "/digital/d01-reliability-floors/index.html"
+    ]
+  },
+  {
+    "listing": "/learn/modules/index.html",
+    "items": [
+      "/learn/modules/m1-api-to-panel.html",
+      "/learn/modules/m2-trustworthy-numbers.html",
+      "/learn/modules/m3-ai-workflow.html"
+    ]
+  },
+  {
+    "listing": "/learn/workshops/index.html",
+    "items": [
+      "/learn/workshops/five-day.html",
+      "/learn/workshops/short-course.html"
+    ]
+  }
+]

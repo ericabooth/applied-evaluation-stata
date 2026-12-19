@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Exercises for Chapter 13 · Applied Program Evaluation Using Stata</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../exercises/ch14.html" rel="next">
+<link href="../exercises/ch12.html" rel="prev">
+<link href="../assets/img/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1ed9d14897fb6d32bcf8ce572acc6828.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-29035ff9890b627f86dd0aea51dfff86.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles/site.css">
+<meta property="og:title" content="Exercises for Chapter 13 · Applied Program Evaluation Using Stata">
+<meta property="og:description" content="Using AI in a reproducible evaluation workflow">
+<meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/img/social-card.jpg">
+<meta property="og:site_name" content="Applied Program Evaluation Using Stata">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Applied Program Evaluation Using Stata</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../start/index.html" aria-current="page"> 
+<span class="menu-text">Start here</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/index.html"> 
+<span class="menu-text">Chapters</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../worked-examples/index.html"> 
+<span class="menu-text">Worked examples</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../exercises/index.html"> 
+<span class="menu-text">Exercises</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../digital/index.html"> 
+<span class="menu-text">Digital chapters</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../learn/index.html"> 
+<span class="menu-text">Workshops</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../get-the-book.html"> 
+<span class="menu-text">Get the book</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../updates/index.xml"> <i class="bi bi-rss" role="img" aria-label="Updates feed">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata"> <i class="bi bi-github" role="img" aria-label="The book's GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../exercises/index.html">Exercises and answers</a></li><li class="breadcrumb-item"><a href="../exercises/ch01.html">Exercises</a></li><li class="breadcrumb-item"><a href="../exercises/ch13.html">Exercises for Chapter 13</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../start/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Start here</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section: Start here">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/install.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Install and set up</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/reading-paths.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reading paths</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting and FAQ</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Chapters</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: Chapters">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. The embedded evaluator</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Setting up a project that survives deadlines</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Downloading public data through APIs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Harvesting data when there is no API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Working with survey platforms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Building longitudinal data you can trust</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Making numbers trustworthy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. From differences to defensible claims</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Graphing for busy readers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10. Building interactive charts and infographics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11. Delivering through spreadsheets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12. Publishing self-contained reports and portals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">14. Sharing data and results safely</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">15. Turning scripts into shared tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A. The setup guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B. The causal quick-reference toolbox</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C. The book’s toolkit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D. Hands-on worked examples</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix E. A replicable capstone from ingest to deliverable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix F. Data used in this book</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../worked-examples/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Worked examples</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Worked examples">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Worked Examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch01-funder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">From a funder’s question to a one-page answer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch03-countypanel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A Texas county panel from three APIs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch06-lineage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Proving lineage to a skeptical agency</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch07-floor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A reporting floor for a county quality measure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch07-scorecard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">One quarterly scorecard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch10-threedeliv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">One dataset used for a brief and a portal</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch11-tracker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">An enrollment tracker the field team keeps</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch12-onefolder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Delivering an evaluation as a stamped portal folder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch13-reanalysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A one-hour reanalysis that survives a change of LLM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch13-harness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Debugging code you cannot run on the real data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch15-sharedtool.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Turning a one-off script into a shared tool</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../exercises/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Exercises and answers</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Exercises and answers">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Exercises</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 4</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 7</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 8</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 9</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 10</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 12</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch13.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Exercises for Chapter 13</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 14</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 15</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../digital/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Digital chapters</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Digital chapters">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Digital</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../digital/d01-reliability-floors/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D1. Reliability and reporting floors for your own quality measures</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../learn/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Workshops and modules</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../learn/workshops/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshops</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../learn/modules/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Self-paced modules</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Resources">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Code and data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/figures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Figure gallery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/commands.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Command index</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Templates and checklists</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index of terms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../packages/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Packages</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../updates/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Updates and errata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../instructors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">For instructors</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../get-the-book.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Get the book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reviews.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reviews</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../about/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: About">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/book.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the book</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/authors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the authors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/librarians.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">For librarians and adopters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/cite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to cite</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Report a problem or ask a question</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#exercise-13.1" id="toc-exercise-13.1" class="nav-link active" data-scroll-target="#exercise-13.1">Exercise 13.1</a></li>
+  <li><a href="#exercise-13.2" id="toc-exercise-13.2" class="nav-link" data-scroll-target="#exercise-13.2">Exercise 13.2</a></li>
+  <li><a href="#exercise-13.3" id="toc-exercise-13.3" class="nav-link" data-scroll-target="#exercise-13.3">Exercise 13.3</a></li>
+  <li><a href="#exercise-13.4" id="toc-exercise-13.4" class="nav-link" data-scroll-target="#exercise-13.4">Exercise 13.4</a></li>
+  <li><a href="#exercise-13.5" id="toc-exercise-13.5" class="nav-link" data-scroll-target="#exercise-13.5">Exercise 13.5</a></li>
+  <li><a href="#exercise-13.6" id="toc-exercise-13.6" class="nav-link" data-scroll-target="#exercise-13.6">Exercise 13.6</a></li>
+  <li><a href="#exercise-13.7" id="toc-exercise-13.7" class="nav-link" data-scroll-target="#exercise-13.7">Exercise 13.7</a></li>
+  <li><a href="#exercise-13.8" id="toc-exercise-13.8" class="nav-link" data-scroll-target="#exercise-13.8">Exercise 13.8</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../exercises/index.html">Exercises and answers</a></li><li class="breadcrumb-item"><a href="../exercises/ch01.html">Exercises</a></li><li class="breadcrumb-item"><a href="../exercises/ch13.html">Exercises for Chapter 13</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Exercises for Chapter 13</h1>
+<p class="subtitle lead">Using AI in a reproducible evaluation workflow</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- GENERATED by tools/build_from_book.py from the book repository. Edit the generator, the book, or _data/, not this file. -->
+<p>These are the exercises printed at the end of <a href="../chapters/ch13.html">Chapter 13</a>. Try each one before you open the answer.</p>
+<section id="exercise-13.1" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-13.1">Exercise 13.1</h2>
+<p><em>Try it on your own data.</em> Take a do-file you wrote recently that recodes one variable, and add three <code>assert</code> tripwires after the recode: one that no missing values crept in, one that the values fall in the allowed set, and one that pins the count you expect. Rerun it in batch and confirm that the log ends with your “PASSED” line instead of an <code>r(9)</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Reread the <code>120_clean.do</code> block in <a href="../chapters/ch13.html">Section 13.1.5</a>, and copy its pattern: one <code>assert</code> for missing values, one for the allowed set, and one for a count you justify before the run. If the source variable already has missing values, write the first assertion so that it compares missingness before and after the recode.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The worked answer below uses the <code>auto</code> data that come with Stata, because every reader has them. The recode collapses the five-point repair record <code>rep78</code> into three bands. Before writing the count assertion, we ran <code>tab rep78</code> once and read the counts: 18 cars with a record of 4 and 11 with a record of 5, so the “good” band must contain 29 cars.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">* 130_recode.do</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> auto, <span class="kw">clear</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">recode</span> rep78 (<span class="dv">1</span>/<span class="dv">2</span> = <span class="dv">1</span> <span class="st">"poor"</span>) (<span class="dv">3</span> = <span class="dv">2</span> <span class="st">"average"</span>) (<span class="dv">4</span>/<span class="dv">5</span> = <span class="dv">3</span> <span class="st">"good"</span>), <span class="kw">gen</span>(rep3)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> missing(rep3) == missing(rep78)            <span class="co">// no missing crept in</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> inlist(rep3, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>) <span class="cf">if</span> !missing(rep78)   <span class="co">// allowed set</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">count</span> <span class="cf">if</span> rep3 == <span class="dv">3</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> r(N) == <span class="dv">29</span>                                 <span class="co">// expected count, from tab rep78</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">di</span> as result <span class="st">"STEP 130 PASSED"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run it in batch from the folder that contains the do-file, then read the end of the log:</p>
+<pre class="text"><code>stata-mp -b do 130_recode.do
+
+. count if rep3 == 3
+  29
+. di as result "STEP 130 PASSED"
+STEP 130 PASSED</code></pre>
+<p>The first assertion differs from the chapter’s <code>assert !missing(lowpay)</code>. Five cars have no <code>rep78</code>, so <code>assert !missing(rep3)</code> would fail on correct code. Comparing missingness before and after the recode states the real contract: the recode adds no missing values and removes none. Your own variable may need the same adjustment.</p>
+<p>A good answer to this exercise covers these points:</p>
+<ul>
+<li>Each assertion checks one property, so a failure tells you which property broke.</li>
+<li>The expected count comes from a check you can name (a tabulation, a codebook, a partner’s report), written down before the run.</li>
+<li>The run is a batch run, and you judge it by the log. Batch Stata exits with status 0 even when an assertion fails, so the <code>PASSED</code> line at the end of the log is the evidence.</li>
+<li>If an assertion fails, you inspect the recode and the source variable before you change either the code or the expected value.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-13.2" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-13.2">Exercise 13.2</h2>
+<p><em>Guess the count, then check.</em> Before you run anything, write down the number of workers you expect the <code>lowpay = wage &lt; 5</code> step to flag in <code>nlsw88</code>. Then run the <code>120_clean.do</code> step of the propose-run-verify loop and compare your guess with the true count of 757.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Before you guess, think about where $5 an hour falls in the wage distribution: <code>summarize wage, detail</code> prints the quartiles. Then run the <code>120_clean.do</code> block of <a href="../chapters/ch13.html">Section 13.1.5</a> as printed.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A guess is better when it rests on something you know. If you know the 1988 wages in <code>nlsw88</code> run from about $1 to $41 an hour with a median near $6, then $5 falls somewhere between the 25th percentile and the median, and the count of low-paid workers should fall between a quarter and a half of the 2,246 workers (roughly 560 to 1,120). Write your number down, then run the step:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">* 120_clean.do</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> byte lowpay = wage &lt; <span class="dv">5</span> <span class="cf">if</span> !missing(wage) <span class="co">// LLM's step</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> !missing(lowpay)         <span class="co">// no silent missings</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> inlist(lowpay, <span class="dv">0</span>, <span class="dv">1</span>)     <span class="co">// strictly binary</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">isid</span> idcode                     <span class="co">// still one row per worker</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">count</span> <span class="cf">if</span> lowpay</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> r(N) == <span class="dv">757</span>      <span class="co">// expected count, per checklist</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">di</span> as result <span class="st">"STEP 120 PASSED"</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="kw">summarize</span> wage, detail          <span class="co">// the distribution behind the guess</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>. count if lowpay
+  757
+. di as result "STEP 120 PASSED"
+STEP 120 PASSED
+
+      25%     4.259257
+      50%      6.27227                      Mean           7.766949</code></pre>
+<p>The step flags 757 workers, 33.7 percent of the file. The quartiles confirm the reasoning: $5 is above the 25th percentile ($4.26) and below the median ($6.27). Both Stata 16.1 and StataNow 19.5 print the same count.</p>
+<p>If your guess was far from 757, note what it rested on. The chapter reports that the first runs of this step guessed wrong twice, once by the LLM and once by the person checking it. A guess with no basis is the kind of expected count that a tripwire should replace with a justified value, which is why the checklist records where 757 came from.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-13.3" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-13.3">Exercise 13.3</h2>
+<p><em>Break the assertion.</em> In the same step, change the asserted count to a wrong value and run the file in batch. Confirm that Stata halts with <code>assertion is false</code> and <code>r(9)</code> instead of writing a wrong result to the log.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Edit only the number in <code>assert r(N) == 757</code> and run the file with <code>stata-mp -b do 120_clean.do</code>. Then read the last lines of <code>120_clean.log</code> with <code>tail</code>, because the shell’s exit status does not show the failure.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Change the expected count to any wrong value, for example 700, and leave the rest of <code>120_clean.do</code> as printed:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> r(N) == <span class="dv">700</span>      <span class="co">// a wrong expected count</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run the file in batch and read the end of the log:</p>
+<pre class="text"><code>. count if lowpay
+  757
+
+. assert r(N) == 700      // a wrong expected count
+assertion is false
+r(9);
+
+end of do-file
+r(9);</code></pre>
+<p>Stata stops at the assertion. The line <code>STEP 120 PASSED</code> never appears, and nothing after the assertion runs, so no later step can use the data as though the count were right. Both Stata 16.1 and StataNow 19.5 print the same lines.</p>
+<p>Two details are worth checking while you have the broken file. First, the shell reports success: in our runs <code>echo $?</code> printed <code>0</code> after the failed batch job on both releases. This is the batch-exit-code trap of <a href="../chapters/ch13.html">Section 13.1.7</a>, and it is why a harness searches the log for <code>r(</code> lines. Second, the log shows the observed count (757) directly above the failed line, which is the evidence you or the assistant need to diagnose the failure.</p>
+<p>When you are done, put 757 back. If a real run fails this way, check the recode, the source variable, and the sample restriction before you change the expected count. Editing an assertion to match whatever printed turns it into a check that cannot fail.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-13.4" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-13.4">Exercise 13.4</h2>
+<p>Rerun the four-fifths audit of Section&nbsp;13.8, lowering the group offset in steps of 0.05 from <code>0.55</code> toward zero, and find the offset at which the ratio of selection rates first rises above the <code>0.80</code> line. Report this offset and the two selection rates at that offset.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Wrap the simulation of <a href="../chapters/ch13.html">Section 13.8</a> in a loop over the offset, and put <code>set seed 20260704</code> inside the loop, so every offset uses the same random draws. Only Group B’s rate should change from one pass to the next.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Loop over offsets from 0.55 down to 0 in steps of 0.05, and reset the seed on every pass. With the seed reset, each pass draws the same 2,000 people and the same noise, so the offset is the only thing that changes. Looping over an integer and multiplying by 0.05 avoids the rounding drift of a decimal step in <code>forvalues</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">forvalues</span> j = <span class="dv">11</span>(-<span class="dv">1</span>)<span class="dv">0</span> {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">local</span> off = <span class="va">`j'</span>*<span class="fl">0.05</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">clear</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">set</span> seed <span class="dv">20260704</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">set</span> obs <span class="dv">2000</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">gen</span> byte groupB = runiform() &lt; <span class="fl">0.5</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">gen</span> risk = invlogit(rnormal(<span class="dv">0</span>,<span class="dv">1</span>) - <span class="va">`off'</span>*groupB)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">gen</span> byte select = risk &gt; <span class="fl">0.5</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">quietly</span> <span class="kw">summarize</span> select <span class="cf">if</span> groupB==<span class="dv">0</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">local</span> rA = r(mean)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">quietly</span> <span class="kw">summarize</span> select <span class="cf">if</span> groupB==<span class="dv">1</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">local</span> rB = r(mean)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">local</span> ratio = min(<span class="va">`rA'</span>,<span class="va">`rB'</span>)/max(<span class="va">`rA'</span>,<span class="va">`rB'</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">di</span> <span class="st">"offset "</span> %<span class="fl">4.2</span>f <span class="va">`off'</span> <span class="st">"   A "</span> %<span class="fl">6.4</span>f <span class="va">`rA'</span> <span class="st">"   B "</span> %<span class="fl">6.4</span>f <span class="va">`rB'</span> <span class="co">///</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"   ratio "</span> %<span class="fl">5.3</span>f <span class="va">`ratio'</span> <span class="co">///</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        cond(<span class="va">`ratio'</span> &lt; <span class="fl">0.80</span>, <span class="st">"  below 0.80"</span>, <span class="st">"  at or above 0.80"</span>)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>offset 0.55   A 0.4826   B 0.2652   ratio 0.549  below 0.80
+offset 0.50   A 0.4826   B 0.2847   ratio 0.590  below 0.80
+offset 0.45   A 0.4826   B 0.3014   ratio 0.624  below 0.80
+offset 0.40   A 0.4826   B 0.3239   ratio 0.671  below 0.80
+offset 0.35   A 0.4826   B 0.3425   ratio 0.710  below 0.80
+offset 0.30   A 0.4826   B 0.3591   ratio 0.744  below 0.80
+offset 0.25   A 0.4826   B 0.3738   ratio 0.774  below 0.80
+offset 0.20   A 0.4826   B 0.3943   ratio 0.817  at or above 0.80
+offset 0.15   A 0.4826   B 0.4129   ratio 0.856  at or above 0.80
+offset 0.10   A 0.4826   B 0.4266   ratio 0.884  at or above 0.80
+offset 0.05   A 0.4826   B 0.4481   ratio 0.929  at or above 0.80
+offset 0.00   A 0.4826   B 0.4589   ratio 0.951  at or above 0.80</code></pre>
+<p>The first row is the chapter’s result (0.549). The ratio first rises above the 0.80 line at an offset of 0.20, where the cutoff selects 48.3 percent of Group A and 39.4 percent of Group B, for a ratio of 0.817. At 0.25 the ratio is still 0.774. Stata 16.1 and StataNow 19.5 print identical rows.</p>
+<p>Two features of the table deserve a sentence in your answer. Group A’s rate never moves, because the offset shifts only Group B’s scores and the seed fixes everything else. And at an offset of zero the ratio is 0.951 instead of 1: with about 1,000 people per group, chance alone separates the two selection rates by a couple of percentage points. The crossing point therefore belongs to this seed and sample size. A different seed could move it by one step, which is one reason the chapter treats the 0.80 line as a screen and asks you to read it with sample size and uncertainty.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-13.5" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-13.5">Exercise 13.5</h2>
+<p>Using the consensus triage table of Section&nbsp;13.5.2, resolve the twelve split notes yourself by comparing them with the gold standard. Then state how many of the three simulated LLMs agree with the gold-standard human label on these hardest cases.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Rebuild the three simulated classifiers from parts (b) and (e) of <code>ch13_validation.do</code>, keep the notes with <code>n_agree == 1</code>, and compare each classifier’s label with <code>truth</code>. Ask first how many classifiers can possibly match the gold label when all three labels differ.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The twelve split notes come from part (e) of <code>ch13_validation.do</code>, which continues the random-number stream of part (b). Part (b) saves <code>c(rngstate)</code> before its bootstrap and restores it afterward, so the code below can skip the bootstrap and still reproduce the chapter’s draws. The assertion on the 12 split notes confirms it.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">* part (b): the gold standard (truth) and the first classifier (variable model)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> seed <span class="dv">20260704</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> obs <span class="dv">150</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> truth = <span class="dv">1</span> + int(<span class="dv">5</span> * runiform())</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> byte hit = runiform() &lt; <span class="fl">0.85</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> model = truth</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="kw">replace</span> model = <span class="dv">1</span> + mod(truth + int(<span class="dv">4</span>*runiform()), <span class="dv">5</span>) <span class="cf">if</span> !hit</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="kw">label</span> define bar <span class="dv">1</span> <span class="st">"transport"</span> <span class="dv">2</span> <span class="st">"childcare"</span> <span class="dv">3</span> <span class="st">"schedule"</span> <span class="co">///</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="dv">4</span> <span class="st">"none"</span> <span class="dv">5</span> <span class="st">"other"</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="kw">label</span> values truth model bar</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co">* part (e): classifiers B and C continue the same stream</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> mA = model</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="cf">foreach</span> m <span class="cf">in</span> B C {</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">local</span> p = cond(<span class="st">"</span><span class="va">`m'</span><span class="st">"</span>==<span class="st">"B"</span>, <span class="fl">0.80</span>, <span class="fl">0.78</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">gen</span> byte hit<span class="va">`m'</span> = runiform() &lt; <span class="va">`p'</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">gen</span> m<span class="va">`m'</span> = truth</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">replace</span> m<span class="va">`m'</span> = <span class="dv">1</span> + mod(truth + int(<span class="dv">4</span>*runiform()), <span class="dv">5</span>) <span class="cf">if</span> !hit<span class="va">`m'</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">label</span> values m<span class="va">`m'</span> bar</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="kw">label</span> values mA bar</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> byte cA = (mA==mA) + (mB==mA) + (mC==mA)</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> byte cB = (mA==mB) + (mB==mB) + (mC==mB)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> byte cC = (mA==mC) + (mB==mC) + (mC==mC)</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="kw">egen</span> byte n_agree = rowmax(cA cB cC)</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="kw">count</span> <span class="cf">if</span> n_agree == <span class="dv">1</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> r(N) == <span class="dv">12</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="co">* Exercise 13.5: the split notes against the gold standard</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="kw">keep</span> <span class="cf">if</span> n_agree == <span class="dv">1</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> byte okA = mA == truth</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> byte okB = mB == truth</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> byte okC = mC == truth</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="kw">egen</span> byte n_right = rowtotal(okA okB okC)</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> int note = _n</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="kw">list</span> note truth mA mB mC n_right, noobs sep(<span class="dv">0</span>)</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a><span class="kw">summarize</span> okA okB okC</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>  | note       truth          mA          mB          mC   n_right |
+  |----------------------------------------------------------------|
+  |    1    schedule   childcare    schedule       other         1 |
+  |    2        none       other        none   childcare         1 |
+  |    3        none        none   childcare   transport         1 |
+  |    4        none       other    schedule        none         1 |
+  |    5       other       other   transport        none         1 |
+  |    6    schedule        none    schedule   childcare         1 |
+  |    7       other   transport       other   childcare         1 |
+  |    8   transport        none    schedule   transport         1 |
+  |    9       other       other   childcare    schedule         1 |
+  |   10   childcare   childcare    schedule   transport         1 |
+  |   11        none        none       other   transport         1 |
+  |   12   transport   transport       other        none         1 |
+
+    Variable |        Obs        Mean
+         okA |         12          .5
+         okB |         12    .3333333
+         okC |         12    .1666667</code></pre>
+<p>On every one of the twelve split notes, exactly one of the three simulated LLMs agrees with the gold-standard label, and the other two are wrong. No more than one can be right, because the three labels on a split note all differ. In this simulation, no split note has all three classifiers wrong. Which classifier is right changes from note to note: classifier A on 6 notes, B on 4, and C on 2.</p>
+<p>The result is the case for routing these notes to a person. A majority vote cannot settle a three-way split, and no single classifier is reliable here (the best is right on half). Resolving the stack means reading each note against the codebook, which is the human work the triage table budgets for. Four of the twelve gold labels are “none”, the category with the lowest agreement in <a href="../chapters/ch13.html">Section 13.5.1</a>, although twelve notes are too few to treat that as a finding. The numbers are identical in Stata 16.1 and StataNow 19.5.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-13.6" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-13.6">Exercise 13.6</h2>
+<p>Reconstruct a prompt-and-version log (Section&nbsp;13.6.1) for an LLM-assisted task you have already finished. Fill in as many of the five fields per batch as your chat history and file dates allow, and list the fields you can no longer recover. These gaps are the case for starting the log on day one of the next project.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use the five fields of <a href="../chapters/ch13.html">Section 13.6.1</a>: date, exact LLM version identifier, prompt file, output file, and check result. Your sources are the chat history (or its export), the modification dates of the files the task produced, and any logs; mark every field you cannot document as “not recoverable” instead of filling it from memory.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>This exercise uses your own past work, so there is no single right log. The worked answer reconstructs the log for a finished task of a kind many readers have done: an assistant in a chat window coded 300 open-ended survey answers into barrier categories in three batches, and the analyst pasted the results into a spreadsheet that a do-file then read.</p>
+<p>Collect the evidence first. The chat history gives the dates of the conversations and the prompts as typed. The project folder gives file dates; in Stata, <code>dir</code> lists them, and <code>describe using</code> with a filename prints the date a dataset was saved. Any do-file log shows the checks that actually ran.</p>
+<pre class="text"><code># PROMPT LOG  (reconstructed 2026-12-19 from chat export and file dates)
+date        llm                      prompt               output             check
+2026-05-06  [chat product, version   in chat only; text   codes_b1.xlsx      none run
+            not recorded]            copied to p01.txt    (saved 05-06)
+2026-05-07  [not recorded]           revised in chat;     codes_b2.xlsx      none run
+                                     final text unknown   (saved 05-08)
+2026-05-20  [not recorded]           p01.txt + 2 lines    codes_b3.xlsx      30-note spot
+                                     (unsaved)            (saved 05-20)      check, 26 agree</code></pre>
+<p>In this reconstruction, the dates and output files are recoverable from the chat export and the file system. The fields that cannot be recovered are these:</p>
+<ul>
+<li><strong>The exact LLM version identifier.</strong> A chat window shows a product name and does not show the dated version the vendor served that day, and the vendor may have updated the LLM between May 6 and May 20.</li>
+<li><strong>The prompt actually used for batches 2 and 3.</strong> The instructions were revised inside the conversation, so no file contains the final wording.</li>
+<li><strong>The settings</strong> (temperature or any other sampling setting), which the chat interface never showed.</li>
+<li><strong>A check result for batches 1 and 2.</strong> No agreement statistic was computed, so the log can only record that none was run. The spot check on batch 3 was 26 of 30, but the 30 notes were not drawn at random, so the share does not estimate the error rate.</li>
+</ul>
+<p>These gaps mean the coded variable cannot be audited the way <a href="../chapters/ch13.html">Section 13.6</a> requires. If the analysis is still in use, the remedy is to recode a random gold-standard sample by hand, measure agreement with the cached labels, and record that as the check result for all three batches.</p>
+<p>A good answer to this exercise covers these points:</p>
+<ul>
+<li>Every row of the log points to evidence (an export, a file date, a log), and nothing is filled in from memory.</li>
+<li>The answer separates fields that are missing from fields that are uncertain.</li>
+<li>The answer names which gaps affect the published result (usually the version identifier and the check result) and what would close them now.</li>
+<li>The answer states the change for the next project: start the log file with the scaffold on day one, store prompts in versioned text files, and record the version identifier the service returns with each batch.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-13.7" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-13.7">Exercise 13.7</h2>
+<p>Build an evidence ledger for a report you have already delivered. Pick five numbers from the report’s text, give each a claim identifier, post the computed values from your do-files as in Section&nbsp;13.2, and run the <code>checkledger</code> program, which you can copy from <code>ch13_claims.do</code>. It expects a ledger with the variables <code>id</code>, <code>claimed</code>, <code>tol</code>, and <code>where</code>, and a results file with <code>id</code> and <code>value</code>. Report the number of failed claims and classify each failure as a typing error, a rounding choice, or a number from an older run.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Copy <code>checkledger</code> from <code>ch13_claims.do</code> and the <code>postfile</code> pattern from <a href="../chapters/ch13.html">Section 13.2</a>. To classify a failed row, compare the claimed value with the computed one: transposed or dropped digits suggest a typing error, a gap smaller than one unit of the last printed digit suggests a rounding choice, and a match to an earlier specification or data vintage points to an older run.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The worked answer treats a short report on <code>nlsw88</code> as the delivered report. Its text states five numbers. The analysis posts each computed value under a claim identifier, and the ledger records each number exactly as the report prints it.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">* (a) the analysis posts the five numbers the report states</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="cf">tempname</span> h</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>postfile <span class="va">`h'</span> str12 id double value <span class="cf">using</span> claims_values, <span class="kw">replace</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="cf">quietly</span> <span class="kw">count</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>post <span class="va">`h'</span> (<span class="st">"N_workers"</span>) (r(N))</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="cf">quietly</span> <span class="kw">summarize</span> wage</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>post <span class="va">`h'</span> (<span class="st">"wage_mean"</span>) (r(mean))</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="cf">quietly</span> <span class="kw">summarize</span> union</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>post <span class="va">`h'</span> (<span class="st">"union_share"</span>) (r(mean))</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="cf">quietly</span> <span class="kw">regress</span> wage grade tenure</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>post <span class="va">`h'</span> (<span class="st">"b_grade"</span>) (_b[grade])</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>post <span class="va">`h'</span> (<span class="st">"b_tenure"</span>) (_b[tenure])</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>postclose <span class="va">`h'</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="co">* (b) the ledger, typed as the delivered report states each number</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>input str12 id double claimed double tol str40 where</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="st">"N_workers"</span>   <span class="dv">2246</span>   <span class="dv">0</span>     <span class="st">"para 2"</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="st">"wage_mean"</span>   <span class="fl">7.77</span>   <span class="fl">0.005</span> <span class="st">"para 2"</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="st">"union_share"</span> <span class="fl">0.24</span>   <span class="fl">0.005</span> <span class="st">"para 3"</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a><span class="st">"b_grade"</span>     <span class="fl">0.07</span>   <span class="fl">0.005</span> <span class="st">"para 3"</span></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a><span class="st">"b_tenure"</span>    <span class="fl">0.19</span>   <span class="fl">0.005</span> <span class="st">"table 2"</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a><span class="kw">save</span> claims_ledger, <span class="kw">replace</span></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a><span class="co">* (c) checkledger, copied from ch13_claims.do</span></span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a><span class="cf">capture</span> <span class="cf">program</span> <span class="kw">drop</span> checkledger</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a><span class="cf">program</span> define checkledger</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">args</span> ledger values</span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>    <span class="kw">use</span> <span class="st">"</span><span class="va">`ledger'</span><span class="st">"</span>, <span class="kw">clear</span></span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>    <span class="kw">merge</span> <span class="dv">1</span>:<span class="dv">1</span> id <span class="cf">using</span> <span class="st">"</span><span class="va">`values'</span><span class="st">"</span>, <span class="kw">keep</span>(master match)</span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> _merge == <span class="dv">3</span>        <span class="co">// every claim has a computed source</span></span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>    <span class="kw">gen</span> double gap = abs(claimed - value)</span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">gen</span> str4 status = cond(gap &lt;= tol, <span class="st">"ok"</span>, <span class="st">"FAIL"</span>)</span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>    <span class="kw">format</span> value gap %<span class="fl">9.4</span>f</span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>    <span class="kw">list</span> id claimed value status where, noobs abbreviate(<span class="dv">12</span>)</span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">quietly</span> <span class="kw">count</span> <span class="cf">if</span> status == <span class="st">"FAIL"</span></span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>    <span class="kw">display</span> as result <span class="st">"LEDGER CHECK: "</span> r(N) <span class="st">" of "</span> _N <span class="st">" claims fail"</span></span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>checkledger claims_ledger.dta claims_values.dta</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>  |          id   claimed       value   status     where |
+  |------------------------------------------------------|
+  |   N_workers      2246   2246.0000       ok    para 2 |
+  |     b_grade       .07      0.7043     FAIL    para 3 |
+  |    b_tenure       .19      0.1471     FAIL   table 2 |
+  | union_share       .24      0.2455     FAIL    para 3 |
+  |   wage_mean      7.77      7.7669       ok    para 2 |
+LEDGER CHECK: 3 of 5 claims fail</code></pre>
+<p>Three of the five claims fail, and each failure has a different cause:</p>
+<ul>
+<li><strong><code>b_grade</code>, a typing error.</strong> The report says 0.07 and the run gives 0.7043. The digits are right but the decimal point moved, and no run produces 0.07.</li>
+<li><strong><code>union_share</code>, a rounding choice.</strong> The run gives 0.2455, which rounds to 0.25. The report truncated it to 0.24. The gap (0.0055) is slightly over the tolerance of half a unit in the last digit.</li>
+<li><strong><code>b_tenure</code>, a number from an older run.</strong> No rounding of 0.1471 gives 0.19. An earlier draft of the analysis regressed wage on tenure alone, and rerunning that specification reproduces the reported value:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="cf">quietly</span> <span class="kw">regress</span> wage tenure</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"b_tenure, wage on tenure only: "</span> %<span class="fl">6.4</span>f _b[tenure]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>b_tenure, wage on tenure only: 0.1859</code></pre>
+<p>The table was never updated when grade entered the regression. To confirm an older-run failure on your own report, find the earlier log or rerun the earlier specification, as here. Fix each sentence and its ledger row together, rerun <code>checkledger</code>, and add <code>assert status == "ok"</code> after it, so a report with a failing claim cannot be rebuilt silently. Stata 16.1 and StataNow 19.5 give the same values.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-13.8" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-13.8">Exercise 13.8</h2>
+<p>Ask an assistant for a pre-mortem on an evaluation you are planning (Section&nbsp;13.3). Keep only the testable reasons, turn each into a checklist item with one observable check, and record how many of the assistant’s reasons you discarded as generic.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Reread the pre-mortem paragraph in <a href="../chapters/ch13.html">Section 13.3</a>: a reason is worth keeping only if it names something you can test in your data or your process. For each reason you keep, write the one observable check (a count, an assertion, a comparison) before you write the checklist line.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>This exercise needs an assistant’s reply to your own plan, so your list will differ from the one below. What follows shows the filtering step on the evaluation that opens Chapter 13: 4,000 case notes coded by an LLM into five barrier categories, used to see which barriers predict program drop-off. The prompt asks the assistant to assume the finding is wrong a year from now and to list the reasons why.</p>
+<p>Suppose the reply contains eight reasons like these (an illustration written for this answer):</p>
+<ol type="1">
+<li>The LLM’s labels may be inaccurate.</li>
+<li>Notes written by one caseworker may describe barriers differently from notes written by others.</li>
+<li>The extract may miss participants who dropped out before their first case note.</li>
+<li>Data quality issues may affect the results.</li>
+<li>“None” may be used for notes that are too short to show a barrier.</li>
+<li>Stakeholders may interpret the findings differently.</li>
+<li>Drop-off may be recorded at a different date for one program site.</li>
+<li>The analysis may not generalize to other programs.</li>
+</ol>
+<p>Reasons 1, 4, 6, and 8 are generic. Reason 1 is already covered by the gold-standard kappa of <a href="../chapters/ch13.html">Section 13.5</a> and adds nothing testable; the other three name no variable, file, or process. Discard them and record the count: <strong>4 of 8 discarded as generic</strong>. The four testable reasons become checklist items with one observable check each:</p>
+<pre class="text"><code>- [ ] 115_caseworker  share of each barrier by caseworker; flag any caseworker whose
+                      "none" share is more than twice the overall share      llm
+- [ ] 116_coverage    count participants with an enrollment record and no case note;
+                      assert the count matches the program's dropout roster  human
+- [ ] 117_shortnotes  tab barrier if strlen(note) &lt; 40; compare the "none" share
+                      with the share among longer notes                      llm
+- [ ] 118_dropdate    tab site by month of the drop-off date; confirm with the
+                      program owner that every site records the same event   human</code></pre>
+<p>Each item has one action, one check, and one file, the form of <a href="../chapters/ch13.html">Section 13.1.3</a>, and each is marked <code>llm</code> or <code>human</code>. Items 116 and 118 stay human because they need a roster or a conversation with the program owner.</p>
+<p>A good answer to this exercise covers these points:</p>
+<ul>
+<li>The prompt states the evaluation question, the data, and the decision, so the reasons can be specific.</li>
+<li>Each kept reason names a variable, a file, a site, a time period, or a process step.</li>
+<li>Each checklist item has a check whose result you can read in a log or a table.</li>
+<li>The answer reports the number discarded, which tells you how much of the assistant’s list was useful for this evaluation.</li>
+<li>Reasons about the LLM’s own accuracy point back to the validation steps of the chapter and need no new checklist item.</li>
+</ul>
+</div>
+</div>
+</div>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script>
+// "Test yourself" questions: a wrong choice is struck through and the reader tries again;
+// the explanation appears with the right answer.
+document.querySelectorAll(".quiz").forEach(function (q) {
+  var right = parseInt(q.dataset.answer, 10);
+  var why = q.querySelector(".quiz-why");
+  var nudge = document.createElement("p");
+  nudge.className = "quiz-nudge";
+  nudge.hidden = true;
+  nudge.textContent = "Not this one. Try another option.";
+  why.parentNode.insertBefore(nudge, why);
+  q.querySelectorAll(".quiz-opts button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var i = parseInt(b.dataset.i, 10);
+      if (i === right) {
+        b.classList.add("right");
+        q.querySelectorAll(".quiz-opts button").forEach(function (x) { x.disabled = true; x.style.cursor = "default"; });
+        nudge.hidden = true;
+        why.hidden = false;
+      } else {
+        b.classList.add("wrong");
+        nudge.hidden = false;
+      }
+    });
+  });
+});
+</script>
+<script>
+// Quarto marks the first navbar section active on every page of this site; mark the section the page is in.
+(() => {
+  const links = [...document.querySelectorAll(".navbar .navbar-nav .nav-link")].filter(a => a.href.startsWith(location.origin));
+  links.forEach(a => a.classList.remove("active"));
+  const here = location.pathname;
+  const hit = links.map(a => [a, new URL(a.href).pathname.replace(/index\.html$/, "")])
+    .filter(([a, p]) => p !== "/" && !p.endsWith(".xml") && (here === p || (p.endsWith("/") && here.startsWith(p))))
+    .sort((x, y) => y[1].length - x[1].length)[0];
+  if (hit) hit[0].classList.add("active");
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ericabooth\.github\.io\/applied-evaluation-stata\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../exercises/ch12.html" class="pagination-link" aria-label="Exercises for Chapter 12">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Exercises for Chapter 12</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../exercises/ch14.html" class="pagination-link" aria-label="Exercises for Chapter 14">
+        <span class="nav-page-text">Exercises for Chapter 14</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2027 Eric A. Booth and Elizabeth Teas. Text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Stata is a registered trademark of StataCorp LLC.</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Published by <a href="https://appliedevidencepress.org">Applied Evidence Press</a></p>
+</div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new">Report a problem</a> · <a href="../about/cite.html">How to cite</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

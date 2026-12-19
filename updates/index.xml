@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Applied Program Evaluation Using Stata</title>
+<link>https://ericabooth.github.io/applied-evaluation-stata/updates/</link>
+<atom:link href="https://ericabooth.github.io/applied-evaluation-stata/updates/index.xml" rel="self" type="application/rss+xml"/>
+<description>Companion site for the book by Eric A. Booth and Elizabeth Teas: the code by chapter, worked examples, exercise answers, and digital chapters.</description>
+<image>
+<url>https://ericabooth.github.io/applied-evaluation-stata/assets/img/social-card.jpg</url>
+<title>Applied Program Evaluation Using Stata</title>
+<link>https://ericabooth.github.io/applied-evaluation-stata/updates/</link>
+<height>76</height>
+<width>144</width>
+</image>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Tue, 19 Jan 2027 06:00:00 GMT</lastBuildDate>
+<item>
+  <title>The companion site opens with the book</title>
+  <link>https://ericabooth.github.io/applied-evaluation-stata/updates/posts/2027-01-19-site-opens.html</link>
+  <description><![CDATA[ 
+
+
+
+
+<p><em>Applied Program Evaluation Using Stata</em> is published today by <a href="https://appliedevidencepress.org">Applied Evidence Press</a>, and this companion site opens with it. Each chapter page lists the chapter’s code in book order with its output and its page in the book. The site also has the worked examples, the end-of-chapter exercises with answers, the figure gallery, the command index, and the first digital chapter, <a href="../../digital/d01-reliability-floors/index.html">D1 on reliability and reporting floors</a>.</p>
+
+
+
+<a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
+  <category>Site</category>
+  <guid>https://ericabooth.github.io/applied-evaluation-stata/updates/posts/2027-01-19-site-opens.html</guid>
+  <pubDate>Tue, 19 Jan 2027 06:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

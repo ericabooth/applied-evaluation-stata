@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7. Making numbers trustworthy · Applied Program Evaluation Using Stata</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/ch08.html" rel="next">
+<link href="../chapters/ch06.html" rel="prev">
+<link href="../assets/img/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1ed9d14897fb6d32bcf8ce572acc6828.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-29035ff9890b627f86dd0aea51dfff86.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/site.css">
+<meta property="og:title" content="7. Making numbers trustworthy · Applied Program Evaluation Using Stata">
+<meta property="og:description" content="Part III: Turning Data into Evidence">
+<meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/figures/ch07_shrink.png">
+<meta property="og:site_name" content="Applied Program Evaluation Using Stata">
+<meta property="og:image:alt" content="Raw versus empirical-Bayes rates for 50 simulated sites, with marker area showing caseload. Points on the dashed 45-degree line did not move, and the vertical distance from the line to a marker is the shrinkage. Small markers (tiny caseloads) lie far off the line, pulled hard toward the grand-mean line at 0.195, and the large markers barely move. The three most-moved sites listed above all have small denominators. Built by `ch07_trust.do`, which adds the titles, legend, note, and marker line widths.">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:width" content="2400">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Applied Program Evaluation Using Stata</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../start/index.html" aria-current="page"> 
+<span class="menu-text">Start here</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/index.html"> 
+<span class="menu-text">Chapters</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../worked-examples/index.html"> 
+<span class="menu-text">Worked examples</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../exercises/index.html"> 
+<span class="menu-text">Exercises</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../digital/index.html"> 
+<span class="menu-text">Digital chapters</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../learn/index.html"> 
+<span class="menu-text">Workshops</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../get-the-book.html"> 
+<span class="menu-text">Get the book</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../updates/index.xml"> <i class="bi bi-rss" role="img" aria-label="Updates feed">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata"> <i class="bi bi-github" role="img" aria-label="The book's GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/index.html">Chapters</a></li><li class="breadcrumb-item"><a href="../chapters/ch07.html">7. Making numbers trustworthy</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../start/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Start here</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section: Start here">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/install.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Install and set up</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/reading-paths.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reading paths</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting and FAQ</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Chapters</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Chapters">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. The embedded evaluator</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Setting up a project that survives deadlines</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Downloading public data through APIs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Harvesting data when there is no API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Working with survey platforms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Building longitudinal data you can trust</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch07.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">7. Making numbers trustworthy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. From differences to defensible claims</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Graphing for busy readers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10. Building interactive charts and infographics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11. Delivering through spreadsheets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12. Publishing self-contained reports and portals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">14. Sharing data and results safely</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">15. Turning scripts into shared tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A. The setup guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B. The causal quick-reference toolbox</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C. The book’s toolkit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D. Hands-on worked examples</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix E. A replicable capstone from ingest to deliverable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix F. Data used in this book</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../worked-examples/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Worked examples</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Worked examples">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Worked Examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch01-funder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">From a funder’s question to a one-page answer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch03-countypanel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A Texas county panel from three APIs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch06-lineage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Proving lineage to a skeptical agency</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch07-floor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A reporting floor for a county quality measure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch07-scorecard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">One quarterly scorecard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch10-threedeliv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">One dataset used for a brief and a portal</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch11-tracker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">An enrollment tracker the field team keeps</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch12-onefolder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Delivering an evaluation as a stamped portal folder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch13-reanalysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A one-hour reanalysis that survives a change of LLM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch13-harness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Debugging code you cannot run on the real data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch15-sharedtool.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Turning a one-off script into a shared tool</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../exercises/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Exercises and answers</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Exercises and answers">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Exercises</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 4</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 7</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 8</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 9</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 10</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 12</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 13</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 14</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 15</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../digital/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Digital chapters</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Digital chapters">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Digital</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../digital/d01-reliability-floors/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D1. Reliability and reporting floors for your own quality measures</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../learn/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Workshops and modules</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../learn/workshops/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshops</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../learn/modules/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Self-paced modules</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Resources">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Code and data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/figures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Figure gallery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/commands.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Command index</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Templates and checklists</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index of terms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../packages/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Packages</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../updates/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Updates and errata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../instructors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">For instructors</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../get-the-book.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Get the book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reviews.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reviews</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../about/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: About">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/book.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the book</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/authors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the authors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/librarians.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">For librarians and adopters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/cite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to cite</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Report a problem or ask a question</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-this-chapter-does" id="toc-what-this-chapter-does" class="nav-link active" data-scroll-target="#what-this-chapter-does">What this chapter does</a></li>
+  <li><a href="#before-you-trust-the-result" id="toc-before-you-trust-the-result" class="nav-link" data-scroll-target="#before-you-trust-the-result">Before you trust the result</a></li>
+  <li><a href="#test-yourself" id="toc-test-yourself" class="nav-link" data-scroll-target="#test-yourself">Test yourself</a></li>
+  <li><a href="#the-code-block-by-block" id="toc-the-code-block-by-block" class="nav-link" data-scroll-target="#the-code-block-by-block">The code, block by block</a>
+  <ul class="collapse">
+  <li><a href="#from-items-to-reliable-scales" id="toc-from-items-to-reliable-scales" class="nav-link" data-scroll-target="#from-items-to-reliable-scales">7.1 From items to reliable scales</a></li>
+  <li><a href="#weights-that-restore-the-population" id="toc-weights-that-restore-the-population" class="nav-link" data-scroll-target="#weights-that-restore-the-population">7.2 Weights that restore the population</a></li>
+  <li><a href="#stabilizing-noisy-small-site-rates" id="toc-stabilizing-noisy-small-site-rates" class="nav-link" data-scroll-target="#stabilizing-noisy-small-site-rates">7.3 Stabilizing noisy small-site rates</a></li>
+  <li><a href="#power-and-the-smallest-effect-you-can-see" id="toc-power-and-the-smallest-effect-you-can-see" class="nav-link" data-scroll-target="#power-and-the-smallest-effect-you-can-see">7.4 Power and the smallest effect you can see</a></li>
+  <li><a href="#calibrating-prediction-intervals-for-new-cases" id="toc-calibrating-prediction-intervals-for-new-cases" class="nav-link" data-scroll-target="#calibrating-prediction-intervals-for-new-cases">7.5 Calibrating prediction intervals for new cases</a></li>
+  <li><a href="#correcting-an-estimate-built-on-imperfect-labels" id="toc-correcting-an-estimate-built-on-imperfect-labels" class="nav-link" data-scroll-target="#correcting-an-estimate-built-on-imperfect-labels">7.6 Correcting an estimate built on imperfect labels</a></li>
+  <li><a href="#how-much-of-the-variation-comes-from-the-site-and-how-much-from-the-person" id="toc-how-much-of-the-variation-comes-from-the-site-and-how-much-from-the-person" class="nav-link" data-scroll-target="#how-much-of-the-variation-comes-from-the-site-and-how-much-from-the-person">7.7 How much of the variation comes from the site and how much from the person?</a></li>
+  </ul></li>
+  <li><a href="#figures" id="toc-figures" class="nav-link" data-scroll-target="#figures">Figures</a></li>
+  <li><a href="#worked-examples-from-this-chapter" id="toc-worked-examples-from-this-chapter" class="nav-link" data-scroll-target="#worked-examples-from-this-chapter">Worked examples from this chapter</a></li>
+  <li><a href="#updates-and-errata" id="toc-updates-and-errata" class="nav-link" data-scroll-target="#updates-and-errata">Updates and errata</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/index.html">Chapters</a></li><li class="breadcrumb-item"><a href="../chapters/ch07.html">7. Making numbers trustworthy</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">7. Making numbers trustworthy</h1>
+<p class="subtitle lead">Part III: Turning Data into Evidence</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- GENERATED by tools/build_from_book.py from the book repository. Edit the generator, the book, or _data/, not this file. -->
+<div class="chapter-meta">
+<p>Book pages from 143 · 20 printed code blocks · 5 figures · <a href="../exercises/ch07.html">8 exercises</a></p>
+</div>
+<section id="what-this-chapter-does" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="what-this-chapter-does">What this chapter does</h2>
+<p>In this chapter, we examine survey scales and weights, stabilize small-site rates, and calculate what a planned study can detect. We then build prediction intervals, correct an estimate built on labels assigned by a machine or a hurried coder, and split outcome variation between sites and people. Each example in <code>ch07_trust.do</code> ends in a reporting decision: which comparisons the evidence supports, how much uncertainty to show, or what to check before we publish.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>What you need
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>Stata 16 or later, and</p>
+<ul>
+<li>an internet connection for the blocks that download data</li>
+<li>a newer Stata release for the blocks marked with one below</li>
+<li>packages: <a href="../packages/index.html#rateshrink"><code>rateshrink</code></a>, <a href="../packages/index.html#conformalpred"><code>conformalpred</code></a>, <a href="../packages/index.html#hlmr2"><code>hlmr2</code></a></li>
+</ul>
+<p>Get this chapter’s files with <code>net from https://ericabooth.github.io/applied-evaluation-stata/stata/</code> and then <code>net get apeus_ch07</code>. <a href="../start/install.html">Install and set up</a> has the details.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="before-you-trust-the-result" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="before-you-trust-the-result">Before you trust the result</h2>
+<p>The chapter flags these conditions. Each pairs a condition the method needs with the symptom you see when it fails.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>What conformal coverage depends on
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p>Exchangeability: the next case could have been shuffled in with the calibration cases. <em>Noticed by:</em> a policy change or an intake shift between calibration and use.</p></li>
+<li><p>The calibration set is drawn from the same flow that the predictions will serve. <em>Noticed by:</em> calibrating on one program year and predicting another.</p></li>
+<li><p>The method delivers coverage on average but not for each site. <em>Noticed by:</em> a small site asking what the band means for that site alone.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>What the corrected estimate depends on
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p>The gold subset is a <em>random</em> draw of the notes, so the gap measured on it stands in for the gap everywhere. <em>Noticed by:</em> the sampling code, and nothing after it. Notes hand-picked for clarity under deadline shrink the measured gap and leave the bias in place.</p></li>
+<li><p>The correction treats the human labels as correct. <em>Noticed by:</em> nothing in the output; only the coding protocol vouches for it.</p></li>
+<li><p>The same labeling process (the same rule, instrument, coders, or LLM) produced the labels on the gold subset and on the other notes. <em>Noticed by:</em> a record of how each label was produced, such as the prompt-and-version log of Section&nbsp;13.6.1 for LLM labels.</p></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="test-yourself" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="test-yourself">Test yourself</h2>
+<p>Three questions on the chapter’s main decisions. Choose an answer to see why it is right or wrong.</p>
+<div class="quiz" data-answer="1"><p class="quiz-q"><span class="quiz-n">Q1</span> Dropping a weak item turns a six-item engagement scale into a five-item scale with a Cronbach's alpha of 0.79. What use does the chapter say that reliability supports?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">Flagging individual caregivers for follow-up, because 0.79 clears the 0.70 floor</button></li><li><button type="button" data-i="1">Comparing averages across cohorts or quarters; decisions about individuals need closer to 0.90</button></li><li><button type="button" data-i="2">No use yet, because every use of a scale requires an alpha of at least 0.90</button></li><li><button type="button" data-i="3">A claim that the five items measure engagement accurately and work the same in every cohort</button></li></ol><p class="quiz-why" hidden="">The chapter treats an alpha of 0.79 as enough for group-level comparisons, such as this quarter's average against last quarter's. Decisions about individual caregivers call for a floor closer to 0.90, and a higher alpha does not by itself show that the items measure engagement accurately. <span class="quiz-sec">Section: From items to reliable scales</span></p></div>
+<div class="quiz" data-answer="3"><p class="quiz-q"><span class="quiz-n">Q2</span> A dashboard will publish empirical Bayes (shrunken) completion rates for 50 sites, most of them small, with each site's reliability in the next column. How does the chapter suggest you handle the list of the five lowest sites?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">Rank sites on their raw rates, since shrinkage hides real failures</button></li><li><button type="button" data-i="1">Remove every site with fewer than 30 cases from the dashboard</button></li><li><button type="button" data-i="2">Let each site decide whether its rate appears on the list</button></li><li><button type="button" data-i="3">Keep a site off the list until its reliability clears a floor agreed with the program team in advance</button></li></ol><p class="quiz-why" hidden="">Reliability is the share of weight the estimate puts on a site's own data. Holding low-reliability sites off the bottom-five list, under a floor such as 0.5 negotiated before the first release, keeps a thin denominator from deciding a site's rank. <span class="quiz-sec">Section: Stabilizing noisy small-site rates</span></p></div>
+<div class="quiz" data-answer="0"><p class="quiz-q"><span class="quiz-n">Q3</span> A study has 41 percent power to detect a true two-point gain, yet it reports a statistically significant effect. What does the chapter say you should expect about that estimate?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">It probably overstates the true gain, because only draws large enough cross the significance threshold</button></li><li><button type="button" data-i="1">It is unbiased, because reaching significance shows the design was adequate</button></li><li><button type="button" data-i="2">It probably understates the gain, because low power pulls estimates toward zero</button></li><li><button type="button" data-i="3">Its sign is probably wrong, because sign errors are common at any power below 0.80</button></li></ol><p class="quiz-why" hidden="">In an underpowered design, only estimates that happen to come out large reach significance, a kind of winner's curse; Gelman and Carlin call the resulting exaggeration a Type M (magnitude) error. At 41 percent power, only estimates above about 2.3 points reach significance, so a significant result overstates a true two-point gain. <span class="quiz-sec">Section: Power and the smallest effect you can see</span></p></div>
+</section>
+<section id="the-code-block-by-block" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="the-code-block-by-block">The code, block by block</h2>
+<p>Every printed block, in book order, with its output where the book prints it and its page in the book.</p>
+<section id="from-items-to-reliable-scales" class="level3">
+<h3 class="anchored" data-anchor-id="from-items-to-reliable-scales">7.1 From items to reliable scales</h3>
+<div class="block-head" id="31_ch_01"><span class="bid">31_ch_01</span>  <span class="bmeta">p. 144</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_01%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">* simulated: 400 caregivers, one weak item (item6)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> seed <span class="dv">20260704</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> obs <span class="dv">400</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> latent = rnormal()</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">forvalues</span> j = <span class="dv">1</span>/<span class="dv">5</span> {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">gen</span> item<span class="va">`j'</span> = round(<span class="dv">3</span> + latent + rnormal(<span class="dv">0</span>, <span class="dv">1</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">replace</span> item<span class="va">`j'</span> = <span class="dv">1</span> <span class="cf">if</span> item<span class="va">`j'</span> &lt; <span class="dv">1</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">replace</span> item<span class="va">`j'</span> = <span class="dv">5</span> <span class="cf">if</span> item<span class="va">`j'</span> &gt; <span class="dv">5</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> item6 = round(<span class="dv">3</span> + <span class="fl">0.15</span>*latent + rnormal(<span class="dv">0</span>, <span class="dv">1</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">replace</span> item6 = <span class="dv">1</span> <span class="cf">if</span> item6 &lt; <span class="dv">1</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="kw">replace</span> item6 = <span class="dv">5</span> <span class="cf">if</span> item6 &gt; <span class="dv">5</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>alpha item1-item6, item</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="31_ch_02"><span class="bid">31_ch_02</span>  <span class="bmeta">p. 144</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_02%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Test scale = mean(unstandardized items)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                                                            Average</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                             Item-<span class="kw">test</span>     Item-rest       interitem</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>Item         |  Obs  Sign   correlation   correlation     covariance      alpha</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>-------------+-----------------------------------------------------------------</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>item1        |  <span class="dv">400</span>    +       <span class="fl">0.7155</span>        <span class="fl">0.5475</span>        .<span class="dv">4687989</span>      <span class="fl">0.7086</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>item2        |  <span class="dv">400</span>    +       <span class="fl">0.7470</span>        <span class="fl">0.5961</span>        .<span class="dv">4522575</span>      <span class="fl">0.6950</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>item3        |  <span class="dv">400</span>    +       <span class="fl">0.6954</span>        <span class="fl">0.5266</span>        .<span class="dv">4847419</span>      <span class="fl">0.7147</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>item4        |  <span class="dv">400</span>    +       <span class="fl">0.7299</span>        <span class="fl">0.5777</span>         .<span class="dv">466448</span>      <span class="fl">0.7009</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>item5        |  <span class="dv">400</span>    +       <span class="fl">0.7290</span>        <span class="fl">0.5656</span>        .<span class="dv">4598596</span>      <span class="fl">0.7034</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>item6        |  <span class="dv">400</span>    +       <span class="fl">0.3821</span>        <span class="fl">0.1760</span>        .<span class="dv">6639919</span>      <span class="fl">0.7939</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>-------------+-----------------------------------------------------------------</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>Test scale   |                                             .<span class="dv">4993496</span>      <span class="fl">0.7576</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>-------------------------------------------------------------------------------</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="31_ch_03"><span class="bid">31_ch_03</span>  <span class="bmeta">p. 145</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_03%20(Chapter%207)">report a problem</a></div>
+<pre class="stata-log"><code>. alpha item1-item5
+
+Test scale = mean(unstandardized items)
+
+Average interitem covariance:     .6639919
+Number of items in the scale:            5
+Scale reliability coefficient:      0.7939</code></pre>
+</section>
+<section id="weights-that-restore-the-population" class="level3">
+<h3 class="anchored" data-anchor-id="weights-that-restore-the-population">7.2 Weights that restore the population</h3>
+<div class="block-head" id="31_ch_04"><span class="bid">31_ch_04</span>  <span class="bmeta">p. 146</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_04%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">webuse</span> nhanes2f, <span class="kw">clear</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>mean highbp</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">svyset</span> psuid [pweight=finalwgt], strata(stratid)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">svy</span>: mean highbp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="stabilizing-noisy-small-site-rates" class="level3">
+<h3 class="anchored" data-anchor-id="stabilizing-noisy-small-site-rates">7.3 Stabilizing noisy small-site rates</h3>
+<div class="block-head" id="31_ch_05"><span class="bid">31_ch_05</span>  <span class="bmeta">p. 147</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_05%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">* simulated: 50 sites, caseloads 5-500, rates ~ 0.20</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> seed <span class="dv">20260704</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> obs <span class="dv">50</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> site  = _n</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> n     = <span class="dv">5</span> + int(<span class="dv">495</span>*runiform()^<span class="dv">2</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> ptrue = rbeta(<span class="dv">8</span>, <span class="dv">32</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> y     = rbinomial(n, ptrue)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> praw  = y/n</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">quietly</span> <span class="kw">summarize</span> praw</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>scalar pbar = r(mean)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>scalar s2   = r(Var)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> sampv   = pbar*(<span class="dv">1</span> - pbar)/n</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="cf">quietly</span> <span class="kw">summarize</span> sampv</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>scalar tau2 = max(s2 - r(mean), <span class="fl">1e-6</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>scalar M    = pbar*(<span class="dv">1</span> - pbar)/tau2 - <span class="dv">1</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> pshrunk = (y + M*pbar)/(n + M)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="31_ch_06"><span class="bid">31_ch_06</span>  <span class="bmeta">p. 148</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_06%20(Chapter%207)">report a problem</a></div>
+<pre class="text"><code>gen move    = pshrunk - praw
+gen absmove = abs(move)
+gsort -absmove
+format praw pshrunk move %6.3f
+list site n praw pshrunk move in 1/3, noobs
+
+  +--------------------------------------+
+  | site    n    praw   pshrunk     move |
+  |--------------------------------------|
+  |   26    7   0.000     0.160    0.160 |
+  |   11   15   0.400     0.260   -0.140 |
+  |    3    6   0.333     0.217   -0.117 |
+  +--------------------------------------+</code></pre>
+<div class="block-head" id="31_ch_07"><span class="bid">31_ch_07</span>  <span class="bmeta">p. 148</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_07%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">quietly</span> <span class="kw">summarize</span> praw</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> pmax = ceil(r(max)*<span class="dv">20</span>)/<span class="dv">20</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> pb   = pbar</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">twoway</span> (function y = x, range(<span class="dv">0</span> <span class="va">`pmax'</span>)                   <span class="co">///</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>            lcolor(gs10) lpattern(dash))                  <span class="co">///</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>       (<span class="kw">scatter</span> pshrunk praw [aweight=n],                 <span class="co">///</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>            msymbol(Oh) mcolor(navy)),                    <span class="co">///</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    yline(<span class="va">`pb'</span>, lcolor(cranberry) lpattern(shortdash))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="31_ch_08"><span class="bid">31_ch_08</span>  <span class="bmeta">p. 148</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_08%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> gh <span class="st">"https://raw.githubusercontent.com/ericabooth"</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install rateshrink, <span class="co">///</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/rateshrink-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="31_ch_09"><span class="bid">31_ch_09</span>  <span class="bmeta">p. 149</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_09%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">* simulated: 50 sites</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> seed <span class="dv">20260706</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> obs <span class="dv">50</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> n = <span class="dv">5</span> + int(<span class="dv">495</span>*runiform()^<span class="dv">2</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> y = rbinomial(n, rbeta(<span class="dv">8</span>, <span class="dv">32</span>))</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>rateshrink, success(y) denominator(n) <span class="co">///</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">generate</span>(pshrunk) ci(<span class="dv">95</span>) rel(reliab)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="31_ch_09a"><span class="bid">31_ch_09a</span>  <span class="bmeta">p. 150</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_09a%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">* simulated: 99 counties, a low-rate quality measure</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> seed <span class="dv">20261205</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> obs <span class="dv">99</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> county = _n</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> n = <span class="dv">15</span> + int(<span class="dv">1200</span>*runiform()^<span class="dv">3</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> y = rbinomial(n, rbeta(<span class="dv">6</span>, <span class="dv">74</span>))</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>rateshrink, success(y) denominator(n) <span class="kw">generate</span>(pshrunk) <span class="co">///</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    rel(rel) adams(adams) minrel(<span class="fl">0.5</span>)                   <span class="co">///</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    threshold(<span class="fl">0.05</span>) pbelow(pbelow)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="kw">format</span> rel adams pbelow %<span class="fl">5.2</span>f</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="kw">list</span> county n y rel adams pbelow <span class="cf">if</span> adams &gt; rel + <span class="fl">0.3</span>, noobs clean</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    county     n   y    rel   adams   pbelow</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>         <span class="dv">5</span>    <span class="dv">21</span>   <span class="dv">0</span>   <span class="fl">0.15</span>    <span class="fl">1.00</span>     <span class="fl">0.28</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>         <span class="dv">6</span>    <span class="dv">15</span>   <span class="dv">0</span>   <span class="fl">0.11</span>    <span class="fl">1.00</span>     <span class="fl">0.24</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>        <span class="dv">45</span>    <span class="dv">40</span>   <span class="dv">0</span>   <span class="fl">0.25</span>    <span class="fl">1.00</span>     <span class="fl">0.42</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>        <span class="dv">75</span>    <span class="dv">16</span>   <span class="dv">0</span>   <span class="fl">0.12</span>    <span class="fl">1.00</span>     <span class="fl">0.25</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>        <span class="dv">83</span>   <span class="dv">132</span>   <span class="dv">2</span>   <span class="fl">0.52</span>    <span class="fl">0.83</span>     <span class="fl">0.73</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>        <span class="dv">90</span>    <span class="dv">81</span>   <span class="dv">1</span>   <span class="fl">0.40</span>    <span class="fl">0.79</span>     <span class="fl">0.56</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="power-and-the-smallest-effect-you-can-see" class="level3">
+<h3 class="anchored" data-anchor-id="power-and-the-smallest-effect-you-can-see">7.4 Power and the smallest effect you can see</h3>
+<div class="block-head" id="31_ch_10"><span class="bid">31_ch_10</span> <span class="needs">Stata 18 or later</span> <span class="bmeta">p. 152</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_10%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>power twomeans <span class="dv">50</span> (<span class="dv">52</span> <span class="dv">53</span> <span class="dv">54</span>), sd(<span class="dv">10</span>) n(<span class="dv">300</span>) <span class="co">///</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">table</span>(N delta power)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="31_ch_11"><span class="bid">31_ch_11</span>  <span class="bmeta">p. 152</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_11%20(Chapter%207)">report a problem</a></div>
+<pre class="text"><code>Estimated power for a two-sample means test
+t test assuming sd1 = sd2 = sd
+H0: m2 = m1  versus  Ha: m2 != m1
+
+  +-------------------------+
+  |       N   delta   power |
+  |-------------------------|
+  |     300       2   .4078 |
+  |     300       3   .7356 |
+  |     300       4   .9323 |
+  +-------------------------+</code></pre>
+<div class="block-head" id="31_ch_12"><span class="bid">31_ch_12</span>  <span class="bmeta">p. 152</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_12%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>power twomeans <span class="dv">50</span> (<span class="dv">52</span> <span class="dv">53</span> <span class="dv">54</span>), sd(<span class="dv">10</span>) n(<span class="dv">100</span>(<span class="dv">20</span>)<span class="dv">500</span>) <span class="co">///</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">graph</span>(ydimension(power) xdimension(N)          <span class="co">///</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>        yline(<span class="fl">0.8</span>, lpattern(dash))                 <span class="co">///</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        xline(<span class="dv">300</span>, lcolor(cranberry) lpattern(shortdash)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="calibrating-prediction-intervals-for-new-cases" class="level3">
+<h3 class="anchored" data-anchor-id="calibrating-prediction-intervals-for-new-cases">7.5 Calibrating prediction intervals for new cases</h3>
+<div class="block-head" id="31_ch_13"><span class="bid">31_ch_13</span>  <span class="bmeta">p. 155</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_13%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> seed <span class="dv">20260706</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">quietly</span> <span class="kw">regress</span> wage grade tenure</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="kw">generate</span> byte train = runiform() &lt; <span class="fl">0.5</span> <span class="cf">if</span> e(sample)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co">* fit on the training half, score the calibration half</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="kw">regress</span> wage grade tenure <span class="cf">if</span> train == <span class="dv">1</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="kw">predict</span> double yhat</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="kw">generate</span> double absres = abs(wage - yhat) <span class="cf">if</span> train == <span class="dv">0</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co">* the half-width is the k-th smallest calibration residual</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="kw">count</span> <span class="cf">if</span> !missing(absres)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> k = ceil(<span class="fl">0.9</span> * (r(N) + <span class="dv">1</span>))</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="kw">sort</span> absres</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"Q = "</span> %<span class="fl">5.2</span>f absres[<span class="va">`k'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="31_ch_14"><span class="bid">31_ch_14</span>  <span class="bmeta">p. 156</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_14%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> gh <span class="st">"https://raw.githubusercontent.com/ericabooth"</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install conformalpred, <span class="co">///</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/conformalpred-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="31_ch_15"><span class="bid">31_ch_15</span>  <span class="bmeta">p. 157</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_15%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>conformalpred, command(<span class="kw">regress</span> wage grade tenure) <span class="co">///</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    alpha(<span class="fl">0.1</span>) seed(<span class="dv">20260706</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="correcting-an-estimate-built-on-imperfect-labels" class="level3">
+<h3 class="anchored" data-anchor-id="correcting-an-estimate-built-on-imperfect-labels">7.6 Correcting an estimate built on imperfect labels</h3>
+<div class="block-head" id="31_ch_16"><span class="bid">31_ch_16</span>  <span class="bmeta">p. 158</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_16%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cf">quietly</span> <span class="kw">summarize</span> ml                   <span class="co">// all machine labels</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> p_ml_all = r(mean)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> N = r(N)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> v_ml = r(Var)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> diff = transport - ml <span class="cf">if</span> gold      <span class="co">// human minus machine</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="cf">quietly</span> <span class="kw">summarize</span> diff</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> p_corr = <span class="va">`p_ml_all'</span> + r(mean)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> v_gap = r(Var)/r(N)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="cf">quietly</span> correlate ml diff <span class="cf">if</span> gold, covariance</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> cov_md = r(cov_12)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> se_corr = sqrt(<span class="va">`v_ml'</span>/<span class="va">`N'</span> + <span class="va">`v_gap'</span> <span class="co">///</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>                     + <span class="dv">2</span>*<span class="va">`cov_md'</span>/<span class="va">`N'</span>)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> %<span class="fl">5.3</span>f <span class="va">`p_ml_all'</span> <span class="st">"  "</span> %<span class="fl">5.3</span>f <span class="va">`p_corr'</span> <span class="st">"  ["</span> <span class="co">///</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>    %<span class="fl">5.3</span>f <span class="va">`p_corr'</span>-<span class="fl">1.96</span>*<span class="va">`se_corr'</span> <span class="st">", "</span> <span class="co">///</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>    %<span class="fl">5.3</span>f <span class="va">`p_corr'</span>+<span class="fl">1.96</span>*<span class="va">`se_corr'</span> <span class="st">"]"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="how-much-of-the-variation-comes-from-the-site-and-how-much-from-the-person" class="level3">
+<h3 class="anchored" data-anchor-id="how-much-of-the-variation-comes-from-the-site-and-how-much-from-the-person">7.7 How much of the variation comes from the site and how much from the person?</h3>
+<div class="block-head" id="31_ch_17"><span class="bid">31_ch_17</span>  <span class="bmeta">p. 159</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_17%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>mixed wage grade age || industry:</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>estat icc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="31_ch_18"><span class="bid">31_ch_18</span>  <span class="bmeta">p. 160</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_18%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> gh <span class="st">"https://raw.githubusercontent.com/ericabooth"</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install hlmr2, <span class="co">///</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/hlmr2-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="31_ch_19"><span class="bid">31_ch_19</span>  <span class="bmeta">p. 160</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_19%20(Chapter%207)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>mixed wage grade age || industry:</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>hlmr2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="figures" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="figures">Figures</h2>
+<div class="figure-grid">
+<div class="fig-card">
+<p><a href="../assets/figures/ch07_shrink.png" class="lightbox" data-gallery="ch07" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/ch07_shrink.png" class="img-fluid" alt="Raw versus empirical-Bayes rates for 50 simulated sites, with marker area showing caseload. Points on the dashed 45-degree line did not move, and the vertical distance from the line to a marker is the shrinkage. Small markers (tiny caseloads) lie far off the line, pulled hard toward the grand-mean line at 0.195, and the large markers barely move. The three most-moved sites listed above all have small denominators. Built by `ch07_trust.do`, which adds the titles, legend, note, and marker line widths."></a></p>
+<p><strong>Figure 7.1.</strong> Raw versus empirical-Bayes rates for 50 simulated sites, with marker area showing caseload. Points on the dashed 45-degree line did not move, and the vertical distance from the line to a marker is the shrinkage. Small markers (tiny caseloads) lie far off the line, pulled hard toward the grand-mean line at 0.195, and the large markers barely move. The three most-moved sites listed above all have small denominators. Built by <code>ch07_trust.do</code>, which adds the titles, legend, note, and marker line widths.</p>
+</div>
+<div class="fig-card">
+<p><a href="../assets/figures/ch07_power.png" class="lightbox" data-gallery="ch07" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/ch07_power.png" class="img-fluid" alt="Power to detect a two-, three-, or four-point gain (control mean 50, sd 10, $\alpha=0.05$) as total sample size grows. The horizontal dashed line marks the 0.80 convention, and the vertical line marks the budgeted $N=300$. At the vertical line, the four-point curve clears 0.80, the three-point curve falls short at about 0.74, and the two-point curve is far under, at about 0.41. Built by `ch07_trust.do`, which adds the titles, legend, note, and line styling."></a></p>
+<p><strong>Figure 7.2.</strong> Power to detect a two-, three-, or four-point gain (control mean 50, sd 10, <span class="math inline">\(\alpha=0.05\)</span>) as total sample size grows. The horizontal dashed line marks the 0.80 convention, and the vertical line marks the budgeted <span class="math inline">\(N=300\)</span>. At the vertical line, the four-point curve clears 0.80, the three-point curve falls short at about 0.74, and the two-point curve is far under, at about 0.41. Built by <code>ch07_trust.do</code>, which adds the titles, legend, note, and line styling.</p>
+</div>
+<div class="fig-card">
+<p><a href="../assets/figures/diagram-fig-ch07-viz-recipe.png" class="lightbox" data-gallery="ch07" data-glightbox="description: .lightbox-desc-3;"><img src="../assets/figures/diagram-fig-ch07-viz-recipe.png" class="img-fluid" alt="The split-conformal recipe. We fit the predictor on one subset and use absolute prediction errors in a separate calibration subset to choose $Q$, and every new prediction then uses that $\pm Q$. The equation in the text gives the strip in symbols."></a></p>
+<p><strong>Figure 7.3.</strong> The split-conformal recipe. We fit the predictor on one subset and use absolute prediction errors in a separate calibration subset to choose <span class="math inline">\(Q\)</span>, and every new prediction then uses that <span class="math inline">\(\pm Q\)</span>. The equation in the text gives the strip in symbols.</p>
+</div>
+<div class="fig-card">
+<p><a href="../assets/figures/ch07_conformal.png" class="lightbox" data-gallery="ch07" data-glightbox="description: .lightbox-desc-4;"><img src="../assets/figures/ch07_conformal.png" class="img-fluid" alt="Actual hourly wage against the fitted prediction, with dashed lines at the prediction $\pm\$5.77$, the half-width selected from calibration residuals. Hollow navy circles fall inside the fitted band and red crosses fall outside. Of the 2,229 respondents with a band, 8.2 percent fall outside the band. That share describes the observations used to train or calibrate the procedure and does not estimate coverage for future respondents. The constant width shows a limitation of the basic method, because every respondent receives the same margin even if prediction error varies across the wage distribution. Built by `ch07_trust.do`."></a></p>
+<p><strong>Figure 7.4.</strong> Actual hourly wage against the fitted prediction, with dashed lines at the prediction <span class="math inline">\(\pm\$5.77\)</span>, the half-width selected from calibration residuals. Hollow navy circles fall inside the fitted band and red crosses fall outside. Of the 2,229 respondents with a band, 8.2 percent fall outside the band. That share describes the observations used to train or calibrate the procedure and does not estimate coverage for future respondents. The constant width shows a limitation of the basic method, because every respondent receives the same margin even if prediction error varies across the wage distribution. Built by <code>ch07_trust.do</code>.</p>
+</div>
+<div class="fig-card">
+<p><a href="../assets/figures/diagram-fig-ch07-viz-varsplit.png" class="lightbox" data-gallery="ch07" data-glightbox="description: .lightbox-desc-5;"><img src="../assets/figures/diagram-fig-ch07-viz-varsplit.png" class="img-fluid" alt="One fitted model, cut two ways with different denominators. The ICC partitions residual variance after the fixed predictors, whereas the $R^2$ summary includes variation in the predictors' fitted contribution. In the top bar, split by level, 8.9 percent of the variance lies between industries, the only part a site-style ranking can work with. In the bottom bar, split by explanation, grade and age account for 10.7 percent, the industry effects add 7.9 percent, and the rest is individual variation that no ranking will reach."></a></p>
+<p><strong>Figure 7.5.</strong> One fitted model, cut two ways with different denominators. The ICC partitions residual variance after the fixed predictors, whereas the <span class="math inline">\(R^2\)</span> summary includes variation in the predictors’ fitted contribution. In the top bar, split by level, 8.9 percent of the variance lies between industries, the only part a site-style ranking can work with. In the bottom bar, split by explanation, grade and age account for 10.7 percent, the industry effects add 7.9 percent, and the rest is individual variation that no ranking will reach.</p>
+</div>
+</div>
+</section>
+<section id="worked-examples-from-this-chapter" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="worked-examples-from-this-chapter">Worked examples from this chapter</h2>
+<ul>
+<li><a href="../worked-examples/ae-ch07-floor.html">A reporting floor for a county quality measure</a></li>
+<li><a href="../worked-examples/ae-ch07-scorecard.html">One quarterly scorecard</a></li>
+</ul>
+</section>
+<section id="updates-and-errata" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="updates-and-errata">Updates and errata</h2>
+<p><a href="../updates/index.html">Updates and errata</a> lists every change to the book by date. To report a problem in this chapter, <a href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new">open an issue</a>.</p>
+
+
+<div class="hidden" aria-hidden="true">
+<div class="glightbox-desc lightbox-desc-1">
+<p>Raw versus empirical-Bayes rates for 50 simulated sites, with marker area showing caseload. Points on the dashed 45-degree line did not move, and the vertical distance from the line to a marker is the shrinkage. Small markers (tiny caseloads) lie far off the line, pulled hard toward the grand-mean line at 0.195, and the large markers barely move. The three most-moved sites listed above all have small denominators. Built by <code>ch07_trust.do</code>, which adds the titles, legend, note, and marker line widths.</p>
+</div>
+<div class="glightbox-desc lightbox-desc-2">
+<p>Power to detect a two-, three-, or four-point gain (control mean 50, sd 10, <span class="math inline">\(\alpha=0.05\)</span>) as total sample size grows. The horizontal dashed line marks the 0.80 convention, and the vertical line marks the budgeted <span class="math inline">\(N=300\)</span>. At the vertical line, the four-point curve clears 0.80, the three-point curve falls short at about 0.74, and the two-point curve is far under, at about 0.41. Built by <code>ch07_trust.do</code>, which adds the titles, legend, note, and line styling.</p>
+</div>
+<div class="glightbox-desc lightbox-desc-3">
+<p>The split-conformal recipe. We fit the predictor on one subset and use absolute prediction errors in a separate calibration subset to choose <span class="math inline">\(Q\)</span>, and every new prediction then uses that <span class="math inline">\(\pm Q\)</span>. The equation in the text gives the strip in symbols.</p>
+</div>
+<div class="glightbox-desc lightbox-desc-4">
+<p>Actual hourly wage against the fitted prediction, with dashed lines at the prediction <span class="math inline">\(\pm\$5.77\)</span>, the half-width selected from calibration residuals. Hollow navy circles fall inside the fitted band and red crosses fall outside. Of the 2,229 respondents with a band, 8.2 percent fall outside the band. That share describes the observations used to train or calibrate the procedure and does not estimate coverage for future respondents. The constant width shows a limitation of the basic method, because every respondent receives the same margin even if prediction error varies across the wage distribution. Built by <code>ch07_trust.do</code>.</p>
+</div>
+<div class="glightbox-desc lightbox-desc-5">
+<p>One fitted model, cut two ways with different denominators. The ICC partitions residual variance after the fixed predictors, whereas the <span class="math inline">\(R^2\)</span> summary includes variation in the predictors’ fitted contribution. In the top bar, split by level, 8.9 percent of the variance lies between industries, the only part a site-style ranking can work with. In the bottom bar, split by explanation, grade and age account for 10.7 percent, the industry effects add 7.9 percent, and the rest is individual variation that no ranking will reach.</p>
+</div>
+</div>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script>
+// "Test yourself" questions: a wrong choice is struck through and the reader tries again;
+// the explanation appears with the right answer.
+document.querySelectorAll(".quiz").forEach(function (q) {
+  var right = parseInt(q.dataset.answer, 10);
+  var why = q.querySelector(".quiz-why");
+  var nudge = document.createElement("p");
+  nudge.className = "quiz-nudge";
+  nudge.hidden = true;
+  nudge.textContent = "Not this one. Try another option.";
+  why.parentNode.insertBefore(nudge, why);
+  q.querySelectorAll(".quiz-opts button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var i = parseInt(b.dataset.i, 10);
+      if (i === right) {
+        b.classList.add("right");
+        q.querySelectorAll(".quiz-opts button").forEach(function (x) { x.disabled = true; x.style.cursor = "default"; });
+        nudge.hidden = true;
+        why.hidden = false;
+      } else {
+        b.classList.add("wrong");
+        nudge.hidden = false;
+      }
+    });
+  });
+});
+</script>
+<script>
+// Quarto marks the first navbar section active on every page of this site; mark the section the page is in.
+(() => {
+  const links = [...document.querySelectorAll(".navbar .navbar-nav .nav-link")].filter(a => a.href.startsWith(location.origin));
+  links.forEach(a => a.classList.remove("active"));
+  const here = location.pathname;
+  const hit = links.map(a => [a, new URL(a.href).pathname.replace(/index\.html$/, "")])
+    .filter(([a, p]) => p !== "/" && !p.endsWith(".xml") && (here === p || (p.endsWith("/") && here.startsWith(p))))
+    .sort((x, y) => y[1].length - x[1].length)[0];
+  if (hit) hit[0].classList.add("active");
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ericabooth\.github\.io\/applied-evaluation-stata\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/ch06.html" class="pagination-link" aria-label="6. Building longitudinal data you can trust">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">6. Building longitudinal data you can trust</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/ch08.html" class="pagination-link" aria-label="8. From differences to defensible claims">
+        <span class="nav-page-text">8. From differences to defensible claims</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2027 Eric A. Booth and Elizabeth Teas. Text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Stata is a registered trademark of StataCorp LLC.</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Published by <a href="https://appliedevidencepress.org">Applied Evidence Press</a></p>
+</div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new">Report a problem</a> · <a href="../about/cite.html">How to cite</a></p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

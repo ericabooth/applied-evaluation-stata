@@ -1,0 +1,11 @@
+v 3
+d 'apeus_ch13': companion do-files for Chapter 13, Using AI in a reproducible evaluation workflow
+d Applied Program Evaluation Using Stata (Booth and Teas, 2027)
+d Distribution-Date: 20261219
+d Support: https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues
+f ch13_backbone.do
+f ch13_claims.do
+f ch13_injection_gate.do
+f ch13_parallel.do
+f ch13_tripwires.do
+f ch13_validation.do

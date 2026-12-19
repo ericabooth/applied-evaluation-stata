@@ -1,0 +1,11 @@
+v 3
+d 'apeus_ch03': companion do-files for Chapter 3, Downloading public data through APIs
+d Applied Program Evaluation Using Stata (Booth and Teas, 2027)
+d Distribution-Date: 20261219
+d Support: https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues
+f ch03_bls_unemployment.do
+f ch03_educationdata.do
+f ch03_getcensus.do
+f ch03_webapi.do
+f 01_install.do
+f 20_ch03_apis.do

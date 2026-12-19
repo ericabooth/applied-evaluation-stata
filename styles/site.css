@@ -1,0 +1,117 @@
+/* fonts: TeX Gyre Pagella (GUST Font License) and DejaVu Sans Mono (Bitstream Vera license), subset to woff2 */
+@font-face { font-family: "TeX Gyre Pagella"; src: url("../assets/fonts/pagella-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "TeX Gyre Pagella"; src: url("../assets/fonts/pagella-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "TeX Gyre Pagella"; src: url("../assets/fonts/pagella-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "TeX Gyre Pagella"; src: url("../assets/fonts/pagella-bolditalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "DejaVu Sans Mono"; src: url("../assets/fonts/dejavumono.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "DejaVu Sans Mono"; src: url("../assets/fonts/dejavumono-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* ---- site components: book interior palette (teal 14776A, navy 1A476F, hairline DADDE1) ---- */
+:root { --ink:#1C1F23; --muted:#5B626B; --hair:#DADDE1; --teal:#14776A; --teal-dark:#0F5C52; --teal-pale:#E6F3EF;
+        --navy:#1A476F; --slate:#E9EEF5; --wash:#F5F6F7; --sand:#FBF1DF; --terra:#B5651D; --brown:#7A3E0E; --gold:#8A6D1F; }
+
+/* home: a title page, then a contents list */
+.home-hero { display:grid; grid-template-columns: 230px 1fr; gap:2.6rem; align-items:start; margin:1rem 0 2.4rem; padding-bottom:2.2rem; border-bottom:1px solid var(--hair); }
+.home-hero img { width:230px; box-shadow:0 1px 2px rgba(0,0,0,.18), 0 8px 24px rgba(0,0,0,.14); }
+.home-hero .home-title { font-weight:400; font-size:2.6rem; line-height:1.1; margin:.1rem 0 .5rem; }
+.home-hero .home-sub { font-style:italic; font-size:1.3rem; color:var(--muted); margin-bottom:.8rem; }
+.home-hero .home-authors { font-variant:small-caps; letter-spacing:.04em; font-size:1.1rem; margin-bottom:1.1rem; }
+.home-hero .home-actions { margin-top:1.3rem; display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; }
+.home-hero .btn-outline { border:1px solid var(--ink); color:var(--ink); }
+.home-hero .btn-outline:hover { background:var(--ink); color:#fff; text-decoration:none; }
+.home-hero .textlink { font-size:.98rem; }
+@media (max-width: 760px) { .home-hero { grid-template-columns:1fr; gap:1.4rem; } .home-hero img { width:160px; } .home-hero .home-title { font-size:2rem; } }
+
+.contents { margin:.6rem 0 2.4rem; border-top:1px solid var(--ink); }
+.contents > div { display:grid; grid-template-columns: 15rem 1fr; gap:1.4rem; padding:.7rem 0; border-bottom:1px solid var(--hair); }
+.contents > div > p { margin:0; }
+.contents a { font-weight:700; }
+@media (max-width: 640px) { .contents > div { grid-template-columns:1fr; gap:.2rem; } }
+
+/* what arrives -> what you deliver, drawn like the cover's diagram: HTML links, SVG lines only */
+.journey { display:grid; grid-template-columns: 1fr minmax(120px, 220px) 1fr; column-gap:.7rem; margin:.6rem 0 2.4rem; }
+.journey svg { width:100%; height:264px; display:block; }
+.journey .j-hd { font-variant:small-caps; letter-spacing:.06em; color:var(--muted); margin-bottom:.2rem; }
+.journey .j-col a { display:block; height:44px; line-height:44px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.journey .j-col a:hover { color:var(--teal); }
+.journey .j-l { text-align:right; }
+@media (max-width: 760px) {
+  .journey { grid-template-columns:1fr 1fr; column-gap:1rem; }
+  .journey svg, .journey > div:nth-child(2) { display:none; }
+  .journey .j-col a { height:auto; line-height:1.4; padding:.3rem 0; white-space:normal; }
+  .journey .j-l { text-align:left; }
+}
+
+.home-two { display:grid; grid-template-columns:1fr 1fr; gap:2.4rem; }
+@media (max-width: 900px) { .home-two { grid-template-columns:1fr; } }
+.cite-line { font-size:.95rem; border-top:1px solid var(--hair); padding-top:1rem; margin-top:2rem; color:#33383E; }
+
+/* cards and lists elsewhere: hairlines instead of boxes */
+.card-grid, .pkg-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:0 2rem; margin:1rem 0 1.6rem; border-top:1px solid var(--hair); }
+.card-grid > div, .pkg-card { border-bottom:1px solid var(--hair); padding:.9rem 0 .5rem; }
+.card-grid h3, .pkg-card h3 { font-size:1.08rem; margin-top:0; }
+.card-grid p, .pkg-card p { font-size:.95rem; }
+.pkg-card pre { margin-bottom:.5rem; }
+.quarto-listing .card { border-radius:0; border:0; border-top:2px solid var(--ink); box-shadow:none; }
+.quarto-listing .card .card-body { padding-left:0; padding-right:0; }
+.quarto-listing .card-title { font-weight:700; }
+.quarto-listing .listing-categories .listing-category, .quarto-category { font-family:inherit; font-size:.8rem; border-radius:0; border:1px solid var(--hair); color:var(--muted); background:#fff; }
+table.quarto-listing-table td, table.quarto-listing-table th { font-size:.95rem; }
+
+/* store */
+.store-intro { display:grid; grid-template-columns:150px 1fr; gap:1.6rem; align-items:start; margin-bottom:1.4rem; }
+.store-intro img { width:150px; box-shadow:0 1px 2px rgba(0,0,0,.18), 0 6px 18px rgba(0,0,0,.14); }
+@media (max-width: 575px) { .store-intro { grid-template-columns:1fr; } .store-intro img { width:120px; } }
+.store-list { border-top:1px solid var(--ink); margin-bottom:2rem; }
+.store-item { display:grid; grid-template-columns: 15rem 1fr 15rem; gap:.4rem 1.6rem; align-items:center; padding:.9rem 0; border-bottom:1px solid var(--hair); }
+.store-item > p { margin:0; }
+.store-item .si-name { font-weight:700; font-size:1.05rem; }
+.store-item .si-where { color:var(--muted); }
+.store-item > p:nth-of-type(2) { font-size:.95rem; }
+.store-item > p:nth-of-type(3) { text-align:right; }
+.store-item .btn { min-width:13rem; white-space:nowrap; }
+@media (max-width: 760px) { .store-item { grid-template-columns:1fr; } .store-item > p:nth-of-type(3) { text-align:left; } }
+
+/* chapter pages */
+.chapter-meta { font-style:italic; color:var(--muted); margin:-.6rem 0 1.4rem; }
+.block-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem .8rem; margin:1.5rem 0 -.5rem; font-size:.85rem; scroll-margin-top:5rem; }
+.block-head .bid { font-family:"DejaVu Sans Mono", Menlo, monospace; font-size:.74rem; color:var(--ink); }
+.needs { font-size:.82rem; color:var(--navy); background:var(--slate); padding:.05rem .5rem; }
+.bmeta { color:var(--muted); }
+a.bmeta { color:var(--muted); text-decoration:none; border-bottom:1px dotted #A9AFB6; }
+a.bmeta:hover { color:var(--teal); }
+pre.stata-log, div.sourceCode:has(> pre.stata-log), .stata-log { background:#FFFFFF; }
+pre.stata-log code { color:#2B2F34; }
+.figure-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1.4rem; }
+.fig-card { font-size:.86rem; border-top:1px solid var(--hair); padding-top:.6rem; }
+.fig-card img { width:100%; height:180px; object-fit:contain; background:#fff; }
+.fig-card p { margin:.4rem 0 0; }
+
+/* quiz */
+.quiz { border-top:1px solid var(--hair); padding:.9rem 0 .4rem; margin:.4rem 0 1rem; }
+.quiz-q { font-weight:700; margin-bottom:.5rem; }
+.quiz-n { color:var(--teal); margin-right:.4rem; font-variant:small-caps; }
+.quiz-opts { padding-left:1.4rem; margin-bottom:.4rem; }
+.quiz-opts li { margin:.25rem 0; }
+.quiz-opts button { all:unset; cursor:pointer; padding:.1rem .4rem; border:1px solid transparent; }
+.quiz-opts button:hover { border-color:var(--hair); background:var(--wash); }
+.quiz-opts button.right { background:var(--teal-pale); border-color:#9CC9BD; }
+.quiz-opts button.wrong { background:#F4ECEC; border-color:#D9B8B8; text-decoration:line-through; text-decoration-color:#9B2C2C80; }
+.quiz-why { font-size:.95rem; color:#33383E; border-top:1px dotted var(--hair); padding-top:.45rem; }
+.quiz-sec { display:block; font-size:.85rem; font-style:italic; color:var(--muted); margin-top:.25rem; }
+.quiz-nudge { font-size:.92rem; color:var(--navy); font-style:italic; margin:.2rem 0 .4rem; }
+
+/* worked examples: the book's Applied Example box colors */
+.we-steps h2 { border-bottom:1px solid var(--hair); padding-bottom:.2rem; }
+
+/* reviews */
+.blurbs { display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin:.4rem 0 1.6rem; }
+.blurb { border-left:3px solid var(--teal); padding:.2rem 0 .2rem 1.1rem; font-size:1.08rem; font-style:italic; }
+.blurb .who, .who { display:block; font-style:normal; font-variant:small-caps; letter-spacing:.03em; font-size:.95rem; }
+@media (max-width: 760px) { .blurbs { grid-template-columns:1fr; } }
+
+/* fill-in marks: text the authors still supply, in the book's placeholder gold.
+   check_site.py counts them, and refuses to pass with --publish while any remain. */
+.fill { color:var(--gold); border-bottom:1px dotted var(--gold); }
+.home-two table.quarto-listing-table thead { display:none; }
+.home-two table.quarto-listing-table { border-top:1px solid var(--ink); }
+.quarto-listing .listing-category, .quarto-category, .listing-categories .listing-category { text-transform:none; letter-spacing:0; }

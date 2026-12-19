@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Exercises for Chapter 15 · Applied Program Evaluation Using Stata</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../digital/index.html" rel="next">
+<link href="../exercises/ch14.html" rel="prev">
+<link href="../assets/img/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1ed9d14897fb6d32bcf8ce572acc6828.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-29035ff9890b627f86dd0aea51dfff86.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles/site.css">
+<meta property="og:title" content="Exercises for Chapter 15 · Applied Program Evaluation Using Stata">
+<meta property="og:description" content="Turning scripts into shared tools">
+<meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/img/social-card.jpg">
+<meta property="og:site_name" content="Applied Program Evaluation Using Stata">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Applied Program Evaluation Using Stata</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../start/index.html" aria-current="page"> 
+<span class="menu-text">Start here</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../chapters/index.html"> 
+<span class="menu-text">Chapters</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../worked-examples/index.html"> 
+<span class="menu-text">Worked examples</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../exercises/index.html"> 
+<span class="menu-text">Exercises</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../digital/index.html"> 
+<span class="menu-text">Digital chapters</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../learn/index.html"> 
+<span class="menu-text">Workshops</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../get-the-book.html"> 
+<span class="menu-text">Get the book</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../updates/index.xml"> <i class="bi bi-rss" role="img" aria-label="Updates feed">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata"> <i class="bi bi-github" role="img" aria-label="The book's GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../exercises/index.html">Exercises and answers</a></li><li class="breadcrumb-item"><a href="../exercises/ch01.html">Exercises</a></li><li class="breadcrumb-item"><a href="../exercises/ch15.html">Exercises for Chapter 15</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../start/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Start here</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section: Start here">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/install.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Install and set up</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/reading-paths.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reading paths</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../start/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting and FAQ</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Chapters</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: Chapters">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. The embedded evaluator</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Setting up a project that survives deadlines</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Downloading public data through APIs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Harvesting data when there is no API</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Working with survey platforms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Building longitudinal data you can trust</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Making numbers trustworthy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. From differences to defensible claims</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9. Graphing for busy readers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10. Building interactive charts and infographics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11. Delivering through spreadsheets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12. Publishing self-contained reports and portals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">14. Sharing data and results safely</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">15. Turning scripts into shared tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix A. The setup guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix B. The causal quick-reference toolbox</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix C. The book’s toolkit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix D. Hands-on worked examples</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appe.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix E. A replicable capstone from ingest to deliverable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix F. Data used in this book</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../worked-examples/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Worked examples</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Worked examples">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Worked Examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch01-funder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">From a funder’s question to a one-page answer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch03-countypanel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A Texas county panel from three APIs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch06-lineage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Proving lineage to a skeptical agency</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch07-floor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A reporting floor for a county quality measure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch07-scorecard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">One quarterly scorecard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch10-threedeliv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">One dataset used for a brief and a portal</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch11-tracker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">An enrollment tracker the field team keeps</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch12-onefolder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Delivering an evaluation as a stamped portal folder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch13-reanalysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A one-hour reanalysis that survives a change of LLM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch13-harness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Debugging code you cannot run on the real data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/ae-ch15-sharedtool.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Turning a one-off script into a shared tool</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../exercises/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Exercises and answers</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Exercises and answers">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Exercises</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 4</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 7</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 8</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 9</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 10</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 12</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 13</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises for Chapter 14</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ch15.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Exercises for Chapter 15</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../digital/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Digital chapters</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Digital chapters">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Digital</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../digital/d01-reliability-floors/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D1. Reliability and reporting floors for your own quality measures</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../learn/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Workshops and modules</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../learn/workshops/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshops</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../learn/modules/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Self-paced modules</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Resources">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Code and data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/figures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Figure gallery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/commands.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Command index</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Templates and checklists</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index of terms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../packages/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Packages</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../updates/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Updates and errata</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../instructors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">For instructors</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../get-the-book.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Get the book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reviews.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reviews</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../about/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: About">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/book.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the book</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/authors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the authors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/librarians.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">For librarians and adopters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/cite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to cite</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about/report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Report a problem or ask a question</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#exercise-15.1" id="toc-exercise-15.1" class="nav-link active" data-scroll-target="#exercise-15.1">Exercise 15.1</a></li>
+  <li><a href="#exercise-15.2" id="toc-exercise-15.2" class="nav-link" data-scroll-target="#exercise-15.2">Exercise 15.2</a></li>
+  <li><a href="#exercise-15.3" id="toc-exercise-15.3" class="nav-link" data-scroll-target="#exercise-15.3">Exercise 15.3</a></li>
+  <li><a href="#exercise-15.4" id="toc-exercise-15.4" class="nav-link" data-scroll-target="#exercise-15.4">Exercise 15.4</a></li>
+  <li><a href="#exercise-15.5" id="toc-exercise-15.5" class="nav-link" data-scroll-target="#exercise-15.5">Exercise 15.5</a></li>
+  <li><a href="#exercise-15.6" id="toc-exercise-15.6" class="nav-link" data-scroll-target="#exercise-15.6">Exercise 15.6</a></li>
+  <li><a href="#exercise-15.7" id="toc-exercise-15.7" class="nav-link" data-scroll-target="#exercise-15.7">Exercise 15.7</a></li>
+  <li><a href="#exercise-15.8" id="toc-exercise-15.8" class="nav-link" data-scroll-target="#exercise-15.8">Exercise 15.8</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../exercises/index.html">Exercises and answers</a></li><li class="breadcrumb-item"><a href="../exercises/ch01.html">Exercises</a></li><li class="breadcrumb-item"><a href="../exercises/ch15.html">Exercises for Chapter 15</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Exercises for Chapter 15</h1>
+<p class="subtitle lead">Turning scripts into shared tools</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- GENERATED by tools/build_from_book.py from the book repository. Edit the generator, the book, or _data/, not this file. -->
+<p>These are the exercises printed at the end of <a href="../chapters/ch15.html">Chapter 15</a>. Try each one before you open the answer.</p>
+<section id="exercise-15.1" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-15.1">Exercise 15.1</h2>
+<p><em>Try it on your own data.</em> Find a code block pasted into three or more of your own do-files, and extract it into an <code>.ado</code> file with <code>version 16</code> at the top and paths as arguments. Confirm that the tool works by running your own analysis through the new command and checking that the numbers match those of the pasted version.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Start from the <code>dsload</code> skeleton in <a href="../chapters/ch15.html">Section 15.1</a>: <code>program define</code>, <code>version 16</code>, a <code>syntax</code> line with <code>using/</code>, the body, and <code>end</code>. To compare the two versions, save the dataset the pasted block produces and run <code>cf _all using</code> after the new command.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The exercise uses your own do-files. The worked answer extracts a block that loads a wage file, keeps a few variables, drops records with no wage, and adds the log of wage, the kind of block that ends up pasted into every do-file of a project. The path, the wage variable, and the variables to keep become arguments:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">*! loadwage 1.0.0  load a wage file, keep complete cases, add log wage</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">program</span> define loadwage</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">version</span> <span class="dv">16</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">syntax</span> <span class="cf">using</span>/, Wage(name) [Keepvars(namelist)]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">confirm</span> <span class="kw">file</span> <span class="st">`"`using'"'</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">use</span> <span class="st">`"`using'"'</span>, <span class="kw">clear</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"</span><span class="va">`keepvars'</span><span class="st">"</span> != <span class="st">""</span> <span class="kw">keep</span> <span class="va">`wage'</span> <span class="va">`keepvars'</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">drop</span> <span class="cf">if</span> missing(<span class="va">`wage'</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="va">`wage'</span> &gt; <span class="dv">0</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">gen</span> double ln<span class="va">`wage'</span> = ln(<span class="va">`wage'</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">label</span> variable ln<span class="va">`wage'</span> <span class="st">"log of </span><span class="va">`wage'</span><span class="st">"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Save it as <code>loadwage.ado</code> in a folder on the ado-path. Then run the pasted block and the command on the same input and compare:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">save</span> nlsw_raw.dta, <span class="kw">replace</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">* the block as it was pasted into three do-files</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> nlsw_raw.dta, <span class="kw">clear</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">keep</span> wage grade tenure union</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">drop</span> <span class="cf">if</span> missing(wage)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> double lnwage = ln(wage)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="kw">label</span> variable lnwage <span class="st">"log of wage"</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">regress</span> lnwage grade tenure</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> b_pasted = _b[grade]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="kw">save</span> pasted.dta, <span class="kw">replace</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">* the same work through the new command</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>loadwage <span class="cf">using</span> nlsw_raw.dta, wage(wage) keepvars(grade tenure union)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>cf _all <span class="cf">using</span> pasted.dta, verbose</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="kw">regress</span> lnwage grade tenure</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> reldif(_b[grade], <span class="va">`b_pasted'</span>) &lt; <span class="fl">1e-12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>cf</code> prints nothing, which means every variable matches the dataset the pasted block saved, and both regressions report a grade coefficient of 0.0877 on 2,229 observations. The assertion passes in Stata 16.1 and StataNow 19.5.</p>
+<p>A good answer to this exercise covers these points:</p>
+<ul>
+<li>The command has <code>version 16</code> as its first line inside the program, and the path arrives through <code>using</code>.</li>
+<li>The block chosen really was pasted three or more times; a block used once does not need a command.</li>
+<li>The comparison is mechanical (<code>cf</code>, or an assertion on the key estimate) and does not depend on reading two outputs by eye.</li>
+<li>If the numbers differ, the difference is traced to one of the pasted copies, which is usually how the three-answers problem first shows up.</li>
+<li>Options are limited to what the current projects call for.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-15.2" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-15.2">Exercise 15.2</h2>
+<p>Write a short <code>dsload.sthlp</code> help file for the <code>dsload</code> skeleton of this chapter, with a title, a syntax line, a one-sentence description, and one runnable example. Open the help file by typing <code>help dsload</code>, and check that the Viewer displays the example as a command ready to paste.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Copy the SMCL spine printed in <a href="../chapters/ch15.html">Section 15.2</a> and save it as <code>dsload.sthlp</code> next to <code>dsload.ado</code>. You can preview it with <code>view dsload.sthlp</code> before the command is installed.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A help file with the four required parts follows the spine in Section 15.2. The example saves its own <code>data.dta</code> from the <code>auto</code> data, so a reader can run it without supplying a file:</p>
+<pre class="text"><code>{smcl}
+{title:Title}
+{p}{cmd:dsload} -- load project controls, verify{p_end}
+{title:Syntax}
+{p}{cmd:dsload using} {it:datafile}{cmd:,}
+     [{cmdab:c:ontrols(}{it:file}{cmd:)} {cmdab:v:erify}]{p_end}
+{title:Description}
+{p}{cmd:dsload} loads a dataset after running a
+ project controls file and confirming its path.{p_end}
+{title:Example}
+{p}{cmd:. sysuse auto, clear}{p_end}
+{p}{cmd:. save data.dta, replace}{p_end}
+{p}{cmd:. dsload using data.dta, verify}{p_end}</code></pre>
+<p>Save the file as <code>dsload.sthlp</code> in the same folder as <code>dsload.ado</code>, on the ado-path, and type <code>help dsload</code>. The Viewer shows the title, the syntax line with the underlined abbreviations <code>c</code> and <code>v</code>, the description, and three example lines in command font, which you can select and paste into the Command window. Run them in that order and the last line loads the 74 cars.</p>
+<p>Two checks are worth making before you share the file. First, <code>type dsload.sthlp, smcl</code> renders the help file in the Results window, which catches broken SMCL tags without opening the Viewer:</p>
+<pre class="text"><code>Syntax
+------
+dsload using datafile, [controls(file) verify]
+...
+Example
+-------
+. sysuse auto, clear
+. save data.dta, replace
+. dsload using data.dta, verify</code></pre>
+<p>Second, run the example lines as a do-file in batch and confirm that they finish without an error. Both checks pass in Stata 16.1 and StataNow 19.5. In batch mode, <code>help</code> itself prints <code>request ignored because of batch mode</code>, so the Viewer check has to be done interactively.</p>
+<p>If you want the example to run with one click, the SMCL directive <code>{stata dsload using data.dta, verify}</code> displays the command as a link that executes it. The <code>{cmd:}</code> form above is the one the book uses.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-15.3" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-15.3">Exercise 15.3</h2>
+<p>Build the two-file distribution for <code>dsload</code>, a <code>stata.toc</code> and a <code>dsload.pkg</code> that lists the <code>.ado</code> and <code>.sthlp</code> files. Push these files to a GitHub repository, and verify that the package installs by running <code>net install</code> from the raw repository URL on a second machine or in a clean ado-path. Compare your files with the copies in <code>code/dsload</code>, which <code>ch15_examples.do</code> installs into a throwaway ado folder.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Copy the two files printed in <a href="../chapters/ch15.html">Section 15.3</a>. To test the install on one machine, point <code>sysdir set PLUS</code> and <code>sysdir set PERSONAL</code> at empty folders first, so no other copy of <code>dsload</code> can be found, then <code>net install</code> from the folder (or the raw GitHub URL) and run <code>which dsload</code>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The two distribution files are short. <code>stata.toc</code> lists the package, and <code>dsload.pkg</code> lists the files to copy:</p>
+<pre class="text"><code>* --- stata.toc ---
+v 3
+d Applied Evaluation tools (Booth &amp; Teas)
+p dsload   load controls, verify project paths
+* --- dsload.pkg ---
+v 3
+d dsload: load project controls and verify paths
+d Distribution-Date: 20260704
+f dsload.ado
+f dsload.sthlp</code></pre>
+<p>Put them in one folder with <code>dsload.ado</code> and <code>dsload.sthlp</code>, push that folder to a GitHub repository, and install from the raw URL of the folder, for example <code>https://raw.githubusercontent.com/&lt;your account&gt;/&lt;your repo&gt;/main/</code>. The test below makes the ado-path clean on the machine you have, by pointing PLUS and PERSONAL at empty folders. It installs from a local copy of the folder; replace the <code>from()</code> path with your raw URL to test the GitHub copy.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">capture</span> <span class="kw">mkdir</span> <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/clean_plus"</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">capture</span> <span class="kw">mkdir</span> <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/clean_personal"</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">sysdir</span> <span class="kw">set</span> PLUS <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/clean_plus/"</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">sysdir</span> <span class="kw">set</span> PERSONAL <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/clean_personal/"</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">capture</span> <span class="kw">which</span> dsload</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> _rc == <span class="dv">111</span>                      <span class="co">// not installed yet</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install dsload, from(<span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/dsload-stata"</span>) <span class="kw">replace</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="kw">which</span> dsload</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> auto, <span class="kw">clear</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="kw">save</span> data.dta, <span class="kw">replace</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>dsload <span class="cf">using</span> data.dta, verify</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> _N == <span class="dv">74</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>ado uninstall dsload</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>checking dsload consistency and verifying not already installed...
+installation complete.
+. which dsload
+.../clean_plus/d/dsload.ado
+*! dsload 1.0.0  load project controls + verify paths</code></pre>
+<p><code>which</code> shows that Stata found the copy in the clean PLUS folder, so the command that ran is the one the install just copied. Your four files should match the copies in <code>code/dsload</code> byte for byte if you typed them from the chapter. The local install was tested in Stata 16.1 and StataNow 19.5; the push to GitHub and the install from a raw URL depend on your repository and were not run for this answer.</p>
+<p>Two failures are common. If the folder has no <code>stata.toc</code>, <code>net install</code> stops with <code>r(601)</code>, which <code>ch15_examples.do</code> demonstrates. If you rerun the test without the last line, the second run finds the installed copy and <code>assert _rc == 111</code> fails, which is why the test uninstalls the package at the end.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-15.4" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-15.4">Exercise 15.4</h2>
+<p>Raise the row count in <code>ch15_bench.do</code> to five million and rerun the file. Before you read <code>timer list</code>, write down how many times slower you expect the explicit <code>forvalues</code> loop to run than vectorized <code>gen</code>, then compare your prediction with the ratio in the timer report.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Change only the <code>set obs</code> line of <code>ch15_bench.do</code>. For the prediction, ask how each method’s time should grow with the number of rows: the loop runs one <code>replace</code> per row, and <code>gen</code> makes one pass over the column.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Change one line of <code>ch15_bench.do</code> and rerun it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> obs <span class="dv">5000000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A reasonable prediction is that the ratio stays near the 55 of Table 15.2. The loop pays the interpreter’s overhead once per row, so five times as many rows should take about five times as long, and <code>gen</code> also makes one pass over a column five times as long. Both times should grow in proportion, which leaves the ratio about where it was.</p>
+<p>The timer report on our machine (Apple silicon, one core, as in the chapter):</p>
+<pre class="text"><code>* Stata 16.1, five million rows
+   1:      0.12 /        1 =       0.1210
+   2:      0.07 /        1 =       0.0680
+   3:      5.72 /        1 =       5.7160
+
+* StataNow 19.5, five million rows
+   1:      0.14 /        1 =       0.1360
+   2:      0.07 /        1 =       0.0730
+   3:      6.42 /        1 =       6.4220</code></pre>
+<p>The loop took about 47 times as long as <code>gen</code> in both releases (5.716 / 0.121 and 6.422 / 0.136). At one million rows, the same machine gave ratios of 58 (Stata 16.1) and 60 (StataNow 19.5), so the ratio fell somewhat at five million rows. The loop’s time grew about in proportion to the rows (from 1.1 to 5.7 seconds in Stata 16.1), while <code>gen</code> grew a little faster than that (from 0.019 to 0.121 seconds). At times this small, <code>gen</code>’s figure is sensitive to memory allocation and to whatever else the machine is doing, so a single run gives the order of magnitude (about fifty) and should not be read as a precise multiplier.</p>
+<p>Your times will differ with your machine and your Stata edition. The point to take from the comparison is that the loop stays tens of times slower at any size, and that a five-second step at five million rows becomes a minute at fifty million, which is when the choice of method starts to matter.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-15.5" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-15.5">Exercise 15.5</h2>
+<p>Break the benchmark on purpose. Change the loop body in <code>ch15_bench.do</code> so it computes <code>x^3</code> instead of <code>x^2</code>, rerun the do-file, and confirm that the <code>assert</code> comparing the three columns stops the run instead of letting the mismatched column pass silently.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Edit only the <code>replace</code> line inside the <code>forvalues</code> loop. Then look in the log for the two <code>assert reldif(...)</code> lines near the end: which one fails, and does <code>timer list</code> ever print?</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Change the loop body in <code>ch15_bench.do</code> from <code>x^2</code> to <code>x^3</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>    <span class="cf">forvalues</span> i = <span class="dv">1</span>/<span class="va">`=_N'</span> {</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>        <span class="cf">quietly</span> <span class="kw">replace</span> y3 = x^<span class="dv">3</span> <span class="cf">in</span> <span class="va">`i'</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Rerun the file in batch. The first assertion (<code>gen</code> against Mata) still passes, and the second stops the run:</p>
+<pre class="text"><code>. assert reldif(y1, y3) &lt; 1e-12
+999,998 contradictions in 1,000,000 observations
+assertion is false
+r(9);</code></pre>
+<p>Stata halts before <code>timer list</code>, so no timing for a wrong column is ever reported. Both Stata 16.1 and StataNow 19.5 stop at the same line with the same count.</p>
+<p>Two of the million rows do not contradict. Their draws of <code>x</code> are below 0.000001 (about 1.5e-07 and 3.5e-07), so <span class="math inline">\(x^2\)</span> and <span class="math inline">\(x^3\)</span> differ by less than the <span class="math inline">\(10^{-12}\)</span> tolerance. A check on a handful of rows like these would pass by chance, and a check on every row does not. A benchmark without the assertion would have printed three timings, and the fastest-looking method could have been the one computing the wrong thing.</p>
+<p>Before it stops, the do-file sets Stata back to the number of processor cores it had at the start, so later timings in the same session use all of them.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-15.6" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-15.6">Exercise 15.6</h2>
+<p><em>Read a real tool against the checklist.</em> Install <code>rateshrink</code> with the house install idiom, then open the package’s help file and <code>.ado</code> header, and the README and test battery in its GitHub repository, to confirm that every checklist row is present: help file with runnable example, version line, test battery, <code>.pkg</code>/<code>stata.toc</code> pair, README, install URL, and semantic version. Next, run the worked example of this chapter and compare <code>r(meanrel)</code> and <code>r(maxmove)</code> with the values in the <code>rateshrink</code> box.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use the install lines from the <code>rateshrink</code> box in <a href="../chapters/ch15.html">Section 15.4.1</a>, then <code>which rateshrink</code> for the version line and <code>net describe</code> for the package file. Walk the seven rows of Table 15.1 in order and note where you found each one.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Install with the house idiom, read the header and package description, and run the worked passage:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> gh <span class="st">"https://raw.githubusercontent.com/ericabooth"</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install rateshrink, <span class="co">///</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/rateshrink-stata-public/main/"</span>) <span class="kw">replace</span> force</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="kw">which</span> rateshrink</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> <span class="kw">describe</span> rateshrink, from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/rateshrink-stata-public/main/"</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">help</span> rateshrink</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> seed <span class="dv">20260706</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> obs <span class="dv">50</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> n = <span class="dv">5</span> + int(<span class="dv">495</span>*runiform()^<span class="dv">2</span>)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> y = rbinomial(n, rbeta(<span class="dv">8</span>, <span class="dv">32</span>))</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>rateshrink, success(y) denominator(n) <span class="co">///</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">generate</span>(pshrunk) ci(<span class="dv">95</span>) rel(reliab)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> %<span class="fl">5.3</span>f r(meanrel) <span class="st">"  "</span> %<span class="fl">5.3</span>f r(maxmove)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>*! version 0.2.0  11dec2026  Eric A. Booth, Sr Researcher, Texas 2036
+...
+  Beta-binomial reliability in reliab (mean =  0.4799)
+  largest move: observation 25, raw  0.0000 -&gt; shrunken  0.2058 (max |raw - shr
+&gt; unken| =  0.2058)
+0.480  0.206</code></pre>
+<p><code>r(meanrel)</code> is 0.480 and <code>r(maxmove)</code> is 0.206, the values in the box, and the largest move belongs to a site with a raw rate of zero, as the box says. The prior mean the command prints is 0.2149, the “about 0.21” of the box. Stata 16.1 and StataNow 19.5 print the same values.</p>
+<p>The seven rows of Table 15.1, and where each one is found:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Row</th>
+<th>Where it was found</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Help file with runnable example</td>
+<td><code>help rateshrink</code> opens <code>rateshrink.sthlp</code>; its example runs as printed</td>
+</tr>
+<tr class="even">
+<td>Version line</td>
+<td>first line of <code>rateshrink.ado</code> (<code>which rateshrink</code>): <code>*! version 0.2.0  11dec2026</code></td>
+</tr>
+<tr class="odd">
+<td>Test battery</td>
+<td><code>test_rateshrink.do</code> in the GitHub repository, 13 numbered test blocks</td>
+</tr>
+<tr class="even">
+<td><code>.pkg</code> and <code>stata.toc</code></td>
+<td>both in the repository; <code>net describe</code> reads them and lists <code>rateshrink.ado</code> and <code>rateshrink.sthlp</code></td>
+</tr>
+<tr class="odd">
+<td>README</td>
+<td><code>README.md</code> in the repository, with the method, its limits, and the install line</td>
+</tr>
+<tr class="even">
+<td>Install URL</td>
+<td>the raw GitHub folder in the <code>from()</code> option above</td>
+</tr>
+<tr class="odd">
+<td>Semantic version</td>
+<td><code>0.2.0</code>, in the header, the <code>.pkg</code> title, and the README</td>
+</tr>
+</tbody>
+</table>
+<p>All seven rows are present. One small inconsistency is worth noting as a reader would: the comment at the top of <code>test_rateshrink.do</code> still calls it the battery for v0.1.3, although its thirteenth block is marked as added in 0.2.0. This does not change what the tests check, but it is the kind of stale label the checklist review is meant to catch.</p>
+<p>The command installs into your PLUS folder and replaces any earlier <code>rateshrink</code>. If an analysis depends on an older release, record that release before you upgrade, as <a href="../chapters/ch15.html">Section 15.7</a> recommends.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-15.7" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-15.7">Exercise 15.7</h2>
+<p><em>Design before you build.</em> Pick a block you intend to turn into a command. Draft its help-file syntax block and a five-assert test battery before touching the <code>.ado</code> file. Then code until the battery passes, noting which design decisions the syntax draft forced you to settle early.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Write the syntax line first and read it aloud, as <a href="../chapters/ch15.html">Section 15.1</a> suggests. Then write five assertions that each pin one behavior, including at least one input the command must refuse (use <code>rcof</code> for the expected error code), and run the battery once before the <code>.ado</code> exists so you see it fail.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The exercise uses a block of your own. The worked answer designs <code>topcode</code>, a command for a block that caps extreme values of one variable before a table is built. The help-file syntax draft came first:</p>
+<pre class="text"><code>{title:Syntax}
+{p}{cmd:topcode} {varname}{cmd:,} {cmd:at(}{it:#}{cmd:)} {cmdab:gen:erate(}{it:newvar}{cmd:)}{p_end}
+{title:Description}
+{p}{cmd:topcode} copies {varname} into {it:newvar}, replacing values above {it:#}
+with {it:#}. Missing values stay missing. {cmd:r(changed)} is the number of
+values replaced.{p_end}</code></pre>
+<p>The battery came second, before any code:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">* test_topcode.do: written before topcode.ado</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>input double x</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="dv">5</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="dv">12</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>.</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="dv">40</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="co">* 1. values above the cap become the cap, in a new variable</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>topcode x, at(<span class="dv">10</span>) <span class="kw">generate</span>(x_tc)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> x_tc == cond(x &gt; <span class="dv">10</span> &amp; !missing(x), <span class="dv">10</span>, x) <span class="cf">if</span> !missing(x)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="co">* 2. missing stays missing (Stata counts . as larger than 10)</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> missing(x_tc) == missing(x)</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="co">* 3. the command reports how many values it changed</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> r(changed) == <span class="dv">2</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="co">* 4. it refuses to overwrite an existing variable</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>rcof <span class="st">"topcode x, at(10) generate(x_tc)"</span> == <span class="dv">110</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="co">* 5. it refuses a string variable</span></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> str3 s = <span class="st">"a"</span></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>rcof <span class="st">"topcode s, at(10) generate(s_tc)"</span> == <span class="dv">109</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> as result <span class="st">"ALL 5 TESTS PASSED"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run before the command exists, the battery stops at its first line with <code>command topcode is unrecognized</code> and <code>r(199)</code>. Then the code, written to meet the battery:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">*! topcode 1.0.0  cap a numeric variable at a value, in a new variable</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="cf">program</span> define topcode, rclass</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">version</span> <span class="dv">16</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">syntax</span> varname(numeric), AT(real) GENerate(name)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">confirm</span> new variable <span class="va">`generate'</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">quietly</span> <span class="kw">count</span> <span class="cf">if</span> <span class="va">`varlist'</span> &gt; <span class="va">`at'</span> &amp; !missing(<span class="va">`varlist'</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">local</span> changed = r(N)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">quietly</span> <span class="kw">generate</span> double <span class="va">`generate'</span> = <span class="co">///</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        cond(<span class="va">`varlist'</span> &gt; <span class="va">`at'</span> &amp; !missing(<span class="va">`varlist'</span>), <span class="va">`at'</span>, <span class="va">`varlist'</span>)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">label</span> variable <span class="va">`generate'</span> <span class="st">"</span><span class="va">`varlist'</span><span class="st"> top-coded at </span><span class="va">`at'</span><span class="st">"</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> scalar changed = <span class="va">`changed'</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With <code>topcode.ado</code> on the ado-path, the battery prints <code>ALL 5 TESTS PASSED</code> in Stata 16.1 and StataNow 19.5.</p>
+<p>The syntax draft settled four decisions before any code existed:</p>
+<ul>
+<li><strong>New variable or replace in place.</strong> Writing <code>generate()</code> into the syntax line meant the original stays untouched, which made test 4 (refuse an existing name) necessary.</li>
+<li><strong>A value or a percentile.</strong> <code>at(#)</code> takes a value. A percentile cap would be a different contract, and the draft kept it out until a project needs it.</li>
+<li><strong>Missing values.</strong> The description sentence had to say what happens to <code>.</code>, and Stata’s rule that missing is larger than any number made test 2 the first to write.</li>
+<li><strong>What the command returns.</strong> Naming <code>r(changed)</code> in the help file gave test 3 something to check.</li>
+</ul>
+<p>A good answer to this exercise covers these points: the syntax line and the battery exist before the <code>.ado</code> file, at least one test checks a refusal with its error code, the battery fails before the command exists and passes after, and the answer names the decisions the draft forced.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-15.8" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-15.8">Exercise 15.8</h2>
+<p>Run <code>ch15_deposit.do</code>. It writes the deposit to a <code>ch15_deposit</code> folder inside Stata’s temporary folder and prints that folder’s path at the end. In the deposit’s <code>metadata</code> folder, open <code>nlsw88_variables.csv</code> in a spreadsheet, improve the label of one variable, and rerun the Stata setup script from the deposit folder (<code>cd</code> to the printed path, then <code>cd nlsw88_deposit</code> and <code>do setup/nlsw88_setup.do</code>). Confirm with <code>describe</code> that your label arrived, and say in one sentence why <code>datadeposit verify</code> now reports a problem with the folder and what you would do about it before sharing the change.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The setup script reads the labels from the <code>metadata</code> tables each time it runs, so an edited label arrives. For the second part, reread what <code>datadeposit verify</code> compares in <a href="../chapters/ch15.html">Section 15.6.2</a>, and what the chapter says to do instead of editing a deposit in place.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Run <code>ch15_deposit.do</code> from the <code>code</code> folder. Its last line prints the folder that contains <code>nlsw88_deposit</code> and <code>nlsw88_deposit_v2</code>. Open <code>nlsw88_deposit/metadata/nlsw88_variables.csv</code>, change the label of <code>wage</code> from “hourly wage” to “Hourly wage in 1988 dollars”, and save it as csv. (Excel may offer to save in its own format; keep csv.) Then run the setup script from the deposit folder:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">cd</span> <span class="st">"&lt;the printed folder&gt;"</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">cd</span> nlsw88_deposit</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="kw">do</span> setup/nlsw88_setup.<span class="kw">do</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="kw">describe</span> wage</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="kw">cd</span> ..</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="cf">capture</span> <span class="cf">noisily</span> datadeposit verify nlsw88_deposit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>wage            float   %9.0g               * Hourly wage in 1988 dollars
+
+size changed: metadata/nlsw88_variables.csv (761 bytes; manifest says 745)
+files: 17 checked, 1 problems
+check: data/nlsw88.dta metadata differs from metadata/nlsw88_variables.csv
+round trip nlsw88: FAILED
+datadeposit verify: problems found</code></pre>
+<p><code>describe</code> shows the new label, so the edit reached the data. <code>datadeposit verify</code> now fails (with <code>r(9)</code> if you run it without <code>capture</code>), <strong>because the edited table no longer matches the size and hash recorded in <code>MANIFEST.json</code>, and it no longer agrees with the labels stored in <code>data/nlsw88.dta</code>.</strong> The deposit is a snapshot, and anyone who used version 1 must still be able to get version 1.</p>
+<p>Before sharing the change, put the original <code>nlsw88_variables.csv</code> back (rerunning <code>ch15_deposit.do</code> rewrites version 1) and make the label change a new version that names its parent:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>datadeposit <span class="kw">use</span> nlsw88_deposit_v2, <span class="kw">clear</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="kw">label</span> variable wage <span class="st">"Hourly wage in 1988 dollars"</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>datadeposit, changes(<span class="st">"Label of wage now names the 1988 dollars"</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>datadeposit verify nlsw88_deposit_v3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>datadeposit wrote .../nlsw88_deposit_v3
+  Stata round trip (csv + setup.do vs. the data): passed
+files: 17 checked, 0 problems
+datadeposit verify: all checks passed</code></pre>
+<p>The example starts from <code>nlsw88_deposit_v2</code> because <code>ch15_deposit.do</code> has already written a version 2 (the wage change); starting from version 1 would stop with an error, since version 2 exists. In a real project, start from the latest version. Both Stata releases give the results above. The label <code>hourly wage</code> in lowercase is the Stata 16.1 copy of <code>nlsw88</code>; StataNow 19.5 prints <code>Hourly wage</code>, and the steps are the same.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script>
+// "Test yourself" questions: a wrong choice is struck through and the reader tries again;
+// the explanation appears with the right answer.
+document.querySelectorAll(".quiz").forEach(function (q) {
+  var right = parseInt(q.dataset.answer, 10);
+  var why = q.querySelector(".quiz-why");
+  var nudge = document.createElement("p");
+  nudge.className = "quiz-nudge";
+  nudge.hidden = true;
+  nudge.textContent = "Not this one. Try another option.";
+  why.parentNode.insertBefore(nudge, why);
+  q.querySelectorAll(".quiz-opts button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var i = parseInt(b.dataset.i, 10);
+      if (i === right) {
+        b.classList.add("right");
+        q.querySelectorAll(".quiz-opts button").forEach(function (x) { x.disabled = true; x.style.cursor = "default"; });
+        nudge.hidden = true;
+        why.hidden = false;
+      } else {
+        b.classList.add("wrong");
+        nudge.hidden = false;
+      }
+    });
+  });
+});
+</script>
+<script>
+// Quarto marks the first navbar section active on every page of this site; mark the section the page is in.
+(() => {
+  const links = [...document.querySelectorAll(".navbar .navbar-nav .nav-link")].filter(a => a.href.startsWith(location.origin));
+  links.forEach(a => a.classList.remove("active"));
+  const here = location.pathname;
+  const hit = links.map(a => [a, new URL(a.href).pathname.replace(/index\.html$/, "")])
+    .filter(([a, p]) => p !== "/" && !p.endsWith(".xml") && (here === p || (p.endsWith("/") && here.startsWith(p))))
+    .sort((x, y) => y[1].length - x[1].length)[0];
+  if (hit) hit[0].classList.add("active");
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ericabooth\.github\.io\/applied-evaluation-stata\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../exercises/ch14.html" class="pagination-link" aria-label="Exercises for Chapter 14">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Exercises for Chapter 14</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../digital/index.html" class="pagination-link" aria-label="Digital chapters">
+        <span class="nav-page-text">Digital chapters</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2027 Eric A. Booth and Elizabeth Teas. Text <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, code MIT. Stata is a registered trademark of StataCorp LLC.</p>
+</div>   
+    <div class="nav-footer-center">
+<p>Published by <a href="https://appliedevidencepress.org">Applied Evidence Press</a></p>
+</div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new">Report a problem</a> · <a href="../about/cite.html">How to cite</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

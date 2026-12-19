@@ -1,0 +1,9 @@
+v 3
+d 'apeus_ch02': companion do-files for Chapter 2, Setting up a project that survives deadlines
+d Applied Program Evaluation Using Stata (Booth and Teas, 2027)
+d Distribution-Date: 20261219
+d Support: https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues
+f ch02_benchmark.do
+f ch02_projectbuilder.do
+f 00_control.do
+f 01_install.do

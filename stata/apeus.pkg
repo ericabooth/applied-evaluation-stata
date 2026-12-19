@@ -1,0 +1,55 @@
+v 3
+d 'apeus': every companion do-file of the book (data and subfolders are in the release zip)
+d Applied Program Evaluation Using Stata (Booth and Teas, 2027)
+d Distribution-Date: 20261219
+d Support: https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues
+f 00_control.do
+f 01_install.do
+f 20_ch03_apis.do
+f capstone_chr.do
+f ch01_reach.do
+f ch02_benchmark.do
+f ch02_projectbuilder.do
+f ch03_bls_unemployment.do
+f ch03_educationdata.do
+f ch03_getcensus.do
+f ch03_webapi.do
+f ch04_chr.do
+f ch04_combineall.do
+f ch04_convert.do
+f ch04_stream.do
+f ch05_datadictionary.do
+f ch05_demo_inputs.do
+f ch05_monitoring.do
+f ch05_surveymap.do
+f ch06_frames.do
+f ch06_longitudinal.do
+f ch06_mergemap.do
+f ch06_provenance.do
+f ch06_reshapehelper.do
+f ch07_trust.do
+f ch08_did.do
+f ch08_oaxaca.do
+f ch08_subgroups.do
+f ch09_graphs.do
+f ch10_googlechart.do
+f ch10_smallmult.do
+f ch10_sparkta2.do
+f ch11_googlesheets.do
+f ch11_tables.do
+f ch12_dashboardbuilder.do
+f ch12_portal.do
+f ch13_backbone.do
+f ch13_claims.do
+f ch13_injection_gate.do
+f ch13_parallel.do
+f ch13_tripwires.do
+f ch13_validation.do
+f ch14_kanon.do
+f ch15_bench.do
+f ch15_deposit.do
+f ch15_examples.do
+f ch15_deposit.py
+f sieve.py
+f ch15_deposit.R
+f README.md
