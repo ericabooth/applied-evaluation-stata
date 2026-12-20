@@ -18,6 +18,6 @@ bibliography: ../resources/book.bib
 
 ## Where the book teaches the method
 
-[Chapter 3, Downloading public data through APIs](../chapters/ch03.qmd), book page 59.
+[Chapter 3, Downloading public data through APIs](../chapters/ch03.qmd), book page 60.
 
 ::::

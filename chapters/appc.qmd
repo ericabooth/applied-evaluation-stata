@@ -22,7 +22,7 @@ Get this chapter's files with `net from https://ericabooth.github.io/applied-eva
 Every printed block, in book order, with its output where the book prints it and its page in the book.
 
 ```{=html}
-<div class="block-head" id="60_ap_01"><span class="bid">60_ap_01</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 363</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_01%20(Chapter%20C)">report a problem</a></div>
+<div class="block-head" id="60_ap_01"><span class="bid">60_ap_01</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 359</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_01%20(Chapter%20C)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -37,7 +37,7 @@ foreach pkg in webapi googlechart statashiny            ///
 ```
 
 ```{=html}
-<div class="block-head" id="60_ap_02"><span class="bid">60_ap_02</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 363</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_02%20(Chapter%20C)">report a problem</a></div>
+<div class="block-head" id="60_ap_02"><span class="bid">60_ap_02</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 359</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_02%20(Chapter%20C)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -47,7 +47,7 @@ net install sparkta2, ///
 ```
 
 ```{=html}
-<div class="block-head" id="60_ap_03"><span class="bid">60_ap_03</span>  <span class="bmeta">p. 364</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_03%20(Chapter%20C)">report a problem</a></div>
+<div class="block-head" id="60_ap_03"><span class="bid">60_ap_03</span>  <span class="bmeta">p. 360</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_03%20(Chapter%20C)">report a problem</a></div>
 ```
 
 ``` {.stata}

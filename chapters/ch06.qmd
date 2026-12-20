@@ -162,7 +162,7 @@ r(9);
 ### 6.6 Where did the rows go?
 
 ```{=html}
-<div class="block-head" id="24_ch_08"><span class="bid">24_ch_08</span>  <span class="bmeta">p. 120</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_08%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_08"><span class="bid">24_ch_08</span>  <span class="bmeta">p. 121</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_08%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -170,7 +170,7 @@ ssc install mergemap
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_09"><span class="bid">24_ch_09</span>  <span class="bmeta">p. 120</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_09%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_09"><span class="bid">24_ch_09</span>  <span class="bmeta">p. 121</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_09%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -258,7 +258,7 @@ mergemap draw if class == "join" & n_out < n_in   // only joins that lost rows
 ### 6.7 Document the panel as you combine the yearly files
 
 ```{=html}
-<div class="block-head" id="24_ch_13"><span class="bid">24_ch_13</span>  <span class="bmeta">p. 124</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_13%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_13"><span class="bid">24_ch_13</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_13%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}

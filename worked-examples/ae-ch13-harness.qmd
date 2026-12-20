@@ -20,6 +20,6 @@ The assistant sees only code and invented data, the error is reproduced before a
 
 ## Where the book teaches the method
 
-[Chapter 13, Using AI in a replicable evaluation workflow](../chapters/ch13.qmd), book page 300.
+[Chapter 13, Using AI in a replicable evaluation workflow](../chapters/ch13.qmd), book page 296.
 
 ::::

@@ -18,6 +18,6 @@ bibliography: ../resources/book.bib
 
 ## Where the book teaches the method
 
-[Chapter 10, Building interactive charts and infographics](../chapters/ch10.qmd), book page 236.
+[Chapter 10, Building interactive charts and infographics](../chapters/ch10.qmd), book page 232.
 
 ::::

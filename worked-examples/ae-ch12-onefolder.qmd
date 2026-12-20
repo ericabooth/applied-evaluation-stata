@@ -18,6 +18,6 @@ bibliography: ../resources/book.bib
 
 ## Where the book teaches the method
 
-[Chapter 12, Publishing self-contained reports and portals](../chapters/ch12.qmd), book page 277.
+[Chapter 12, Publishing self-contained reports and portals](../chapters/ch12.qmd), book page 273.
 
 ::::

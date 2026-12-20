@@ -24,6 +24,6 @@ After each refresh, team members can inspect the summary and correct entries in 
 
 ## Where the book teaches the method
 
-[Chapter 11, Delivering through spreadsheets](../chapters/ch11.qmd), book page 253.
+[Chapter 11, Delivering through spreadsheets](../chapters/ch11.qmd), book page 249.
 
 ::::

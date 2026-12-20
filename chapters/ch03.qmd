@@ -264,7 +264,7 @@ list id name addresscity in 1/3, noobs
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_13"><span class="bid">21_ch_13</span>  <span class="bmeta">p. 57</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_13%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_13"><span class="bid">21_ch_13</span>  <span class="bmeta">p. 56</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_13%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.text}
@@ -308,7 +308,7 @@ list state deaths in 1/5, noobs
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_16"><span class="bid">21_ch_16</span>  <span class="bmeta">p. 58</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_16%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_16"><span class="bid">21_ch_16</span>  <span class="bmeta">p. 57</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_16%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -329,7 +329,7 @@ webapi get using "https://api.example.org/v1/search", ///
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_18"><span class="bid">21_ch_18</span>  <span class="bmeta">p. 60</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_18%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_18"><span class="bid">21_ch_18</span>  <span class="bmeta">p. 59</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_18%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -337,7 +337,7 @@ ssc install webapi
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_19"><span class="bid">21_ch_19</span>  <span class="bmeta">p. 60</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_19%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_19"><span class="bid">21_ch_19</span>  <span class="bmeta">p. 59</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_19%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}

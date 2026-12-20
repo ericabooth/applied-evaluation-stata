@@ -335,8 +335,8 @@ surveymap receipt: followup_journal.tsv   (8 items, 900 respondents, 1 gate)
    7  useful              849 (94.3%)      20      31    consent==0
    8  hh_income           579 (64.3%)     290      31    consent==0
 -------------------------------------------------------------------------------
-answered = a real answer.  declined = don't know, refused, or a nonresponse cod
-> e.
+answered = a real answer.
+declined = don't know, refused, or a nonresponse code.
 not shown = system missing, which is what skip logic produces.
 balance: answered + declined + not shown = the sample, at every item.
 Routing is read from the responses, not from a questionnaire spec: an item that

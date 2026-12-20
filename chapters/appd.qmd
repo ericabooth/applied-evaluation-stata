@@ -13,7 +13,7 @@ Every printed block, in book order, with its output where the book prints it and
 ### Example thechapter.1: Maternal health, from a messy workbook to an ecological regression
 
 ```{=html}
-<div class="block-head" id="60_ap_04"><span class="bid">60_ap_04</span>  <span class="bmeta">p. 368</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_04%20(Chapter%20D)">report a problem</a></div>
+<div class="block-head" id="60_ap_04"><span class="bid">60_ap_04</span>  <span class="bmeta">p. 364</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_04%20(Chapter%20D)">report a problem</a></div>
 ```
 
 ``` {.python}
@@ -30,7 +30,7 @@ save "$out/prams22_master.dta", replace
 ### Example thechapter.2: Education policy, from big administrative data to a careful comparison
 
 ```{=html}
-<div class="block-head" id="60_ap_05"><span class="bid">60_ap_05</span>  <span class="bmeta">p. 370</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_05%20(Chapter%20D)">report a problem</a></div>
+<div class="block-head" id="60_ap_05"><span class="bid">60_ap_05</span>  <span class="bmeta">p. 366</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_05%20(Chapter%20D)">report a problem</a></div>
 ```
 
 ``` {.stata}

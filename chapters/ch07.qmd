@@ -297,7 +297,7 @@ power twomeans 50 (52 53 54), sd(10) n(100(20)500) ///
 ### 7.5 Calibrating prediction intervals for new cases
 
 ```{=html}
-<div class="block-head" id="31_ch_13"><span class="bid">31_ch_13</span>  <span class="bmeta">p. 160</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_13%20(Chapter%207)">report a problem</a></div>
+<div class="block-head" id="31_ch_13"><span class="bid">31_ch_13</span>  <span class="bmeta">p. 159</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_13%20(Chapter%207)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -327,7 +327,7 @@ net install conformalpred, ///
 ```
 
 ```{=html}
-<div class="block-head" id="31_ch_15"><span class="bid">31_ch_15</span>  <span class="bmeta">p. 161</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_15%20(Chapter%207)">report a problem</a></div>
+<div class="block-head" id="31_ch_15"><span class="bid">31_ch_15</span>  <span class="bmeta">p. 160</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_15%20(Chapter%207)">report a problem</a></div>
 ```
 
 ``` {.stata}

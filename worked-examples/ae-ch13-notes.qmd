@@ -34,6 +34,6 @@ Each guardrail appears once in the example, and the order matters: the gate runs
 
 ## Where the book teaches the method
 
-[Chapter 13, Using AI in a replicable evaluation workflow](../chapters/ch13.qmd), book page 314.
+[Chapter 13, Using AI in a replicable evaluation workflow](../chapters/ch13.qmd), book page 310.
 
 ::::

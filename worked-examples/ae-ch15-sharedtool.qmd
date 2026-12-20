@@ -28,6 +28,6 @@ Colleagues can now install the same implementation and record which release they
 
 ## Where the book teaches the method
 
-[Chapter 15, Turning scripts into shared tools](../chapters/ch15.qmd), book page 336.
+[Chapter 15, Turning scripts into shared tools](../chapters/ch15.qmd), book page 332.
 
 ::::

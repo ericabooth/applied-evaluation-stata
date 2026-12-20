@@ -18,6 +18,6 @@ bibliography: ../resources/book.bib
 
 ## Where the book teaches the method
 
-[Chapter 7, Making numbers trustworthy](../chapters/ch07.qmd), book page 166.
+[Chapter 7, Making numbers trustworthy](../chapters/ch07.qmd), book page 165.
 
 ::::
