@@ -11,8 +11,6 @@ Few books connect rigorous analysis, reproducible practice, and thoughtful examp
 :::
 :::
 
-Full reviews of the book will appear on this page as they are published.
-
 <!-- Template for blurbs and reviews, to restore when they arrive:
 ::: {.blurbs}
 ::: {.blurb}
