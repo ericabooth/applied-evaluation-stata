@@ -20,7 +20,6 @@ Book pages from 167 · 21 printed code blocks · 4 figures · [7 exercises](../e
 Stata 16 or later, and
 
 - an internet connection for the blocks that download data
-- a newer Stata release for the blocks marked with one below
 - packages: [`rateshrink`](../packages/index.qmd#rateshrink), [`peermatch`](../packages/index.qmd#peermatch), [`roisim`](../packages/index.qmd#roisim), [`peerpick`](../packages/index.qmd#peerpick)
 
 Get this chapter's files with `net from https://ericabooth.github.io/applied-evaluation-stata/stata/` and then `net get apeus_ch08`. [Install and set up](../start/install.qmd) has the details.
@@ -121,7 +120,7 @@ gen y = 5 + unit_fe + time_fe + effect + rnormal(0, 1)
 ```
 
 ```{=html}
-<div class="block-head" id="32_ch_04"><span class="bid">32_ch_04</span> <span class="needs">Stata 19 or later</span> <span class="bmeta">p. 174</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2032_ch_04%20(Chapter%208)">report a problem</a></div>
+<div class="block-head" id="32_ch_04"><span class="bid">32_ch_04</span>  <span class="bmeta">p. 174</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2032_ch_04%20(Chapter%208)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -144,7 +143,7 @@ reghdfe y treated, absorb(unit period) vce(cluster unit)
 ```
 
 ```{=html}
-<div class="block-head" id="32_ch_06"><span class="bid">32_ch_06</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 174</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2032_ch_06%20(Chapter%208)">report a problem</a></div>
+<div class="block-head" id="32_ch_06"><span class="bid">32_ch_06</span>  <span class="bmeta">p. 174</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2032_ch_06%20(Chapter%208)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -154,7 +153,7 @@ estat bdecomp
 ```
 
 ```{=html}
-<div class="block-head" id="32_ch_07"><span class="bid">32_ch_07</span> <span class="needs">Stata 18 or later</span> <span class="bmeta">p. 175</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2032_ch_07%20(Chapter%208)">report a problem</a></div>
+<div class="block-head" id="32_ch_07"><span class="bid">32_ch_07</span>  <span class="bmeta">p. 175</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2032_ch_07%20(Chapter%208)">report a problem</a></div>
 ```
 
 ``` {.stata}

@@ -19,7 +19,6 @@ In this chapter, we link files, document their sources, and arrange repeated obs
 
 Stata 16 or later, and
 
-- a newer Stata release for the blocks marked with one below
 - packages: [`statashiny`](../packages/index.qmd#statashiny), [`srctag`](../packages/index.qmd#srctag), [`mergemap`](../packages/index.qmd#mergemap), [`convertanything`](../packages/index.qmd#convertanything), [`nearmrg`](../packages/index.qmd#nearmrg), [`projectbuilder`](../packages/index.qmd#projectbuilder), [`combineall`](../packages/index.qmd#combineall), [`datadictionary`](../packages/index.qmd#datadictionary), [`reshapehelper`](../packages/index.qmd#reshapehelper)
 
 Get this chapter's files with `net from https://ericabooth.github.io/applied-evaluation-stata/stata/` and then `net get apeus_ch06`. [Install and set up](../start/install.qmd) has the details.
@@ -523,7 +522,7 @@ frame indlevel {
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_31"><span class="bid">24_ch_31</span> <span class="needs">Stata 18 or later</span> <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_31%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_31"><span class="bid">24_ch_31</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_31%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}

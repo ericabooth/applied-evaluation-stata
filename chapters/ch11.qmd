@@ -20,7 +20,6 @@ In this chapter, we build formatted Excel workbooks in Stata code, use Google Sh
 Stata 16 or later, and
 
 - an internet connection for the blocks that download data
-- a newer Stata release for the blocks marked with one below
 - packages: [`googlechart`](../packages/index.qmd#googlechart), [`datadictionary`](../packages/index.qmd#datadictionary), [`googlesheets`](../packages/index.qmd#googlesheets), [`sparkta2`](../packages/index.qmd#sparkta2)
 
 Get this chapter's files with `net from https://ericabooth.github.io/applied-evaluation-stata/stata/` and then `net get apeus_ch11`. [Install and set up](../start/install.qmd) has the details.
@@ -49,7 +48,7 @@ Every printed block, in book order, with its output where the book prints it and
 ### 11.2 Formatted tables from esttab and putexcel
 
 ```{=html}
-<div class="block-head" id="43_ch_01"><span class="bid">43_ch_01</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 238</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_01%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_01"><span class="bid">43_ch_01</span>  <span class="bmeta">p. 238</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_01%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -59,7 +58,7 @@ eststo m2: regress earn hours exper female i.cohort
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_02"><span class="bid">43_ch_02</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 238</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_02%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_02"><span class="bid">43_ch_02</span>  <span class="bmeta">p. 238</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_02%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -92,7 +91,7 @@ putexcel save
 ### 11.3 Google Sheets as a live channel
 
 ```{=html}
-<div class="block-head" id="43_ch_04"><span class="bid">43_ch_04</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 241</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_04%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_04"><span class="bid">43_ch_04</span>  <span class="bmeta">p. 241</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_04%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -102,7 +101,7 @@ net install googlesheets, ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_05"><span class="bid">43_ch_05</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 242</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_05%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_05"><span class="bid">43_ch_05</span>  <span class="bmeta">p. 242</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_05%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.python}
@@ -115,7 +114,7 @@ googlesheets ping, spreadsheet("$SS")
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_06"><span class="bid">43_ch_06</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 243</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_06%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_06"><span class="bid">43_ch_06</span>  <span class="bmeta">p. 243</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_06%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -126,7 +125,7 @@ googlesheets addsheet, spreadsheet("$SS") ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_07"><span class="bid">43_ch_07</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 243</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_07%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_07"><span class="bid">43_ch_07</span>  <span class="bmeta">p. 243</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_07%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -135,7 +134,7 @@ googlesheets export using "$SS", ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_08"><span class="bid">43_ch_08</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 243</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_08%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_08"><span class="bid">43_ch_08</span>  <span class="bmeta">p. 243</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_08%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -151,7 +150,7 @@ googlesheets format using "$SS", ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_09"><span class="bid">43_ch_09</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 243</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_09%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_09"><span class="bid">43_ch_09</span>  <span class="bmeta">p. 243</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_09%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -162,7 +161,7 @@ googlesheets put using "$SS", sheet("CHR states 2025") ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_10"><span class="bid">43_ch_10</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 244</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_10%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_10"><span class="bid">43_ch_10</span>  <span class="bmeta">p. 244</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_10%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -174,7 +173,7 @@ googlesheets put using "$SS", sheet("CHR states 2025") ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_11"><span class="bid">43_ch_11</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 244</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_11%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_11"><span class="bid">43_ch_11</span>  <span class="bmeta">p. 244</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_11%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -185,7 +184,7 @@ googlesheets put using "$SS", sheet("CHR states 2025") ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_12"><span class="bid">43_ch_12</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 244</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_12%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_12"><span class="bid">43_ch_12</span>  <span class="bmeta">p. 244</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_12%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -197,7 +196,7 @@ googlesheets put using "$SS", sheet("CHR states 2025") ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_13"><span class="bid">43_ch_13</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 245</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_13%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_13"><span class="bid">43_ch_13</span>  <span class="bmeta">p. 245</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_13%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -224,7 +223,7 @@ googlesheets addchart using "$SS", ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_14"><span class="bid">43_ch_14</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 245</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_14%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_14"><span class="bid">43_ch_14</span>  <span class="bmeta">p. 245</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_14%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -240,7 +239,7 @@ googlesheets addchart using "$SS", ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_15"><span class="bid">43_ch_15</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 246</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_15%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_15"><span class="bid">43_ch_15</span>  <span class="bmeta">p. 246</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_15%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -251,7 +250,7 @@ assert _N == 51
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_16"><span class="bid">43_ch_16</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 246</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_16%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_16"><span class="bid">43_ch_16</span>  <span class="bmeta">p. 246</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_16%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -260,7 +259,7 @@ googlesheets import using "$SS", ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_17"><span class="bid">43_ch_17</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 246</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_17%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_17"><span class="bid">43_ch_17</span>  <span class="bmeta">p. 246</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_17%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}

@@ -58,7 +58,7 @@ def book_parts():
 
 
 PARTS = book_parts()
-APPLETTERS = "ABCDEF"
+APPLETTERS = "ABCDEFG"
 
 
 # --------------------------------------------------------------------------- helpers

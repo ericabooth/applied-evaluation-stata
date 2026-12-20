@@ -23,7 +23,6 @@ Stata 16 or later, and
 
 - an internet connection for the blocks that download data
 - free API keys (Census, BLS), stored as Chapter 3 shows
-- a newer Stata release for the blocks marked with one below
 - packages: [`srctag`](../packages/index.qmd#srctag), [`convertanything`](../packages/index.qmd#convertanything), [`writeinput`](../packages/index.qmd#writeinput), [`usepackage`](../packages/index.qmd#usepackage), [`projectbuilder`](../packages/index.qmd#projectbuilder), [`combineall`](../packages/index.qmd#combineall), [`webdoc2`](../packages/index.qmd#webdoc2)
 
 Get this chapter's files with `net from https://ericabooth.github.io/applied-evaluation-stata/stata/` and then `net get apeus_ch02`. [Install and set up](../start/install.qmd) has the details.
@@ -98,7 +97,7 @@ adopath ++ "$root/ado"   // project ados win first
 ### 2.5 One control file for every path and preference
 
 ```{=html}
-<div class="block-head" id="12_ch_03"><span class="bid">12_ch_03</span> <span class="needs">Stata 18 or later</span> <span class="bmeta">p. 24</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_03%20(Chapter%202)">report a problem</a></div>
+<div class="block-head" id="12_ch_03"><span class="bid">12_ch_03</span>  <span class="bmeta">p. 24</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_03%20(Chapter%202)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -274,7 +273,7 @@ file close spine
 ### 2.11 Speed gains you will notice
 
 ```{=html}
-<div class="block-head" id="12_ch_14"><span class="bid">12_ch_14</span> <span class="needs">Stata 19 or later</span> <span class="bmeta">p. 36</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_14%20(Chapter%202)">report a problem</a></div>
+<div class="block-head" id="12_ch_14"><span class="bid">12_ch_14</span>  <span class="bmeta">p. 36</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_14%20(Chapter%202)">report a problem</a></div>
 ```
 
 ``` {.stata}

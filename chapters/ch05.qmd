@@ -20,7 +20,6 @@ In this chapter, we connect Stata directly to the survey platforms evaluators us
 Stata 16 or later, and
 
 - an internet connection for the blocks that download data
-- a newer Stata release for the blocks marked with one below
 - packages: [`webapi`](../packages/index.qmd#webapi), [`srctag`](../packages/index.qmd#srctag), [`surveymap`](../packages/index.qmd#surveymap), [`validemail`](../packages/index.qmd#validemail), [`datadictionary`](../packages/index.qmd#datadictionary), [`cxchangelog`](../packages/index.qmd#cxchangelog), [`undummy`](../packages/index.qmd#undummy), [`reachcheck`](../packages/index.qmd#reachcheck), [`surveypull`](../packages/index.qmd#surveypull), [`nonresponse`](../packages/index.qmd#nonresponse), [`loebias`](../packages/index.qmd#loebias), [`surveytracker`](../packages/index.qmd#surveytracker), [`likertscale`](../packages/index.qmd#likertscale)
 
 Get this chapter's files with `net from https://ericabooth.github.io/applied-evaluation-stata/stata/` and then `net get apeus_ch05`. [Install and set up](../start/install.qmd) has the details.
@@ -232,7 +231,7 @@ report the gap beside the response rate.
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_13"><span class="bid">23_ch_13</span> <span class="needs">Stata 18 or later</span> <span class="bmeta">p. 96</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_13%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_13"><span class="bid">23_ch_13</span>  <span class="bmeta">p. 96</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_13%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata-log}

@@ -134,6 +134,7 @@ The Appendix D examples run from their own folders: `cd` to
 | `appendix_d/staar/staar_redesign.do` | App. D | Example D.2: Texas STAAR proficiency before and after the 2023 redesign, from the included 1.6 MB extract `staar_slice.zip`; panel, trend figures, and fixed-effects contrasts. Set `local rebuild 1` to rebuild the extract from the full download. |
 | `appendix_d/staar/staar_build_slice.do` | App. D | Rebuilds `staar_slice.csv` from the Education Data Center's full Texas files (one 470 MB zip, 7.0 GB unzipped), reading one year at a time. |
 | `capstone_chr.do` | App. E | The capstone: County Health Rankings 2024, ingest to deliverable, with an optional `peerpick` peer benchmark. Works in a `capstone_chr` folder under Stata's temporary folder (the download, cleaned extract, figure, and log) and prints its path at the end. |
+| `app_driftcheck.do` | App. F | The three figures of the appendix on checking LLM answers against a frozen reference: replicate runs of two LLM versions (flip map), reference size and the change rate a clean rerun cannot rule out, and the tolerance rule for numbers. Simulated data; needs no packages. |
 
 Numbering leaves gaps so new steps slot in without renaming the rest. Every
 chapter figure built from data is produced by one of these files.

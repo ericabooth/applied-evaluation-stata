@@ -20,4 +20,5 @@ p apeus_ch14 Chapter 14: Sharing data and results safely
 p apeus_ch15 Chapter 15: Turning scripts into shared tools
 p apeus_appa Appendix A: The setup guide
 p apeus_appc Appendix C: The book's toolkit
-p apeus_appe Appendix E: A replicable capstone from ingest to deliverable
+p apeus_appe Appendix E: One complete project, from download to finished report
+p apeus_appf Appendix F: Checking LLM answers against a saved reference

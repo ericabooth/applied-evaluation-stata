@@ -93,6 +93,7 @@ website:
               - chapters/appd.qmd
               - chapters/appe.qmd
               - chapters/appf.qmd
+              - chapters/appg.qmd
       - section: "Worked examples"
         href: worked-examples/index.qmd
         contents: "worked-examples/a*.qmd"

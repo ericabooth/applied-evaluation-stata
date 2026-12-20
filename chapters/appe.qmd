@@ -1,5 +1,5 @@
 ---
-title: "Appendix E. A replicable capstone from ingest to deliverable"
+title: "Appendix E. One complete project, from download to finished report"
 subtitle: "Appendices"
 reference-location: margin
 bibliography: ../resources/book.bib

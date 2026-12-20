@@ -20,7 +20,6 @@ In this chapter, we examine survey scales and weights, stabilize small-site rate
 Stata 16 or later, and
 
 - an internet connection for the blocks that download data
-- a newer Stata release for the blocks marked with one below
 - packages: [`rateshrink`](../packages/index.qmd#rateshrink), [`conformalpred`](../packages/index.qmd#conformalpred), [`hlmr2`](../packages/index.qmd#hlmr2)
 
 Get this chapter's files with `net from https://ericabooth.github.io/applied-evaluation-stata/stata/` and then `net get apeus_ch07`. [Install and set up](../start/install.qmd) has the details.
@@ -257,7 +256,7 @@ list county n y rel adams pbelow if adams > rel + 0.3, noobs clean
 ### 7.4 Power and the smallest effect you can see
 
 ```{=html}
-<div class="block-head" id="31_ch_10"><span class="bid">31_ch_10</span> <span class="needs">Stata 18 or later</span> <span class="bmeta">p. 156</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_10%20(Chapter%207)">report a problem</a></div>
+<div class="block-head" id="31_ch_10"><span class="bid">31_ch_10</span>  <span class="bmeta">p. 156</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2031_ch_10%20(Chapter%207)">report a problem</a></div>
 ```
 
 ``` {.stata}

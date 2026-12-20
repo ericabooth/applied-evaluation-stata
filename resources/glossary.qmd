@@ -15,7 +15,7 @@ These are the terms and commands in the index at the back of the book. Each page
 - **API (application programming interface)**, [41](../chapters/ch03.qmd)
     - quota, [243](../chapters/ch11.qmd)
     - survey platforms, [82](../chapters/ch05.qmd)
-- **`assert`**, [118](../chapters/ch06.qmd), [282](../chapters/ch13.qmd)
+- **`assert`**, [118](../chapters/ch06.qmd), [283](../chapters/ch13.qmd)
 
 ## B
 
@@ -62,7 +62,7 @@ These are the terms and commands in the index at the back of the book. Each page
 - **disclosure-review checklist**, [327](../chapters/ch14.qmd)
 - **diverging bar chart**, [199](../chapters/ch09.qmd)
 - **diverging stacked bar**, [224](../chapters/ch10.qmd)
-- **`driftcheck`**, [305](../chapters/ch13.qmd)
+- **`driftcheck`**, [305](../chapters/ch13.qmd), [375](../chapters/appf.qmd)
 - **`dsload`**, [332](../chapters/ch15.qmd)
 
 ## E
@@ -200,7 +200,7 @@ These are the terms and commands in the index at the back of the book. Each page
 - **process use**, [10](../chapters/ch01.qmd)
 - **program-aided language models**, [279](../chapters/ch13.qmd)
 - **`projectbuilder`**, [27](../chapters/ch02.qmd), [273](../chapters/ch12.qmd), [282](../chapters/ch13.qmd)
-- **prompt injection**, [305](../chapters/ch13.qmd)
+- **prompt injection**, [306](../chapters/ch13.qmd)
 - **`putexcel`**, [237](../chapters/ch11.qmd)
 
 ## Q

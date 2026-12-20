@@ -6,6 +6,7 @@ d Support: https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stat
 f 00_control.do
 f 01_install.do
 f 20_ch03_apis.do
+f app_driftcheck.do
 f capstone_chr.do
 f ch01_reach.do
 f ch02_benchmark.do
