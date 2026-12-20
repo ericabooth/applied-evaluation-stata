@@ -14,7 +14,7 @@ Catalog details for the book. The publisher of record is [Applied Evidence Press
 | Edition | First edition, version 1.0 |
 | Publication date | 19 January 2027 |
 | ISBN (paperback) | 979-8-234-33243-1 |
-| LCCN | applied for |
+| LCCN | 2026973758 |
 | DOI | 10.5281/zenodo.25078576 |
 | Pages | 406 |
 | Format | 8.5 x 11 in, color interior |

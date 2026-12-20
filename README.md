@@ -101,7 +101,7 @@ Each of these shows a fill-in mark until it is supplied (`check_site.py` lists t
 - **Store links** in `_data/book.yml`. Until a store's `url` is set, Amazon, Barnes & Noble, and
   Google Play link to a search by the ISBN, and Leanpub shows a fill-in mark.
 - **Elizabeth Teas's biography** in `about/authors.qmd`, matching the back cover.
-- **The two blurbs and the four reviews** in `reviews.qmd`.
+- **The second blurb and the four reviews** in `reviews.qmd` (the first blurb, from Nathan K. Mitchell, is in).
 - **The D1 PDF and DOI** on `digital/d01-reliability-floors/index.qmd`, with the chapter's text.
 
 ## Publishing

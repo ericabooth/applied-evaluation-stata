@@ -11,7 +11,7 @@ year: 2027
 pages: 406
 trim: "8.5 x 11 in, color interior"
 isbn_paperback: "979-8-234-33243-1"
-lccn: ""                      # fill in after the Library of Congress assigns it
+lccn: "2026973758"            # assigned by the Library of Congress, 19 Dec 2026
 doi: "10.5281/zenodo.25078576"
 price: "$39.90"
 publisher:
