@@ -116,7 +116,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="../styles/site.css">
 <meta property="og:title" content="Exercises for Chapter 13 · Applied Program Evaluation Using Stata">
-<meta property="og:description" content="Using AI in a reproducible evaluation workflow">
+<meta property="og:description" content="Using AI in a replicable evaluation workflow">
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/img/social-card.jpg">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
 <meta property="og:image:height" content="630">
@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -461,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -788,7 +788,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../exercises/index.html">Exercises and answers</a></li><li class="breadcrumb-item"><a href="../exercises/ch01.html">Exercises</a></li><li class="breadcrumb-item"><a href="../exercises/ch13.html">Exercises for Chapter 13</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Exercises for Chapter 13</h1>
-<p class="subtitle lead">Using AI in a reproducible evaluation workflow</p>
+<p class="subtitle lead">Using AI in a replicable evaluation workflow</p>
 </div>
 
 
@@ -854,10 +854,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   29
 . di as result "STEP 130 PASSED"
 STEP 130 PASSED</code></pre>
-<p>The first assertion differs from the chapter’s <code>assert !missing(lowpay)</code>. Five cars have no <code>rep78</code>, so <code>assert !missing(rep3)</code> would fail on correct code. Comparing missingness before and after the recode states the real contract: the recode adds no missing values and removes none. Your own variable may need the same adjustment.</p>
+<p>The first assertion differs from the chapter’s <code>assert !missing(lowpay)</code>. Five cars have no <code>rep78</code>, so <code>assert !missing(rep3)</code> would fail on correct code. Comparing missingness before and after the recode checks the real contract: the recode adds no missing values and removes none. Your own variable may need the same adjustment.</p>
 <p>A good answer to this exercise covers these points:</p>
 <ul>
-<li>Each assertion checks one property, so a failure tells you which property broke.</li>
+<li>Each assertion checks one property, so a failure shows which property broke.</li>
 <li>The expected count comes from a check you can name (a tabulation, a codebook, a partner’s report), written down before the run.</li>
 <li>The run is a batch run, and you judge it by the log. Batch Stata exits with status 0 even when an assertion fails, so the <code>PASSED</code> line at the end of the log is the evidence.</li>
 <li>If an assertion fails, you inspect the recode and the source variable before you change either the code or the expected value.</li>
@@ -897,7 +897,7 @@ STEP 130 PASSED</code></pre>
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A guess is better when it rests on something you know. If you know the 1988 wages in <code>nlsw88</code> run from about $1 to $41 an hour with a median near $6, then $5 falls somewhere between the 25th percentile and the median, and the count of low-paid workers should fall between a quarter and a half of the 2,246 workers (roughly 560 to 1,120). Write your number down, then run the step:</p>
+<p>A guess is better when it is based on something you know. If you know the 1988 wages in <code>nlsw88</code> run from about $1 to $41 an hour with a median near $6, then $5 falls somewhere between the 25th percentile and the median, and the count of low-paid workers should fall between a quarter and a half of the 2,246 workers (roughly 560 to 1,120). Write your number down, then run the step:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">* 120_clean.do</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> byte lowpay = wage &lt; <span class="dv">5</span> <span class="cf">if</span> !missing(wage) <span class="co">// LLM's step</span></span>
@@ -916,7 +916,7 @@ STEP 120 PASSED
       25%     4.259257
       50%      6.27227                      Mean           7.766949</code></pre>
 <p>The step flags 757 workers, 33.7 percent of the file. The quartiles confirm the reasoning: $5 is above the 25th percentile ($4.26) and below the median ($6.27). Both Stata 16.1 and StataNow 19.5 print the same count.</p>
-<p>If your guess was far from 757, note what it rested on. The chapter reports that the first runs of this step guessed wrong twice, once by the LLM and once by the person checking it. A guess with no basis is the kind of expected count that a tripwire should replace with a justified value, which is why the checklist records where 757 came from.</p>
+<p>If your guess was far from 757, note what it was based on. The chapter reports that in the first runs of this step the expected count was guessed wrong twice, once by the LLM and once by the person checking it. A guess with no basis is the kind of expected count you should replace with a justified value before you write the tripwire, which is why the checklist records where 757 came from.</p>
 </div>
 </div>
 </div>
@@ -986,7 +986,7 @@ r(9);</code></pre>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Wrap the simulation of <a href="../chapters/ch13.html">Section 13.8</a> in a loop over the offset, and put <code>set seed 20260704</code> inside the loop, so every offset uses the same random draws. Only Group B’s rate should change from one pass to the next.</p>
+<p>Wrap the simulation of <a href="../chapters/ch13.html">Section 13.8</a> in a loop over the offset, and put <code>set seed 20260704</code> inside the loop, so every offset uses the same random draws. Only Group B’s selection rate should change from one pass to the next.</p>
 </div>
 </div>
 </div>
@@ -1033,7 +1033,7 @@ offset 0.10   A 0.4826   B 0.4266   ratio 0.884  at or above 0.80
 offset 0.05   A 0.4826   B 0.4481   ratio 0.929  at or above 0.80
 offset 0.00   A 0.4826   B 0.4589   ratio 0.951  at or above 0.80</code></pre>
 <p>The first row is the chapter’s result (0.549). The ratio first rises above the 0.80 line at an offset of 0.20, where the cutoff selects 48.3 percent of Group A and 39.4 percent of Group B, for a ratio of 0.817. At 0.25 the ratio is still 0.774. Stata 16.1 and StataNow 19.5 print identical rows.</p>
-<p>Two features of the table deserve a sentence in your answer. Group A’s rate never moves, because the offset shifts only Group B’s scores and the seed fixes everything else. And at an offset of zero the ratio is 0.951 instead of 1: with about 1,000 people per group, chance alone separates the two selection rates by a couple of percentage points. The crossing point therefore belongs to this seed and sample size. A different seed could move it by one step, which is one reason the chapter treats the 0.80 line as a screen and asks you to read it with sample size and uncertainty.</p>
+<p>Two features of the table deserve a sentence in your answer. Group A’s selection rate never moves, because the offset shifts only Group B’s scores and the seed fixes everything else. And at an offset of zero the ratio is 0.951 instead of 1: with about 1,000 people per group, chance alone separates the two selection rates by a couple of percentage points. The crossing point therefore depends on this seed and sample size. A different seed could move it by one step, which is one reason the chapter treats the 0.80 line as a screen and asks you to read it with sample size and uncertainty.</p>
 </div>
 </div>
 </div>
@@ -1126,7 +1126,7 @@ offset 0.00   A 0.4826   B 0.4589   ratio 0.951  at or above 0.80</code></pre>
          okB |         12    .3333333
          okC |         12    .1666667</code></pre>
 <p>On every one of the twelve split notes, exactly one of the three simulated LLMs agrees with the gold-standard label, and the other two are wrong. No more than one can be right, because the three labels on a split note all differ. In this simulation, no split note has all three classifiers wrong. Which classifier is right changes from note to note: classifier A on 6 notes, B on 4, and C on 2.</p>
-<p>The result is the case for routing these notes to a person. A majority vote cannot settle a three-way split, and no single classifier is reliable here (the best is right on half). Resolving the stack means reading each note against the codebook, which is the human work the triage table budgets for. Four of the twelve gold labels are “none”, the category with the lowest agreement in <a href="../chapters/ch13.html">Section 13.5.1</a>, although twelve notes are too few to treat that as a finding. The numbers are identical in Stata 16.1 and StataNow 19.5.</p>
+<p>The result is the case for routing these notes to a person. A majority vote has no winner in a three-way split, and no single classifier is reliable here (the best is right on half). Resolving the stack means reading each note against the codebook, which is the human work we budget for in the triage table. Four of the twelve gold labels are “none”, the category with the lowest agreement in <a href="../chapters/ch13.html">Section 13.5.1</a>, although twelve notes are too few to treat that as a finding. The numbers are identical in Stata 16.1 and StataNow 19.5.</p>
 </div>
 </div>
 </div>
@@ -1345,7 +1345,7 @@ LEDGER CHECK: 3 of 5 claims fail</code></pre>
 <li>The prompt states the evaluation question, the data, and the decision, so the reasons can be specific.</li>
 <li>Each kept reason names a variable, a file, a site, a time period, or a process step.</li>
 <li>Each checklist item has a check whose result you can read in a log or a table.</li>
-<li>The answer reports the number discarded, which tells you how much of the assistant’s list was useful for this evaluation.</li>
+<li>The answer reports the number discarded, which shows how much of the assistant’s list was useful for this evaluation.</li>
 <li>Reasons about the LLM’s own accuracy point back to the validation steps of the chapter and need no new checklist item.</li>
 </ul>
 </div>

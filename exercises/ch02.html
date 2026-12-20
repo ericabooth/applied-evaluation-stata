@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -461,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -836,7 +836,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Create the five folders under one root, move each file by the job it does, and then check the result from Stata. Replace the path in the <code>global root</code> line with your project folder, as in the control file of <a href="../chapters/ch02.html">Section 2.5</a>:</p>
+<p>Create the five folders under one root, move each file to the folder that matches its role, and then check the result from Stata. Replace the path in the <code>global root</code> line with your project folder, as in the control file of <a href="../chapters/ch02.html">Section 2.5</a>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">global</span> root <span class="st">"REPLACE/WITH/YOUR/PATH"</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">foreach</span> f <span class="cf">in</span> raw clean code output figures {</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">capture</span> <span class="kw">mkdir</span> <span class="st">"$root/</span><span class="va">`f'</span><span class="st">"</span></span>
@@ -878,11 +878,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   |  clean   enroll.dta |
   | output   enroll.dta |
   +---------------------+</code></pre>
-<p>An empty line after “Files left in the root” means every file found a home. Each pair in the second list is a file stored twice. Keep the copy in the folder whose job matches it (here, <code>clean</code>, because <code>enroll.dta</code> is a dataset) and delete the other, after checking that the two copies are identical. If they differ, you have found two versions of one file, and the next step is to work out which one your figures used.</p>
+<p>An empty line after “Files left in the root” means every file is in a subfolder. Each pair in the second list is a file stored twice. Keep the copy in the folder whose job matches it (here, <code>clean</code>, because <code>enroll.dta</code> is a dataset) and delete the other, after checking that the two copies are identical. If they differ, you have found two versions of one file, and the next step is to work out which one your figures were built from.</p>
 <p><strong>Points a good answer covers:</strong></p>
 <ul>
 <li>Original downloads go to <code>raw</code> unedited, even when a cleaned copy already exists.</li>
-<li>A file that no do-file produced and that did not arrive from outside (a hand-edited spreadsheet, for example) has no obvious home. It points to a manual step that belongs in code (<a href="../chapters/ch02.html">Section 2.10</a>).</li>
+<li>A file that no do-file produced and that did not arrive from outside (a hand-edited spreadsheet, for example) fits none of the folders. It comes from a manual step that belongs in code (<a href="../chapters/ch02.html">Section 2.10</a>).</li>
 <li>The duplicate check catches identical names only. A copy saved under a new name, such as <code>enroll_final.dta</code>, still needs a look by eye.</li>
 </ul>
 </div>
@@ -904,7 +904,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Change the text inside the quotation marks of <code>global root</code> and nothing else, then run the file and list the project folder. On Stata 16 or 17, the book also tells you to change <code>version 18</code> and the <code>stcolor</code> scheme (Section 2.5). To find literal paths, search every do-file for a quoted path that starts with a drive letter, <code>/Users/</code>, <code>/home/</code>, or <code>~/</code>.</p>
+<p>Change the text inside the quotation marks of <code>global root</code> and nothing else, then run the file and list the project folder. On Stata 16 or 17, also change <code>version 18</code> and the <code>stcolor</code> scheme, as Section 2.5 explains. To find literal paths, search every do-file for a quoted path that starts with a drive letter, <code>/Users/</code>, <code>/home/</code>, or <code>~/</code>.</p>
 </div>
 </div>
 </div>
@@ -924,7 +924,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">global</span> root <span class="st">"/Users/you/projects/myproject"</span>     <span class="co">// &lt;-- EDIT THIS ONE LINE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Run the file from the <code>code</code> folder (<code>do 00_control.do</code>). In Stata 18 or later it runs to the end without an error. Listing the project folder afterward shows the four derived subfolders next to <code>code</code>:</p>
 <pre class="text"><code>clean   code   figures   output   raw</code></pre>
-<p>The <code>foreach f in raw clean output figures</code> loop created <code>raw</code>, <code>clean</code>, <code>output</code>, and <code>figures</code> with <code>capture mkdir</code>, so the file is safe to rerun. It never creates <code>code</code>, because you made that folder yourself to hold the do-files.</p>
+<p>The <code>foreach f in raw clean output figures</code> loop created <code>raw</code>, <code>clean</code>, <code>output</code>, and <code>figures</code> with <code>capture mkdir</code>, so the file is safe to rerun. It never creates <code>code</code>, because you made that folder yourself for the do-files.</p>
 <p><strong>On Stata 16 or 17</strong> the unedited file stops at its first line of settings:</p>
 <pre class="text"><code>this is version 16.1 of Stata; it cannot run version 18.0 programs
 r(9);</code></pre>
@@ -945,7 +945,7 @@ r(9);</code></pre>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    }</span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">file</span> close <span class="va">`fh'</span></span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>When we ran it on the companion <code>code</code> folder, it printed one line, in <code>ch13_backbone.do</code>. That line writes the text of a small test file, <code>test_paths.do</code>, whose job is to check where a save to the home folder (<code>~/test_paths_probe.dta</code>) ends up. The path is the point of that test, and <code>ch13_backbone.do</code> writes the test file without running it. No other companion do-file contains a quoted absolute path. They build their paths from the globals or from <code>c(pwd)</code> and <code>c(tmpdir)</code>. In your own project, the loop should print nothing. Any line it prints is a path to replace with one of the globals.</p>
+<p>When we ran it on the companion <code>code</code> folder, it printed one line, in <code>ch13_backbone.do</code>. That line writes the text of a small test file, <code>test_paths.do</code>, that checks where a save to the home folder (<code>~/test_paths_probe.dta</code>) ends up. The path is the point of that test, and <code>ch13_backbone.do</code> writes the test file without running it. No other companion do-file contains a quoted absolute path. They build their paths from the globals or from <code>c(pwd)</code> and <code>c(tmpdir)</code>. In your own project, the loop should print nothing. Any line it prints is a path to replace with one of the globals.</p>
 </div>
 </div>
 </div>
@@ -987,7 +987,7 @@ r(9);</code></pre>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">capture</span> <span class="kw">which</span> <span class="va">`pkg'</span></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> _rc <span class="kw">ssc</span> install <span class="va">`pkg'</span>, <span class="kw">replace</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Run the file, then run it again. On the first run, each package that is missing from the machine produces a block like this one:</p>
+<p>Run the file, then run it again. On the first run, the loop prints a block like this one for each package that is missing from the machine:</p>
 <pre class="text"><code>checking fre consistency and verifying not already installed...
 installing into .../ado/plus/...
 installation complete.</code></pre>
@@ -1031,7 +1031,7 @@ installation complete.</code></pre>
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Your guesses and timings depend on your file and machine. The model answer below runs the companion <code>ch02_benchmark.do</code>, which builds a 2,001,186-row file from <code>nlsw88</code>, and then gives a short template for timing your own largest file.</p>
+<p>Your guesses and timings depend on your file and machine. The worked answer below runs the companion <code>ch02_benchmark.do</code>, which builds a 2,001,186-row file from <code>nlsw88</code>, and then gives a short template for timing your own largest file.</p>
 <p><strong>Typical guesses.</strong> Most readers expect <code>gcollapse</code> to win by a wide margin and <code>reghdfe</code> to beat <code>areg</code>.</p>
 <p><strong>The companion benchmark.</strong> Run <code>do ch02_benchmark.do</code> from the <code>code</code> folder. It prints a summary of the mean seconds per run (five runs each, one processor core). Our runs on an Apple-silicon Mac:</p>
 <pre class="text"><code>StataNow 19.5
@@ -1124,7 +1124,7 @@ root does not exist: /Users/nobody/projects/no_such_folder
 .     exit 601
 r(601);</code></pre>
 <p>The check comes before the <code>capture mkdir</code> loop and before the optional run-all block, so the run ends with no folders created and no downstream do-file started. We got the same message and <code>r(601)</code> in Stata 16.1 (with <code>version</code> and the scheme edited for that release, as <a href="../chapters/ch02.html">Section 2.5</a> describes) and in StataNow 19.5.</p>
-<p>The early stop protects you because of what would happen without it. <code>capture mkdir</code> hides its own error, so a mistyped root would not stop the loop. The first <code>use "$clean/..."</code> in a later do-file would then fail with a less helpful “file not found” message. If the mistyped root happened to match an older copy of the project, the do-file could read stale files from that copy without any error at all. Error 601 is Stata’s code for “file not found”, which tells a teammate to check the path before anything else.</p>
+<p>The early stop protects you because of what would happen without it. <code>capture mkdir</code> hides its own error, so a mistyped root would not stop the loop. The first <code>use "$clean/..."</code> in a later do-file would then fail with a less helpful “file not found” message. If the mistyped root happened to match an older copy of the project, the do-file could read stale files from that copy without any error at all. Error 601 is Stata’s code for “file not found”, so a teammate knows to check the path before anything else.</p>
 <p>Restore your real path afterward and rerun the file to confirm that it completes.</p>
 </div>
 </div>
@@ -1187,7 +1187,7 @@ r(601);</code></pre>
 2026-12-19,200_clean,duplicate ids,kept latest per id,dedup_check.log,open
 2026-12-19,300_analyze,site 4 enrollment drop,ask site manager before reporting,clean_2026-12-19.log,open</code></pre>
 <p>There is one header row, because <code>capture confirm file</code> returned a nonzero <code>_rc</code> only on the first run, when the file did not exist yet. There are two data rows, because <code>write append</code> adds to the end of the file on each run. Opened in Excel, the file shows six labeled columns. Both rows are marked <code>open</code>, and each names something to do next session: confirm the deduplication rule, and call the site 4 manager. Close a row by appending a new dated row with status <code>closed</code>, rather than editing the old one, so the spine keeps its history.</p>
-<p>Two details to notice:</p>
+<p>Notice the following:</p>
 <ul>
 <li>Both runs happened on the same day, so the second run’s <code>log using ... replace</code> overwrote the first run’s log. If each run’s log matters as evidence, add the time to the log name, as Section 2.9 suggests.</li>
 <li>Do not put a comma inside a field (for example, “kept latest, per id”). The fragment writes plain comma-separated text with no quoting, so an extra comma shifts every later column of that row. Use a semicolon or a dash instead.</li>

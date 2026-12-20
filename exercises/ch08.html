@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -461,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -881,7 +881,7 @@ P-value for pre-test of parallel trends assumption:  0.00000
 <ul>
 <li>The cohort variable contains the first treated period, repeats on every row of the unit, and is 0 for never-treated units; <code>isid unit period</code> passes.</li>
 <li>The expected sign and rough size are written down before the estimate is read, in the outcome’s units.</li>
-<li>A disagreement between the estimate and the expectation sends you to units, merges, and the cohort coding before any substantive story.</li>
+<li>A disagreement between the estimate and the expectation sends you to units, merges, and the cohort coding before any substantive explanation.</li>
 <li>The pretest and the event study are read before the headline, as <a href="../chapters/ch08.html">Section 8.3.4</a> describes.</li>
 </ul>
 </div>
@@ -1057,7 +1057,7 @@ there).
 <p>and the restored run returns the chapter’s number:</p>
 <pre class="text"><code>         .     4.61741     .279789     4.61741     .279789</code></pre>
 <p>Both releases print the same warning and estimates. The aggregate falls from 4.62 to 2.72, and its distance from 4.83 grows from 0.21 to 2.11.</p>
-<p>The group-time table shows why. With no units coded 0, <code>csdid</code> takes the latest cohort (period 9) as the comparison group and drops periods 9 to 12. Two things go wrong at once. First, the early cohort is measured only through period 8, so its largest effects (exposure 4 to 7) disappear from the average. Second, the 20 recoded units are treated as if they adopted at period 7, although they never received the policy, so their “effects” (0.78 and 0.88) are noise that is averaged in as if it were treatment. The estimator did what it was told, and the warning is the only sign that the comparison group is no longer clean.</p>
+<p>The group-time table shows why. With no units coded 0, <code>csdid</code> takes the latest cohort (period 9) as the comparison group and drops periods 9 to 12. Two things go wrong at once. First, the early cohort’s effects are estimated only through period 8, so its largest effects (exposure 4 to 7) drop out of the average. Second, the 20 recoded units are treated as if they adopted at period 7, although they never received the policy, so their “effects” (0.78 and 0.88) are noise that is averaged in as if it were treatment. The estimator ran as specified, and the warning is the only sign that the comparison group is no longer clean.</p>
 <p>The variant with <code>replace cohort = 13 if cohort == 0</code> returns 4.62 (0.28) exactly. A unit whose adoption period is after the last period in the panel is never treated within the data, and <code>csdid</code> treats it like a 0. The lesson for your own data: decide how never-treated units are coded before you run anything, <code>tabulate</code> the cohort variable, and read the first line <code>csdid</code> prints after the call.</p>
 </div>
 </div>
@@ -1290,10 +1290,10 @@ Pr(ROI&gt;0)  = 0.971</code></pre>
 <ul>
 <li>Switching the comparison group to the not-yet-treated breeds moves the estimate by less than 2 registrations.</li>
 <li>Dropping the 2036 cohort, the three breeds whose registrations rose the year before their movie (exercise 1), raises the estimate to 2,172, a change of about 0.6 standard errors.</li>
-<li>The placebo outcome failed as a test. <code>best</code> (won best in show in the past ten years) never changes within a breed, and <code>csdid</code> says so: every ATT(g,t) is 0 with no standard error. A placebo outcome has to vary over time and be something the treatment cannot move. The <code>akc</code> data contain no such variable, so the ledger records the row as unusable and adds a placebo in time: on the years before each breed’s movie, the adoption date is moved two years early. That estimate is 33 (s.e. 147), close to zero, as it should be if registrations were not already diverging. On your own data, prefer a real placebo outcome, for example an outcome measured for a group the program could not reach.</li>
+<li>The placebo outcome failed as a test. <code>best</code> (won best in show in the past ten years) never changes within a breed, and the <code>csdid</code> output shows it: every ATT(g,t) is 0 with no standard error. A placebo outcome has to vary over time and be something the treatment cannot move. The <code>akc</code> data contain no such variable, so we record the row in the ledger as unusable and add a placebo in time: on the years before each breed’s movie, the adoption date is moved two years early. That estimate is 33 (s.e. 147), close to zero, as it should be if registrations were not already diverging. On your own data, prefer a real placebo outcome, for example an outcome measured for a group the program could not reach.</li>
 </ul>
 <p>The board version of the ledger, in one sentence: “A movie appearance raised a breed’s registrations by about 2,100 a year, the estimate stayed between 2,090 and 2,180 under every alternative we tried, and a test with a false movie date two years early found no effect.”</p>
-<p>The appendix footnote for the dropped variant, in one line: “Excluding the 2036 cohort (three breeds), whose registrations rose 585 (s.e. 122) the year before its movie, gives 2,172 (s.e. 133); the headline keeps all cohorts.”</p>
+<p>The appendix footnote for the dropped variant, in one line: “Excluding the 2036 cohort (three breeds), whose registrations rose 585 (s.e. 122) the year before its movie, gives 2,172 (s.e. 133); the headline estimate includes all cohorts.”</p>
 <p>A good ledger on your own data covers these points:</p>
 <ul>
 <li>One row per run, written by the code that ran the estimate, with the date, specification, N, estimate, standard error, reason, and decision. Rows are never deleted, including failed or unusable runs.</li>

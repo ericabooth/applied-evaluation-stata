@@ -15,7 +15,7 @@ p apeus_ch09 Chapter 9: Graphing for busy readers
 p apeus_ch10 Chapter 10: Building interactive charts and infographics
 p apeus_ch11 Chapter 11: Delivering through spreadsheets
 p apeus_ch12 Chapter 12: Publishing self-contained reports and portals
-p apeus_ch13 Chapter 13: Using AI in a reproducible evaluation workflow
+p apeus_ch13 Chapter 13: Using AI in a replicable evaluation workflow
 p apeus_ch14 Chapter 14: Sharing data and results safely
 p apeus_ch15 Chapter 15: Turning scripts into shared tools
 p apeus_appa Appendix A: The setup guide

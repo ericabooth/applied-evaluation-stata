@@ -329,7 +329,7 @@ if "`freeze'" != "0" {
     assert `nmax' == 1
 }
 peerpick placebo
-* freeze: 4.7 percent of the other 253 counties show a gap at least as large
+* freeze: 4.7 percent of the 253 placebo gaps (Webb included) are at least as large
 if "`freeze'" != "0" {
     assert r(n_placebo) == 253
     assert abs(100*r(share_ge) - 4.7) < 0.05
@@ -562,7 +562,7 @@ graph hbar (asis) swing, over(input, sort(1) descending               ///
     bar(1, color(navy)) blabel(bar, format(%4.2f))                    ///
     ytitle("Swing in ROI (low bound to high bound)", size(small))     ///
     title("Tornado: what moves the ROI", size(medium))               ///
-    note("Simulated: each input alone swept low to high, others at" ///
+    note("Hypothetical inputs: each input alone swept low to high, others at" ///
         "center. Longer bar = input the debate should focus on.",   ///
         size(small))                                                 ///
     graphregion(margin(l=2 r=6)) ysize(3.6) xsize(7.2)

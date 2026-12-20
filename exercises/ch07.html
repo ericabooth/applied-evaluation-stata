@@ -351,7 +351,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -490,7 +490,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -885,7 +885,7 @@ bg2cost6     |  568    +       0.6005        0.3357       0.3865
 -------------+--------------------------------------------------
 Test scale   |                                            0.4831</code></pre>
 <p>Four of the six items (<code>bg2cost1</code> to <code>bg2cost4</code>) have item-rest correlations below 0.30. The worst is <code>bg2cost1</code> at 0.13, and dropping it raises alpha only from 0.4831 to 0.4968, which <code>alpha bg2cost2-bg2cost6</code> confirms. The answer to the exercise is yes, alpha rises, but by so little that the drop does not repair the scale.</p>
-<p>Two other parts of the output explain why. The <code>Sign</code> column shows that <code>alpha</code> reversed items 2 to 4 on its own. Their labels (“Cost is a major consideration”, “Determine cost of tests first”) point the opposite way from items 1, 5, and 6 (“Use all means regardless of cost”), so the reversal matches the wording. In the <code>factor</code> output, two factors stand out (eigenvalues 0.85 and 0.54, with the next at 0.02), and on the first factor items 1, 5, and 6 load positively while items 2 to 4 load negatively. The six items do not measure one thing well. This is the case in <a href="../chapters/ch07.html">Section 7.1.1</a> where every item is weak, so the fix is to rewrite the items, or to decide with the program team whether the questions measure more than one attitude. Pruning one item does not help. Both releases print the same numbers.</p>
+<p>Two other parts of the output show why. The <code>Sign</code> column shows that <code>alpha</code> reversed items 2 to 4 on its own. Their labels (“Cost is a major consideration”, “Determine cost of tests first”) point the opposite way from items 1, 5, and 6 (“Use all means regardless of cost”), so the reversal matches the wording. In the <code>factor</code> output, two factors stand out (eigenvalues 0.85 and 0.54, with the next at 0.02), and on the first factor items 1, 5, and 6 load positively while items 2 to 4 load negatively. The six items do not measure one thing well. This is the case in <a href="../chapters/ch07.html">Section 7.1.1</a> where every item is weak, so the fix is to rewrite the items, or to decide with the program team whether the questions measure more than one attitude. Pruning one item does not help. Both releases print the same numbers.</p>
 <p>A good answer on your own scale covers these points:</p>
 <ul>
 <li>It lists each item with an item-rest correlation under 0.30, and compares the whole-scale alpha with the alpha after the worst item is dropped.</li>
@@ -928,7 +928,7 @@ Test scale   |                                            0.4831</code></pre>
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Predict lower. NHANES II oversampled older adults on purpose, and hypertension rises with age, so the unweighted sample contains too many hypertensive respondents. The weights give each older respondent less influence, and the population rate falls.</p>
+<p>Predict lower. NHANES II oversampled older adults on purpose, and hypertension rises with age, so the unweighted sample contains too many hypertensive respondents. The weights give each older respondent less influence, and the estimated hypertension rate for the population falls.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">webuse</span> nhanes2f, <span class="kw">clear</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>mean highbp</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">svyset</span> psuid [pweight=finalwgt], strata(stratid)</span>
@@ -946,7 +946,7 @@ Mean estimation                         Number of obs = 10,337
 Survey: Mean estimation
          age |   42.23732   .3034412      41.61844    42.85619</code></pre>
 <p>The design-based mean is 0.3687, the value the chapter reports, and 5.4 percentage points below the unweighted 0.4229. Mean age falls from 47.6 to 42.2 years under the weights, which confirms the mechanism: the weights restore the population’s younger age structure. Both releases print the same estimates.</p>
-<p>Two further things to notice. The standard error nearly triples, from 0.0049 to 0.0143, because the <code>svy</code> prefix accounts for the clustering and the unequal weights. An unweighted mean with a naive standard error understates the uncertainty as well as overstating the rate. Also, if your prediction was right, write down why before you look at the output next time. A prediction with a stated reason (“older adults were oversampled”) is a check on the design, and a guess is not. <a href="../chapters/ch07.html">Section 7.2</a> gives the sentence to hand a program officer: 37 percent is the rate for the population, and 42 percent describes only the people who answered.</p>
+<p>Note also that the standard error nearly triples, from 0.0049 to 0.0143, because the <code>svy</code> prefix accounts for the clustering and the unequal weights. An unweighted mean with a naive standard error understates the uncertainty as well as overstating the rate. Also, if your prediction was right, write down why before you look at the output next time. A prediction with a stated reason (“older adults were oversampled”) is a check on the design, and a guess is not. <a href="../chapters/ch07.html">Section 7.2</a> gives the sentence to hand a program officer: 37 percent is the rate for the population, and 42 percent describes only the people who answered.</p>
 </div>
 </div>
 </div>
@@ -1012,7 +1012,7 @@ Survey: Mean estimation
   |    2   479   69   .1440501    .1440645 |
   |    3     6    2   .3333333    .3504446 |
   +----------------------------------------+</code></pre>
-<p>Stata runs to the end without a complaint. Site 1 gets a raw rate of -3 and a shrunken rate of -2.73, both impossible for a completion rate. The damage spreads to every site: the grand mean falls from 0.195 to 0.129, and the prior sample size <code>M</code> turns negative (-0.5), so site 3 is pushed away from the mean (0.333 to 0.350) instead of toward it. One bad caseload corrupts the whole ranking, and no error message says so.</p>
+<p>Stata runs to the end without an error message. Site 1 gets a raw rate of -3 and a shrunken rate of -2.73, both impossible for a completion rate. The damage spreads to every site: the grand mean falls from 0.195 to 0.129, and the prior sample size <code>M</code> turns negative (-0.5), so site 3 is pushed away from the mean (0.333 to 0.350) instead of toward it. One bad caseload corrupts the whole ranking, and no error message says so.</p>
 <p>Now add the tripwire on the line after the bad value:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">replace</span> n = -<span class="dv">5</span> <span class="cf">in</span> <span class="dv">1</span>                    <span class="co">// bad input</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> n &gt; <span class="dv">0</span>                           <span class="co">// tripwire</span></span>
@@ -1071,14 +1071,14 @@ Estimated sample sizes:
             N =       352
   N per group =       176</code></pre>
 <p>The smallest total sample with 80 percent power for a three-point gain is 352, or 176 per arm. That is 52 people above the budgeted N = 300, about 17 percent more. The two releases agree. You can check the other direction with <code>power twomeans 50 53, sd(10) n(300)</code>, which returns the 0.7356 the chapter’s table shows.</p>
-<p>For the program director, the gap gives two options. The budget can grow by 52 participants, or the proposal can commit to detecting a gain of about 3.2 points, the minimum detectable effect at N = 300 that <a href="../chapters/ch07.html">Section 7.4</a> reports. Both are defensible. Planning on 300 and describing the three-point effect as one the study “should detect” is not, because the study would miss a true three-point gain about one time in four.</p>
+<p>For the program director, the gap gives two options. The budget can grow by 52 participants, or the team can commit in the proposal to detecting a gain of about 3.2 points, the minimum detectable effect at N = 300 that <a href="../chapters/ch07.html">Section 7.4</a> reports. Both are defensible. Planning on 300 and describing the three-point effect as one the study “should detect” is not, because the study would miss a true three-point gain about one time in four.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="exercise-7.5" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-7.5">Exercise 7.5</h2>
-<p>Simulate one five-person site with three successes, add this site to the 50 simulated sites, and compare its raw rate of 0.60 with its shrunken rate. In one sentence, explain why empirical Bayes pulls it so far toward the grand mean of the 50 original sites, 0.195.</p>
+<p>Simulate one five-person site with three successes, add this site to the 50 simulated sites, and compare its raw rate of 0.60 with its shrunken rate. In one sentence, explain why empirical Bayes pulls it so far toward the grand mean, about 0.2.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1251,12 +1251,12 @@ weight on own data = 0.186
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Each sentence has a finding clause (the number and what it says) and a license clause (what the officer can do with it, and what not). Model sentences using the chapter’s numbers:</p>
+<p>Each sentence has a finding clause (the number and what it shows) and a license clause (what the officer can do with it, and what not). Example sentences using the chapter’s numbers:</p>
 <ul>
 <li><strong>Scale.</strong> “The five-item engagement scale has an alpha of 0.79, so we can compare engagement across cohorts and quarters, and we will not use it to flag or rank individual caregivers.”</li>
 <li><strong>Weights.</strong> “Weighted to the population, 37 percent of adults have high blood pressure, so 37 percent is the figure to quote for the people we serve; the unweighted 42 percent describes only the people who answered.”</li>
 <li><strong>Shrinkage.</strong> “Site 26 had zero completions in seven cases, and after shrinkage its rate is 0.160, close to the average, so seven cases cannot show that the site is worse than others, and it stays off the bottom-five list until its caseload grows.”</li>
-<li><strong>Power.</strong> “With 300 participants the study has a 41 percent chance of detecting a two-point gain, so a null result would not rule out a two-point effect, and the proposal should commit only to detecting gains of about 3.2 points or more.”</li>
+<li><strong>Power.</strong> “With 300 participants the study has a 41 percent chance of detecting a two-point gain, so a null result would not rule out a two-point effect, and we should commit in the proposal only to detecting gains of about 3.2 points or more.”</li>
 </ul>
 <p>A good answer covers these points:</p>
 <ul>

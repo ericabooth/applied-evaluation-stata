@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -461,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1026,14 +1026,14 @@ r(9);</code></pre>
 <pre class="text"><code>1,105 contradictions in 1,105 observations
 assertion is false
 r(9);</code></pre>
-<p>Without the assertion, <code>collapse</code> would have summed ninth-grade enrollment and labeled it a state total. An <code>assert</code> placed before an aggregation costs one line and stops that kind of error before it reaches a report.</p>
+<p>Without the assertion, <code>collapse</code> would have summed ninth-grade enrollment and labeled it a state total. An <code>assert</code> placed before an aggregation is one line of code, and it stops the run before a wrong total can go into a report.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="exercise-3.5" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-3.5">Exercise 3.5</h2>
-<p>Add Florida (<code>12</code>) as a fourth state in the <code>foreach</code> list of the BLS example (Section&nbsp;3.5). Rerun the code and confirm that the panel grows to 480 rows, with four missing values in October 2025. Then run <code>reshape wide urate, i(mdate) j(statefips) string</code> and describe which tasks become easier in the wide layout and which become harder.</p>
+<p>Add Florida (<code>12</code>) as a fourth state in the <code>foreach</code> list of the BLS example (Section&nbsp;3.5). Rerun the code and confirm that the panel grows to 480 rows, with four missing values in October 2025. If you edit <code>ch03_bls_unemployment.do</code> instead of the printed block, first change its checks <code>assert _N == 360</code> and <code>assert r(N) == 3</code> to 480 and 4. Then run <code>reshape wide urate, i(mdate) j(statefips) string</code> and describe which tasks become easier in the wide layout and which become harder.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1086,7 +1086,7 @@ r(9);</code></pre>
 <span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="kw">count</span> <span class="cf">if</span> missing(urate)</span>
 <span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> r(N) == <span class="dv">4</span></span>
 <span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> missing(urate) == (mdate == tm(<span class="dv">2025</span>m10))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>destring</code> reports <code>(4 missing values generated)</code>, and all three assertions pass: 480 rows (four states by 120 months), with the four missing values all in October 2025, the month BLS did not publish. Florida’s April 2020 rate is 13.3, beside 16.1 for California, 15.7 for New York, and 12.8 for Texas. Stata 16.1 and StataNow 19.5 returned the same panel. The block sends four requests, so two runs in one day use 8 of the 25 keyless requests BLS allows; save the panel (<code>save "$clean/laus_4states.dta"</code>) before you experiment further.</p>
+<p><code>destring</code> reports <code>(4 missing values generated)</code>, and all three assertions pass: 480 rows (four states by 120 months), with the four missing values all in October 2025, the month BLS did not publish. Florida’s April 2020 unemployment rate is 13.3 percent, beside 16.1 for California, 15.7 for New York, and 12.8 for Texas. Stata 16.1 and StataNow 19.5 returned the same panel. The block sends four requests, so two runs in one day use 8 of the 25 keyless requests BLS allows; save the panel (<code>save "$clean/laus_4states.dta"</code>) before you experiment further.</p>
 <p>Then reshape:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">reshape</span> wide urate, i(mdate) j(statefips) string</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">list</span> <span class="cf">if</span> inlist(mdate, tm(<span class="dv">2020</span>m4), tm(<span class="dv">2025</span>m10)), noobs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1167,7 +1167,7 @@ r(9);</code></pre>
 <pre class="text"><code>    area_fips   disclosure_code   month3_emplvl   avg_wkly_wage
         48453                              4378             651</code></pre>
 <p>The test case returns one row. Travis County had 4,378 private child day care jobs in March 2023, at an average of $651 a week, and the <code>disclosure_code</code> is blank, which means BLS did not suppress the cell. (An <code>N</code> there would mean the values were withheld to protect employer confidentiality, and the contract would need a larger geography.) The wage is plausible for the industry: well below the $1,862 all-industry figure for the same county in <a href="../chapters/ch03.html">Section 3.6</a>. Only now would we write the loop over three counties and four quarters, which is 12 requests to a service with no key.</p>
-<p>Why this route: the QCEW endpoint returns plain CSV with no login, so it is the flat-URL row of Table 3.1, and <code>import delimited</code> reads it with no parser. A JSON service from BLS could answer the same question, but the chapter’s tie-breaker favors the reply you can already read.</p>
+<p>Why this route: the QCEW endpoint returns plain CSV with no login, so it is the flat-URL row of Table 3.1, and <code>import delimited</code> reads it with no parser. BLS also offers a JSON service with the same data, but the chapter’s tie-breaker favors the reply format you can already read.</p>
 <p><strong>Points a good answer covers:</strong></p>
 <ul>
 <li>The geographies are listed by code, the periods are exact, and the variables are named as they appear in the source (with any filters, such as ownership and industry codes).</li>

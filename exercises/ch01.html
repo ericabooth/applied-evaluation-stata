@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -461,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -822,7 +822,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Compare two numbers: the <code>Obs</code> column of <code>codebook, compact</code> for your variable and the total that <code>display _N</code> prints. If they differ, <code>misstable summarize</code> tells you how many values are missing.</p>
+<p>Compare two numbers: the <code>Obs</code> column of <code>codebook, compact</code> for your variable and the total that <code>display _N</code> prints. If they differ, <code>misstable summarize</code> shows how many values are missing.</p>
 </div>
 </div>
 </div>
@@ -853,13 +853,13 @@ rep78          69      5  3.405797     1      5  Repair record 1978
 ...
 Observations in the file: 74</code></pre>
 <p><code>misstable summarize</code> confirms that <code>rep78</code> has 5 missing values (<code>Obs=.</code> is 5). A repair-record average built on this variable describes 69 cars, and any table that reports it should say so. Stata 16.1 prints the labels with slightly different capitalization, and the counts are the same in both releases.</p>
-<p>On your own export, do three things with the row you chose:</p>
+<p>On your own export, follow these steps for the row you chose:</p>
 <ul>
 <li>If <code>Obs</code> equals <code>_N</code>, the column is complete, and you can build on it.</li>
 <li>If <code>Obs</code> is smaller, run <code>count if missing(varname)</code> and find out why the values are missing (not collected, not applicable, or lost in the export) before you compute anything from the variable.</li>
 <li>Check the <code>Min</code> and <code>Max</code> columns as well. Some systems store a missing value as a code such as <code>-9</code> or <code>999</code>, which the <code>Obs</code> column counts as present. A minimum of <code>-9</code> on an age variable is a missing value in disguise.</li>
 </ul>
-<p>Run this check on the day the export arrives, as <a href="../chapters/ch01.html">Section 1.3.1</a> suggests, so the gap turns up before the number reaches a funder’s table.</p>
+<p>Run this check on the day the export arrives, as <a href="../chapters/ch01.html">Section 1.3.1</a> suggests, so you find the gap before you put the number in a funder’s table.</p>
 </div>
 </div>
 </div>
@@ -961,15 +961,15 @@ wage       2246    967  7.766949  1.004952  40.74659  Hourly wage
         48453            1862
         48201            1900
         48141             874</code></pre>
-<p>Harris County (Houston) pays the most of the three, at $1,900 a week, slightly above Travis County (Austin) at $1,862. El Paso County pays $874, less than half the Harris figure. These are the values the BLS returned when we ran the code. The BLS revises recent quarters, so a later pull can differ by a few dollars.</p>
-<p>Two cautions apply to how you describe the numbers. The QCEW counts jobs covered by unemployment insurance, so the figure is an average wage per job, and it does not describe what residents earn (<a href="../chapters/ch01.html">Section 1.5</a>). And a county that pays less on average may have a different mix of industries, so the gap describes the local job market without explaining it. <a href="../chapters/ch03.html">Section 3.6</a> extends the same commands to a five-county comparison.</p>
+<p>Harris County (Houston) has the highest average of the three, at $1,900 a week, slightly above Travis County (Austin) at $1,862. El Paso County averages $874, less than half the Harris figure. These are the values the BLS returned when we ran the code. The BLS revises recent quarters, so a later pull can differ by a few dollars.</p>
+<p>Two cautions apply to how you describe the numbers. The QCEW counts jobs covered by unemployment insurance, so the figure is an average wage per job, and it does not describe what residents earn (<a href="../chapters/ch01.html">Section 1.5</a>). And a county with a lower average wage may have a different mix of industries, so the gap describes the local job market without explaining it. <a href="../chapters/ch03.html">Section 3.6</a> extends the same commands to a five-county comparison.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="exercise-1.4" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-1.4">Exercise 1.4</h2>
-<p>Attach a value label to a variable but leave its highest code unlabeled, then run <code>codebook, problems</code>. Confirm that the report lists the variable as incompletely labeled, so you learn to catch a miscoded category before it appears in a chart. Then run <code>labelbook, problems</code> and notice that it reports no potential problems: it audits the labels themselves, not the codes your data use.</p>
+<p>Attach a value label to a variable but leave its highest code unlabeled, then run <code>codebook, problems</code>. Confirm that the report lists the variable as incompletely labeled, so you learn to catch a miscoded category before it appears in a chart. Then run <code>labelbook, problems</code> and notice that it reports no potential problems: it audits the labels themselves and never looks at the codes your data use.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1015,7 +1015,7 @@ string vars with embedded blanks   make
 
 no potential problems in dataset .../auto.dta</code></pre>
 <p><code>codebook, problems</code> lists <code>rep78</code> as incompletely labeled, because some of the values the data contain (the 11 cars coded 5) have no label. In a chart or a <code>tabulate</code>, those cars would appear as a bare <code>5</code> beside four labeled categories, which is the signal that a category was miscoded or left out of the label. The other two rows concern the string variable <code>make</code> and are unrelated to labeling.</p>
-<p><code>labelbook, problems</code> reports no potential problems. It checks the label <code>replab</code> itself: gaps in its own codes, duplicate or blank text, and labels that are identical in their first 12 characters. The codes 1 to 4 are consecutive and each text is unique, so the label passes. The command never compares the label with the values stored in <code>rep78</code>. That is why you run both commands on a new export (<a href="../chapters/ch01.html">Section 1.3.1</a>): <code>labelbook</code> audits the labels, and <code>codebook, problems</code> audits how the data use them.</p>
+<p><code>labelbook, problems</code> reports no potential problems. It checks the label <code>replab</code> itself: gaps in its own codes, duplicate or blank text, and labels that are identical in their first 12 characters. The codes 1 to 4 are consecutive and each text is unique, so the label passes. The command never compares the label with the values stored in <code>rep78</code>. That is why you run both commands on a new export (<a href="../chapters/ch01.html">Section 1.3.1</a>): <code>labelbook</code> audits the labels, and <code>codebook, problems</code> audits them against the values in the data.</p>
 <p>To fix the gap, add the missing code with <code>label define replab 5 "Excellent", add</code>. Both reports then come back clean for <code>rep78</code>. Stata 16.1 prints the same result with lowercase table headers.</p>
 </div>
 </div>
@@ -1052,7 +1052,7 @@ no potential problems in dataset .../auto.dta</code></pre>
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Your answer depends on your own workflow. A model answer for a common case follows, then the points a good answer covers.</p>
+<p>Your answer depends on your own workflow. A worked answer for a common case follows, then the points a good answer covers.</p>
 <p><strong>The workflow.</strong> Each quarter, a program analyst downloads the enrollment export from the case-management system, opens it in Excel, deletes test records by hand, builds a pivot table of enrollees by site, and pastes the counts into a Word report for the funder.</p>
 <p><strong>Grading it against Table 1.1</strong> (<a href="../chapters/ch01.html">Section 1.2</a>):</p>
 <table class="caption-top table">
@@ -1092,7 +1092,7 @@ no potential problems in dataset .../auto.dta</code></pre>
 </tbody>
 </table>
 <p><strong>The row it most clearly fails</strong> is Replicable. Nobody, including the analyst, can show which records were deleted last quarter, so the counts cannot be checked or rebuilt.</p>
-<p><strong>The one change.</strong> Write one do-file that reads the export from <code>raw/</code>, drops the test records by a written rule (for example, every record whose last name is “TEST”, a rule agreed with the data manager), and produces the site counts with <code>tabulate</code> or <code>collapse</code>. The deletion is then a line of code that anyone can read and rerun, and the counts rebuild with one <code>do</code> command. Once that works, the quarter in the file name can move into a global such as <code>global qtr 2026q3</code>, which also passes the Extensible row.</p>
+<p><strong>The one change.</strong> Write one do-file that reads the export from <code>raw/</code>, drops the test records by a written rule (for example, every record whose last name is “TEST”, a rule agreed with the data manager), and produces the site counts with <code>tabulate</code> or <code>collapse</code>. The deletion is then a line of code that anyone can read and rerun, and one <code>do</code> command rebuilds the counts. Once that works, you can move the quarter in the file name into a global such as <code>global qtr 2026q3</code>, and the workflow then passes the Extensible row as well.</p>
 <p><strong>Points a good answer covers:</strong></p>
 <ul>
 <li>It runs the pass/fail test as written, instead of judging the workflow by how careful it feels.</li>
@@ -1248,7 +1248,7 @@ no potential problems in dataset .../auto.dta</code></pre>
 <ul>
 <li>The decision line names a choice someone will make. “Understand how tutoring is going” is a topic, and a note that starts there should end with a question back to the requester.</li>
 <li>The timing line uses the real deadline (the packet closing), which is often earlier than the meeting.</li>
-<li>The good-enough line sets a limit on the work: it names the comparison that answers the question and what is out of scope.</li>
+<li>The good-enough line sets a limit on the work: it names the comparison you will report and what is out of scope.</li>
 <li>The smallest complete answer arrives before the deadline with its caveat attached, and extras are listed instead of delivered late.</li>
 </ul>
 </div>

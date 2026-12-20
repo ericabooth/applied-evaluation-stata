@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -461,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1075,7 +1075,7 @@ The first map call downloads the drawing code and boundary files.</p>
 </section>
 <section id="commands-in-the-companion-code-folder" class="level2">
 <h2 class="anchored" data-anchor-id="commands-in-the-companion-code-folder">Commands in the companion code folder</h2>
-<p>Not packages: each has its own subfolder of <code>code/</code>, and the companion do-files add it to the ado-path. To add all ten for a session, run this loop from <code>code/</code>, as Appendix C shows:</p>
+<p>These are not packages: each has its own subfolder of <code>code/</code>, and the companion do-files add it to the ado-path. To add all ten for a session, run this loop from <code>code/</code>, as Appendix C shows:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="cf">foreach</span> t <span class="cf">in</span> reachcheck surveypull nonresponse loebias <span class="co">///</span></span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    surveytracker likertscale ai_privacy_gate llmsieve <span class="co">///</span></span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    faircheck rawsweep {</span>
@@ -1090,7 +1090,7 @@ The first map call downloads the drawing code and boundary files.</p>
 </section>
 <section id="surveypull" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="surveypull"><code>surveypull</code></h3>
-<p>Platform-aware survey downloads built on webapi, dry run first.</p>
+<p>Platform-aware survey downloads built on webapi, with a dry-run option that prints the call without sending it.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/surveypull"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch05.html">5</a></p>
 </section>
@@ -1102,7 +1102,7 @@ The first map call downloads the drawing code and boundary files.</p>
 </section>
 <section id="loebias" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="loebias"><code>loebias</code></h3>
-<p>Level-of-effort sensitivity: does the estimate settle as later attempts arrive?</p>
+<p>Level-of-effort sensitivity: does the estimate stabilize as responses from later contact attempts are added?</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/loebias"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch05.html">5</a></p>
 </section>

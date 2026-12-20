@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -461,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -865,7 +865,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   |  Professional Services   36.9 |
   |          Manufacturing   16.4 |
   | Wholesale/Retail Trade   14.9 |</code></pre>
-<p>On the left, the bars come in code order, the reader has to compare bar ends against gridlines, and the legend has a single entry (“percent”) that repeats the axis title. On the right, the bars fall from professional services (36.9 percent) through manufacturing (16.4) and wholesale and retail trade (14.9) down to mining (0.2), and each bar prints its value, so the ranking reads from top to bottom with no legend and no axis. The listing confirms the order the chart shows. Both releases draw the same chart; Stata 16.1 capitalizes some value labels differently (“Professional Services” against “Professional services”).</p>
+<p>On the left, the bars come in code order, the reader has to compare bar ends against gridlines, and the legend has a single entry (“percent”) that repeats the axis title. On the right, the bars fall from professional services (36.9 percent) through manufacturing (16.4) and wholesale and retail trade (14.9) down to mining (0.2), and each bar shows its value, so the ranking reads from top to bottom with no legend and no axis. The listing confirms the order the chart shows. Both releases draw the same chart; Stata 16.1 capitalizes some value labels differently (“Professional Services” against “Professional services”).</p>
 <p>Two details matter. <code>graph hbar</code> leaves out the 14 women with a missing industry, so the check drops them before <code>contract</code> to compute the same denominator. And with a 0/1 or count outcome, <code>(percent)</code> and <code>(mean)</code> give different bars, so state in the axis title or caption what each bar measures.</p>
 <p>A good answer on your own data covers these points:</p>
 <ul>
@@ -951,8 +951,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    %<span class="fl">5.2</span>f _b[union]-invttail(e(df_r),.<span class="dv">025</span>)*_se[union] <span class="st">" to "</span> <span class="co">///</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    %<span class="fl">5.2</span>f _b[union]+invttail(e(df_r),.<span class="dv">025</span>)*_se[union]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>tenure: b =  1.60  95% CI  1.00 to  2.20</code></pre>
-<p>The tenure interval clears zero. Holding age, degree, and region fixed, union members have about 1.6 more years with their current employer, with a 95 percent interval of 1.0 to 2.2 years (N = 1,868, because tenure is missing for a few women). In the plot, the whole whisker lies to the right of the dashed zero line. Like the other three panels, this is an adjusted association: it cannot say whether unions keep workers longer or whether long-tenured workers are more likely to join. Both releases give the same estimate, and the full file still runs to <code>DONE</code>.</p>
-<p>Two practical notes. With four panels in one row, the do-file sets the panel titles in a smaller size so all four fit. The version above also shortens the first title to “Hourly wage”, which is optional; you could instead use <code>rows(2)</code>. And part (g) of the file has its own list of outcomes (<code>local outs "wage hours ttl_exp"</code>), which the exercise leaves alone, so the slide, report, and appendix renders keep three panels.</p>
+<p>The tenure interval clears zero. Holding age, degree, and region fixed, union members have about 1.6 more years with their current employer, with a 95 percent interval of 1.0 to 2.2 years (N = 1,868, because tenure is missing for a few women). In the plot, the whole whisker lies to the right of the dashed zero line. Like the other three panels, this is an adjusted association: it cannot show whether unions keep workers longer or whether long-tenured workers are more likely to join. Both releases give the same estimate, and the full file still runs to <code>DONE</code>.</p>
+<p>With four panels in one row, the do-file sets the panel titles in a smaller size so all four fit. The version above also shortens the first title to “Hourly wage”, which is optional; you could instead use <code>rows(2)</code>. Also, part (g) of the file has its own list of outcomes (<code>local outs "wage hours ttl_exp"</code>), which the exercise leaves alone, so the slide, report, and appendix renders keep three panels.</p>
 </div>
 </div>
 </div>
@@ -999,7 +999,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre class="text"><code>wage: b =  1.133  95% CI  0.726 to  1.540  N = 1878
 hours: b =  1.184  95% CI  0.136 to  2.233  N = 1877
 ttl_exp: b =  0.461  95% CI -0.020 to  0.941  N = 1878</code></pre>
-<p>With <code>south</code> in the model (Figure 9.6), the wage coefficient is 0.909 with an interval of 0.503 to 1.315. Without it, the coefficient rises to 1.133 and the interval, 0.726 to 1.540, stays clear of zero, so the prediction is correct. The other two panels keep their verdicts: the hours interval still excludes zero (the coefficient falls from 1.51 to 1.18), and the experience interval still just crosses it. Both releases print the same values.</p>
+<p>With <code>south</code> in the model (Figure 9.6), the wage coefficient is 0.909 with an interval of 0.503 to 1.315. Without it, the coefficient rises to 1.133 and the interval, 0.726 to 1.540, stays clear of zero, so the prediction is correct. The conclusions for the other two panels do not change: the hours interval still excludes zero (the coefficient falls from 1.51 to 1.18), and the experience interval still just crosses it. Both releases print the same values.</p>
 <p>The lesson is about the size more than the sign. Dropping one control moved the wage association by about a quarter, from 0.91 to 1.13 dollars an hour, while the zero test did not change. A reader who checks only whether the interval clears zero would miss that the estimate depends on which controls are in the model. If a control changes the estimate this much, report the specification with it and say what it adjusts for, and keep the no-<code>south</code> run as a row in a robustness ledger like the one in <a href="../chapters/ch08.html">Section 8.3.5</a>.</p>
 </div>
 </div>
@@ -1058,7 +1058,7 @@ ttl_exp: b =  0.461  95% CI -0.020 to  0.941  N = 1878</code></pre>
 <pre class="text"><code>before July 2024: 22.5
 from July 2024:   22.2</code></pre>
 <p>The chart still shows the dashed maroon line at July 2024 with the label “new intake process”, but the series now wanders around 22 days on both sides of it. The 0.3-day difference is noise, against the 4.3-day drop in Table 9.2. Both releases draw the same chart and print the same means.</p>
-<p>The point is that the annotation and the data are separate. The <code>xline()</code> and <code>text()</code> options draw wherever you tell them to, whatever the data do, so a chart can mark an intervention that changed nothing, and the reader’s eye will still look for a shift at the line. Check the claim the line invites with numbers, as Table 9.2 does, before the chart goes out, and check the date you typed in <code>xline()</code> against the program’s records.</p>
+<p>The point is that the annotation and the data are separate. The <code>xline()</code> and <code>text()</code> options draw wherever you tell them to, whatever the data show, so a chart can mark an intervention that changed nothing, and the reader’s eye will still look for a shift at the line. Check the claim the line invites with numbers, as Table 9.2 does, before the chart goes out, and check the date you typed in <code>xline()</code> against the program’s records.</p>
 </div>
 </div>
 </div>
@@ -1094,7 +1094,7 @@ from July 2024:   22.2</code></pre>
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A model caption:</p>
+<p>An example caption:</p>
 <blockquote class="blockquote">
 <p><strong>Figure 9.7.</strong> Run chart of average days to placement by month, January 2023 to December 2025 (simulated data). The dashed line marks the July 2024 go-live of the new intake process. Placement took 22.5 days on average in the 18 months before go-live and 18.2 days in the 18 months after, a drop of about four days (Table 9.2). A single series cannot rule out other changes made in July 2024, so check for them before extending the new process to other sites.</p>
 </blockquote>
@@ -1171,7 +1171,7 @@ from July 2024:   22.2</code></pre>
 <ul>
 <li>The order of the middle categories. Public administration (12.2 percent) and transport, communications, and utilities (10.5 percent) are slices of similar size in the pie, and in the bar chart their order is immediate.</li>
 <li>The small categories. Six industries account for under 2 percent each; in the pie they are slivers in similar colors, and two of them (agriculture and business services) are hard to tell apart in the legend.</li>
-<li>The values themselves, which the bars print, so the legend of eleven entries is gone.</li>
+<li>The values themselves, which are printed on the bars, so the legend of eleven entries is gone.</li>
 </ul>
 <p>Both releases draw the same charts; Stata 16.1 capitalizes some labels differently. A good answer on your own figure covers these points:</p>
 <ul>
@@ -1293,7 +1293,7 @@ from July 2024:   22.2</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Two rows fail. “Indicator percentages by section” and “Mean wage by occupation, with confidence intervals” describe what is plotted and say nothing a reader should conclude. The fix is in the analysis: decide what the chart is for. The second could become “Managers and professionals earn the most, and the household-worker and farmer means rest on one or two women, so their ranks are not reliable.” If no conclusion can be stated, the figure is a candidate to cut or to move to an appendix table.</p>
+<p>Two rows fail. “Indicator percentages by section” and “Mean wage by occupation, with confidence intervals” describe what is plotted and say nothing a reader should conclude. The fix is in the analysis: decide what the chart is for. The second could become “Managers and professionals earn the most, and the household-worker and farmer means are based on one or two women, so their ranks are not reliable.” If no conclusion can be stated, the figure is a candidate to cut or to move to an appendix table.</p>
 <p>A good inventory of your own report covers these points:</p>
 <ul>
 <li>One row per exhibit, tables included, in the order of the report’s argument.</li>

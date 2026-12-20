@@ -173,6 +173,7 @@ if 0 {   // DISPLAY-ONLY: requires -webdoc2- (and -webdoc-)
         caption("Weekly wage by county")
     wdiframe "charts/dashboard.html", ///
         height(640)
+    webdoc close
 
 }   // end DISPLAY-ONLY webdoc2
 

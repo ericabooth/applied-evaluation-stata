@@ -341,7 +341,7 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -480,7 +480,7 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -877,7 +877,7 @@ div.csl-indent {
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"panels drawn: "</span> r(r)</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> r(r) == <span class="va">`expected'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>panels drawn: 3</code></pre>
-<p>The <code>count</code> finds 3 sites with data and the <code>assert</code> passes, so every site drew a panel. The wall shows the same shape in all three states: a flat stretch near 4 to 6 percent, a spike in spring 2020 (peaks of 16.1 in California, 16.7 in New York, and 12.8 in Texas), and a recovery. Because the panels share one y-scale, the smaller Texas spike is visible at a glance.</p>
+<p>The <code>count</code> finds 3 sites with data and the <code>assert</code> passes, so every site has a panel. The wall shows the same shape in all three states: a flat stretch near 4 to 6 percent, a spike in spring 2020 (peaks of 16.1 in California, 16.7 in New York, and 12.8 in Texas), and a recovery. Because the panels share one y-scale, the smaller Texas spike is visible at a glance.</p>
 <p>On your own file, a good answer covers these points:</p>
 <ul>
 <li>The expected count comes from the data (sites with nonmissing outcomes), so a site whose values are all missing shows up as a gap between the two numbers instead of a silently absent panel.</li>
@@ -904,7 +904,7 @@ div.csl-indent {
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Adding codes to the <code>counties</code> local is half the edit. Read the do-file below the loop for any line that keeps only the counties it already knows by name, and then compare each county’s first-quarter wage with the quarters on either side of it.</p>
+<p>Adding codes to the <code>counties</code> local is half the edit. Read the do-file below the loop for the lines that give each county its name, and then compare each county’s first-quarter wage with the quarters on either side of it.</p>
 </div>
 </div>
 </div>
@@ -925,7 +925,7 @@ div.csl-indent {
 <p>With that edit alone, the rerun adds two panels headed by their FIPS codes, because the do-file uses the code as the header for any county without a name line. For readable headers, add a name for each new county next to the other six:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">replace</span> county = <span class="st">"Hidalgo (McAllen)"</span>    <span class="cf">if</span> area_fips==<span class="st">"48215"</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">replace</span> county = <span class="st">"Lubbock"</span>              <span class="cf">if</span> area_fips==<span class="st">"48303"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The rerun then reports <code>PANEL_ROWS=192</code>, eight panels, and the styled title, which counts the counties in the data, reads “eight Texas counties”. To answer the question with numbers instead of by eye, add these lines at the end of the do-file. A spike here means a first-quarter wage above both the fourth quarter before it and the second quarter after it:</p>
+<p>The rerun then reports <code>PANEL_ROWS=192</code>, eight panels, and the styled title, whose county count the do-file takes from the data, reads “eight Texas counties”. To answer the question with numbers instead of by eye, add these lines at the end of the do-file. A spike here means a first-quarter wage above both the fourth quarter before it and the second quarter after it:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> <span class="st">"$clean/qcew_tx_spark_panel.dta"</span>, <span class="kw">clear</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">encode</span> county, <span class="kw">gen</span>(cid)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">xtset</span> cid tq</span>
@@ -952,7 +952,7 @@ Tarrant (Ft. Worth) |         2          3 |         5
 </section>
 <section id="exercise-10.3" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-10.3">Exercise 10.3</h2>
-<p>Before you run the loop, predict how many of the 144 QCEW downloads in Section&nbsp;10.2.1 will succeed for your county set. Rerun the loop, compare <code>_N</code> with your prediction, and explain any gap by recent quarters that have not yet posted.</p>
+<p>Before you run the loop, predict how many downloads will succeed for your county set if you extend the <code>forvalues yr</code> range through the current year (the six counties over 2019 to 2024 make the 144 of Section&nbsp;10.2.1). Rerun the loop, compare <code>_N</code> with your prediction, and explain any gap by recent quarters that have not yet posted.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1144,7 +1144,7 @@ r(603);</code></pre>
 <p>With <code>googlechart</code> 0.1.9 or later, the geo map uses the whole <code>rdbu</code> ramp, from dark red (<code>#b2182b</code>) through near white (<code>#f7f7f7</code>) to dark blue (<code>#2166ac</code>). Google spreads those colors from the lowest value to the highest, so:</p>
 <ul>
 <li>Massachusetts (2.9 percent) and DC (3.1) are dark red, and Texas (18.8) is dark blue. Both ends now read as extreme, in opposite colors.</li>
-<li>The white center falls at the middle of the range, about 10.9 percent, not at the national mean of 8.8. States near 11 percent, such as Missouri and Tennessee, are white, and a reader may take white to mean “typical” when it means “halfway between the lowest and highest state”.</li>
+<li>The white center falls at the middle of the range, about 10.9 percent, not at the mean of the state rates, 8.8. States near 11 percent, such as Missouri and Tennessee, are white, and a reader may take white to mean “typical” when it means “halfway between the lowest and highest state”.</li>
 <li>Under <code>blues</code>, only the high end stood out. Under <code>rdbu</code>, the low end gets equal visual weight, which suits a question about both tails but not one about where uninsured rates are highest.</li>
 </ul>
 <p>(Versions 0.1.8 and earlier passed only the first five colors of the ramp to the map, so the map ran from dark red to white and Texas came out near white. Check your version with <code>which googlechart</code>.)</p>
@@ -1184,14 +1184,14 @@ r(603);</code></pre>
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A model answer, using the state choropleth <code>01_geo_uninsured.html</code> from <a href="../chapters/ch10.html">Section 10.4.2</a>:</p>
+<p>A worked answer, using the state choropleth <code>01_geo_uninsured.html</code> from <a href="../chapters/ch10.html">Section 10.4.2</a>:</p>
 <ul>
 <li><strong>Position on the spectrum.</strong> The page is close to the martini-glass structure. It opens on the author’s message (Texas is the darkest state, at 18.8 percent uninsured), and only then lets readers roam by hovering and opening the data panel. It is not a full drill-down, because there is nothing to expand beyond one value per state.</li>
 <li><strong>Default view.</strong> The whole country, shaded with <code>scheme(blues)</code>, darkest where the uninsured rate is highest, with the title and source note above and below.</li>
 <li><strong>Drill-down delegated to the reader.</strong> Hover over a state to read its exact rate, or open the “view data” panel to sort all 51 rows and download them.</li>
 <li><strong>Who performs it.</strong> For a state health foundation’s board, the named clicker might be “the foundation’s policy director, who checks the neighboring states before the March board meeting.” That is a person with a reason to compare values the shading only approximates.</li>
 </ul>
-<p>If no such person exists (the page goes to a board that will look at it once during a meeting), the hover and the data panel are not buying anything. Rebuild the finding as a static panel: a PNG of the map or, better, a ranked bar of the 15 highest states, with Texas labeled. The interactivity was costing three things there: a dependency on Google’s servers at view time (the page goes blank offline, Exercise 10.5), a default view whose color classes the board cannot read exactly without hovering, and a file that has to be rebuilt and checked each release.</p>
+<p>If no such person exists (the page goes to a board that will look at it once during a meeting), the hover and the data panel add nothing for that audience. Rebuild the finding as a static panel: a PNG of the map or, better, a ranked bar of the 15 highest states, with Texas labeled. In that case, the interactivity adds costs: a dependency on Google’s servers at view time (the page goes blank offline, Exercise 10.5), a default view whose color classes the board cannot read exactly without hovering, and a file that has to be rebuilt and checked each release.</p>
 <p>A good answer covers:</p>
 <ul>
 <li>one page, placed at a named point on the spectrum (author-driven, martini-glass, or drill-down), with a reason;</li>
@@ -1234,7 +1234,7 @@ r(603);</code></pre>
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A model answer for the state choropleth from <a href="../chapters/ch10.html">Section 10.4.2</a>, built with <code>scheme(blues)</code>.</p>
+<p>A worked answer for the state choropleth from <a href="../chapters/ch10.html">Section 10.4.2</a>, built with <code>scheme(blues)</code>.</p>
 <p><strong>Grayscale.</strong> Desaturate a screenshot of the map. The finding still reads, because the five colors <code>googlechart</code> uses for the <code>geo</code> map (read from the HTML file) run from light to dark in luminance as well as in hue, so Texas stays the darkest state with hue gone. The pale end loses detail: the lightest two classes are hard to tell from each other and from the white page.</p>
 <p><strong>Contrast ratios.</strong> The Mata functions below apply the formula of <a href="../chapters/ch10.html">Section 10.6.1</a> to any two hex colors. They run in Stata 16.1 and later.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">mata</span>:</span>
@@ -1315,7 +1315,7 @@ blues #08306b vs white: 12.76</code></pre>
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A model refresh note, one page, stored next to <code>ch10_smallmult.do</code>:</p>
+<p>An example refresh note, one page, stored next to <code>ch10_smallmult.do</code>:</p>
 <blockquote class="blockquote">
 <p><strong>County wage portal: refresh calendar</strong> <strong>Who reruns.</strong> Dana Ruiz, research analyst (backup: Sam Okafor). A named person keeps the page from being orphaned when “the data team” changes. <strong>Trigger.</strong> The BLS QCEW posting of a new quarter. On 19 December 2026, 2026q2 had posted and 2026q3 had not, so plan for a lag of about five to six months after a quarter ends and check the BLS release calendar for the exact date. A scheduler runs the do-file in batch on that date; Dana reads the log and clicks through the pages the same morning. <strong>What to edit.</strong> One line in the header of <code>ch10_smallmult.do</code> (below). <strong>Archive.</strong> Before each rebuild, copy each portal page to <code>portal/archive/&lt;page&gt;_&lt;YYYY-MM-DD&gt;.html</code>, dated the day it was superseded, for example <code>county_wages_2026-12-19.html</code>. <strong>Checks before release.</strong> <code>_N</code> equals counties times posted quarters (Exercise 10.3); every county has a panel; the newest quarter is the one that just posted.</p>
 </blockquote>

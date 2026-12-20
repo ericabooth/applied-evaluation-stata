@@ -351,7 +351,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -490,7 +490,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -938,7 +938,7 @@ K1_PEOPLE = 18
   k&gt;10                   39          2,074
   Total                  91          2,246</code></pre>
 <p>With occupation in place of industry, 18 people are unique on the four columns, against 24 with industry, and the file divides into 91 cells against 103. Stata 16.1 and StataNow 19.5 print the same counts.</p>
-<p>Occupation is the coarser mesh on this file, even though it has 13 labeled categories to industry’s 12. The category count alone does not decide it. <code>tab occupation</code> shows that most women are in a few large categories (a third of them, 726, in Sales) and only three categories are small (1, 2, and 9 people), so fewer combinations are occupied and fewer of those are thin. The lesson for your own files is to measure the mesh with the scan instead of judging it from the number of categories.</p>
+<p>Occupation is the coarser mesh on this file, even though it has 13 labeled categories to industry’s 12. The number of categories alone does not determine it. <code>tab occupation</code> shows that most women are in a few large categories (a third of them, 726, in Sales) and only three categories are small (1, 2, and 9 people), so fewer combinations are occupied and fewer of those are thin. The lesson for your own files is to measure the mesh with the scan instead of judging it from the number of categories.</p>
 <p>One part of the edited file still describes industry. Part 5 coarsens industry (it reports 3 unique records and 39 cells, as in the book). This does not affect the counts above.</p>
 </div>
 </div>
@@ -989,7 +989,7 @@ K1_PEOPLE = 18
   |----------------------------------------------------|
   | Other   Married   Not college grad   Manufacturing |</code></pre>
 <p>One person remains unique, and the file has 28 distinct cells (39 with three groups). Both releases give the same result.</p>
-<p>The list explains the count. Of the three people unique with three groups, two worked in public administration, and merging public administration with services gives each of them company. The third worked in manufacturing, which was already inside the goods group, so a coarser split of the other industries cannot reach her. What keeps her alone is the combination of race “Other” (26 women in the whole file), married, and no degree within goods-producing work. Coarsening industry further would mean dropping it. The cheaper exits are to coarsen race or to suppress this one record, which is the combination the chapter recommends: coarsen until only a few singletons remain, then suppress those.</p>
+<p>The listing shows why. Of the three people unique with three groups, two worked in public administration, and merging public administration with services gives each of them company. The third worked in manufacturing, which was already inside the goods group, so regrouping the other industries does not change her cell. What keeps her alone is the combination of race “Other” (26 women in the whole file), married, and no degree within goods-producing work. Coarsening industry further would mean dropping it. The cheaper exits are to coarsen race or to suppress this one record, which is the combination the chapter recommends: coarsen until only a few singletons remain, then suppress those.</p>
 </div>
 </div>
 </div>
@@ -1175,7 +1175,7 @@ Cells with one sensitive value (l=1):        38  (attribute-disclosure risk)</co
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="kw">count</span> <span class="cf">if</span> l1 &amp; k&gt;=<span class="dv">2</span></span>
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="kw">count</span> <span class="cf">if</span> l1 &amp; k&gt;=<span class="dv">5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The three counts are 24, 14, and 1. Note that <code>riskscan</code> counts a missing union answer as its own value, so a cell of nonunion members with one missing answer counts as <span class="math inline">\(l=2\)</span>.</p>
-<p>The sentence: <strong>an <span class="math inline">\(l=1\)</span> cell tells anyone who can place a person in that cell the person’s union status, even when the cell is large enough to pass the <span class="math inline">\(k\)</span> threshold.</strong> Both Stata releases report the same numbers.</p>
+<p>The sentence: <strong>an <span class="math inline">\(l=1\)</span> cell reveals the person’s union status to anyone who can place a person in that cell, even when the cell is large enough to pass the <span class="math inline">\(k\)</span> threshold.</strong> Both Stata releases report the same numbers.</p>
 </div>
 </div>
 </div>
@@ -1238,7 +1238,7 @@ Sign-off           [name, date]                                       &lt;- not 
 Release archived   release/R-01/: goods_table.csv, ch14_kanon.do,
                    riskscan and suppress logs, rawsweep receipt</code></pre>
 <p>Three fields cannot be completed by the analyst. The quasi-identifier list needs the partner’s agreement, with a name and a date, because the scan is only as good as the list. The threshold needs the clause of the data-use agreement or partner policy that sets it; the chapter’s five is the common choice, but the analyst may not choose it. The sign-off needs one named person with authority to release, who should not be the analyst who ran the checks.</p>
-<p>The row also records a decision in progress: the record-level file still has 3 unique records and 32 below the threshold after coarsening, so under the checklist’s rule only the coarsened table goes out, and the file waits for a further exit (suppress the remaining thin cells or coarsen another column). The numbers above are the same in Stata 16.1 and StataNow 19.5.</p>
+<p>The row also records a decision in progress: the record-level file still has 3 unique records and 32 below the threshold after coarsening, so under the checklist’s rule only the coarsened table goes out, and the file is held until a further exit is applied (suppress the remaining thin cells or coarsen another column). The numbers above are the same in Stata 16.1 and StataNow 19.5.</p>
 </div>
 </div>
 </div>

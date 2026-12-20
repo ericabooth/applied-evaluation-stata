@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -461,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -844,16 +844,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Two kinds of tools in the book use Python, with different requirements.</p>
 <ul>
 <li><strong>Stata’s built-in Python integration</strong> (the LLM examples, <code>dashboardbuilder</code>, and the streaming example in Chapter 4). Type <code>python query</code> to see which interpreter Stata uses. The interpreter must be a shared-library build; if it fails to load, point Stata at a working one with <code>python set exec</code>. Chapter 4’s sieve also needs <code>pip install ijson</code> in that Python.</li>
-<li><strong>A <code>python3</code> on the system path</strong> (<code>webapi</code> and <code>googlesheets</code>). The only requirement is that <code>shell python3 --version</code> answers. <code>webapi</code> needs nothing beyond Python’s standard library; <code>googlesheets</code> builds its own private environment on first run.</li>
+<li><strong>A <code>python3</code> on the system path</strong> (<code>webapi</code> and <code>googlesheets</code>). The only requirement is that <code>shell python3 --version</code> prints a version. <code>webapi</code> needs nothing beyond Python’s standard library; <code>googlesheets</code> builds its own private environment on first run.</li>
 </ul>
 </section>
 <section id="google-sheets" class="level2">
 <h2 class="anchored" data-anchor-id="google-sheets">Google Sheets</h2>
-<p><code>googlesheets</code> reads and writes documents that belong to you, so Google must know the commands act on your behalf. The one-time setup (a Google Cloud project, the Sheets and Drive APIs, a desktop credential file, and the <code>GS_CLIENT</code> global) is in Appendix A of the book, step by step.</p>
+<p><code>googlesheets</code> reads and writes documents that belong to you, so you must authorize it with Google to act on your behalf. Appendix A of the book gives the one-time setup step by step: a Google Cloud project, the Sheets and Drive APIs, a desktop credential file, and the <code>GS_CLIENT</code> global.</p>
 </section>
 <section id="check-that-it-worked" class="level2">
 <h2 class="anchored" data-anchor-id="check-that-it-worked">Check that it worked</h2>
-<p>Run this from the <code>code/</code> folder. Each line prints a version or a path; a line that errors names the step to revisit.</p>
+<p>Run this from the <code>code/</code> folder. Each line prints a version or a path. If a line fails, revisit the setup step for the command on that line.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> c(stata_version)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">which</span> webapi</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">which</span> combineall</span>

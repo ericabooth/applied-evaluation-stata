@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -461,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -838,7 +838,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A model answer on Stata’s <code>nlsw88</code> data (women’s wages and union membership in 1988). Save this as <code>union_report.do</code>:</p>
+<p>A worked answer on Stata’s <code>nlsw88</code> data (women’s wages and union membership in 1988). Save this as <code>union_report.do</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>wdinit union_report, <span class="kw">replace</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>wputh1 Union membership <span class="cf">by</span> race</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>wput   Share <span class="cf">of</span> women <span class="cf">in</span> each group who belong to a union (NLSW <span class="dv">1988</span>).</span>
@@ -955,7 +955,7 @@ Among Black women, the union share is 0.301.</code></pre>
 _113_cause~e  state         aadr
 uninsured in the CDC pull? rc = 111</code></pre>
 <p>The pull returns 52 rows (the states, DC, and the United States) with deaths and age-adjusted death rates, and no uninsured variable (<code>rc = 111</code> means “variable not found”).</p>
-<p>Changing the CDC query cannot update the uninsured chart, for two reasons. First, the data do not connect: the CDC file measures mortality, and the chart draws <code>uninsured</code>, which is not in it. Second, the code does not connect: stage 2a begins with <code>import delimited ..., clear</code>, which discards the CDC data before <code>googlechart</code> runs. The uninsured map depends only on <code>chr_states_2025.csv</code>, so updating it means replacing that file with a newer CHR release. As the chapter says, the capstone is a sketch of the order of the stages; each stage needs its own analytic file. In a real build, give each chart a line in a short table like the one above, so whoever refreshes the portal knows which input feeds which panel. (We ran the CDC pull in both Stata releases on 19 December 2026.)</p>
+<p>Changing the CDC query cannot update the uninsured chart, for two reasons. First, the data do not connect: the CDC file contains mortality data, and the chart draws <code>uninsured</code>, which is not in it. Second, the code does not connect: stage 2a begins with <code>import delimited ..., clear</code>, which discards the CDC data before <code>googlechart</code> runs. The uninsured map depends only on <code>chr_states_2025.csv</code>, so updating it means replacing that file with a newer CHR release. As the chapter says, the capstone is a sketch of the order of the stages; each stage needs its own analytic file. In a real build, give each chart a line in a short table like the one above, so whoever refreshes the portal knows which input file each panel uses. (We ran the CDC pull in both Stata releases on 19 December 2026.)</p>
 </div>
 </div>
 </div>
@@ -1010,7 +1010,7 @@ uninsured in the CDC pull? rc = 111</code></pre>
 <p>The build reports the pieces it wrote:</p>
 <pre class="text"><code>StataShiny built: 1 control(s), 2 panel(s).</code></pre>
 <p>The <code>calc()</code> line connects the two halves by their ids: it reads the number box <code>mpgcut</code> and writes its value into the card <code>cutcard</code>. In the generated HTML the number box has <code>oninput="updateDashboard()"</code>, and the <code>calc()</code> code is inside <code>updateDashboard()</code>, so the card shows 20 when the page opens and changes as soon as you type a new number or click the arrows (to 25, say). We built the file in both Stata releases and confirmed this wiring in the HTML; click through the page in your own browser to see the card change. The page loads its libraries from public servers, so test it with the network on.</p>
-<p>The card now shows the cutoff and nothing more. To make the control answer a question (Section 12.3.2 asks what decision a control lets a reader make), extend the same <code>calc()</code> pattern, for example to count the rows of the data at or above the cutoff and write that count into the card.</p>
+<p>The card now shows the cutoff and nothing more. To make the control useful for a decision (Section 12.3.2 asks what decision a control lets a reader make), extend the same <code>calc()</code> pattern, for example to count the rows of the data at or above the cutoff and write that count into the card.</p>
 </div>
 </div>
 </div>
@@ -1120,7 +1120,7 @@ uninsured in the CDC pull? rc = 111</code></pre>
 </section>
 <section id="exercise-12.6" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-12.6">Exercise 12.6</h2>
-<p><em>Break the stamp.</em> In a repository in which <code>v1.3</code> is already tagged on an earlier commit, hard-code “v1.3” in your footer text but tag your built commit <code>v1.4</code>. Confirm that <code>git checkout v1.3</code> rebuilds the earlier folder rather than the folder whose footer says “v1.3”, which shows why the tag, not the typed string, is the record to trust.</p>
+<p><em>Break the stamp.</em> In a repository in which <code>v1.3</code> is already tagged on an earlier commit, hard-code “v1.3” in your footer text but tag your built commit <code>v1.4</code>. Confirm that <code>git checkout v1.3</code> rebuilds the earlier folder rather than the folder whose footer says “v1.3”, which shows that the tag is the record to trust and the typed footer string is only a claim.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1173,7 +1173,7 @@ built at v1.3: Mean price: 6,165   Version v1.3</code></pre>
 </section>
 <section id="exercise-12.7" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-12.7">Exercise 12.7</h2>
-<p><em>Stamp the data vintage.</em> Add one <code>webdoc put</code> line to your build that records the short commit hash and the date you pulled the source data. Rebuild on a second extract of the same source, and confirm that the footer, and not only the numbers, tells the two cuts apart.</p>
+<p><em>Stamp the data vintage.</em> Add one <code>webdoc put</code> line to your build that records the short commit hash and the date you pulled the source data. Rebuild on a second extract of the same source, and confirm that a reader can tell the two cuts apart from the footer as well as from the numbers.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1227,10 +1227,10 @@ built at v1.3: Mean price: 6,165   Version v1.3</code></pre>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>webdoc <span class="kw">do</span> build.<span class="kw">do</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">global</span> extract <span class="st">"data/chr_states_pulled_2026-12-19.csv"</span></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>webdoc <span class="kw">do</span> build.<span class="kw">do</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In our test, the second extract was a copy of <code>chr_states_2025.csv</code> with a revised Texas rate (12.0 in place of 18.8). The two footers:</p>
+<p>In our test, the second extract was a copy of <code>chr_states_2025.csv</code> with a revised Texas uninsured rate (12.0 in place of 18.8). The two footers:</p>
 <pre class="text"><code>Mean state uninsured rate: 8.8 percent. Version v1.3, built 19 Dec 2026 from commit 5b202cc, CHR 2025 state extract pulled 2026-03-12.
 Mean state uninsured rate: 8.6 percent. Version v1.3, built 19 Dec 2026 from commit 5b202cc, CHR 2025 state extract pulled 2026-12-19.</code></pre>
-<p>The version, build date, and commit are identical, because the code did not change. Only the pull date tells the two cuts apart, and it does so even for a reader who never saw the other page. Without that clause, two pages with different numbers would show the same stamp. Keeping the extract path outside <code>build.do</code> matters: if you edit the path inside the build file, the working copy no longer matches the commit in the footer. Your hash and build date will differ from ours. Both Stata releases produced these footers (the <code>shell</code> line assumes <code>git</code> is on the system path).</p>
+<p>The version, build date, and commit are identical, because the code did not change. Only the pull date distinguishes the two cuts, even for a reader who never saw the other page. Without that clause, two pages with different numbers would show the same stamp. Keeping the extract path outside <code>build.do</code> matters: if you edit the path inside the build file, the working copy no longer matches the commit in the footer. Your hash and build date will differ from ours. Both Stata releases produced these footers (the <code>shell</code> line assumes <code>git</code> is on the system path).</p>
 </div>
 </div>
 </div>
@@ -1266,7 +1266,7 @@ Mean state uninsured rate: 8.6 percent. Version v1.3, built 19 Dec 2026 from com
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A model rehearsal on the companion <code>ch12_portal.do</code>. Copy the <code>code</code> folder to a new location, start a fresh Stata session there, and run:</p>
+<p>An example rehearsal on the companion <code>ch12_portal.do</code>. Copy the <code>code</code> folder to a new location, start a fresh Stata session there, and run:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">do</span> ch12_portal.<span class="kw">do</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co">* check every link on the landing page</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> portal <span class="st">"</span><span class="va">`c(tmpdir)'</span><span class="st">/ch12_portal/site-portal-v1.3"</span></span>

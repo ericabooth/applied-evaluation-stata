@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -461,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -837,7 +837,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Put every part of the address that can change in a local macro, so a new vintage means editing one number. Then import the file and check the storage type of the columns you need before you trust them. The model answer below uses the County Health Rankings (CHR) file from <a href="../chapters/ch04.html">Section 4.4</a>, because every reader can reach it. For your own agency’s file, change <code>site</code>, <code>path</code>, and the file name pattern.</p>
+<p>Put every part of the address that can change in a local macro, so a new vintage means editing one number. Then import the file and check the storage type of the columns you need before you trust them. The worked answer below uses the County Health Rankings (CHR) file from <a href="../chapters/ch04.html">Section 4.4</a>, because every reader can reach it. For your own agency’s file, change <code>site</code>, <code>path</code>, and the file name pattern.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">global</span> raw <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/raw"</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">capture</span> <span class="kw">mkdir</span> <span class="st">"$raw"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> yr   <span class="dv">2024</span></span>
@@ -900,15 +900,15 @@ childreninpo~ue str13   %13s                  Children in Poverty raw value</cod
 <p>Change the one line in a copy of <code>ch04_chr.do</code> and run the whole file from the <code>code/</code> folder:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> yr   <span class="dv">2025</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Nothing else changes. The do-file finds no <code>chr2025.csv</code> in <code>$raw</code>, downloads it from the same address pattern, and rebuilds the table, the saved dataset, and the figure. The 2025 file is larger than the 2024 file (3,205 rows and 796 columns, against 3,196 and 770), and the renames still work because the five columns the script renames have the same names in 2025. The <code>assert _N==254</code> check on the Texas counties still passes.</p>
-<p>The five highest-need counties in the 2025 release are:</p>
+<p>The five highest-need counties in the 2025 release, ranked by the chapter’s need index (the mean of each county’s premature-death and child-poverty <em>z</em>-scores), are:</p>
 <pre class="text"><code>        cname   yrslost   childpov   uninsu~d  
         Duval    15,818       42.8       18.0  
        Brooks    15,029       45.0       17.9  
        Zavala    15,792       42.5       17.1  
     Stonewall    21,829       22.4       16.4  
     Red River    19,571       27.1       19.1  </code></pre>
-<p>Four of the five counties in Table 4.2 are still on the list (Brooks, Zavala, Duval, and Red River), although their order changed. Cochran drops from fifth to twelfth, and Stonewall rises from seventeenth in 2024 to fourth. The new Texas row gives 8,233 years of life lost, 18.4 percent child poverty, and 18.8 percent uninsured, and the do-file moves the figure’s reference lines to these values without edits. It saves the cleaned data as <code>chr2025_tx.dta</code> but exports the figure under the same name, <code>ch04_chr_scatter.png</code>, so the rerun replaces the 2024 figure in <code>$figures</code>.</p>
-<p>Before you report the change, read Stonewall’s inputs. Its premature-death rate of 21,829 rests on 27 deaths, its 95 percent interval runs from about 11,280 to 38,132, and the file’s premature-death flag marks it as unreliable. Stonewall’s rise is therefore weak evidence that need grew there. <a href="../chapters/ch04.html">Section 4.4.1</a> gives the same caution for Cochran in 2024. An index recomputed each year also measures a changing relative position, because the <em>z</em>-scores are standardized within each release.</p>
+<p>Four of the five counties in Table 4.2 are still on the list (Brooks, Zavala, Duval, and Red River), although their order changed. Cochran drops from fifth to twelfth, and Stonewall rises from seventeenth in 2024 to fourth. The new Texas row gives 8,233 years of life lost per 100,000, 18.4 percent child poverty, and 18.8 percent uninsured, and the do-file moves the figure’s reference lines to these values without edits. It saves the cleaned data as <code>chr2025_tx.dta</code> but exports the figure under the same name, <code>ch04_chr_scatter.png</code>, so the rerun replaces the 2024 figure in <code>$figures</code>.</p>
+<p>Before you report the change, read Stonewall’s inputs. Its premature-death rate of 21,829 years of life lost per 100,000 is based on 27 deaths, its 95 percent interval runs from about 11,280 to 38,132, and the file’s premature-death flag marks it as unreliable. Stonewall’s rise is therefore weak evidence that need grew there. <a href="../chapters/ch04.html">Section 4.4.1</a> gives the same caution for Cochran in 2024. An index recomputed each year also measures a changing relative position, because the <em>z</em>-scores are standardized within each release.</p>
 <p>The rerun also shows the point of the exercise: the program that published the series has ended its annual release, and the scripted pull still rebuilds the final vintage with a one-character edit.</p>
 </div>
 </div>
@@ -960,7 +960,7 @@ childreninpo~ue str13   %13s                  Children in Poverty raw value</cod
   51
   3,143</code></pre>
 <p>The parts add up: 1 + 1 + 51 + 3,143 = 3,196. The first three observations show the structure directly. Row 1 contains <code>statecode</code>, <code>countycode</code>, and <code>fipscode</code> (the label row), row 2 is <code>United States</code> with codes <code>00</code> and <code>000</code>, and row 3 is <code>Alabama</code> with county code <code>000</code>.</p>
-<p>The reconciliation matters for two reasons. It confirms that the download is complete, because a truncated file would fail to reach 3,196. It also tells you that 53 of the rows are not counties, which is the reason the chapter filters on the county code before computing any statistic (Exercise 4.4 shows what goes wrong otherwise).</p>
+<p>The reconciliation matters for two reasons. It confirms that the download is complete, because a truncated file would fail to reach 3,196. It also shows that 53 of the rows are not counties, which is the reason the chapter filters on the county code before computing any statistic (Exercise 4.4 shows what goes wrong otherwise).</p>
 </div>
 </div>
 </div>
@@ -1008,7 +1008,7 @@ premature~ue |      3,140    9825.682     3466.71   2418.325   41152.26
 premature~ue |      3,088    9850.746    3482.689   2418.325   41152.26
 premature~ue |         52     8337.24    1798.736    5856.41   12697.46</code></pre>
 <p>With the 52 summary rows included (the nation, 50 states, and the District of Columbia), the mean is 9,826 years of life lost per 100,000. The county-only mean is 9,851. In this file the summary rows lower the mean by about 25 years, because their own mean (8,337) is below the county mean.</p>
-<p>The two means describe different populations. The county-only mean gives each county one vote, so a small rural county counts as much as Harris County. Each state row and the national row is already a population-weighted rate for people who are also counted in that state’s county rows. Mixing them counts the same deaths twice and blends two kinds of average: county units and population totals. In this file the state and national rates fall below the typical county (8,337 against 9,851), which is consistent with lower premature-death rates in the populous counties that dominate a population-weighted rate, so adding them pulls the mean down. In a measure where large places are worse off (for example, some air-quality or housing-cost measures), the same mistake would push the mean up. The size of the shift is small here because 52 rows are mixed into 3,088, but the result no longer answers any clear question. Filter to county rows before computing anything, as the chapter does.</p>
+<p>The two means describe different populations. The county-only mean gives each county one vote, so a small rural county counts as much as Harris County. Each state row and the national row is already a population-weighted rate for people who are also counted in that state’s county rows. Mixing them counts the same deaths twice and blends two kinds of average: county units and population totals. In this file the state and national rates fall below the typical county (8,337 against 9,851), which is consistent with lower premature-death rates in the populous counties that dominate a population-weighted rate, so adding them pulls the mean down. In a measure where large places are worse off (for example, some air-quality or housing-cost measures), the same mistake would push the mean up. The size of the shift is small here because 52 rows are mixed into 3,088, but the mixed mean no longer describes any defined population. Filter to county rows before computing anything, as the chapter does.</p>
 </div>
 </div>
 </div>
@@ -1078,7 +1078,7 @@ premature~ue |         52     8337.24    1798.736    5856.41   12697.46</code></
 <span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="kw">summarize</span> smoke_late</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>    Variable |        Obs        Mean    Std. Dev.       Min        Max
   smoke_late |         32    4.621875    2.692371         .2        9.9</code></pre>
-<p>The block yields 32 jurisdictions with a numeric weighted percent and its interval. In the 2022 workbook the three estimate columns are already numeric, so <code>destring</code> reports “already numeric; no replace” and changes nothing. Keep the loop anyway, because a later release that writes a suppression mark in one cell would otherwise import the column as text.</p>
+<p>The block yields 32 jurisdictions with a numeric weighted percent and its interval. In the 2022 workbook the three estimate columns are already numeric, so <code>destring</code> reports “already numeric; no replace” and changes nothing. Keep the loop anyway, because in a later release a suppression mark in one cell would otherwise make Stata import the column as text.</p>
 <p>The three <code>assert</code> lines turn the header comment into checks. If CDC adds or drops a jurisdiction, or a block shifts by a row, <code>assert _N == 32</code> or <code>isid state</code> stops the run instead of letting a header or the next block’s label become a state. To add a second indicator, repeat the import with the next block’s range and <code>merge 1:1 state</code> into the first, as <code>prams_2022_analysis.do</code> in Appendix D does.</p>
 </div>
 </div>

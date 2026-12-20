@@ -341,7 +341,7 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -480,7 +480,7 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -892,7 +892,7 @@ workbook matches the stored estimates</code></pre>
 <p>The workbook shows 0.609 for schooling, and the cell contains the full value 0.60863302, which matches <code>_b[grade]</code>. The model uses 1,876 of the 2,246 women, because <code>union</code> is missing for some of them; <code>e(N)</code> reports that count, and a typed “2,246” would have been wrong. The read-back <code>assert</code> lines are what confirm “no typed cell”: if anyone overwrites a value cell by hand, the do-file stops.</p>
 <p>A good answer covers:</p>
 <ul>
-<li><code>estimates restore</code> immediately before the <code>putexcel</code> lines, so the cells read the intended model;</li>
+<li><code>estimates restore</code> immediately before the <code>putexcel</code> lines, so the cells are written from the intended model;</li>
 <li>every number in the tab written from <code>_b[]</code>, <code>_se[]</code>, or <code>e()</code>, with labels and formats also written by code;</li>
 <li>a check after the export: read the cells back and compare them with the stored results, as <a href="../chapters/ch11.html">Section 11.2.2</a> suggests, which catches a right number under the wrong label as well as a typed one.</li>
 </ul>
@@ -1001,7 +1001,7 @@ R-squared               0.089      0.394       0.092      0.361</code></pre>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    formula(<span class="st">"=ROUND(AVERAGE(H2:H52),1)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Right after the run, <code>N3</code> and <code>O3</code> should show the same number. From the same CSV, Stata computes a mean of 8.7666667, which rounds to 8.8 (Exercise 11.5), and the Sheet’s <code>AVERAGE</code> of <code>H2:H52</code> averages the same 51 exported rows.</p>
 <p>Now edit one rate in column H in the browser. For example, change Texas from 18.8 to 12.0. <code>O3</code> recomputes at once; with Texas at 12.0 the rounded mean is 8.6, the value Stata computes for the same change in Exercise 11.6. <code>N3</code> stays at 8.8, because <code>value()</code> wrote a number and the Sheet has no link from that cell to column H.</p>
-<p>The two cells answer different questions. <code>N3</code> is a snapshot of what the do-file computed on its own data at build time, and it changes only when the do-file runs again. <code>O3</code> tracks whatever is in column H now, including a hand edit nobody reviewed. That is the trade-off in <a href="../chapters/ch11.html">Section 11.3.3</a>: use <code>formula()</code> for a cell that should follow the team’s edits, and <code>value()</code> for a figure that must match the analysis. Placing them side by side also gives the team a quick check: if <code>N3</code> and <code>O3</code> disagree, someone has changed column H since the last build.</p>
+<p>The two cells mean different things. <code>N3</code> is a snapshot of what the do-file computed on its own data at build time, and it changes only when the do-file runs again. <code>O3</code> tracks whatever is in column H now, including a hand edit nobody reviewed. That is the trade-off in <a href="../chapters/ch11.html">Section 11.3.3</a>: use <code>formula()</code> for a cell that should follow the team’s edits, and <code>value()</code> for a figure that must match the analysis. Placing them side by side also gives the team a quick check: if <code>N3</code> and <code>O3</code> disagree, someone has changed column H since the last build.</p>
 </div>
 </div>
 </div>
@@ -1095,7 +1095,7 @@ r(9);</code></pre>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> round(r(mean), .<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>8.7666666
 8.8</code></pre>
-<p>The mean of the 51 state rates is 8.77 percent, and the do-file writes 8.8 to <code>N3</code>. If you guessed near the middle of the 2.9 to 18.8 range (about 11), you were pulled up by Texas: the median is 8.0 (<code>summarize uninsured, detail</code>), and one state at 18.8 raises the mean by itself. This mean is an unweighted average of state rates, with DC counted like California. It is not the national uninsured rate, which would weight each state by its population. Label the cell so readers do not take it for the national figure. Both Stata releases print the same values.</p>
+<p>The mean of the 51 state uninsured rates is 8.77 percent, and the do-file writes 8.8 to <code>N3</code>. If you guessed near the middle of the 2.9 to 18.8 range (about 11), you were pulled up by Texas: the median is 8.0 (<code>summarize uninsured, detail</code>), and one state at 18.8 raises the mean by itself. This mean is an unweighted average of state rates, with DC counted like California. It is not the national uninsured rate, which would weight each state by its population. Label the cell so readers do not take it for the national figure. Both Stata releases print the same values.</p>
 </div>
 </div>
 </div>
@@ -1136,7 +1136,7 @@ r(9);</code></pre>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    string(<span class="st">"Mean uninsured, typed (%)"</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>googlesheets put <span class="cf">using</span> <span class="st">"$SS"</span>, sheet(<span class="st">"CHR states 2025"</span>) cell(N5) <span class="co">///</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    value(<span class="fl">8.8</span>)                        <span class="co">// typed by hand</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>On the first run, <code>N3</code> (from <code>r(mean)</code>) and <code>N5</code> (typed) both read 8.8. Now change the upstream data, for example a corrected Texas rate, with <code>replace uninsured = 12.0 if usps == "TX"</code> after the import, and rerun every step except the two <code>N5</code> lines. The Sheet version needs your own Sheet and sign-in, and we did not run it here. The same logic runs offline with <code>putexcel</code>, which we tested in both releases:</p>
+<p>On the first run, <code>N3</code> (from <code>r(mean)</code>) and <code>N5</code> (typed) both read 8.8. Now change the upstream data, for example a corrected Texas uninsured rate, with <code>replace uninsured = 12.0 if usps == "TX"</code> after the import, and rerun every step except the two <code>N5</code> lines. The Sheet version needs your own Sheet and sign-in, and we did not run it here. The same logic runs offline with <code>putexcel</code>, which we tested in both releases:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> delimited <span class="cf">using</span> <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/data/chr_states_2025.csv"</span>, varnames(<span class="dv">1</span>) <span class="kw">clear</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">putexcel</span> <span class="kw">set</span> <span class="st">"summary_block.xlsx"</span>, <span class="kw">replace</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">putexcel</span> M3 = <span class="st">"Mean uninsured (%)"</span></span>
@@ -1161,8 +1161,8 @@ r(9);</code></pre>
   |        Mean uninsured (%)    8.6 |
   |         Max uninsured (%)   14.3 |
   | Mean uninsured, typed (%)    8.8 |</code></pre>
-<p>The code-written cells moved (the mean to 8.6, the maximum to Oklahoma’s 14.3). The typed cell still says 8.8, and nothing in the table marks it as stale, because it is formatted like the cells around it.</p>
-<p><strong>Comparison with Reinhart and Rogoff.</strong> Herndon, Ash, and Pollin (2014) found a formula whose range stopped five rows short, so an average covered fifteen of twenty countries. The mechanism differs (there a range that was too short, here a number that was never linked), but the result is the same class of error: a cell that looks like the others and no longer agrees with the data it claims to summarize, with no warning in the rendered table. In both cases the defense is the same: write every client-facing number from code, and read the output back and compare it with what the code computed (<a href="../chapters/ch11.html">Section 11.1.1</a>).</p>
+<p>The code-written cells moved (the mean to 8.6, the maximum to Oklahoma’s 14.3). The typed cell still shows 8.8, and nothing in the table marks it as stale, because it is formatted like the cells around it.</p>
+<p><strong>Comparison with Reinhart and Rogoff.</strong> Herndon, Ash, and Pollin (2014) found a formula whose range stopped five rows short, so an average covered fifteen of twenty countries. The mechanism differs (there a range that was too short, here a number that was never linked), but the result is the same class of error: a cell that looks like the others and no longer agrees with the data it is supposed to summarize, with no warning in the rendered table. In both cases the defense is the same: write every client-facing number from code, and read the output back and compare it with what the code computed (<a href="../chapters/ch11.html">Section 11.1.1</a>).</p>
 </div>
 </div>
 </div>
@@ -1198,7 +1198,7 @@ r(9);</code></pre>
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A model answer, using the <code>wage_model.xlsx</code> workbook from the Exercise 11.1 answer. Save that do-file as <code>build.do</code>, run it in your folder, and have a colleague run it in theirs from a fresh Stata session. Then put both workbooks side by side and compare every cell:</p>
+<p>A worked answer, using the <code>wage_model.xlsx</code> workbook from the Exercise 11.1 answer. Save that do-file as <code>build.do</code>, run it in your folder, and have a colleague run it in theirs from a fresh Stata session. Then put both workbooks side by side and compare every cell:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> excel <span class="cf">using</span> <span class="st">"me/wage_model.xlsx"</span>, allstring <span class="kw">clear</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="cf">tempfile</span> mine</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">save</span> <span class="st">"</span><span class="va">`mine'</span><span class="st">"</span></span>

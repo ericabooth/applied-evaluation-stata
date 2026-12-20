@@ -351,7 +351,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -490,7 +490,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1133,7 +1133,7 @@ installation complete.
 assertion is false
 r(9);</code></pre>
 <p>Stata halts before <code>timer list</code>, so no timing for a wrong column is ever reported. Both Stata 16.1 and StataNow 19.5 stop at the same line with the same count.</p>
-<p>Two of the million rows do not contradict. Their draws of <code>x</code> are below 0.000001 (about 1.5e-07 and 3.5e-07), so <span class="math inline">\(x^2\)</span> and <span class="math inline">\(x^3\)</span> differ by less than the <span class="math inline">\(10^{-12}\)</span> tolerance. A check on a handful of rows like these would pass by chance, and a check on every row does not. A benchmark without the assertion would have printed three timings, and the fastest-looking method could have been the one computing the wrong thing.</p>
+<p>Two of the million rows do not contradict the assertion. Their draws of <code>x</code> are below 0.000001 (about 1.5e-07 and 3.5e-07), so <span class="math inline">\(x^2\)</span> and <span class="math inline">\(x^3\)</span> differ by less than the <span class="math inline">\(10^{-12}\)</span> tolerance. A check on a handful of rows like these would pass by chance, and a check on every row does not. A benchmark without the assertion would have printed three timings, and the fastest-looking method could have been the one computing the wrong thing.</p>
 <p>Before it stops, the do-file sets Stata back to the number of processor cores it had at the start, so later timings in the same session use all of them.</p>
 </div>
 </div>
@@ -1317,14 +1317,14 @@ values replaced.{p_end}</code></pre>
 <span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> scalar changed = <span class="va">`changed'</span></span>
 <span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>With <code>topcode.ado</code> on the ado-path, the battery prints <code>ALL 5 TESTS PASSED</code> in Stata 16.1 and StataNow 19.5.</p>
-<p>The syntax draft settled four decisions before any code existed:</p>
+<p>In the syntax draft, we made these decisions before any code existed:</p>
 <ul>
 <li><strong>New variable or replace in place.</strong> Writing <code>generate()</code> into the syntax line meant the original stays untouched, which made test 4 (refuse an existing name) necessary.</li>
-<li><strong>A value or a percentile.</strong> <code>at(#)</code> takes a value. A percentile cap would be a different contract, and the draft kept it out until a project needs it.</li>
+<li><strong>A value or a percentile.</strong> <code>at(#)</code> takes a value. A percentile cap would be a different contract, and we left it out of the draft until a project needs it.</li>
 <li><strong>Missing values.</strong> The description sentence had to say what happens to <code>.</code>, and Stata’s rule that missing is larger than any number made test 2 the first to write.</li>
 <li><strong>What the command returns.</strong> Naming <code>r(changed)</code> in the help file gave test 3 something to check.</li>
 </ul>
-<p>A good answer to this exercise covers these points: the syntax line and the battery exist before the <code>.ado</code> file, at least one test checks a refusal with its error code, the battery fails before the command exists and passes after, and the answer names the decisions the draft forced.</p>
+<p>A good answer to this exercise covers these points: the syntax line and the battery exist before the <code>.ado</code> file, at least one test checks a refusal with its error code, the battery fails before the command exists and passes after, and the answer names the decisions made in the draft.</p>
 </div>
 </div>
 </div>
@@ -1344,7 +1344,7 @@ values replaced.{p_end}</code></pre>
 </div>
 <div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The setup script reads the labels from the <code>metadata</code> tables each time it runs, so an edited label arrives. For the second part, reread what <code>datadeposit verify</code> compares in <a href="../chapters/ch15.html">Section 15.6.2</a>, and what the chapter says to do instead of editing a deposit in place.</p>
+<p>The setup script reads the labels from the <code>metadata</code> tables each time it runs, so an edited label appears in the data. For the second part, reread what <code>datadeposit verify</code> compares in <a href="../chapters/ch15.html">Section 15.6.2</a>, and what the chapter says to do instead of editing a deposit in place.</p>
 </div>
 </div>
 </div>
@@ -1374,7 +1374,7 @@ files: 17 checked, 1 problems
 check: data/nlsw88.dta metadata differs from metadata/nlsw88_variables.csv
 round trip nlsw88: FAILED
 datadeposit verify: problems found</code></pre>
-<p><code>describe</code> shows the new label, so the edit reached the data. <code>datadeposit verify</code> now fails (with <code>r(9)</code> if you run it without <code>capture</code>), <strong>because the edited table no longer matches the size and hash recorded in <code>MANIFEST.json</code>, and it no longer agrees with the labels stored in <code>data/nlsw88.dta</code>.</strong> The deposit is a snapshot, and anyone who used version 1 must still be able to get version 1.</p>
+<p><code>describe</code> shows the new label, so the edited label is now in the data. <code>datadeposit verify</code> now fails (with <code>r(9)</code> if you run it without <code>capture</code>), <strong>because the edited table no longer matches the size and hash recorded in <code>MANIFEST.json</code>, and it no longer agrees with the labels stored in <code>data/nlsw88.dta</code>.</strong> The deposit is a snapshot, and anyone who used version 1 must still be able to get version 1.</p>
 <p>Before sharing the change, put the original <code>nlsw88_variables.csv</code> back (rerunning <code>ch15_deposit.do</code> rewrites version 1) and make the label change a new version that names its parent:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>datadeposit <span class="kw">use</span> nlsw88_deposit_v2, <span class="kw">clear</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="kw">label</span> variable wage <span class="st">"Hourly wage in 1988 dollars"</span></span>

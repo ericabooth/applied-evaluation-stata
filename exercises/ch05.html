@@ -351,7 +351,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">13. Using AI in a reproducible evaluation workflow</span></a>
+ <span class="menu-text">13. Using AI in a replicable evaluation workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -490,7 +490,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch13-notes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Coding 4,000 case notes with a reproducible workflow</span></a>
+ <span class="menu-text">Coding 4,000 case notes with a replicable workflow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -865,7 +865,7 @@ window.Quarto = {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A characteristic is a named text slot attached to a variable, and Stata saves it in the <code>.dta</code> file. Use one slot name, such as <code>question</code>, for the full wording, and keep the short variable label for tables. The model answer below uses <code>nlsw88</code> as a stand-in for a survey export, with illustrative wording. On your own export, the wording comes from the platform’s codebook (REDCap’s data dictionary, or the Qualtrics survey definition) pulled on launch day.</p>
+<p>A characteristic is a named text slot attached to a variable, and Stata saves it in the <code>.dta</code> file. Use one slot name, such as <code>question</code>, for the full wording, and keep the short variable label for tables. The worked answer below uses <code>nlsw88</code> as a stand-in for a survey export, with illustrative wording. On your own export, the wording comes from the platform’s codebook (REDCap’s data dictionary, or the Qualtrics survey definition) pulled on launch day.</p>
 <p>For a few items, one line each is enough:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">char</span> define union[question] <span class="st">"Are you a member of a union or employee association?"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1010,7 +1010,7 @@ Are you a member of a union or employee association?</code></pre>
 
 FLAGGED_SITEWEEKS=4
 FLAGGED_SITES: 3 6</code></pre>
-<p>The sites and the start week match the prediction: only sites 3 and 6 are flagged, and both first trip the limit in week 4. The detail a quick prediction tends to miss is the run of flags. Neither site is flagged in week 5, although the planted drop continued. Site 3’s week 5 rate is 59.27 and site 6’s is 66.57, both above the 53.71 limit, because the random noise (a standard deviation of 6 points) partly offset the 14-point drop in that week. A drop of about two standard deviations of noise does not trip a two-standard-deviation limit every week. A chart that resets its alarm each week can therefore skip a week inside a real shortfall, and a team that reads “no alarm in week 5” as recovery would be wrong. A response plan can count consecutive or repeated alarms, or look at a site’s run of points below the centerline, in addition to single points below the limit.</p>
+<p>The sites and the start week match the prediction: only sites 3 and 6 are flagged, and both first trip the limit in week 4. The detail a quick prediction tends to miss is the run of flags. Neither site is flagged in week 5, although the planted drop continued. Site 3’s week 5 response rate is 59.27 percent and site 6’s is 66.57, both above the 53.71 limit, because the random noise (a standard deviation of 6 points) partly offset the 14-point drop in that week. A drop of about two standard deviations of noise does not trip a two-standard-deviation limit every week. A chart that resets its alarm each week can therefore skip a week inside a real shortfall, and a team that reads “no alarm in week 5” as recovery would be wrong. A response plan can count consecutive or repeated alarms, or look at a site’s run of points below the centerline, in addition to single points below the limit.</p>
 </div>
 </div>
 </div>
@@ -1126,7 +1126,7 @@ q4           |  320    +       0.8636        0.7764         1.07698      0.8842
 q5           |  320    +       0.8433        0.7523        1.126233      0.8893
 Test scale   |                                             1.104838      0.9071</code></pre>
 <p>Alpha falls. With all five items it is 0.907; dropping Q4 (“applied it on the job”) lowers it to 0.884, and the <code>item</code> column shows that dropping any one item lowers it to between 0.880 and 0.889. All five items correlate with the rest of the scale at 0.75 to 0.79, so each one adds shared variance.</p>
-<p>The drop tells you that each item moves with the others and that removing one makes the summed score less internally consistent. It does not tell you that the items measure one construct: alpha depends on the number of items and on their covariances, and items that measure two separate but correlated constructs (say, satisfaction with the coach and use of the skills) can still produce a high alpha. Showing that the items form one scale takes the item wording and a check of dimensionality, such as a factor analysis, not a change in alpha. Here the items share one latent variable by construction, and a real battery gives no such assurance.</p>
+<p>The drop shows that each item moves with the others and that removing one makes the summed score less internally consistent. It does not show that the items measure one construct: alpha depends on the number of items and on their covariances, and items that measure two separate but correlated constructs (say, satisfaction with the coach and use of the skills) can still produce a high alpha. Showing that the items form one scale takes the item wording and a check of dimensionality, such as a factor analysis; a change in alpha cannot show it. Here the items share one latent variable by construction, and with a real battery you have no such assurance.</p>
 </div>
 </div>
 </div>
@@ -1162,13 +1162,13 @@ Test scale   |                                             1.104838      0.9071<
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>There is no single correct agreement, but a good one is short, specific, and signed before the survey opens. The model below is written for the chapter’s eight-site coaching survey with a six-week field period. Replace the names, days, and numbers with your own.</p>
+<p>There is no single correct agreement, but a good one is short, specific, and signed before the survey opens. The example below is written for the chapter’s eight-site coaching survey with a six-week field period. Replace the names, days, and numbers with your own.</p>
 <blockquote class="blockquote">
 <p><strong>Response-rate monitoring agreement: coaching participant survey, spring wave</strong></p>
 <p><strong>Agreed on</strong> (date, one week before launch) <strong>by</strong> the program director, the survey lead, and the eight site coordinators.</p>
 <p><strong>1. What we count.</strong> The eligible roster is every participant enrolled at a site on the launch date, from the program’s enrollment file. A response is a completed questionnaire (all required items answered) from a distinct roster ID. Duplicate submissions from one ID count once. A site’s rate is completed responses divided by its eligible roster, reported with both counts.</p>
 <p><strong>2. Target and limits.</strong> The target (centerline) is 70 percent, the rate our last two waves reached by the close of fieldwork. The weekly rate is compared with a lower limit set at k = 2 standard deviations below the target, where the standard deviation (6 points) comes from the weekly site rates of the last two waves. We fix both numbers now and will not change them during the field period.</p>
-<p><strong>3. Cadence.</strong> The monitor runs every Monday at 7:00 a.m. by a scheduled job, so the alarm list and the small-multiples chart are in the survey lead’s inbox before the Tuesday 9:00 a.m. program meeting. Reminder emails go out Wednesdays, after the meeting has decided which sites need extra contact.</p>
+<p><strong>3. Cadence.</strong> The monitor runs every Monday at 7:00 a.m. by a scheduled job, so the alarm list and the small-multiples chart are in the survey lead’s inbox before the Tuesday 9:00 a.m. program meeting. Reminder emails go out Wednesdays, after the team has decided at the meeting which sites need extra contact.</p>
 <p><strong>4. Response plan.</strong> When a site falls below the lower limit, the survey lead tells the site coordinator by noon Tuesday and sends the list of nonrespondents with contact columns. The site coordinator calls or texts every listed participant within three working days and records the attempts. If the same site is flagged in two weeks running, or in any two of the last three weeks, the program director calls the site lead by Friday of that week to look for a cause (roster change, staff turnover, a broken link).</p>
 <p><strong>5. Failed pulls.</strong> If the scheduled run fails or the counts do not reconcile with the roster, the survey lead reports a data problem to the team that morning and does not send an alarm list.</p>
 <p><strong>6. Record.</strong> Each alarm, the explanation found, and the action taken are logged next to the week’s chart and reported to the funder at close.</p>
