@@ -1,5 +1,5 @@
 ---
-title: "Coding 4,000 case notes with a reproducible workflow"
+title: "Coding 4,000 case notes with a replicable workflow"
 subtitle: "Applied Example 13.3, Chapter 13"
 order: 10
 categories: ["Chapter 13"]
@@ -28,12 +28,12 @@ bibliography: ../resources/book.bib
 
 6.  **Correct.** For labels used in an estimate, apply the prediction-powered correction of Section 7.6 using the same random gold subset to estimate the correction, and for labels that enter a regression, use an estimand-specific correction.
 
-7.  **Disclose.** Report the method, the validation kappa, the correction, and the residual error rate in the write-up.
+7.  **Disclose.** Report the method, the validation kappa, the correction, and the residual error rate (the share of gold-standard notes whose final label still differs from the human label) in the write-up.
 
 Each guardrail appears once in the example, and the order matters: the gate runs before any note leaves its approved environment, and validation runs before any label is cached or used in an estimate.
 
 ## Where the book teaches the method
 
-[Chapter 13, Using AI in a reproducible evaluation workflow](../chapters/ch13.qmd), book page 306.
+[Chapter 13, Using AI in a replicable evaluation workflow](../chapters/ch13.qmd), book page 314.
 
 ::::

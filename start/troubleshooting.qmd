@@ -18,7 +18,7 @@ Each entry starts from what you see. Most came up when we ran the book's code on
 ::: {.callout-note collapse="true" icon="false"}
 ## `python query` names an interpreter, but `python:` fails to load it
 
-**Cause.** Stata talks to Python through a shared C library, and some package managers install Pythons built without it.
+**Cause.** Stata connects to Python through a shared C library, and some package managers install Pythons built without it.
 
 **Fix.** Point Stata at a shared-library build with `python set exec /path/to/python3`, then restart Stata. Appendix A explains the two ways the book's tools use Python.
 :::

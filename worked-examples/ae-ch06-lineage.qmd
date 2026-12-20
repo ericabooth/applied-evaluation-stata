@@ -18,6 +18,6 @@ bibliography: ../resources/book.bib
 
 ## Where the book teaches the method
 
-[Chapter 6, Building longitudinal data you can trust](../chapters/ch06.qmd), book page 112.
+[Chapter 6, Building longitudinal data you can trust](../chapters/ch06.qmd), book page 117.
 
 ::::

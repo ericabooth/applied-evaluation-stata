@@ -20,7 +20,7 @@ Reread [Section 5.3](../chapters/ch05.qmd). Choose a slot name such as `question
 ::: {.callout-note collapse="true"}
 ## Answer
 
-A characteristic is a named text slot attached to a variable, and Stata saves it in the `.dta` file. Use one slot name, such as `question`, for the full wording, and keep the short variable label for tables. The model answer below uses `nlsw88` as a stand-in for a survey export, with illustrative wording. On your own export, the wording comes from the platform's codebook (REDCap's data dictionary, or the Qualtrics survey definition) pulled on launch day.
+A characteristic is a named text slot attached to a variable, and Stata saves it in the `.dta` file. Use one slot name, such as `question`, for the full wording, and keep the short variable label for tables. The worked answer below uses `nlsw88` as a stand-in for a survey export, with illustrative wording. On your own export, the wording comes from the platform's codebook (REDCap's data dictionary, or the Qualtrics survey definition) pulled on launch day.
 
 For a few items, one line each is enough:
 
@@ -156,7 +156,7 @@ FLAGGED_SITEWEEKS=4
 FLAGGED_SITES: 3 6
 ```
 
-The sites and the start week match the prediction: only sites 3 and 6 are flagged, and both first trip the limit in week 4. The detail a quick prediction tends to miss is the run of flags. Neither site is flagged in week 5, although the planted drop continued. Site 3's week 5 rate is 59.27 and site 6's is 66.57, both above the 53.71 limit, because the random noise (a standard deviation of 6 points) partly offset the 14-point drop in that week. A drop of about two standard deviations of noise does not trip a two-standard-deviation limit every week. A chart that resets its alarm each week can therefore skip a week inside a real shortfall, and a team that reads "no alarm in week 5" as recovery would be wrong. A response plan can count consecutive or repeated alarms, or look at a site's run of points below the centerline, in addition to single points below the limit.
+The sites and the start week match the prediction: only sites 3 and 6 are flagged, and both first trip the limit in week 4. The detail a quick prediction tends to miss is the run of flags. Neither site is flagged in week 5, although the planted drop continued. Site 3's week 5 response rate is 59.27 percent and site 6's is 66.57, both above the 53.71 limit, because the random noise (a standard deviation of 6 points) partly offset the 14-point drop in that week. A drop of about two standard deviations of noise does not trip a two-standard-deviation limit every week. A chart that resets its alarm each week can therefore skip a week inside a real shortfall, and a team that reads "no alarm in week 5" as recovery would be wrong. A response plan can count consecutive or repeated alarms, or look at a site's run of points below the centerline, in addition to single points below the limit.
 :::
 
 ## Exercise 5.4
@@ -254,7 +254,7 @@ Test scale   |                                             1.104838      0.9071
 
 Alpha falls. With all five items it is 0.907; dropping Q4 ("applied it on the job") lowers it to 0.884, and the `item` column shows that dropping any one item lowers it to between 0.880 and 0.889. All five items correlate with the rest of the scale at 0.75 to 0.79, so each one adds shared variance.
 
-The drop tells you that each item moves with the others and that removing one makes the summed score less internally consistent. It does not tell you that the items measure one construct: alpha depends on the number of items and on their covariances, and items that measure two separate but correlated constructs (say, satisfaction with the coach and use of the skills) can still produce a high alpha. Showing that the items form one scale takes the item wording and a check of dimensionality, such as a factor analysis, not a change in alpha. Here the items share one latent variable by construction, and a real battery gives no such assurance.
+The drop shows that each item moves with the others and that removing one makes the summed score less internally consistent. It does not show that the items measure one construct: alpha depends on the number of items and on their covariances, and items that measure two separate but correlated constructs (say, satisfaction with the coach and use of the skills) can still produce a high alpha. Showing that the items form one scale takes the item wording and a check of dimensionality, such as a factor analysis; a change in alpha cannot show it. Here the items share one latent variable by construction, and with a real battery you have no such assurance.
 :::
 
 ## Exercise 5.6
@@ -270,7 +270,7 @@ Use the four items listed in the second paragraph of [Section 5.2](../chapters/c
 ::: {.callout-note collapse="true"}
 ## Answer
 
-There is no single correct agreement, but a good one is short, specific, and signed before the survey opens. The model below is written for the chapter's eight-site coaching survey with a six-week field period. Replace the names, days, and numbers with your own.
+There is no single correct agreement, but a good one is short, specific, and signed before the survey opens. The example below is written for the chapter's eight-site coaching survey with a six-week field period. Replace the names, days, and numbers with your own.
 
 > **Response-rate monitoring agreement: coaching participant survey, spring wave**
 >
@@ -280,7 +280,7 @@ There is no single correct agreement, but a good one is short, specific, and sig
 >
 > **2. Target and limits.** The target (centerline) is 70 percent, the rate our last two waves reached by the close of fieldwork. The weekly rate is compared with a lower limit set at k = 2 standard deviations below the target, where the standard deviation (6 points) comes from the weekly site rates of the last two waves. We fix both numbers now and will not change them during the field period.
 >
-> **3. Cadence.** The monitor runs every Monday at 7:00 a.m. by a scheduled job, so the alarm list and the small-multiples chart are in the survey lead's inbox before the Tuesday 9:00 a.m. program meeting. Reminder emails go out Wednesdays, after the meeting has decided which sites need extra contact.
+> **3. Cadence.** The monitor runs every Monday at 7:00 a.m. by a scheduled job, so the alarm list and the small-multiples chart are in the survey lead's inbox before the Tuesday 9:00 a.m. program meeting. Reminder emails go out Wednesdays, after the team has decided at the meeting which sites need extra contact.
 >
 > **4. Response plan.** When a site falls below the lower limit, the survey lead tells the site coordinator by noon Tuesday and sends the list of nonrespondents with contact columns. The site coordinator calls or texts every listed participant within three working days and records the attempts. If the same site is flagged in two weeks running, or in any two of the last three weeks, the program director calls the site lead by Friday of that week to look for a cause (roster change, staff turnover, a broken link).
 >

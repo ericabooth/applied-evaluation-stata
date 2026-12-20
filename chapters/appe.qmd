@@ -21,7 +21,7 @@ Get this chapter's files with `net from https://ericabooth.github.io/applied-eva
 Every printed block, in book order, with its output where the book prints it and its page in the book.
 
 ```{=html}
-<div class="block-head" id="60_ap_06"><span class="bid">60_ap_06</span>  <span class="bmeta">p. 362</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_06%20(Chapter%20E)">report a problem</a></div>
+<div class="block-head" id="60_ap_06"><span class="bid">60_ap_06</span>  <span class="bmeta">p. 374</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_06%20(Chapter%20E)">report a problem</a></div>
 ```
 
 ``` {.python}
@@ -33,7 +33,7 @@ import delimited "chr_2024.csv", clear varnames(1) ///
 ```
 
 ```{=html}
-<div class="block-head" id="60_ap_07"><span class="bid">60_ap_07</span>  <span class="bmeta">p. 362</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_07%20(Chapter%20E)">report a problem</a></div>
+<div class="block-head" id="60_ap_07"><span class="bid">60_ap_07</span>  <span class="bmeta">p. 374</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_07%20(Chapter%20E)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -49,7 +49,7 @@ drop if missing(ypll, childpov, unins)
 ```
 
 ```{=html}
-<div class="block-head" id="60_ap_08"><span class="bid">60_ap_08</span>  <span class="bmeta">p. 362</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_08%20(Chapter%20E)">report a problem</a></div>
+<div class="block-head" id="60_ap_08"><span class="bid">60_ap_08</span>  <span class="bmeta">p. 374</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_08%20(Chapter%20E)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -60,7 +60,7 @@ assert childpov >= 0 & childpov <= 100
 ```
 
 ```{=html}
-<div class="block-head" id="60_ap_09"><span class="bid">60_ap_09</span>  <span class="bmeta">p. 364</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_09%20(Chapter%20E)">report a problem</a></div>
+<div class="block-head" id="60_ap_09"><span class="bid">60_ap_09</span>  <span class="bmeta">p. 376</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_09%20(Chapter%20E)">report a problem</a></div>
 ```
 
 ``` {.stata}

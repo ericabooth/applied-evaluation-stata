@@ -16,7 +16,7 @@
     - "Bars show each value as a position on a common scale, read more accurately than angles and areas"
     - "Color, which separates pie slices, is the most accurately read encoding"
   answer: 2
-  why: "In the Cleveland and McGill ranking, position along a common scale is the most accurately read encoding, while angle and area rank lower and color ranks last. A sorted bar uses position, and a pie asks readers to compare angles and areas."
+  why: "In the Cleveland and McGill ranking, position along a common scale is the most accurately read encoding, while angle and area rank lower and color ranks last. A sorted bar uses position, and with a pie, readers must compare angles and areas."
   section: "Why bars beat pies in the ranking of visual encodings"
   source: "41_ch09.tex:83"
 
@@ -25,7 +25,7 @@
     - "They differ, because one interval excludes zero and the other does not"
     - "The question is unsettled; estimate the difference directly, for example with an interaction, and report its interval"
     - "They do not differ, because the interval for men includes zero"
-    - "Drawing both on one panel with a zero line settles the question by eye"
+    - "Drawing both on one panel with a zero line is enough to judge the difference by eye"
   answer: 1
   why: "An interval that crosses zero in one group and excludes it in another does not establish a difference between the groups. The chapter suggests estimating the difference itself, for example with an interaction term in a combined regression, before a board targets services at one group."
   section: "Coefficients as pictures"

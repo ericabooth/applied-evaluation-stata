@@ -52,7 +52,7 @@ Each chapter page lists the chapter's code blocks in book order, under the secti
 
 | | Chapter | Code blocks | Figures | Exercises |
 |---|---|---|---|---|
-| 13 | [Using AI in a reproducible evaluation workflow](ch13.qmd) | 38 | 4 | [8](../exercises/ch13.qmd) |
+| 13 | [Using AI in a replicable evaluation workflow](ch13.qmd) | 38 | 4 | [8](../exercises/ch13.qmd) |
 | 14 | [Sharing data and results safely](ch14.qmd) | 12 | 3 | [7](../exercises/ch14.qmd) |
 | 15 | [Turning scripts into shared tools](ch15.qmd) | 17 | 4 | [8](../exercises/ch15.qmd) |
 

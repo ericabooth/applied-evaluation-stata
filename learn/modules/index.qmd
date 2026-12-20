@@ -9,4 +9,4 @@ listing:
   filter-ui: false
 ---
 
-Each module follows one stretch of the workflow and ends in a deliverable you can check against the answer.
+Each module covers one stretch of the workflow and ends in a deliverable you can check against the book's own version or worked answer.

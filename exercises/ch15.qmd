@@ -255,7 +255,7 @@ r(9);
 
 Stata halts before `timer list`, so no timing for a wrong column is ever reported. Both Stata 16.1 and StataNow 19.5 stop at the same line with the same count.
 
-Two of the million rows do not contradict. Their draws of `x` are below 0.000001 (about 1.5e-07 and 3.5e-07), so $x^2$ and $x^3$ differ by less than the $10^{-12}$ tolerance. A check on a handful of rows like these would pass by chance, and a check on every row does not. A benchmark without the assertion would have printed three timings, and the fastest-looking method could have been the one computing the wrong thing.
+Two of the million rows do not contradict the assertion. Their draws of `x` are below 0.000001 (about 1.5e-07 and 3.5e-07), so $x^2$ and $x^3$ differ by less than the $10^{-12}$ tolerance. A check on a handful of rows like these would pass by chance, and a check on every row does not. A benchmark without the assertion would have printed three timings, and the fastest-looking method could have been the one computing the wrong thing.
 
 Before it stops, the do-file sets Stata back to the number of processor cores it had at the start, so later timings in the same session use all of them.
 :::
@@ -391,14 +391,14 @@ end
 
 With `topcode.ado` on the ado-path, the battery prints `ALL 5 TESTS PASSED` in Stata 16.1 and StataNow 19.5.
 
-The syntax draft settled four decisions before any code existed:
+In the syntax draft, we made these decisions before any code existed:
 
 - **New variable or replace in place.** Writing `generate()` into the syntax line meant the original stays untouched, which made test 4 (refuse an existing name) necessary.
-- **A value or a percentile.** `at(#)` takes a value. A percentile cap would be a different contract, and the draft kept it out until a project needs it.
+- **A value or a percentile.** `at(#)` takes a value. A percentile cap would be a different contract, and we left it out of the draft until a project needs it.
 - **Missing values.** The description sentence had to say what happens to `.`, and Stata's rule that missing is larger than any number made test 2 the first to write.
 - **What the command returns.** Naming `r(changed)` in the help file gave test 3 something to check.
 
-A good answer to this exercise covers these points: the syntax line and the battery exist before the `.ado` file, at least one test checks a refusal with its error code, the battery fails before the command exists and passes after, and the answer names the decisions the draft forced.
+A good answer to this exercise covers these points: the syntax line and the battery exist before the `.ado` file, at least one test checks a refusal with its error code, the battery fails before the command exists and passes after, and the answer names the decisions made in the draft.
 :::
 
 ## Exercise 15.8
@@ -408,7 +408,7 @@ Run `ch15_deposit.do`. It writes the deposit to a `ch15_deposit` folder inside S
 ::: {.callout-tip collapse="true"}
 ## Hint
 
-The setup script reads the labels from the `metadata` tables each time it runs, so an edited label arrives. For the second part, reread what `datadeposit verify` compares in [Section 15.6.2](../chapters/ch15.qmd), and what the chapter says to do instead of editing a deposit in place.
+The setup script reads the labels from the `metadata` tables each time it runs, so an edited label appears in the data. For the second part, reread what `datadeposit verify` compares in [Section 15.6.2](../chapters/ch15.qmd), and what the chapter says to do instead of editing a deposit in place.
 :::
 
 ::: {.callout-note collapse="true"}
@@ -435,7 +435,7 @@ round trip nlsw88: FAILED
 datadeposit verify: problems found
 ```
 
-`describe` shows the new label, so the edit reached the data. `datadeposit verify` now fails (with `r(9)` if you run it without `capture`), **because the edited table no longer matches the size and hash recorded in `MANIFEST.json`, and it no longer agrees with the labels stored in `data/nlsw88.dta`.** The deposit is a snapshot, and anyone who used version 1 must still be able to get version 1.
+`describe` shows the new label, so the edited label is now in the data. `datadeposit verify` now fails (with `r(9)` if you run it without `capture`), **because the edited table no longer matches the size and hash recorded in `MANIFEST.json`, and it no longer agrees with the labels stored in `data/nlsw88.dta`.** The deposit is a snapshot, and anyone who used version 1 must still be able to get version 1.
 
 Before sharing the change, put the original `nlsw88_variables.csv` back (rerunning `ch15_deposit.do` rewrites version 1) and make the label change a new version that names its parent:
 

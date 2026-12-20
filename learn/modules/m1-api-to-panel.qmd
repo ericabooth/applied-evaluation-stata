@@ -1,6 +1,6 @@
 ---
 title: "M1. From an API to a checked panel"
-description: "Pull three public sources by script, harmonize them into one county panel, and check the numbers with assertions before charting them."
+description: "Pull three public sources by script, harmonize them into one county panel, and check the panel's values with assertions before charting them."
 order: 1
 categories: ["Chapters 3, 4, and 6"]
 ---

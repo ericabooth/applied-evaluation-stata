@@ -14,10 +14,10 @@ bibliography: ../resources/book.bib
 
 **Scenario.** The workforce board wants county wage findings delivered as a one-page printed brief and as an exploratory portal on the agency website.
 
-**The build.** For the printed brief, use the static spark wall built by `ch10_smallmult.do`. For the portal, an interactive table presents the same county-quarter values once you adapt the table example's columns and labels to these data. The county map comes from `sparkta2` (Section 10.3), because the `googlechart` geographic type stops at the state level. Widen the `counties` local to the board's full service area, keep the latest quarter, and pass the wage variable to `sparkta2` with the `id(area_fips)` and `offline` options. Document the source and build command for both deliverables so that a colleague can refresh the intended dataset.
+**The build.** For the printed brief, use the static spark wall built by `ch10_smallmult.do`. For the portal, an interactive table presents the same county-quarter values once you adapt the table example's columns and labels to these data. The county map comes from `sparkta2` (Section 10.3), because the `googlechart` geographic type stops at the state level. Widen the `counties` local to the board's full service area, keep the latest quarter, and pass the wage variable to `sparkta2` with the `type(choropleth)`, `id(area_fips)`, and `offline` options. Document the source and build command for both deliverables so that a colleague can refresh the intended dataset.
 
 ## Where the book teaches the method
 
-[Chapter 10, Building interactive charts and infographics](../chapters/ch10.qmd), book page 228.
+[Chapter 10, Building interactive charts and infographics](../chapters/ch10.qmd), book page 236.
 
 ::::

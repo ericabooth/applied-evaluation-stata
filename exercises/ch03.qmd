@@ -204,12 +204,12 @@ assertion is false
 r(9);
 ```
 
-Without the assertion, `collapse` would have summed ninth-grade enrollment and labeled it a state total. An `assert` placed before an aggregation costs one line and stops that kind of error before it reaches a report.
+Without the assertion, `collapse` would have summed ninth-grade enrollment and labeled it a state total. An `assert` placed before an aggregation is one line of code, and it stops the run before a wrong total can go into a report.
 :::
 
 ## Exercise 3.5
 
-Add Florida (`12`) as a fourth state in the `foreach` list of the BLS example (Section 3.5). Rerun the code and confirm that the panel grows to 480 rows, with four missing values in October 2025. Then run `reshape wide urate, i(mdate) j(statefips) string` and describe which tasks become easier in the wide layout and which become harder.
+Add Florida (`12`) as a fourth state in the `foreach` list of the BLS example (Section 3.5). Rerun the code and confirm that the panel grows to 480 rows, with four missing values in October 2025. If you edit `ch03_bls_unemployment.do` instead of the printed block, first change its checks `assert _N == 360` and `assert r(N) == 3` to 480 and 4. Then run `reshape wide urate, i(mdate) j(statefips) string` and describe which tasks become easier in the wide layout and which become harder.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -248,7 +248,7 @@ assert r(N) == 4
 assert missing(urate) == (mdate == tm(2025m10))
 ```
 
-`destring` reports `(4 missing values generated)`, and all three assertions pass: 480 rows (four states by 120 months), with the four missing values all in October 2025, the month BLS did not publish. Florida's April 2020 rate is 13.3, beside 16.1 for California, 15.7 for New York, and 12.8 for Texas. Stata 16.1 and StataNow 19.5 returned the same panel. The block sends four requests, so two runs in one day use 8 of the 25 keyless requests BLS allows; save the panel (`save "$clean/laus_4states.dta"`) before you experiment further.
+`destring` reports `(4 missing values generated)`, and all three assertions pass: 480 rows (four states by 120 months), with the four missing values all in October 2025, the month BLS did not publish. Florida's April 2020 unemployment rate is 13.3 percent, beside 16.1 for California, 15.7 for New York, and 12.8 for Texas. Stata 16.1 and StataNow 19.5 returned the same panel. The block sends four requests, so two runs in one day use 8 of the 25 keyless requests BLS allows; save the panel (`save "$clean/laus_4states.dta"`) before you experiment further.
 
 Then reshape:
 
@@ -326,7 +326,7 @@ assert _N == 1
 
 The test case returns one row. Travis County had 4,378 private child day care jobs in March 2023, at an average of $651 a week, and the `disclosure_code` is blank, which means BLS did not suppress the cell. (An `N` there would mean the values were withheld to protect employer confidentiality, and the contract would need a larger geography.) The wage is plausible for the industry: well below the $1,862 all-industry figure for the same county in [Section 3.6](../chapters/ch03.qmd). Only now would we write the loop over three counties and four quarters, which is 12 requests to a service with no key.
 
-Why this route: the QCEW endpoint returns plain CSV with no login, so it is the flat-URL row of Table 3.1, and `import delimited` reads it with no parser. A JSON service from BLS could answer the same question, but the chapter's tie-breaker favors the reply you can already read.
+Why this route: the QCEW endpoint returns plain CSV with no login, so it is the flat-URL row of Table 3.1, and `import delimited` reads it with no parser. BLS also offers a JSON service with the same data, but the chapter's tie-breaker favors the reply format you can already read.
 
 **Points a good answer covers:**
 

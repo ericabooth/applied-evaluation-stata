@@ -14,4 +14,4 @@ Every block on a chapter page has a **report a problem** link that fills in the 
 
 ## A question about the material
 
-Questions are welcome as issues too. Before asking, check [Troubleshooting](../start/troubleshooting.qmd), which collects the errors readers meet most often.
+Questions are welcome as issues too. Before asking, check [Troubleshooting](../start/troubleshooting.qmd), which lists the errors readers meet most often.

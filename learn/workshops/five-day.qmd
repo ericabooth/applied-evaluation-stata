@@ -7,7 +7,7 @@ categories: [Five days, In person or online]
 
 | Day | Chapters | Participants leave with |
 |---|---|---|
-| 1. Foundations | [1](../../chapters/ch01.qmd), [2](../../chapters/ch02.qmd) | A scoping note and a project folder that rebuilds from one command |
+| 1. Foundations | [1](../../chapters/ch01.qmd), [2](../../chapters/ch02.qmd) | A scoping note and a project folder you can rebuild with one command |
 | 2. Getting the data | [3](../../chapters/ch03.qmd), [4](../../chapters/ch04.qmd) | A county panel pulled from three APIs, and a download loop with a manifest |
 | 3. Building data you can trust | [5](../../chapters/ch05.qmd), [6](../../chapters/ch06.qmd), [7](../../chapters/ch07.qmd) | A survey monitor, a linked panel with source tags, and a reporting floor |
 | 4. Claims | [8](../../chapters/ch08.qmd), [9](../../chapters/ch09.qmd) | A difference-in-differences estimate with its checks, and the chart for the board |

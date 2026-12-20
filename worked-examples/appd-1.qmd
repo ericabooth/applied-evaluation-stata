@@ -18,7 +18,7 @@ If you want to set up this example before reading on, the box below lists the fi
 
 #### The question.
 
-Do state-level rates of being uninsured before pregnancy predict pre-pregnancy depression among postpartum women? It is a clean ecological question with an obvious-seeming hypothesis, and the results show that the data do not always support the obvious hypothesis.
+Among postpartum women surveyed by PRAMS in 2022, do jurisdictions where a larger share had no health insurance in the month before pregnancy also have a larger share who report depression in the three months before pregnancy? It is a clean ecological question with an obvious-seeming hypothesis, and the results show that the data do not always support the obvious hypothesis.
 
 #### How you would plan this.
 
@@ -47,7 +47,7 @@ We fit three OLS models in sequence (bivariate $\rightarrow$ add smoking $\right
 
 #### Concepts it illustrates.
 
-The example shows how to import an irregular spreadsheet and build a crosswalk (Chapters [4](../chapters/ch04.qmd) and [6](../chapters/ch06.qmd)), how to run an ecological regression and what it can and cannot tell you, how to draw a forest or caterpillar plot and a coefficient plot (Chapter [9](../chapters/ch09.qmd)), and how to report an inconclusive primary result in full (Chapter [1](../chapters/ch01.qmd)). The exported figures (bar, forest with 95 percent CIs, scatter-with-fit, scatter matrix, coefplot, fitted-versus-observed, and residuals) form a gallery of the evaluation graphics that we recommend in this book.
+The example shows how to import an irregular spreadsheet and build a crosswalk (Chapters [4](../chapters/ch04.qmd) and [6](../chapters/ch06.qmd)), how to run an ecological regression and what it can and cannot show, how to draw a forest or caterpillar plot and a coefficient plot (Chapter [9](../chapters/ch09.qmd)), and how to report an inconclusive primary result in full (Chapter [1](../chapters/ch01.qmd)). The exported figures (bar, forest with 95 percent CIs, scatter-with-fit, scatter matrix, coefplot, fitted-versus-observed, and residuals) form a gallery of the evaluation graphics that we recommend in this book.
 
 [^1]: Hard-coded `cellrange()` options are brittle. If the agency inserts one header row, every block shifts and the import silently reads the wrong cells. A cheap guard is to `assert` that a known label appears in the expected cell before you trust the numbers below it.
 

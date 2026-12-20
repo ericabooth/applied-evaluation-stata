@@ -18,6 +18,6 @@ bibliography: ../resources/book.bib
 
 ## Where the book teaches the method
 
-[Chapter 13, Using AI in a reproducible evaluation workflow](../chapters/ch13.qmd), book page 284.
+[Chapter 13, Using AI in a replicable evaluation workflow](../chapters/ch13.qmd), book page 292.
 
 ::::

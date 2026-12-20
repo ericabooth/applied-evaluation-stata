@@ -20,7 +20,7 @@ Each chapter ends with five to eight exercises. Each chapter's page here repeats
 | [10. Building interactive charts and infographics](ch10.qmd) | 8 |
 | [11. Delivering through spreadsheets](ch11.qmd) | 7 |
 | [12. Publishing self-contained reports and portals](ch12.qmd) | 8 |
-| [13. Using AI in a reproducible evaluation workflow](ch13.qmd) | 8 |
+| [13. Using AI in a replicable evaluation workflow](ch13.qmd) | 8 |
 | [14. Sharing data and results safely](ch14.qmd) | 7 |
 | [15. Turning scripts into shared tools](ch15.qmd) | 8 |
 

@@ -2,7 +2,7 @@
   options:
     - "The page needs an API key, which the client's browser cannot supply"
     - "The page links to Google's drawing library, which the browser fetches on opening and the network blocks"
-    - "The data were written to a separate file that did not travel with the HTML"
+    - "The data were written to a separate file that was not copied with the HTML"
     - "The client opened the page in a different browser from the one you tested"
   answer: 1
   why: "`googlechart` embeds your data and code in the file, but Google's terms do not allow bundling its chart library, so the page links to Google's copy when it opens. If the network blocks that request, the page goes blank; `sparkta2` with its `offline` option avoids this by writing its drawing code into the file."

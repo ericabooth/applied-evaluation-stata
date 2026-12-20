@@ -12,7 +12,7 @@ Book pages from 41 · 19 printed code blocks · 3 figures · [6 exercises](../ex
 
 ## What this chapter does {.unnumbered}
 
-In this chapter, we teach the grammar of API requests once and then the vocabulary of four federal data domains (Census, education, economic, and health), which Stata accesses through a package, a native command, or a `webapi` call. In Section 3.6, we download real BLS QCEW county wage data without an API key and build that section's figure from start to finish. Along the way, you sort an unfamiliar endpoint into one of three retrieval routes, pull an ACS table with `getcensus`, assemble a multi-year district enrollment panel with `educationdata`, loop the QCEW download over five counties, and flatten a JSON reply into a Stata dataset with one `webapi` line. A scripted download is replicable: next year you rebuild the number in the report by rerunning these lines, and a colleague who inherits the project can refresh the number without asking you where it came from.
+In this chapter, we teach the grammar of API requests once and then the vocabulary of four public data domains (Census, education, economic, and health), which Stata accesses through a package, a native command, or a `webapi` call. In Section 3.6, we download real BLS QCEW county wage data without an API key and build that section's figure from start to finish. Along the way, you sort an unfamiliar endpoint into one of three retrieval routes, pull an ACS table with `getcensus`, assemble a multi-year district enrollment panel with `educationdata`, loop the QCEW download over five counties, and flatten a JSON reply into a Stata dataset with one `webapi` line. A scripted download is replicable: next year you rebuild the number in the report by rerunning these lines, and a colleague who inherits the project can refresh the number without asking you where it came from.
 
 ::: {.callout-note collapse="false" icon="false"}
 ## What you need
@@ -61,7 +61,7 @@ getcensus B19013, years(2019/2023) sample(5) ///
 ### 3.4 Education panels with educationdata
 
 ```{=html}
-<div class="block-head" id="21_ch_02"><span class="bid">21_ch_02</span>  <span class="bmeta">p. 46</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_02%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_02"><span class="bid">21_ch_02</span>  <span class="bmeta">p. 47</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_02%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -86,7 +86,7 @@ list year enrollment n_dist, clean noobs abbreviate(10)
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_04"><span class="bid">21_ch_04</span>  <span class="bmeta">p. 47</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_04%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_04"><span class="bid">21_ch_04</span>  <span class="bmeta">p. 48</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_04%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -102,7 +102,7 @@ list year enrollment n_dist, clean noobs abbreviate(10)
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_05"><span class="bid">21_ch_05</span>  <span class="bmeta">p. 49</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_05%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_05"><span class="bid">21_ch_05</span>  <span class="bmeta">p. 48</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_05%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -130,7 +130,7 @@ graph export "$figures/ch03_ccd_enrollment.png", ///
 ### 3.5 Downloading BLS economic series (without an API key)
 
 ```{=html}
-<div class="block-head" id="21_ch_06"><span class="bid">21_ch_06</span>  <span class="bmeta">p. 49</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_06%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_06"><span class="bid">21_ch_06</span>  <span class="bmeta">p. 50</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_06%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -202,7 +202,7 @@ use "`master'", clear
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_09"><span class="bid">21_ch_09</span>  <span class="bmeta">p. 51</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_09%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_09"><span class="bid">21_ch_09</span>  <span class="bmeta">p. 52</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_09%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -218,7 +218,7 @@ list county month3_emplvl avg_wkly_wage, clean noobs abbreviate(13)
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_10"><span class="bid">21_ch_10</span>  <span class="bmeta">p. 51</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_10%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_10"><span class="bid">21_ch_10</span>  <span class="bmeta">p. 52</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_10%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -264,7 +264,7 @@ list id name addresscity in 1/3, noobs
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_13"><span class="bid">21_ch_13</span>  <span class="bmeta">p. 56</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_13%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_13"><span class="bid">21_ch_13</span>  <span class="bmeta">p. 57</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_13%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.text}
@@ -278,7 +278,7 @@ list id name addresscity in 1/3, noobs
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_14"><span class="bid">21_ch_14</span>  <span class="bmeta">p. 56</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_14%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_14"><span class="bid">21_ch_14</span>  <span class="bmeta">p. 57</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_14%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -308,7 +308,7 @@ list state deaths in 1/5, noobs
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_16"><span class="bid">21_ch_16</span>  <span class="bmeta">p. 57</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_16%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_16"><span class="bid">21_ch_16</span>  <span class="bmeta">p. 58</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_16%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -329,7 +329,7 @@ webapi get using "https://api.example.org/v1/search", ///
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_18"><span class="bid">21_ch_18</span>  <span class="bmeta">p. 59</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_18%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_18"><span class="bid">21_ch_18</span>  <span class="bmeta">p. 60</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_18%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -337,7 +337,7 @@ ssc install webapi
 ```
 
 ```{=html}
-<div class="block-head" id="21_ch_19"><span class="bid">21_ch_19</span>  <span class="bmeta">p. 59</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_19%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_19"><span class="bid">21_ch_19</span>  <span class="bmeta">p. 60</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_19%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}

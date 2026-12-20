@@ -16,7 +16,7 @@
     - "Let each site decide whether its rate appears on the list"
     - "Keep a site off the list until its reliability clears a floor agreed with the program team in advance"
   answer: 3
-  why: "Reliability is the share of weight the estimate puts on a site's own data. Holding low-reliability sites off the bottom-five list, under a floor such as 0.5 negotiated before the first release, keeps a thin denominator from deciding a site's rank."
+  why: "Reliability is the share of weight the estimate puts on a site's own data. Holding low-reliability sites off the bottom-five list, under a floor such as 0.5 negotiated before the first release, keeps a site's rank from depending on a thin denominator."
   section: "Stabilizing noisy small-site rates"
   source: "31_ch07.tex:256"
 

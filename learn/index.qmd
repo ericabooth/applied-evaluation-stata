@@ -18,11 +18,11 @@ listing:
     filter-ui: false
 ---
 
-This section lists two ways to learn the workflow: workshops led by the authors, and self-paced modules that each cover one stretch of the workflow. Each entry links to the chapters, worked examples, and exercises it uses.
+You can learn the workflow in a workshop led by the authors or on your own in self-paced modules, each of which covers one stretch of the workflow. Each entry links to the chapters, worked examples, and exercises it uses.
 
 ## Workshops
 
-Led by the authors, in person or online, for a team or an open group. [Ask about a workshop](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Workshop%20request).
+The authors lead workshops in person or online, for a team or an open group. [Ask about a workshop](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Workshop%20request).
 
 ::: {#ws}
 :::

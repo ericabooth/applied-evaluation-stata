@@ -23,7 +23,7 @@
 - q: "After writing 51 state rows to a Google Sheet tab, you import the tab back into Stata and run `assert _N == 51`. Which problem can this check not detect?"
   options:
     - "A state row that failed to write"
-    - "A read-back of a different tab that holds 30 rows"
+    - "A read-back of a different tab that contains 30 rows"
     - "A changed value in one cell, with the row count unchanged"
     - "An import that returned an empty tab"
   answer: 2

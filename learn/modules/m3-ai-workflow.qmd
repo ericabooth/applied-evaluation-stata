@@ -5,7 +5,7 @@ order: 3
 categories: ["Chapter 13"]
 ---
 
-**Deliverable:** a project folder with a privacy gate, an evidence ledger, and a prompt-and-version log, as Chapter 13 builds them.
+**Deliverable:** a project folder with a privacy gate, an evidence ledger, and a prompt-and-version log, built as in Chapter 13.
 
 1. Read [Chapter 13](../../chapters/ch13.qmd) and its three Applied Examples in [Worked examples](../../worked-examples/index.qmd).
 2. Work the [Chapter 13 exercises](../../exercises/ch13.qmd).

@@ -20,7 +20,7 @@ Sort files by role, using the one-job-per-folder rule of Section 2.4 (Figure 2.2
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Create the five folders under one root, move each file by the job it does, and then check the result from Stata. Replace the path in the `global root` line with your project folder, as in the control file of [Section 2.5](../chapters/ch02.qmd):
+Create the five folders under one root, move each file to the folder that matches its role, and then check the result from Stata. Replace the path in the `global root` line with your project folder, as in the control file of [Section 2.5](../chapters/ch02.qmd):
 
 ```stata
 global root "REPLACE/WITH/YOUR/PATH"
@@ -74,12 +74,12 @@ Files left in the root:
   +---------------------+
 ```
 
-An empty line after "Files left in the root" means every file found a home. Each pair in the second list is a file stored twice. Keep the copy in the folder whose job matches it (here, `clean`, because `enroll.dta` is a dataset) and delete the other, after checking that the two copies are identical. If they differ, you have found two versions of one file, and the next step is to work out which one your figures used.
+An empty line after "Files left in the root" means every file is in a subfolder. Each pair in the second list is a file stored twice. Keep the copy in the folder whose job matches it (here, `clean`, because `enroll.dta` is a dataset) and delete the other, after checking that the two copies are identical. If they differ, you have found two versions of one file, and the next step is to work out which one your figures were built from.
 
 **Points a good answer covers:**
 
 - Original downloads go to `raw` unedited, even when a cleaned copy already exists.
-- A file that no do-file produced and that did not arrive from outside (a hand-edited spreadsheet, for example) has no obvious home. It points to a manual step that belongs in code ([Section 2.10](../chapters/ch02.qmd)).
+- A file that no do-file produced and that did not arrive from outside (a hand-edited spreadsheet, for example) fits none of the folders. It comes from a manual step that belongs in code ([Section 2.10](../chapters/ch02.qmd)).
 - The duplicate check catches identical names only. A copy saved under a new name, such as `enroll_final.dta`, still needs a look by eye.
 :::
 
@@ -90,7 +90,7 @@ Copy the companion `00_control.do` into a fresh project, edit the `root` line to
 ::: {.callout-tip collapse="true"}
 ## Hint
 
-Change the text inside the quotation marks of `global root` and nothing else, then run the file and list the project folder. On Stata 16 or 17, the book also tells you to change `version 18` and the `stcolor` scheme (Section 2.5). To find literal paths, search every do-file for a quoted path that starts with a drive letter, `/Users/`, `/home/`, or `~/`.
+Change the text inside the quotation marks of `global root` and nothing else, then run the file and list the project folder. On Stata 16 or 17, also change `version 18` and the `stcolor` scheme, as Section 2.5 explains. To find literal paths, search every do-file for a quoted path that starts with a drive letter, `/Users/`, `/home/`, or `~/`.
 :::
 
 ::: {.callout-note collapse="true"}
@@ -108,7 +108,7 @@ Run the file from the `code` folder (`do 00_control.do`). In Stata 18 or later i
 clean   code   figures   output   raw
 ```
 
-The `foreach f in raw clean output figures` loop created `raw`, `clean`, `output`, and `figures` with `capture mkdir`, so the file is safe to rerun. It never creates `code`, because you made that folder yourself to hold the do-files.
+The `foreach f in raw clean output figures` loop created `raw`, `clean`, `output`, and `figures` with `capture mkdir`, so the file is safe to rerun. It never creates `code`, because you made that folder yourself for the do-files.
 
 **On Stata 16 or 17** the unedited file stops at its first line of settings:
 
@@ -139,7 +139,7 @@ foreach f of local dofiles {
 }
 ```
 
-When we ran it on the companion `code` folder, it printed one line, in `ch13_backbone.do`. That line writes the text of a small test file, `test_paths.do`, whose job is to check where a save to the home folder (`~/test_paths_probe.dta`) ends up. The path is the point of that test, and `ch13_backbone.do` writes the test file without running it. No other companion do-file contains a quoted absolute path. They build their paths from the globals or from `c(pwd)` and `c(tmpdir)`. In your own project, the loop should print nothing. Any line it prints is a path to replace with one of the globals.
+When we ran it on the companion `code` folder, it printed one line, in `ch13_backbone.do`. That line writes the text of a small test file, `test_paths.do`, that checks where a save to the home folder (`~/test_paths_probe.dta`) ends up. The path is the point of that test, and `ch13_backbone.do` writes the test file without running it. No other companion do-file contains a quoted absolute path. They build their paths from the globals or from `c(pwd)` and `c(tmpdir)`. In your own project, the loop should print nothing. Any line it prints is a path to replace with one of the globals.
 :::
 
 ## Exercise 2.3
@@ -165,7 +165,7 @@ foreach pkg in estout coefplot gtools ftools require reghdfe usepackage ///
 }
 ```
 
-Run the file, then run it again. On the first run, each package that is missing from the machine produces a block like this one:
+Run the file, then run it again. On the first run, the loop prints a block like this one for each package that is missing from the machine:
 
 ```text
 checking fre consistency and verifying not already installed...
@@ -198,7 +198,7 @@ Write the guesses down before you run anything. Then time each command five time
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Your guesses and timings depend on your file and machine. The model answer below runs the companion `ch02_benchmark.do`, which builds a 2,001,186-row file from `nlsw88`, and then gives a short template for timing your own largest file.
+Your guesses and timings depend on your file and machine. The worked answer below runs the companion `ch02_benchmark.do`, which builds a 2,001,186-row file from `nlsw88`, and then gives a short template for timing your own largest file.
 
 **Typical guesses.** Most readers expect `gcollapse` to win by a wide margin and `reghdfe` to beat `areg`.
 
@@ -291,7 +291,7 @@ r(601);
 
 The check comes before the `capture mkdir` loop and before the optional run-all block, so the run ends with no folders created and no downstream do-file started. We got the same message and `r(601)` in Stata 16.1 (with `version` and the scheme edited for that release, as [Section 2.5](../chapters/ch02.qmd) describes) and in StataNow 19.5.
 
-The early stop protects you because of what would happen without it. `capture mkdir` hides its own error, so a mistyped root would not stop the loop. The first `use "$clean/..."` in a later do-file would then fail with a less helpful "file not found" message. If the mistyped root happened to match an older copy of the project, the do-file could read stale files from that copy without any error at all. Error 601 is Stata's code for "file not found", which tells a teammate to check the path before anything else.
+The early stop protects you because of what would happen without it. `capture mkdir` hides its own error, so a mistyped root would not stop the loop. The first `use "$clean/..."` in a later do-file would then fail with a less helpful "file not found" message. If the mistyped root happened to match an older copy of the project, the do-file could read stale files from that copy without any error at all. Error 601 is Stata's code for "file not found", so a teammate knows to check the path before anything else.
 
 Restore your real path afterward and rerun the file to confirm that it completes.
 :::
@@ -348,7 +348,7 @@ date,stage,item,decision,evidence,status
 
 There is one header row, because `capture confirm file` returned a nonzero `_rc` only on the first run, when the file did not exist yet. There are two data rows, because `write append` adds to the end of the file on each run. Opened in Excel, the file shows six labeled columns. Both rows are marked `open`, and each names something to do next session: confirm the deduplication rule, and call the site 4 manager. Close a row by appending a new dated row with status `closed`, rather than editing the old one, so the spine keeps its history.
 
-Two details to notice:
+Notice the following:
 
 - Both runs happened on the same day, so the second run's `log using ... replace` overwrote the first run's log. If each run's log matters as evidence, add the time to the log name, as Section 2.9 suggests.
 - Do not put a comma inside a field (for example, "kept latest, per id"). The fragment writes plain comma-separated text with no quoting, so an extra comma shifts every later column of that row. Use a semicolon or a dash instead.

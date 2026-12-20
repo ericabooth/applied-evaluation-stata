@@ -1,4 +1,4 @@
-- q: "Before a survey opens, the chapter asks the program team to fix in writing the target rate, the control-limit multiplier k, the pull cadence, and the response plan. Why settle these in advance?"
+- q: "Before a survey opens, the chapter asks the program team to fix in writing the target response rate, the control-limit multiplier k, the pull cadence, and the response plan. Why settle these in advance?"
   options:
     - "So the limits can be recomputed each week as new responses arrive"
     - "So the pull can run daily, whatever the team's meeting schedule"

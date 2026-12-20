@@ -14,16 +14,16 @@ bibliography: ../resources/book.bib
 
 **Scenario.** A field team enters enrollments all year and needs to see its own progress without waiting on the evaluator or breaking the data.
 
-**The build.** The field team gets a Google Sheets workbook with a validated entry tab, an auto-updating charts tab redrawn as rows arrive, and a plain-language data dictionary tab. Dropdowns and checks on the entry tab stop bad values at the source. The `googlesheets` command does not write validation rules, so you set these rules once in the Sheets menu. The `datadictionary` command (Chapter [5](../chapters/ch05.qmd)) saves the dictionary as a dataset with its `saving()` option, and `googlesheets export` writes that dataset to the dictionary tab, which explains every field to the team. Scheduled runs of the evaluator's do-file build and refresh this workbook. In each run, Stata imports the latest rows of the entry tab with `googlesheets import`, rebuilds the summary, writes it back with `googlesheets export`, and redraws the chart with a fresh `addchart`. When team members open the Sheet on Monday, the numbers are already current. When a stakeholder needs the same picture behind a firewall, where the live Sheet cannot be opened, the same rebuilt table is the input to an offline `sparkta2` chart (Chapter [10](../chapters/ch10.qmd)), an HTML file that draws with the network off.
+**The build.** The field team gets a Google Sheets workbook with a validated entry tab, an auto-updating charts tab redrawn at each scheduled run, and a plain-language data dictionary tab. Dropdowns and checks on the entry tab stop bad values at the source. The `googlesheets` command does not write validation rules, so you set these rules once in the Sheets menu. The `datadictionary` command (Chapter [5](../chapters/ch05.qmd)) saves the dictionary as a dataset with its `saving()` option, and `googlesheets export` writes that dataset to the dictionary tab, which explains every field to the team. Scheduled runs of the evaluator's do-file build and refresh this workbook. In each run, Stata imports the latest rows of the entry tab with `googlesheets import`, rebuilds the summary, writes it back with `googlesheets export`, and redraws the chart with a fresh `addchart`. When team members open the Sheet on Monday, the numbers are already current. When a stakeholder needs the same picture behind a firewall, where the live Sheet cannot be opened, the same rebuilt table is the input to an offline `sparkta2` chart (Chapter [10](../chapters/ch10.qmd)), an HTML file that draws with the network off.
 
 ::: center
-*The entry tab as the field team sees it. Dropdowns limit `status` to the dictionary's levels, the validation rule is about to hand "twelve" back to its typist, and the `(auto)` tabs are the ones the team treats as read-only.*
+*The entry tab as the field team sees it. Dropdowns limit `status` to the dictionary's levels, the validation rule is about to reject "twelve", and the `(auto)` tabs are the ones the team treats as read-only.*
 :::
 
 After each refresh, team members can inspect the summary and correct entries in the source form or entry tab. The evaluator then reruns the summary instead of changing a computed cell. At handoff, confirm that a staff member can find the data dictionary, recognize a rejected value, and name whom to contact if an update fails.
 
 ## Where the book teaches the method
 
-[Chapter 11, Delivering through spreadsheets](../chapters/ch11.qmd), book page 244.
+[Chapter 11, Delivering through spreadsheets](../chapters/ch11.qmd), book page 253.
 
 ::::

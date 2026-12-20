@@ -499,7 +499,7 @@ Chapters: [15](../chapters/ch15.qmd) · [repository](https://github.com/ericaboo
 
 ## Commands in the companion code folder
 
-Not packages: each has its own subfolder of `code/`, and the companion do-files add it to the ado-path. To add all ten for a session, run this loop from `code/`, as Appendix C shows:
+These are not packages: each has its own subfolder of `code/`, and the companion do-files add it to the ado-path. To add all ten for a session, run this loop from `code/`, as Appendix C shows:
 
 ```{.stata}
 foreach t in reachcheck surveypull nonresponse loebias ///
@@ -525,7 +525,7 @@ Chapters: [5](../chapters/ch05.qmd)
 ::: {.pkg-card #surveypull}
 ### `surveypull`
 
-Platform-aware survey downloads built on webapi, dry run first.
+Platform-aware survey downloads built on webapi, with a dry-run option that prints the call without sending it.
 
 ```{.stata}
 adopath ++ "`c(pwd)'/surveypull"   // from code/
@@ -549,7 +549,7 @@ Chapters: [5](../chapters/ch05.qmd)
 ::: {.pkg-card #loebias}
 ### `loebias`
 
-Level-of-effort sensitivity: does the estimate settle as later attempts arrive?
+Level-of-effort sensitivity: does the estimate stabilize as responses from later contact attempts are added?
 
 ```{.stata}
 adopath ++ "`c(pwd)'/loebias"   // from code/

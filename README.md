@@ -1,6 +1,6 @@
 # Companion site: Applied Program Evaluation Using Stata
 
-This folder builds the companion website for *Applied Program Evaluation Using Stata: A Practical
+This folder contains the source and build scripts for the companion website for *Applied Program Evaluation Using Stata: A Practical
 Workflow from Data to Deliverables* (Booth and Teas). The source is in the GitHub repository
 [`ericabooth/applied-evaluation-stata`](https://github.com/ericabooth/applied-evaluation-stata),
 and the built site is served by GitHub Pages at
@@ -72,8 +72,8 @@ book, or `_data/`, never the page.
 Everything else is written by hand: the home page, Start here, the digital chapters, workshops and
 modules, updates, reviews, instructors, authors, templates, and the 404 page.
 
-The validation results merge every `bookval_runall_<release>.txt` file listed in
-`tools/paths.yml`, oldest first, so a rerun of a few scripts updates them on top of the last full run.
+The generator merges every `bookval_runall_<release>.txt` file listed in
+`tools/paths.yml`, oldest first, so a rerun of a few scripts updates the results on top of the last full run.
 Rerun `bash build.sh` after a validation run so the release tags match it. Pages retired in the
 redesign (the Tested code page and two pre-publication updates) are in `_retired/`, which Quarto skips.
 
@@ -109,7 +109,7 @@ Each of these shows a fill-in mark until it is supplied (`check_site.py` lists t
 `tools/postrender.py` runs after every render and replaces the en dash Quarto puts between the
 page and site names in browser titles with a middle dot.
 
-GitHub Pages serves the `gh-pages` branch, which holds only the rendered `_site/` plus an empty
+GitHub Pages serves the `gh-pages` branch, which contains only the rendered `_site/` plus an empty
 `.nojekyll` file. After `bash build.sh`, copy `_site/` into that branch and push it. Keep `_site/`,
 `.venv/`, and `.quarto/` out of the `main` branch.
 

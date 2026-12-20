@@ -835,8 +835,8 @@ def write_worked_examples(ae_all, chs):
 
 def find_ae_code(a):
     if "ch07-floor" in a["slug"]:
-        return ("ch07_trust.do", "Run it from the `code/` folder. Part (c) fits the reporting floor and checks each number the "
-                                 "example reports: a minimum caseload of 121, 32 counties below it, 28 raw rates under 0.05, "
+        return ("ch07_trust.do", "Run it from the `code/` folder. Part (c) computes the reporting floor and checks each number the "
+                                 "example reports: a minimum caseload of 121, 32 counties below it, 28 counties with a raw rate under 0.05, "
                                  "and 3 counties that meet the probability rule, the smallest with 286 eligible women.")
     return None
 
@@ -937,7 +937,7 @@ def write_packages():
               ("built", "The fourteen packages built for the book", "Each has its own `-stata-public` repository with tests and help; four are on SSC as well."),
               ("ours-github", "The authors' packages on GitHub", "Install with `net install` from the repository, as shown."),
               ("companion", "Commands in the companion code folder",
-               "Not packages: each has its own subfolder of `code/`, and the companion do-files add it to the ado-path. "
+               "These are not packages: each has its own subfolder of `code/`, and the companion do-files add it to the ado-path. "
                "To add all ten for a session, run this loop from `code/`, as Appendix C shows:\n\n```{.stata}\n"
                "foreach t in reachcheck surveypull nonresponse loebias ///\n    surveytracker likertscale ai_privacy_gate llmsieve ///\n"
                "    faircheck rawsweep {\n    adopath ++ \"`c(pwd)'/`t'\"\n}\n```"),

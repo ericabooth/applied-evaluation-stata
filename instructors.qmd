@@ -9,7 +9,7 @@ Students can use the free PDF, and every exercise has a worked answer on this si
 
 ### A fifteen-week semester
 
-One chapter a week, with the appendices as reference. Weeks 7 and 8 can be swapped with weeks 5 and 6 for a methods-first course.
+Teach one chapter a week, and use the appendices as reference. Weeks 7 and 8 can be swapped with weeks 5 and 6 for a methods-first course.
 
 | Week | Chapter | Week | Chapter |
 |---|---|---|---|

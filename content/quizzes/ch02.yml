@@ -16,7 +16,7 @@
     - "A community-contributed command the new machine never installed"
     - "A `root` global that points to a folder that does not exist"
   answer: 1
-  why: "An unpinned package version announces itself with nothing: the run is clean and a number quietly differs. A bad path or a missing package stops with a loud error, and the control file's `direxists()` check halts a missing root with error 601."
+  why: "An unpinned package version produces no message: the run is clean and a number quietly differs. A bad path or a missing package stops with a loud error, and the control file's `direxists()` check halts a missing root with error 601."
   section: 'The failures behind "works on my machine"'
   source: "12_ch02.tex:352"
 

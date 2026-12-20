@@ -20,7 +20,7 @@ Follow the clean, block, score pattern of [Section 6.1.1](../chapters/ch06.qmd).
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Clean the names the same way in both files, block on the field you trust most, and count at each step. The model answer uses the chapter's two six-person rosters (part 1 of `ch06_longitudinal.do` builds them as `rosterA` and `rosterB`), blocked on birth year. On your own files, swap in your variable names and cleaning rules.
+Clean the names the same way in both files, block on the field you trust most, and count at each step. The worked answer uses the chapter's two six-person rosters (part 1 of `ch06_longitudinal.do` builds them as `rosterA` and `rosterB`), blocked on birth year. On your own files, swap in your variable names and cleaning rules.
 
 ```stata
 use rosterA, clear
@@ -99,7 +99,7 @@ repeated time values within panel
 rc = 451
 ```
 
-The fixed-effects estimator needs only to know which rows belong to the same woman, because it subtracts each woman's own mean, so the unit alone is enough. Tasks that depend on order or spacing within a unit (`xtdescribe`'s participation patterns, lags and differences such as `L.ln_wage` and `D.ln_wage`, and transition tables such as `xttrans`) need a time variable, and that variable must take a different value on each row of a unit, because a lag or a "next observation" is defined only when Stata can tell which row comes first. A time variable that is constant within a unit gives every row the same position, so Stata refuses it at the `xtset` line.
+The fixed-effects estimator uses only the information on which rows belong to the same woman, because it subtracts each woman's own mean, so the unit alone is enough. Tasks that depend on order or spacing within a unit (`xtdescribe`'s participation patterns, lags and differences such as `L.ln_wage` and `D.ln_wage`, and transition tables such as `xttrans`) need a time variable, and that variable must take a different value on each row of a unit, because a lag or a "next observation" is defined only when Stata can tell which row comes first. A time variable that is constant within a unit gives every row the same position, so Stata refuses it at the `xtset` line.
 :::
 
 ## Exercise 6.3
@@ -175,7 +175,7 @@ rc = 9
 
 Stata stops with `r(9)` and leaves the data unchanged (still 28,535 rows), so no phantom observation is built. `duplicates list idcode year` names the two rows for woman 1 in 1970. The duplicate here is an exact copy, so `duplicates drop idcode year, force` is safe. When the two rows disagree on a value, find out which one is correct at the source before you drop either.
 
-The chapter's contract then confirms that the reshape changed the shape and not the people:
+The chapter's contract then confirms that the reshape changed the layout without adding or losing any woman:
 
 ```stata
 duplicates drop idcode year, force
@@ -278,7 +278,7 @@ Write the CSV header once with `file open ... write replace`, then add each run'
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Record one row per run in a plain CSV file. The model answer continues Exercise 6.1 on the chapter's rosters. A match here is a candidate pair whose soundex codes agree, and the match rate is matched roster A records divided by roster A's rows. The second run widens the block by giving each roster A record three blocking years.
+Record one row per run in a plain CSV file. The worked answer continues Exercise 6.1 on the chapter's rosters. A match here is a candidate pair whose soundex codes agree, and the match rate is matched roster A records divided by roster A's rows. The second run widens the block by giving each roster A record three blocking years.
 
 ```stata
 * clean and code both files (as in Exercise 6.1)

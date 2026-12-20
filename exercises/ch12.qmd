@@ -20,7 +20,7 @@ Start from the quickstart in [Section 12.2.2](../chapters/ch12.qmd): `wdinit`, a
 ::: {.callout-note collapse="true"}
 ## Answer
 
-A model answer on Stata's `nlsw88` data (women's wages and union membership in 1988). Save this as `union_report.do`:
+A worked answer on Stata's `nlsw88` data (women's wages and union membership in 1988). Save this as `union_report.do`:
 
 ```stata
 wdinit union_report, replace
@@ -99,7 +99,7 @@ uninsured in the CDC pull? rc = 111
 
 The pull returns 52 rows (the states, DC, and the United States) with deaths and age-adjusted death rates, and no uninsured variable (`rc = 111` means "variable not found").
 
-Changing the CDC query cannot update the uninsured chart, for two reasons. First, the data do not connect: the CDC file measures mortality, and the chart draws `uninsured`, which is not in it. Second, the code does not connect: stage 2a begins with `import delimited ..., clear`, which discards the CDC data before `googlechart` runs. The uninsured map depends only on `chr_states_2025.csv`, so updating it means replacing that file with a newer CHR release. As the chapter says, the capstone is a sketch of the order of the stages; each stage needs its own analytic file. In a real build, give each chart a line in a short table like the one above, so whoever refreshes the portal knows which input feeds which panel. (We ran the CDC pull in both Stata releases on 19 December 2026.)
+Changing the CDC query cannot update the uninsured chart, for two reasons. First, the data do not connect: the CDC file contains mortality data, and the chart draws `uninsured`, which is not in it. Second, the code does not connect: stage 2a begins with `import delimited ..., clear`, which discards the CDC data before `googlechart` runs. The uninsured map depends only on `chr_states_2025.csv`, so updating it means replacing that file with a newer CHR release. As the chapter says, the capstone is a sketch of the order of the stages; each stage needs its own analytic file. In a real build, give each chart a line in a short table like the one above, so whoever refreshes the portal knows which input file each panel uses. (We ran the CDC pull in both Stata releases on 19 December 2026.)
 :::
 
 ## Exercise 12.3
@@ -143,7 +143,7 @@ StataShiny built: 1 control(s), 2 panel(s).
 
 The `calc()` line connects the two halves by their ids: it reads the number box `mpgcut` and writes its value into the card `cutcard`. In the generated HTML the number box has `oninput="updateDashboard()"`, and the `calc()` code is inside `updateDashboard()`, so the card shows 20 when the page opens and changes as soon as you type a new number or click the arrows (to 25, say). We built the file in both Stata releases and confirmed this wiring in the HTML; click through the page in your own browser to see the card change. The page loads its libraries from public servers, so test it with the network on.
 
-The card now shows the cutoff and nothing more. To make the control answer a question (Section 12.3.2 asks what decision a control lets a reader make), extend the same `calc()` pattern, for example to count the rows of the data at or above the cutoff and write that count into the card.
+The card now shows the cutoff and nothing more. To make the control useful for a decision (Section 12.3.2 asks what decision a control lets a reader make), extend the same `calc()` pattern, for example to count the rows of the data at or above the cutoff and write that count into the card.
 :::
 
 ## Exercise 12.4
@@ -234,7 +234,7 @@ Two rows, 52 domestic and 22 foreign cars, which add up to the 74 cars in the fi
 
 ## Exercise 12.6
 
-*Break the stamp.* In a repository in which `v1.3` is already tagged on an earlier commit, hard-code "v1.3" in your footer text but tag your built commit `v1.4`. Confirm that `git checkout v1.3` rebuilds the earlier folder rather than the folder whose footer says "v1.3", which shows why the tag, not the typed string, is the record to trust.
+*Break the stamp.* In a repository in which `v1.3` is already tagged on an earlier commit, hard-code "v1.3" in your footer text but tag your built commit `v1.4`. Confirm that `git checkout v1.3` rebuilds the earlier folder rather than the folder whose footer says "v1.3", which shows that the tag is the record to trust and the typed footer string is only a claim.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -279,7 +279,7 @@ Both pages say "Version v1.3" in the footer, and they report different numbers. 
 
 ## Exercise 12.7
 
-*Stamp the data vintage.* Add one `webdoc put` line to your build that records the short commit hash and the date you pulled the source data. Rebuild on a second extract of the same source, and confirm that the footer, and not only the numbers, tells the two cuts apart.
+*Stamp the data vintage.* Add one `webdoc put` line to your build that records the short commit hash and the date you pulled the source data. Rebuild on a second extract of the same source, and confirm that a reader can tell the two cuts apart from the footer as well as from the numbers.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -323,14 +323,14 @@ global extract "data/chr_states_pulled_2026-12-19.csv"
 webdoc do build.do
 ```
 
-In our test, the second extract was a copy of `chr_states_2025.csv` with a revised Texas rate (12.0 in place of 18.8). The two footers:
+In our test, the second extract was a copy of `chr_states_2025.csv` with a revised Texas uninsured rate (12.0 in place of 18.8). The two footers:
 
 ```text
 Mean state uninsured rate: 8.8 percent. Version v1.3, built 19 Dec 2026 from commit 5b202cc, CHR 2025 state extract pulled 2026-03-12.
 Mean state uninsured rate: 8.6 percent. Version v1.3, built 19 Dec 2026 from commit 5b202cc, CHR 2025 state extract pulled 2026-12-19.
 ```
 
-The version, build date, and commit are identical, because the code did not change. Only the pull date tells the two cuts apart, and it does so even for a reader who never saw the other page. Without that clause, two pages with different numbers would show the same stamp. Keeping the extract path outside `build.do` matters: if you edit the path inside the build file, the working copy no longer matches the commit in the footer. Your hash and build date will differ from ours. Both Stata releases produced these footers (the `shell` line assumes `git` is on the system path).
+The version, build date, and commit are identical, because the code did not change. Only the pull date distinguishes the two cuts, even for a reader who never saw the other page. Without that clause, two pages with different numbers would show the same stamp. Keeping the extract path outside `build.do` matters: if you edit the path inside the build file, the working copy no longer matches the commit in the footer. Your hash and build date will differ from ours. Both Stata releases produced these footers (the `shell` line assumes `git` is on the system path).
 :::
 
 ## Exercise 12.8
@@ -346,7 +346,7 @@ Copy the whole `code` folder somewhere new, run the build from the top in a fres
 ::: {.callout-note collapse="true"}
 ## Answer
 
-A model rehearsal on the companion `ch12_portal.do`. Copy the `code` folder to a new location, start a fresh Stata session there, and run:
+An example rehearsal on the companion `ch12_portal.do`. Copy the `code` folder to a new location, start a fresh Stata session there, and run:
 
 ```stata
 do ch12_portal.do

@@ -41,9 +41,9 @@
 - {name: sparkta2, group: ours-github, install: sparkta2-stata-public, chapters: [10], what: "Interactive maps and charts, each one HTML file, which opens without a network connection with the offline option.", note: "The first map call downloads the drawing code and boundary files."}
 - {name: scrapessc, group: ours-github, install: scrapessc-stata-public, chapters: [15], what: "Build a local catalog of SSC package metadata on a connected machine, so an analyst on a machine with no internet access can still search for packages."}
 - {name: reachcheck, group: companion, install: code, chapters: [5], what: "Compare a responding sample's composition against target-population margins."}
-- {name: surveypull, group: companion, install: code, chapters: [5], what: "Platform-aware survey downloads built on webapi, dry run first."}
+- {name: surveypull, group: companion, install: code, chapters: [5], what: "Platform-aware survey downloads built on webapi, with a dry-run option that prints the call without sending it."}
 - {name: nonresponse, group: companion, install: code, chapters: [5], what: "Frame-versus-respondent diagnosis, a response model, and raking weights."}
-- {name: loebias, group: companion, install: code, chapters: [5], what: "Level-of-effort sensitivity: does the estimate settle as later attempts arrive?"}
+- {name: loebias, group: companion, install: code, chapters: [5], what: "Level-of-effort sensitivity: does the estimate stabilize as responses from later contact attempts are added?"}
 - {name: surveytracker, group: companion, install: code, chapters: [5], what: "A launch-day metadata snapshot, appended to a running instrument tracker."}
 - {name: likertscale, group: companion, install: code, chapters: [5], what: "Scale construction in one auditable step: index, alpha, and percent agree."}
 - {name: ai_privacy_gate, group: companion, install: code, chapters: [13], what: "Scan text fields for likely personal identifiers before they go to a hosted LLM."}

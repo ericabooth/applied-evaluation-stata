@@ -14,7 +14,7 @@ These are the exercises printed at the end of [Chapter 1](../chapters/ch01.qmd).
 ::: {.callout-tip collapse="true"}
 ## Hint
 
-Compare two numbers: the `Obs` column of `codebook, compact` for your variable and the total that `display _N` prints. If they differ, `misstable summarize` tells you how many values are missing.
+Compare two numbers: the `Obs` column of `codebook, compact` for your variable and the total that `display _N` prints. If they differ, `misstable summarize` shows how many values are missing.
 :::
 
 ::: {.callout-note collapse="true"}
@@ -44,13 +44,13 @@ Observations in the file: 74
 
 `misstable summarize` confirms that `rep78` has 5 missing values (`Obs=.` is 5). A repair-record average built on this variable describes 69 cars, and any table that reports it should say so. Stata 16.1 prints the labels with slightly different capitalization, and the counts are the same in both releases.
 
-On your own export, do three things with the row you chose:
+On your own export, follow these steps for the row you chose:
 
 - If `Obs` equals `_N`, the column is complete, and you can build on it.
 - If `Obs` is smaller, run `count if missing(varname)` and find out why the values are missing (not collected, not applicable, or lost in the export) before you compute anything from the variable.
 - Check the `Min` and `Max` columns as well. Some systems store a missing value as a code such as `-9` or `999`, which the `Obs` column counts as present. A minimum of `-9` on an age variable is a missing value in disguise.
 
-Run this check on the day the export arrives, as [Section 1.3.1](../chapters/ch01.qmd) suggests, so the gap turns up before the number reaches a funder's table.
+Run this check on the day the export arrives, as [Section 1.3.1](../chapters/ch01.qmd) suggests, so you find the gap before you put the number in a funder's table.
 :::
 
 ## Exercise 1.2
@@ -129,14 +129,14 @@ Each pass prints one row, the average private-sector weekly wage for 2023 Q1:
         48141             874
 ```
 
-Harris County (Houston) pays the most of the three, at $1,900 a week, slightly above Travis County (Austin) at $1,862. El Paso County pays $874, less than half the Harris figure. These are the values the BLS returned when we ran the code. The BLS revises recent quarters, so a later pull can differ by a few dollars.
+Harris County (Houston) has the highest average of the three, at $1,900 a week, slightly above Travis County (Austin) at $1,862. El Paso County averages $874, less than half the Harris figure. These are the values the BLS returned when we ran the code. The BLS revises recent quarters, so a later pull can differ by a few dollars.
 
-Two cautions apply to how you describe the numbers. The QCEW counts jobs covered by unemployment insurance, so the figure is an average wage per job, and it does not describe what residents earn ([Section 1.5](../chapters/ch01.qmd)). And a county that pays less on average may have a different mix of industries, so the gap describes the local job market without explaining it. [Section 3.6](../chapters/ch03.qmd) extends the same commands to a five-county comparison.
+Two cautions apply to how you describe the numbers. The QCEW counts jobs covered by unemployment insurance, so the figure is an average wage per job, and it does not describe what residents earn ([Section 1.5](../chapters/ch01.qmd)). And a county with a lower average wage may have a different mix of industries, so the gap describes the local job market without explaining it. [Section 3.6](../chapters/ch03.qmd) extends the same commands to a five-county comparison.
 :::
 
 ## Exercise 1.4
 
-Attach a value label to a variable but leave its highest code unlabeled, then run `codebook, problems`. Confirm that the report lists the variable as incompletely labeled, so you learn to catch a miscoded category before it appears in a chart. Then run `labelbook, problems` and notice that it reports no potential problems: it audits the labels themselves, not the codes your data use.
+Attach a value label to a variable but leave its highest code unlabeled, then run `codebook, problems`. Confirm that the report lists the variable as incompletely labeled, so you learn to catch a miscoded category before it appears in a chart. Then run `labelbook, problems` and notice that it reports no potential problems: it audits the labels themselves and never looks at the codes your data use.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -172,7 +172,7 @@ no potential problems in dataset .../auto.dta
 
 `codebook, problems` lists `rep78` as incompletely labeled, because some of the values the data contain (the 11 cars coded 5) have no label. In a chart or a `tabulate`, those cars would appear as a bare `5` beside four labeled categories, which is the signal that a category was miscoded or left out of the label. The other two rows concern the string variable `make` and are unrelated to labeling.
 
-`labelbook, problems` reports no potential problems. It checks the label `replab` itself: gaps in its own codes, duplicate or blank text, and labels that are identical in their first 12 characters. The codes 1 to 4 are consecutive and each text is unique, so the label passes. The command never compares the label with the values stored in `rep78`. That is why you run both commands on a new export ([Section 1.3.1](../chapters/ch01.qmd)): `labelbook` audits the labels, and `codebook, problems` audits how the data use them.
+`labelbook, problems` reports no potential problems. It checks the label `replab` itself: gaps in its own codes, duplicate or blank text, and labels that are identical in their first 12 characters. The codes 1 to 4 are consecutive and each text is unique, so the label passes. The command never compares the label with the values stored in `rep78`. That is why you run both commands on a new export ([Section 1.3.1](../chapters/ch01.qmd)): `labelbook` audits the labels, and `codebook, problems` audits them against the values in the data.
 
 To fix the gap, add the missing code with `label define replab 5 "Excellent", add`. Both reports then come back clean for `rep78`. Stata 16.1 prints the same result with lowercase table headers.
 :::
@@ -190,7 +190,7 @@ Run each test in Table 1.1 literally: copy the workflow into an empty folder and
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Your answer depends on your own workflow. A model answer for a common case follows, then the points a good answer covers.
+Your answer depends on your own workflow. A worked answer for a common case follows, then the points a good answer covers.
 
 **The workflow.** Each quarter, a program analyst downloads the enrollment export from the case-management system, opens it in Excel, deletes test records by hand, builds a pivot table of enrollees by site, and pastes the counts into a Word report for the funder.
 
@@ -205,7 +205,7 @@ Your answer depends on your own workflow. A model answer for a common case follo
 
 **The row it most clearly fails** is Replicable. Nobody, including the analyst, can show which records were deleted last quarter, so the counts cannot be checked or rebuilt.
 
-**The one change.** Write one do-file that reads the export from `raw/`, drops the test records by a written rule (for example, every record whose last name is "TEST", a rule agreed with the data manager), and produces the site counts with `tabulate` or `collapse`. The deletion is then a line of code that anyone can read and rerun, and the counts rebuild with one `do` command. Once that works, the quarter in the file name can move into a global such as `global qtr 2026q3`, which also passes the Extensible row.
+**The one change.** Write one do-file that reads the export from `raw/`, drops the test records by a written rule (for example, every record whose last name is "TEST", a rule agreed with the data manager), and produces the site counts with `tabulate` or `collapse`. The deletion is then a line of code that anyone can read and rerun, and one `do` command rebuilds the counts. Once that works, you can move the quarter in the file name into a global such as `global qtr 2026q3`, and the workflow then passes the Extensible row as well.
 
 **Points a good answer covers:**
 
@@ -310,6 +310,6 @@ Your note depends on your own request. The example below uses an invented reques
 
 - The decision line names a choice someone will make. "Understand how tutoring is going" is a topic, and a note that starts there should end with a question back to the requester.
 - The timing line uses the real deadline (the packet closing), which is often earlier than the meeting.
-- The good-enough line sets a limit on the work: it names the comparison that answers the question and what is out of scope.
+- The good-enough line sets a limit on the work: it names the comparison you will report and what is out of scope.
 - The smallest complete answer arrives before the deadline with its caveat attached, and extras are listed instead of delivered late.
 :::

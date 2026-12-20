@@ -47,7 +47,7 @@ assert r(r) == `expected'
 panels drawn: 3
 ```
 
-The `count` finds 3 sites with data and the `assert` passes, so every site drew a panel. The wall shows the same shape in all three states: a flat stretch near 4 to 6 percent, a spike in spring 2020 (peaks of 16.1 in California, 16.7 in New York, and 12.8 in Texas), and a recovery. Because the panels share one y-scale, the smaller Texas spike is visible at a glance.
+The `count` finds 3 sites with data and the `assert` passes, so every site has a panel. The wall shows the same shape in all three states: a flat stretch near 4 to 6 percent, a spike in spring 2020 (peaks of 16.1 in California, 16.7 in New York, and 12.8 in Texas), and a recovery. Because the panels share one y-scale, the smaller Texas spike is visible at a glance.
 
 On your own file, a good answer covers these points:
 
@@ -64,7 +64,7 @@ Open `ch10_smallmult.do`, add two Texas counties to its `counties` local, and re
 ::: {.callout-tip collapse="true"}
 ## Hint
 
-Adding codes to the `counties` local is half the edit. Read the do-file below the loop for any line that keeps only the counties it already knows by name, and then compare each county's first-quarter wage with the quarters on either side of it.
+Adding codes to the `counties` local is half the edit. Read the do-file below the loop for the lines that give each county its name, and then compare each county's first-quarter wage with the quarters on either side of it.
 :::
 
 ::: {.callout-note collapse="true"}
@@ -83,7 +83,7 @@ replace county = "Hidalgo (McAllen)"    if area_fips=="48215"
 replace county = "Lubbock"              if area_fips=="48303"
 ```
 
-The rerun then reports `PANEL_ROWS=192`, eight panels, and the styled title, which counts the counties in the data, reads "eight Texas counties". To answer the question with numbers instead of by eye, add these lines at the end of the do-file. A spike here means a first-quarter wage above both the fourth quarter before it and the second quarter after it:
+The rerun then reports `PANEL_ROWS=192`, eight panels, and the styled title, whose county count the do-file takes from the data, reads "eight Texas counties". To answer the question with numbers instead of by eye, add these lines at the end of the do-file. A spike here means a first-quarter wage above both the fourth quarter before it and the second quarter after it:
 
 ```stata
 use "$clean/qcew_tx_spark_panel.dta", clear
@@ -115,7 +115,7 @@ The added counties do not repeat the spike. In Hidalgo and Lubbock the first qua
 
 ## Exercise 10.3
 
-Before you run the loop, predict how many of the 144 QCEW downloads in Section 10.2.1 will succeed for your county set. Rerun the loop, compare `_N` with your prediction, and explain any gap by recent quarters that have not yet posted.
+Before you run the loop, predict how many downloads will succeed for your county set if you extend the `forvalues yr` range through the current year (the six counties over 2019 to 2024 make the 144 of Section 10.2.1). Rerun the loop, compare `_N` with your prediction, and explain any gap by recent quarters that have not yet posted.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -274,7 +274,7 @@ summarize uninsured
 With `googlechart` 0.1.9 or later, the geo map uses the whole `rdbu` ramp, from dark red (`#b2182b`) through near white (`#f7f7f7`) to dark blue (`#2166ac`). Google spreads those colors from the lowest value to the highest, so:
 
 - Massachusetts (2.9 percent) and DC (3.1) are dark red, and Texas (18.8) is dark blue. Both ends now read as extreme, in opposite colors.
-- The white center falls at the middle of the range, about 10.9 percent, not at the national mean of 8.8. States near 11 percent, such as Missouri and Tennessee, are white, and a reader may take white to mean "typical" when it means "halfway between the lowest and highest state".
+- The white center falls at the middle of the range, about 10.9 percent, not at the mean of the state rates, 8.8. States near 11 percent, such as Missouri and Tennessee, are white, and a reader may take white to mean "typical" when it means "halfway between the lowest and highest state".
 - Under `blues`, only the high end stood out. Under `rdbu`, the low end gets equal visual weight, which suits a question about both tails but not one about where uninsured rates are highest.
 
 (Versions 0.1.8 and earlier passed only the first five colors of the ramp to the map, so the map ran from dark red to white and Texas came out near white. Check your version with `which googlechart`.)
@@ -295,14 +295,14 @@ Reread [Section 10.5.1](../chapters/ch10.qmd) and its spectrum figure for the th
 ::: {.callout-note collapse="true"}
 ## Answer
 
-A model answer, using the state choropleth `01_geo_uninsured.html` from [Section 10.4.2](../chapters/ch10.qmd):
+A worked answer, using the state choropleth `01_geo_uninsured.html` from [Section 10.4.2](../chapters/ch10.qmd):
 
 - **Position on the spectrum.** The page is close to the martini-glass structure. It opens on the author's message (Texas is the darkest state, at 18.8 percent uninsured), and only then lets readers roam by hovering and opening the data panel. It is not a full drill-down, because there is nothing to expand beyond one value per state.
 - **Default view.** The whole country, shaded with `scheme(blues)`, darkest where the uninsured rate is highest, with the title and source note above and below.
 - **Drill-down delegated to the reader.** Hover over a state to read its exact rate, or open the "view data" panel to sort all 51 rows and download them.
 - **Who performs it.** For a state health foundation's board, the named clicker might be "the foundation's policy director, who checks the neighboring states before the March board meeting." That is a person with a reason to compare values the shading only approximates.
 
-If no such person exists (the page goes to a board that will look at it once during a meeting), the hover and the data panel are not buying anything. Rebuild the finding as a static panel: a PNG of the map or, better, a ranked bar of the 15 highest states, with Texas labeled. The interactivity was costing three things there: a dependency on Google's servers at view time (the page goes blank offline, Exercise 10.5), a default view whose color classes the board cannot read exactly without hovering, and a file that has to be rebuilt and checked each release.
+If no such person exists (the page goes to a board that will look at it once during a meeting), the hover and the data panel add nothing for that audience. Rebuild the finding as a static panel: a PNG of the map or, better, a ranked bar of the 15 highest states, with Texas labeled. In that case, the interactivity adds costs: a dependency on Google's servers at view time (the page goes blank offline, Exercise 10.5), a default view whose color classes the board cannot read exactly without hovering, and a file that has to be rebuilt and checked each release.
 
 A good answer covers:
 
@@ -325,7 +325,7 @@ On a Mac, Preview's Adjust Color panel (or any image editor) can remove saturati
 ::: {.callout-note collapse="true"}
 ## Answer
 
-A model answer for the state choropleth from [Section 10.4.2](../chapters/ch10.qmd), built with `scheme(blues)`.
+A worked answer for the state choropleth from [Section 10.4.2](../chapters/ch10.qmd), built with `scheme(blues)`.
 
 **Grayscale.** Desaturate a screenshot of the map. The finding still reads, because the five colors `googlechart` uses for the `geo` map (read from the HTML file) run from light to dark in luminance as well as in hue, so Texas stays the darkest state with hue gone. The pale end loses detail: the lightest two classes are hard to tell from each other and from the white page.
 
@@ -396,7 +396,7 @@ Reread the three decisions in [Section 10.7](../chapters/ch10.qmd): who reruns, 
 ::: {.callout-note collapse="true"}
 ## Answer
 
-A model refresh note, one page, stored next to `ch10_smallmult.do`:
+An example refresh note, one page, stored next to `ch10_smallmult.do`:
 
 > **County wage portal: refresh calendar**
 > **Who reruns.** Dana Ruiz, research analyst (backup: Sam Okafor). A named person keeps the page from being orphaned when "the data team" changes.
