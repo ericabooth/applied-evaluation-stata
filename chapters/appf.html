@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Appendix F. Data used in this book · Applied Program Evaluation Using Stata</title>
+<title>Appendix F. Checking LLM answers against a saved reference · Applied Program Evaluation Using Stata</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -36,7 +71,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../worked-examples/index.html" rel="next">
+<link href="../chapters/appg.html" rel="next">
 <link href="../chapters/appe.html" rel="prev">
 <link href="../assets/img/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -50,6 +85,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-29035ff9890b627f86dd0aea51dfff86.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -80,12 +118,13 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../styles/site.css">
-<meta property="og:title" content="Appendix F. Data used in this book · Applied Program Evaluation Using Stata">
+<meta property="og:title" content="Appendix F. Checking LLM answers against a saved reference · Applied Program Evaluation Using Stata">
 <meta property="og:description" content="Appendices">
-<meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/img/social-card.jpg">
+<meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/figures/app_driftcheck_flipmap.png">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
-<meta property="og:image:height" content="630">
-<meta property="og:image:width" content="1200">
+<meta property="og:image:alt" content="Twenty checked records (rows, sorted by their reference code) and twenty runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220.">
+<meta property="og:image:height" content="1466">
+<meta property="og:image:width" content="2400">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -156,7 +195,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/index.html">Chapters</a></li><li class="breadcrumb-item"><a href="../chapters/appa.html">Appendices</a></li><li class="breadcrumb-item"><a href="../chapters/appf.html">Appendix F. Data used in this book</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/index.html">Chapters</a></li><li class="breadcrumb-item"><a href="../chapters/appa.html">Appendices</a></li><li class="breadcrumb-item"><a href="../chapters/appf.html">Appendix F. Checking LLM answers against a saved reference</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -335,13 +374,19 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appe.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Appendix E. A replicable capstone from ingest to deliverable</span></a>
+ <span class="menu-text">Appendix E. One complete project, from download to finished report</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appf.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Appendix F. Data used in this book</span></a>
+ <span class="menu-text">Appendix F. Checking LLM answers against a saved reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix G. Data used in this book</span></a>
   </div>
 </li>
       </ul>
@@ -736,16 +781,21 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#updates-and-errata" id="toc-updates-and-errata" class="nav-link active" data-scroll-target="#updates-and-errata">Updates and errata</a></li>
+  <li><a href="#the-code-block-by-block" id="toc-the-code-block-by-block" class="nav-link active" data-scroll-target="#the-code-block-by-block">The code, block by block</a>
+  <ul class="collapse">
+  <li><a href="#start-with-the-scorecard" id="toc-start-with-the-scorecard" class="nav-link" data-scroll-target="#start-with-the-scorecard">Start with the scorecard</a></li>
+  </ul></li>
+  <li><a href="#figures" id="toc-figures" class="nav-link" data-scroll-target="#figures">Figures</a></li>
+  <li><a href="#updates-and-errata" id="toc-updates-and-errata" class="nav-link" data-scroll-target="#updates-and-errata">Updates and errata</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/index.html">Chapters</a></li><li class="breadcrumb-item"><a href="../chapters/appa.html">Appendices</a></li><li class="breadcrumb-item"><a href="../chapters/appf.html">Appendix F. Data used in this book</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/index.html">Chapters</a></li><li class="breadcrumb-item"><a href="../chapters/appa.html">Appendices</a></li><li class="breadcrumb-item"><a href="../chapters/appf.html">Appendix F. Checking LLM answers against a saved reference</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Appendix F. Data used in this book</h1>
+<h1 class="title">Appendix F. Checking LLM answers against a saved reference</h1>
 <p class="subtitle lead">Appendices</p>
 </div>
 
@@ -764,11 +814,43 @@ ul.task-list li input[type="checkbox"] {
 
 
 <!-- GENERATED by tools/build_from_book.py from the book repository. Edit the generator, the book, or _data/, not this file. -->
+<section id="the-code-block-by-block" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="the-code-block-by-block">The code, block by block</h2>
+<p>Every printed block, in book order, with its output where the book prints it and its page in the book.</p>
+<section id="start-with-the-scorecard" class="level3">
+<h3 class="anchored" data-anchor-id="start-with-the-scorecard">Start with the scorecard</h3>
+<div class="block-head" id="60_ap_09a"><span class="bid">60_ap_09a</span>  <span class="bmeta">p. 376</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2060_ap_09a%20(Chapter%20F)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> delimited using driftcheck_rerun.csv, clear</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>capture noisily driftcheck barrier using notes_ref, <span class="bu">id</span>(<span class="bu">id</span>) <span class="op">///</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    minagree(<span class="fl">0.95</span>) saving(drift_scorecard.xlsx, replace)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="figures" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="figures">Figures</h2>
+<div class="figure-grid">
+<div class="fig-card">
+<p><a href="../assets/figures/app_driftcheck_flipmap.png" class="lightbox" data-gallery="appf" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/app_driftcheck_flipmap.png" class="img-fluid" alt="Twenty checked records (rows, sorted by their reference code) and twenty runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220."></a></p>
+<p><strong>Figure F.1.</strong> Twenty checked records (rows, sorted by their reference code) and twenty runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220.</p>
+</div>
+<div class="fig-card">
+<p><a href="../assets/figures/app_driftcheck_refsize.png" class="lightbox" data-gallery="appf" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/app_driftcheck_refsize.png" class="img-fluid" alt="Left: if every record in a rerun agrees, the change rate that still cannot be ruled out, by the number of records in the reference. Right: the rule `driftcheck values` uses for numbers, shown for a tolerance of 0.01 with sixty simulated values. For reference values below 1 the allowed difference is a fixed 0.01; above 1 it is 1 percent of the value. Both axes are logarithmic. Simulated data, seed 20261221."></a></p>
+<p><strong>Figure F.2.</strong> Left: if every record in a rerun agrees, the change rate that still cannot be ruled out, by the number of records in the reference. Right: the rule <code>driftcheck values</code> uses for numbers, shown for a tolerance of 0.01 with sixty simulated values. For reference values below 1 the allowed difference is a fixed 0.01; above 1 it is 1 percent of the value. Both axes are logarithmic. Simulated data, seed 20261221.</p>
+</div>
+</div>
+</section>
 <section id="updates-and-errata" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="updates-and-errata">Updates and errata</h2>
 <p><a href="../updates/index.html">Updates and errata</a> lists every change to the book by date. To report a problem in this chapter, <a href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new">open an issue</a>.</p>
 
 
+<div class="hidden" aria-hidden="true">
+<div class="glightbox-desc lightbox-desc-1">
+<p>Twenty checked records (rows, sorted by their reference code) and twenty runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220.</p>
+</div>
+<div class="glightbox-desc lightbox-desc-2">
+<p>Left: if every record in a rerun agrees, the change rate that still cannot be ruled out, by the number of records in the reference. Right: the rule <code>driftcheck values</code> uses for numbers, shown for a tolerance of 0.01 with sixty simulated values. For reference values below 1 the allowed difference is a fixed 0.01; above 1 it is 1 percent of the value. Both axes are logarithmic. Simulated data, seed 20261221.</p>
+</div>
+</div>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
@@ -1289,13 +1371,13 @@ document.querySelectorAll(".quiz").forEach(function (q) {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/appe.html" class="pagination-link" aria-label="Appendix E. A replicable capstone from ingest to deliverable">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Appendix E. A replicable capstone from ingest to deliverable</span>
+      <a href="../chapters/appe.html" class="pagination-link" aria-label="Appendix E. One complete project, from download to finished report">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Appendix E. One complete project, from download to finished report</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../worked-examples/index.html" class="pagination-link" aria-label="Worked examples">
-        <span class="nav-page-text">Worked examples</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/appg.html" class="pagination-link" aria-label="Appendix G. Data used in this book">
+        <span class="nav-page-text">Appendix G. Data used in this book</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1313,6 +1395,38 @@ document.querySelectorAll(".quiz").forEach(function (q) {
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

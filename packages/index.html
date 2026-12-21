@@ -370,13 +370,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appe.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Appendix E. A replicable capstone from ingest to deliverable</span></a>
+ <span class="menu-text">Appendix E. One complete project, from download to finished report</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appf.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Appendix F. Data used in this book</span></a>
+ <span class="menu-text">Appendix F. Checking LLM answers against a saved reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix G. Data used in this book</span></a>
   </div>
 </li>
       </ul>
@@ -772,7 +778,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#the-authors-packages-on-ssc" id="toc-the-authors-packages-on-ssc" class="nav-link active" data-scroll-target="#the-authors-packages-on-ssc">The authors’ packages on SSC</a></li>
-  <li><a href="#the-fourteen-packages-built-for-the-book" id="toc-the-fourteen-packages-built-for-the-book" class="nav-link" data-scroll-target="#the-fourteen-packages-built-for-the-book">The fourteen packages built for the book</a></li>
+  <li><a href="#the-thirteen-packages-built-for-the-book" id="toc-the-thirteen-packages-built-for-the-book" class="nav-link" data-scroll-target="#the-thirteen-packages-built-for-the-book">The thirteen packages built for the book</a></li>
   <li><a href="#the-authors-packages-on-github" id="toc-the-authors-packages-on-github" class="nav-link" data-scroll-target="#the-authors-packages-on-github">The authors’ packages on GitHub</a></li>
   <li><a href="#commands-in-the-companion-code-folder" id="toc-commands-in-the-companion-code-folder" class="nav-link" data-scroll-target="#commands-in-the-companion-code-folder">Commands in the companion code folder</a></li>
   <li><a href="#other-packages-the-book-relies-on" id="toc-other-packages-the-book-relies-on" class="nav-link" data-scroll-target="#other-packages-the-book-relies-on">Other packages the book relies on</a>
@@ -897,8 +903,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 </div>
 </section>
-<section id="the-fourteen-packages-built-for-the-book" class="level2">
-<h2 class="anchored" data-anchor-id="the-fourteen-packages-built-for-the-book">The fourteen packages built for the book</h2>
+<section id="the-thirteen-packages-built-for-the-book" class="level2">
+<h2 class="anchored" data-anchor-id="the-thirteen-packages-built-for-the-book">The thirteen packages built for the book</h2>
 <p>Each has its own <code>-stata-public</code> repository with tests and help; four are on SSC as well.</p>
 <div class="pkg-grid">
 <section id="projectbuilder" class="level3 pkg-card">
@@ -960,39 +966,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/hlmr2-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch07.html">7</a> · <a href="https://github.com/ericabooth/hlmr2-stata-public">repository</a></p>
 </section>
-<section id="peermatch" class="level3 pkg-card">
-<h3 class="anchored" data-anchor-id="peermatch"><code>peermatch</code></h3>
-<p>Mahalanobis policy twins.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install peermatch, <span class="co">///</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/peermatch-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch08.html">8</a> · <a href="https://github.com/ericabooth/peermatch-stata-public">repository</a></p>
-</section>
 <section id="roisim" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="roisim"><code>roisim</code></h3>
 <p>Monte Carlo return on investment.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install roisim, <span class="co">///</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/roisim-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install roisim, <span class="co">///</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/roisim-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch08.html">8</a> · <a href="https://github.com/ericabooth/roisim-stata-public">repository</a></p>
 </section>
 <section id="suppress" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="suppress"><code>suppress</code></h3>
 <p>Small-cell and complementary suppression.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install suppress, <span class="co">///</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/suppress-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install suppress, <span class="co">///</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/suppress-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch14.html">14</a> · <a href="https://github.com/ericabooth/suppress-stata-public">repository</a></p>
 </section>
 <section id="riskscan" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="riskscan"><code>riskscan</code></h3>
 <p>A k-anonymity scan.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install riskscan, <span class="co">///</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/riskscan-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install riskscan, <span class="co">///</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/riskscan-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch14.html">14</a> · <a href="https://github.com/ericabooth/riskscan-stata-public">repository</a></p>
 </section>
 <section id="synthgen" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="synthgen"><code>synthgen</code></h3>
 <p>Synthetic stand-ins that approximate rank associations, with fidelity and match diagnostics.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install synthgen, <span class="co">///</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/synthgen-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install synthgen, <span class="co">///</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/synthgen-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch13.html">13</a>, <a href="../chapters/ch14.html">14</a> · <a href="https://github.com/ericabooth/synthgen-stata-public">repository</a></p>
 </section>
 </div>
@@ -1004,71 +1003,71 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="peerpick" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="peerpick"><code>peerpick</code></h3>
 <p>Pick a comparison group for one unit by any of ten methods, with a balance table, a specification curve, placebo gaps, and a stability check.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install peerpick, <span class="co">///</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/peerpick-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install peerpick, <span class="co">///</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/peerpick-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch08.html">8</a> · <a href="https://github.com/ericabooth/peerpick-stata-public">repository</a><br>
 Add net get peerpick for the example county data.</p>
 </section>
 <section id="datadeposit" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="datadeposit"><code>datadeposit</code></h3>
 <p>Archive-style folders of data, codebook, and setup scripts that open the same way in Stata, R, Python, and Excel.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install datadeposit, <span class="co">///</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/datadeposit/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install datadeposit, <span class="co">///</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/datadeposit/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch15.html">15</a> · <a href="https://github.com/ericabooth/datadeposit">repository</a><br>
 The repository also contains the R and Python packages.</p>
 </section>
 <section id="tripcheck" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="tripcheck"><code>tripcheck</code></h3>
 <p>Plant one defect at a time in a dataset, or one fault at a time in a do-file or an ado-file, rerun your checks, and report which ones they caught and which they missed.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install tripcheck, <span class="co">///</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/tripcheck-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install tripcheck, <span class="co">///</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/tripcheck-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch13.html">13</a>, <a href="../chapters/ch15.html">15</a> · <a href="https://github.com/ericabooth/tripcheck-stata-public">repository</a></p>
 </section>
 <section id="driftcheck" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="driftcheck"><code>driftcheck</code></h3>
 <p>Save checked answers with a data signature as a reference, and stop a later run whose answers depart from it.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install driftcheck, <span class="co">///</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/driftcheck-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install driftcheck, <span class="co">///</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/driftcheck-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch13.html">13</a> · <a href="https://github.com/ericabooth/driftcheck-stata-public">repository</a><br>
 Add net get driftcheck for the two example files.</p>
 </section>
 <section id="googlesheets" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="googlesheets"><code>googlesheets</code></h3>
 <p>Read, write, format, and chart Google Sheets from Stata.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install googlesheets, <span class="co">///</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/googlesheets-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install googlesheets, <span class="co">///</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/googlesheets-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch03.html">3</a>, <a href="../chapters/ch10.html">10</a>, <a href="../chapters/ch11.html">11</a>, <a href="../chapters/ch12.html">12</a> · <a href="https://github.com/ericabooth/googlesheets-stata-public">repository</a><br>
 Also on SSC, but install this GitHub copy, which includes all of the package’s helper files.</p>
 </section>
 <section id="dashboardbuilder" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="dashboardbuilder"><code>dashboardbuilder</code></h3>
 <p>Self-contained KPI dashboards with tiles, tabs, a benchmark selector, and per-panel CSV and PNG export, without a CDN.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install dashboardbuilder, <span class="co">///</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/dashboardbuilder-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install dashboardbuilder, <span class="co">///</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/dashboardbuilder-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch10.html">10</a>, <a href="../chapters/ch12.html">12</a> · <a href="https://github.com/ericabooth/dashboardbuilder-stata-public">repository</a><br>
 Also on SSC, but SSC still has version 1.3.1 and Chapter 12 needs 1.3.5, so install from GitHub.</p>
 </section>
 <section id="webdoc2" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="webdoc2"><code>webdoc2</code></h3>
 <p>Bootstrap 5 dynamic HTML reports over webdoc.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install webdoc2, <span class="co">///</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install webdoc2, <span class="co">///</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch02.html">2</a>, <a href="../chapters/ch10.html">10</a>, <a href="../chapters/ch12.html">12</a>, <a href="../chapters/ch13.html">13</a> · <a href="https://github.com/ericabooth/webdoc2-stata-public">repository</a><br>
 Also needs ssc install webdoc and net get webdoc2.</p>
 </section>
 <section id="sparkta2" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="sparkta2"><code>sparkta2</code></h3>
 <p>Interactive maps and charts, each one HTML file, which opens without a network connection with the offline option.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install sparkta2, <span class="co">///</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/sparkta2-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install sparkta2, <span class="co">///</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/sparkta2-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch10.html">10</a>, <a href="../chapters/ch11.html">11</a>, <a href="../chapters/ch12.html">12</a> · <a href="https://github.com/ericabooth/sparkta2-stata-public">repository</a><br>
 The first map call downloads the drawing code and boundary files.</p>
 </section>
 <section id="scrapessc" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="scrapessc"><code>scrapessc</code></h3>
 <p>Build a local catalog of SSC package metadata on a connected machine, so an analyst on a machine with no internet access can still search for packages.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install scrapessc, <span class="co">///</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/scrapessc-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install scrapessc, <span class="co">///</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/scrapessc-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch15.html">15</a> · <a href="https://github.com/ericabooth/scrapessc-stata-public">repository</a></p>
 </section>
 </div>
@@ -1076,70 +1075,70 @@ The first map call downloads the drawing code and boundary files.</p>
 <section id="commands-in-the-companion-code-folder" class="level2">
 <h2 class="anchored" data-anchor-id="commands-in-the-companion-code-folder">Commands in the companion code folder</h2>
 <p>These are not packages: each has its own subfolder of <code>code/</code>, and the companion do-files add it to the ado-path. To add all ten for a session, run this loop from <code>code/</code>, as Appendix C shows:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="cf">foreach</span> t <span class="cf">in</span> reachcheck surveypull nonresponse loebias <span class="co">///</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    surveytracker likertscale ai_privacy_gate llmsieve <span class="co">///</span></span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    faircheck rawsweep {</span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/</span><span class="va">`t'</span><span class="st">"</span></span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="cf">foreach</span> t <span class="cf">in</span> reachcheck surveypull nonresponse loebias <span class="co">///</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    surveytracker likertscale ai_privacy_gate llmsieve <span class="co">///</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    faircheck rawsweep {</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/</span><span class="va">`t'</span><span class="st">"</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="pkg-grid">
 <section id="reachcheck" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="reachcheck"><code>reachcheck</code></h3>
 <p>Compare a responding sample’s composition against target-population margins.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/reachcheck"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/reachcheck"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch05.html">5</a></p>
 </section>
 <section id="surveypull" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="surveypull"><code>surveypull</code></h3>
 <p>Platform-aware survey downloads built on webapi, with a dry-run option that prints the call without sending it.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/surveypull"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/surveypull"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch05.html">5</a></p>
 </section>
 <section id="nonresponse" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="nonresponse"><code>nonresponse</code></h3>
 <p>Frame-versus-respondent diagnosis, a response model, and raking weights.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/nonresponse"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/nonresponse"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch05.html">5</a></p>
 </section>
 <section id="loebias" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="loebias"><code>loebias</code></h3>
 <p>Level-of-effort sensitivity: does the estimate stabilize as responses from later contact attempts are added?</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/loebias"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/loebias"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch05.html">5</a></p>
 </section>
 <section id="surveytracker" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="surveytracker"><code>surveytracker</code></h3>
 <p>A launch-day metadata snapshot, appended to a running instrument tracker.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/surveytracker"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/surveytracker"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch05.html">5</a></p>
 </section>
 <section id="likertscale" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="likertscale"><code>likertscale</code></h3>
 <p>Scale construction in one auditable step: index, alpha, and percent agree.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/likertscale"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/likertscale"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch05.html">5</a></p>
 </section>
 <section id="ai_privacy_gate" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="ai_privacy_gate"><code>ai_privacy_gate</code></h3>
 <p>Scan text fields for likely personal identifiers before they go to a hosted LLM.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/ai_privacy_gate"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/ai_privacy_gate"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch13.html">13</a>, <a href="../chapters/ch14.html">14</a></p>
 </section>
 <section id="llmsieve" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="llmsieve"><code>llmsieve</code></h3>
 <p>The convergence delta between two LLM passes; routes unstable rows to human review.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/llmsieve"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/llmsieve"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch13.html">13</a></p>
 </section>
 <section id="faircheck" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="faircheck"><code>faircheck</code></h3>
 <p>A group-wise error audit of a binary prediction.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/faircheck"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/faircheck"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch13.html">13</a></p>
 </section>
 <section id="rawsweep" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="rawsweep"><code>rawsweep</code></h3>
 <p>A manifest of an intake folder, with pattern flags from a sample of each file’s lines.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/rawsweep"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="kw">adopath</span> ++ <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/rawsweep"</span>   <span class="co">// from code/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch14.html">14</a></p>
 </section>
 </div>
@@ -1151,7 +1150,7 @@ The first map call downloads the drawing code and boundary files.</p>
 <section id="lstrfun" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="lstrfun"><code>lstrfun</code></h3>
 <p>A community-contributed package by Dan Blanchette that applied Mata’s string functions to local macros longer than Stata’s own string functions could then handle.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install lstrfun</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install lstrfun</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch15.html">15</a></p>
 </section>
 </div>

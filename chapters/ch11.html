@@ -374,13 +374,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appe.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Appendix E. A replicable capstone from ingest to deliverable</span></a>
+ <span class="menu-text">Appendix E. One complete project, from download to finished report</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appf.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Appendix F. Data used in this book</span></a>
+ <span class="menu-text">Appendix F. Checking LLM answers against a saved reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix G. Data used in this book</span></a>
   </div>
 </li>
       </ul>
@@ -853,11 +859,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Every printed block, in book order, with its output where the book prints it and its page in the book.</p>
 <section id="formatted-tables-from-esttab-and-putexcel" class="level3">
 <h3 class="anchored" data-anchor-id="formatted-tables-from-esttab-and-putexcel">11.2 Formatted tables from esttab and putexcel</h3>
-<div class="block-head" id="43_ch_01"><span class="bid">43_ch_01</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 238</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_01%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_01"><span class="bid">43_ch_01</span>  <span class="bmeta">p. 238</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_01%20(Chapter%2011)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>eststo <span class="kw">clear</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>eststo m1: <span class="kw">regress</span> earn hours</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>eststo m2: <span class="kw">regress</span> earn hours exper female i.cohort</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="43_ch_02"><span class="bid">43_ch_02</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 238</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_02%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_02"><span class="bid">43_ch_02</span>  <span class="bmeta">p. 238</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_02%20(Chapter%2011)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>esttab m1 m2 <span class="cf">using</span> <span class="st">"$output/ch11_wage_body.tex"</span>, <span class="co">///</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">replace</span> fragment <span class="kw">label</span> collabels(none)      <span class="co">///</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    nonotes nostar nobaselevels                 <span class="co">///</span></span>

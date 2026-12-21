@@ -1,0 +1,6 @@
+v 3
+d 'apeus_appf': companion do-files for Appendix F, Checking LLM answers against a saved reference
+d Applied Program Evaluation Using Stata (Booth and Teas, 2027)
+d Distribution-Date: 20261220
+d Support: https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues
+f app_driftcheck.do

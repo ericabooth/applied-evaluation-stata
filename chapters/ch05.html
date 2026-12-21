@@ -374,13 +374,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appe.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Appendix E. A replicable capstone from ingest to deliverable</span></a>
+ <span class="menu-text">Appendix E. One complete project, from download to finished report</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appf.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Appendix F. Data used in this book</span></a>
+ <span class="menu-text">Appendix F. Checking LLM answers against a saved reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix G. Data used in this book</span></a>
   </div>
 </li>
       </ul>
@@ -835,7 +841,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Stata 16 or later, and</p>
 <ul>
 <li>an internet connection for the blocks that download data</li>
-<li>a newer Stata release for the blocks marked with one below</li>
 <li>packages: <a href="../packages/index.html#webapi"><code>webapi</code></a>, <a href="../packages/index.html#srctag"><code>srctag</code></a>, <a href="../packages/index.html#surveymap"><code>surveymap</code></a>, <a href="../packages/index.html#validemail"><code>validemail</code></a>, <a href="../packages/index.html#datadictionary"><code>datadictionary</code></a>, <a href="../packages/index.html#cxchangelog"><code>cxchangelog</code></a>, <a href="../packages/index.html#undummy"><code>undummy</code></a>, <a href="../packages/index.html#reachcheck"><code>reachcheck</code></a>, <a href="../packages/index.html#surveypull"><code>surveypull</code></a>, <a href="../packages/index.html#nonresponse"><code>nonresponse</code></a>, <a href="../packages/index.html#loebias"><code>loebias</code></a>, <a href="../packages/index.html#surveytracker"><code>surveytracker</code></a>, <a href="../packages/index.html#likertscale"><code>likertscale</code></a></li>
 </ul>
 <p>Get this chapter’s files with <code>net from https://ericabooth.github.io/applied-evaluation-stata/stata/</code> and then <code>net get apeus_ch05</code>. <a href="../start/install.html">Install and set up</a> has the details.</p>
@@ -969,7 +974,7 @@ goodness of fit vs target: chi2(2) =  218.1, p = 0.0000
 The responding sample is off its target by more than 5 pp.
 Consider raking to the target margins (ipfraking) and, either way,
 report the gap beside the response rate.</code></pre>
-<div class="block-head" id="23_ch_13"><span class="bid">23_ch_13</span> <span class="needs">Stata 18 or later</span> <span class="bmeta">p. 96</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_13%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_13"><span class="bid">23_ch_13</span>  <span class="bmeta">p. 96</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_13%20(Chapter%205)">report a problem</a></div>
 <pre class="stata-log"><code>. nonresponse resp, frame(region young) generate(w) nomodel
 
 Nonresponse check: 995 responders in a frame of 2000 (49.8%)

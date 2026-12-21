@@ -6,7 +6,7 @@
 *     plus a never-treated group; dynamic effect growing 2 -> 9 (t=5 cohort).
 *     Naive TWFE (reghdfe) vs Callaway-Sant'Anna (csdid) against a KNOWN truth.
 * (d) Event-study figure from csdid (pre-trend read).
-* (e) Every peerpick and peermatch call the chapter prints or quotes, in a
+* (e) Every peerpick call the chapter prints or quotes, in a
 *     scratch folder in Stata's temporary directory.
 * (f) ROI Monte Carlo -> tornado horizontal-bar chart.
 * (g) The same ROI Monte Carlo as one roisim call.
@@ -19,7 +19,7 @@
 * Stata 17, estat bdecomp and xthdidregress need Stata 18, and xtreg, fe
 * absorb() needs Stata 19.
 * Packages assumed preinstalled (01_install.do): reghdfe, ftools, peerpick,
-* peermatch, roisim, and csdid 2.0 or later. csdid 2.0 (2.0.3 on SSC,
+* roisim, and csdid 2.0 or later. csdid 2.0 (2.0.3 on SSC,
 * November 2026) moved five defaults; the options below pin the comparison group (never
 * treated), the base period (varying), and analytical pointwise standard
 * errors, so the printed numbers do not depend on those defaults.
@@ -240,21 +240,21 @@ restore
 di "FIGURE_EVENT_SAVED"
 
 *==============================================================================*
-* (e) Comparison pools and policy twins: every peerpick and peermatch call
-*     that Chapter 8 prints or quotes, in the order of the text, with freeze
-*     checks on the numbers the text reports. 01_install.do installs these
-*     two commands and roisim (part (g)). Real data.
+* (e) Comparison pools and policy twins: every peerpick call that Chapter 8
+*     prints or quotes, in the order of the text, with freeze checks on the
+*     numbers the text reports. 01_install.do installs peerpick and roisim
+*     (part (g)). Real data.
 *     This part works in a scratch folder, ch08_peerpick, in Stata's
 *     temporary directory (type -display c(tmpdir)- to see where that is).
 *     net get copies peerpick's example files there (tx_counties.dta, two
-*     more datasets, an example do-file, three test do-files, and an HTML
-*     simulator), and the saving() call writes ledger/twins.csv there, so
-*     none of them is written to code/. The part returns to the starting folder
-*     at the end.
-*     The chapter's numbers come from peerpick 0.1.2 (9 November 2026) and
-*     its example file, peermatch 0.2.1, and roisim 0.1.1. The three
-*     repositories have no release tags, so the installs read the main
-*     branch; the first freeze check stops the file if a version changes.
+*     more datasets, an example do-file, five test do-files with a runner,
+*     and an HTML simulator), and the ledger() call writes ledger/twins.csv
+*     there, so none of them is written to code/. The part returns to the
+*     starting folder at the end.
+*     The chapter's numbers come from peerpick 0.2.0 (20 December 2026) and
+*     its example file, and roisim 0.1.1. The repositories have no release
+*     tags, so the installs read the main branch; the first freeze check
+*     stops the file if a version changes.
 *==============================================================================*
 local home "`c(pwd)'"
 local tmp "`c(tmpdir)'"
@@ -264,7 +264,7 @@ cd "`tmp'/ch08_peerpick"
 
 * freeze: the versions the chapter's numbers come from
 if "`freeze'" != "0" {
-    foreach pv in "peerpick 0.1.2" "peermatch 0.2.1" "roisim 0.1.1" {
+    foreach pv in "peerpick 0.2.0" "roisim 0.1.1" {
         gettoken pkg ver : pv
         local ver = strtrim("`ver'")
         quietly findfile `pkg'.ado
@@ -278,9 +278,10 @@ net get peerpick, from("`gh'/peerpick-stata-public/main/") replace
 
 * Webb County among ten metro peers (Mahalanobis distance)
 use tx_counties, clear
-* freeze: the example file as of 9 November 2026: all 254 Texas counties;
-* Webb's percent Hispanic is 95; the four metro counties nearest it on that
-* factor are the border counties Cameron, El Paso, Hidalgo, and Maverick
+* freeze: the example file as of 9 November 2026 (unchanged in 0.2.0): all
+* 254 Texas counties; Webb's percent Hispanic is 95; the four metro counties
+* nearest it on that factor are the border counties Cameron, El Paso,
+* Hidalgo, and Maverick
 if "`freeze'" != "0" {
     assert _N == 254
     datasignature
@@ -295,33 +296,48 @@ if "`freeze'" != "0" {
     }
     assert border == 1 in 1/4
     assert hisp[5] < hisp[4] - 10
+    * Webb lies above every metro candidate on percent Hispanic
+    assert hisp[1] < 95.1
     restore
 }
 peerpick pov lpop hisp medage, id(fips5) focal(48479) ///
     name(county_name) strata(metro) k(10) outcome(unins)
-* freeze: Webb 36.2, peers average 29.4, gap 6.8 (2.6 to 10.9), percent
-* Hispanic -1.07
+* freeze: Webb 36.2, peers average 29.4, gap 6.8 (2.6 to 11.0), percent
+* Hispanic -1.02; S and the standardized differences use the 253 counties
+* with an uninsured rate; the units line: Loving set aside for a missing
+* uninsured rate, 167 outside the metro pool, 75 not picked, 10 peers; the
+* check lines: Webb outside the candidates' range on percent Hispanic, and
+* two candidates are multivariate outliers
 if "`freeze'" != "0" {
     matrix B = r(balance)
     assert r(k) == 10 & abs(r(focal_y) - 36.2) < 0.05
     assert abs(r(peer_y) - 29.4) < 0.05 & abs(r(gap) - 6.8) < 0.05
-    assert abs(r(lb) - 2.6) < 0.05 & abs(r(ub) - 10.9) < 0.05
-    assert abs(B[rownumb(B, "hisp"), colnumb(B, "stddiff")] + 1.07) < 0.005
+    assert abs(r(lb) - 2.6) < 0.05 & abs(r(ub) - 11.0) < 0.05
+    assert abs(B[rownumb(B, "hisp"), colnumb(B, "stddiff")] + 1.02) < 0.005
+    assert "`r(covariance)'" == "sample" & r(N) == 253 & r(N_scope) == 254
+    assert r(pruned_missing) == 1 & r(N_stratum) == 167
+    assert r(N_notpicked) == 75 & r(n_outliers) == 2
+    assert "`r(checks)'" == "outliers range"
+    assert strpos("`r(checks_text)'", "hisp") > 0
+    quietly count if pp_status == 5
+    assert r(N) == 1
+    quietly count if pp_status == 5 & strpos(county_name, "Loving") == 1
+    assert r(N) == 1
 }
 
 * the same comparison with one thing varied at a time
 peerpick spec, k(5 10 15) distance(all) dropone
-* freeze: thirty specifications, gap from 0.3 to 14.9, and the 14.9 only in
+* freeze: thirty specifications, gap from 0.3 to 16.7, and the 16.7 only in
 * the one specification that drops percent Hispanic
 if "`freeze'" != "0" {
     assert r(n_spec) == 30
-    assert abs(r(gap_min) - 0.3) < 0.05 & abs(r(gap_max) - 14.9) < 0.05
+    assert abs(r(gap_min) - 0.3) < 0.05 & abs(r(gap_max) - 16.7) < 0.05
     matrix S = r(specs)
     local g = colnumb(S, "gap")
     local d = colnumb(S, "dropped")
     local nmax 0
     forvalues i = 1/`=rowsof(S)' {
-        if S[`i', `g'] > 14.85 {
+        if S[`i', `g'] > 16.65 {
             assert S[`i', `d'] == 1
             local ++nmax
         }
@@ -329,22 +345,43 @@ if "`freeze'" != "0" {
     assert `nmax' == 1
 }
 peerpick placebo
-* freeze: 4.7 percent of the 253 placebo gaps (Webb included) are at least as large
+* freeze: 4.3 percent of the 253 placebo gaps (Webb included) are at least as large
 if "`freeze'" != "0" {
     assert r(n_placebo) == 253
-    assert abs(100*r(share_ge) - 4.7) < 0.05
+    assert abs(100*r(share_ge) - 4.3) < 0.05
 }
 peerpick stability
-* freeze: dropping percent Hispanic leaves an overlap of 0.11 (and the gap of
-* 14.9); dropping any other factor leaves most of the list in place
+* freeze: dropping percent Hispanic leaves an overlap of 0.18 (three of the
+* ten peers remain) and moves the gap to 13.0; dropping any other factor
+* leaves most of the list in place
 if "`freeze'" != "0" {
     matrix F = r(dropfactor)
     local j = colnumb(F, "jaccard")
-    assert abs(F[rownumb(F, "hisp"), `j'] - 0.11) < 0.005
-    assert abs(F[rownumb(F, "hisp"), colnumb(F, "gap")] - 14.9) < 0.05
+    assert abs(F[rownumb(F, "hisp"), `j'] - 0.18) < 0.005
+    assert F[rownumb(F, "hisp"), colnumb(F, "shared")] == 3
+    assert abs(F[rownumb(F, "hisp"), colnumb(F, "gap")] - 13.0) < 0.05
     foreach f in pov lpop medage {
         assert F[rownumb(F, "`f'"), `j'] > .5
     }
+}
+
+* the pruning rules: report by default, drop on request, with a ledger file
+use tx_counties, clear
+peerpick pov lpop hisp medage, id(fips5) focal(48479) ///
+    name(county_name) strata(metro) k(10) outcome(unins) ///
+    prune(size(pop 10000) outliers) ledger(webb_peers.csv, replace)
+* freeze: each rule's count is on the units line and in r(status), and the
+* ledger has one row per county
+if "`freeze'" != "0" {
+    matrix St = r(status)
+    assert St[rownumb(St, "outlier"), 1] == r(pruned_outlier)
+    assert St[rownumb(St, "size"), 1] == r(pruned_size)
+    local nscope = r(N_scope)
+    preserve
+    import delimited using webb_peers.csv, clear varnames(1)
+    assert _N == `nscope'
+    confirm variable pp_status pp_reason pp_date
+    restore
 }
 
 * the pool: all counties instead of metro counties
@@ -369,102 +406,111 @@ if "`freeze'" != "0" {
 
 * policy twins on the auto data
 sysuse auto, clear
-peermatch mpg price weight, id(make) ///
-    treated("Volvo 260") ntwins(3) gen(d260)
+peerpick mpg price weight, id(make) focal("Volvo 260") k(3)
 * the colon runs an extended macro function: take word 1
-local nearest : word 1 of `r(twins)'
+local nearest : word 1 of `r(peers)'
 display "nearest twin: `nearest'"
-* freeze: Peugeot 604 (0.57), Linc. Versailles (0.90), Audi 5000 (1.01)
+* freeze: Peugeot 604 (0.57), Linc. Versailles (0.90), Audi 5000 (1.01),
+* nearest first in r(peers); the Volvo is itself a multivariate outlier
 if "`freeze'" != "0" {
     assert `"`nearest'"' == "Peugeot 604"
-    local t2 : word 2 of `r(twins)'
-    local t3 : word 3 of `r(twins)'
+    local t2 : word 2 of `r(peers)'
+    local t3 : word 3 of `r(peers)'
     assert `"`t2'"' == "Linc. Versailles" & `"`t3'"' == "Audi 5000"
-    local d1 : word 1 of `r(dists)'
-    local d2 : word 2 of `r(dists)'
-    local d3 : word 3 of `r(dists)'
-    assert abs(`d1' - 0.57) < 0.005 & abs(`d2' - 0.90) < 0.005
-    assert abs(`d3' - 1.01) < 0.005
+    assert strpos("`r(checks)'", "focal_outlier") > 0
+    quietly summarize pp_dist if pp_rank == 1
+    assert abs(r(mean) - 0.57) < 0.005
+    quietly summarize pp_dist if pp_rank == 2
+    assert abs(r(mean) - 0.90) < 0.005
+    quietly summarize pp_dist if pp_rank == 3
+    assert abs(r(mean) - 1.01) < 0.005
 }
 
-* the margin note: a collinear covariate is dropped after a printed note,
-* and the ranking and distances do not change
+* the margin note: a collinear covariate is left out of the distance after
+* a printed note, and the ranking and distances do not change
 sysuse auto, clear
 generate price2 = 2*price
-peermatch mpg price price2 weight, id(make) ///
-    treated("Volvo 260") ntwins(3)
+peerpick mpg price price2 weight, id(make) focal("Volvo 260") k(3)
 if "`freeze'" != "0" {
-    local t1 : word 1 of `r(twins)'
-    local t3 : word 3 of `r(twins)'
+    local t1 : word 1 of `r(peers)'
+    local t3 : word 3 of `r(peers)'
     assert `"`t1'"' == "Peugeot 604" & `"`t3'"' == "Audi 5000"
-    local d1 : word 1 of `r(dists)'
-    local d3 : word 3 of `r(dists)'
-    assert abs(`d1' - 0.57) < 0.005 & abs(`d3' - 1.01) < 0.005
+    assert strpos("`r(checks)'", "collinear") > 0
+    quietly summarize pp_dist if pp_rank == 1
+    assert abs(r(mean) - 0.57) < 0.005
+    quietly summarize pp_dist if pp_rank == 3
+    assert abs(r(mean) - 1.01) < 0.005
 }
 
-* the ledger file: peermatch does not create folders, so without a ledger
-* folder saving(ledger/twins.csv) stops with error 603 after printing the
-* twins; with one (capture mkdir ledger), it writes one row for the treated
-* unit and one for each twin
+* the ledger file: peerpick checks the path first, so without a ledger
+* folder ledger(ledger/twins.csv) stops with error 603 before any work; with
+* one (capture mkdir ledger), it writes one row for every car
 capture erase "ledger/twins.csv"
 capture rmdir "ledger"
 sysuse auto, clear
-capture noisily peermatch mpg price weight, id(make) ///
-    treated("Volvo 260") ntwins(3) saving(ledger/twins.csv)
+capture noisily peerpick mpg price weight, id(make) ///
+    focal("Volvo 260") k(3) ledger(ledger/twins.csv)
 local rc = _rc
 if "`freeze'" != "0" {
     assert `rc' == 603
+    capture confirm variable pp_peer
+    assert _rc != 0
 }
 capture mkdir ledger
-peermatch mpg price weight, id(make) ///
-    treated("Volvo 260") ntwins(3) saving(ledger/twins.csv)
+peerpick mpg price weight, id(make) focal("Volvo 260") k(3) ///
+    ledger(ledger/twins.csv)
 import delimited using ledger/twins.csv, clear varnames(1)
-list, noobs
-* freeze: four rows with the metric and covariates beside them; tm_date
-* keeps only the first ten characters of c(current_date), so the last
-* digit of the year is lost
+list make pp_status_text pp_rank pp_dist if pp_rank < ., noobs
+* freeze: 74 rows (the Volvo, three twins, and 70 cars not picked), with
+* the covariates, the method, and the full date beside them
 if "`freeze'" != "0" {
-    assert _N == 4
-    confirm variable twin_rank tm_metric tm_covariates tm_strata tm_caliper tm_date
-    assert make == "Volvo 260" if twin_rank == 0
-    assert make == "Peugeot 604" if twin_rank == 1
-    assert make == "Linc. Versailles" if twin_rank == 2
-    assert make == "Audi 5000" if twin_rank == 3
-    assert tm_metric == "mahalanobis" & tm_covariates == "mpg price weight"
-    local cd "`c(current_date)'"
-    assert strtrim(tm_date) == strtrim(substr("`cd'", 1, 10))
-    assert strtrim(tm_date) != strtrim("`cd'")
+    assert _N == 74
+    confirm variable pp_status pp_status_text pp_reason pp_rank pp_dist ///
+        pp_factors pp_method pp_date
+    assert pp_status_text == "focal" if make == "Volvo 260"
+    assert make == "Peugeot 604" if pp_rank == 1
+    assert make == "Linc. Versailles" if pp_rank == 2
+    assert make == "Audi 5000" if pp_rank == 3
+    quietly count if pp_status_text == "candidate, not picked"
+    assert r(N) == 70
+    assert pp_method == "knn" & pp_factors == "mpg price weight"
+    assert strtrim(pp_date) == strtrim("`c(current_date)'")
 }
 
-* the balance and stability options: standardized differences on every
-* covariate, and the list re-picked with one covariate removed at a time
+* strata() and caliper(): the units line counts the candidates each rule
+* removed; stability re-picks the list with one covariate removed at a time
 sysuse auto, clear
-peermatch mpg price weight, id(make) ///
-    treated("Volvo 260") ntwins(3) balance stability
+peerpick mpg price weight, id(make) focal("Volvo 260") k(3) ///
+    strata(foreign) caliper(1)
 if "`freeze'" != "0" {
-    confirm matrix r(balance)
-    confirm matrix r(stability)
+    assert r(N_stratum) == 52 & r(pruned_distance) == 20
+    assert strpos("`r(prune_text)'", "beyond the caliper") > 0
+}
+peerpick stability
+if "`freeze'" != "0" {
+    confirm matrix r(dropfactor)
 }
 
 * twins with the outcome's pre-policy path: firm 1 of the Grunfeld data
 webuse grunfeld, clear
-peermatch mvalue kstock, id(company) treated(1) time(year) ///
-    outcome(invest) window(1935 1944) balance
+peerpick mvalue kstock, id(company) focal(1) method(trajectory) ///
+    time(year) outcome(invest) pre(1935 1944) k(3)
 * freeze: firms 2, 3, and 4; market value -2.2; every pre-period
 * investment year below -1.2
 if "`freeze'" != "0" {
-    local w1 : word 1 of `r(twins)'
-    local w2 : word 2 of `r(twins)'
-    local w3 : word 3 of `r(twins)'
-    local w4 : word 4 of `r(twins)'
-    assert "`w1' `w2' `w3'" == "2 3 4" & "`w4'" == ""
+    assert "`r(peers)'" == "2 3 4"
     matrix B = r(balance)
     local c = colnumb(B, "stddiff")
     assert abs(B[rownumb(B, "mvalue"), `c'] + 2.2) < 0.05
+    local ninv 0
     forvalues i = 1/`=rowsof(B)' {
         local rn : word `i' of `: rownames B'
-        if strpos("`rn'", "invest") assert B[`i', `c'] < -1.2
+        if strpos("`rn'", "invest") {
+            assert B[`i', `c'] < -1.2
+            local ++ninv
+        }
     }
+    assert `ninv' == 10
 }
 
 * back to the folder the file started in
