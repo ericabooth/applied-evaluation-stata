@@ -27,7 +27,7 @@ run it on that release or a newer one. `00_control.do` needs Stata 18 or later.
 
 ## The fourteen book packages
 
-Fourteen tools the book teaches were built alongside it, each in its own
+Thirteen tools the book teaches were built alongside it, each in its own
 `<name>-stata-public/` folder one level up from this one: `projectbuilder`
 (scaffold a project, ingest data, rebuild docs on every refresh),
 `combineall` (append/merge/convert a whole folder, with vintage-aware
@@ -38,14 +38,13 @@ five-sheet Excel export), `undummy`
 (diagnose the data and suggest the likely `reshape` command, never running
 it), `rateshrink`
 (empirical-Bayes rate stabilization), `conformalpred` (split-conformal
-prediction intervals), `hlmr2` (Nakagawa multilevel R-squared), `peermatch`
-(Mahalanobis policy twins), `roisim` (Monte Carlo ROI with tornado export),
+prediction intervals), `hlmr2` (Nakagawa multilevel R-squared), `roisim` (Monte Carlo ROI with tornado export),
 `suppress` (small-cell + complementary suppression), `riskscan`
 (k-anonymity scan), and `synthgen` (rank-preserving synthetic stand-ins).
 Each folder contains the ado, a SMCL help file, a `test_<name>.do` battery that
 runs on synthetic data or Stata's example data, and installation files.
 `projectbuilder`, `combineall`, `datadictionary`, and `reshapehelper` are on
-SSC; the other ten install from the authors' GitHub (`<name>-stata-public`
+SSC; the other nine install from the authors' GitHub (`<name>-stata-public`
 repositories). `01_install.do` installs all fourteen.
 
 `projectbuilder` composes the others: it calls `convertanything` to turn a
@@ -108,7 +107,7 @@ The Appendix D examples run from their own folders: `cd` to
 | `ch06_longitudinal.do` | 6 | Fuzzy merge; nearest-date join with `nearmrg`; `nlswork` panel description; attrition check (leavers vs stayers at entry); wage-quartile transition matrix; percent-missing-by-variable bar chart; Exercise 2. Works in a temporary folder; parts 1 and 2 begin with setup lines to run before the chapter's linkage and `nearmrg` blocks. |
 | `ch06_reshapehelper.do` | 6 | `reshapehelper` on a grant file (reproduces the chapter figure), a duplicate-blocked widening, and a doubly-wide two-step reshape; runs each suggestion via `$reshapehelper_cmd`. |
 | `ch07_trust.do` | 7 | Seven parts in chapter order: (a) reliability alpha; (b) NHANES II design weights; (c) empirical-Bayes shrinkage (`rateshrink`), then reliability against the Adams statistic, a caseload floor, and the probability of a rate below a benchmark for 99 simulated counties; (d) power curve; (e) split-conformal prediction intervals (`conformalpred`); (f) prediction-powered correction of a prevalence built on imperfect labels; (g) ICC and Nakagawa R-squared (`hlmr2`). |
-| `ch08_did.do` | 8 | (a) cut-score flip; (b) median-split note; (c) simulated staggered adoption: naive TWFE vs `csdid`, and the same numbers from the official commands the chapter's notes cite, on the releases that have them; (d) event study; (e) every `peerpick` and `peermatch` call the chapter prints or quotes, in a temporary folder; (f) ROI Monte Carlo and tornado chart; (g) the same Monte Carlo as one `roisim` call. Freeze checks stop the file if a package version or a printed number changes (set `local freeze 0` to experiment). Part (e) needs the network (`net get` copies `peerpick`'s example data) and uses the Texas county file, `auto`, and `grunfeld`. Saves the tornado chart's input as `clean/ch08_tornado_swings.dta`, which the chapter's tornado block reads. Needs `reghdfe`, `csdid` 2.0 or later, `peerpick`, `peermatch`, and `roisim` (01_install.do). |
+| `ch08_did.do` | 8 | (a) cut-score flip; (b) median-split note; (c) simulated staggered adoption: naive TWFE vs `csdid`, and the same numbers from the official commands the chapter's notes cite, on the releases that have them; (d) event study; (e) every `peerpick` call the chapter prints or quotes, including the policy twins, in a temporary folder; (f) ROI Monte Carlo and tornado chart; (g) the same Monte Carlo as one `roisim` call. Freeze checks stop the file if a package version or a printed number changes (set `local freeze 0` to experiment). Part (e) needs the network (`net get` copies `peerpick`'s example data) and uses the Texas county file, `auto`, and `grunfeld`. Saves the tornado chart's input as `clean/ch08_tornado_swings.dta`, which the chapter's tornado block reads. Needs `reghdfe`, `csdid` 2.0 or later, `peerpick`, and `roisim` (01_install.do). |
 | `ch08_subgroups.do` | 8 | Simulated program with six subgroups: subgroup estimates and their shrinkage toward the pool. |
 | `ch08_oaxaca.do` | 8 | Blinder-Oaxaca decomposition of the White-Black wage gap in `nlsw88`; `oaxaca` + `coefplot`; explained vs unexplained with tripwires. |
 | `ch09_graphs.do` | 9 | Before/after data-ink pair; three statplot summaries (needs statplot 1.3.3 or later); Likert chart; coefficient plot, plus the same plot rendered for a slide, the report, and an appendix (`coef_slide.png`, `coef_report.png`, `coef_appendix.png`); annotated run chart. Saves the Likert input data as `clean/ch09_likert_input.dta`, which the chapter's Likert block reads. |

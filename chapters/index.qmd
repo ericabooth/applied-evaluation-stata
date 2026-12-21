@@ -33,7 +33,7 @@ Each chapter page lists the chapter's code blocks in book order, under the secti
 | | Chapter | Code blocks | Figures | Exercises |
 |---|---|---|---|---|
 | 7 | [Making numbers trustworthy](ch07.qmd) | 20 | 5 | [8](../exercises/ch07.qmd) |
-| 8 | [From differences to defensible claims](ch08.qmd) | 21 | 4 | [7](../exercises/ch08.qmd) |
+| 8 | [From differences to defensible claims](ch08.qmd) | 20 | 4 | [7](../exercises/ch08.qmd) |
 
 ## Part IV: Communicating Results
 

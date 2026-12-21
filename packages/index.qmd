@@ -181,7 +181,7 @@ Chapters: [4](../chapters/ch04.qmd)
 
 ::::
 
-## The fourteen packages built for the book
+## The thirteen packages built for the book
 
 Each has its own `-stata-public` repository with tests and help; four are on SSC as well.
 
@@ -297,19 +297,6 @@ net install hlmr2, ///
 ```
 
 Chapters: [7](../chapters/ch07.qmd) · [repository](https://github.com/ericabooth/hlmr2-stata-public)
-:::
-
-::: {.pkg-card #peermatch}
-### `peermatch`
-
-Mahalanobis policy twins.
-
-```{.stata}
-net install peermatch, ///
-    from("https://raw.githubusercontent.com/ericabooth/peermatch-stata-public/main/") replace force
-```
-
-Chapters: [8](../chapters/ch08.qmd) · [repository](https://github.com/ericabooth/peermatch-stata-public)
 :::
 
 ::: {.pkg-card #roisim}

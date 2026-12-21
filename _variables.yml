@@ -1,9 +1,9 @@
 stats:
-  blocks: 281
+  blocks: 280
   figures: 75
   exercises: 108
   applied: 12
-  packages: 38
+  packages: 37
   companion: 10
   built: 20 December 2026
-  commit: 5ce8612
+  commit: 24609d5

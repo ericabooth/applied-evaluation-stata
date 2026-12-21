@@ -86,7 +86,7 @@ These are the terms and commands in the index at the back of the book. Each page
 - **FIPS codes**, [51](../chapters/ch03.qmd)
 - **flattening (JSON)**, [56](../chapters/ch03.qmd)
 - **four principles**, [4](../chapters/ch01.qmd)
-- **four-fifths rule**, [308](../chapters/ch13.qmd)
+- **four-fifths rule**, [309](../chapters/ch13.qmd)
 - **`frame create`**, [137](../chapters/ch06.qmd)
 - **frames (Stata)**, [137](../chapters/ch06.qmd)
 - **`frget`**, [138](../chapters/ch06.qmd)
@@ -158,7 +158,7 @@ These are the terms and commands in the index at the back of the book. Each page
 
 ## M
 
-- **Mahalanobis distance**, [181](../chapters/ch08.qmd)
+- **Mahalanobis distance**, [182](../chapters/ch08.qmd)
 - **Mata**, [340](../chapters/ch15.qmd)
 - **match weight**, [111](../chapters/ch06.qmd)
 - **`mergemap`**, [121](../chapters/ch06.qmd)
@@ -188,7 +188,6 @@ These are the terms and commands in the index at the back of the book. Each page
 
 - **paradata**, [93](../chapters/ch05.qmd)
 - **parallel trends**, [176](../chapters/ch08.qmd)
-- **`peermatch`**, [181](../chapters/ch08.qmd)
 - **`peerpick`**, [179](../chapters/ch08.qmd)
 - **Plan-Do-Study-Act cycle**, [6](../chapters/ch01.qmd)
 - **post-stratification**, [150](../chapters/ch07.qmd)

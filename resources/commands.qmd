@@ -155,7 +155,7 @@ Commands are read from the printed blocks. Commands from the book's own packages
 | `My` | [51_ch_25](../chapters/ch13.qmd#51_ch_25) |
 | `na` | [51_ch_21](../chapters/ch13.qmd#51_ch_21) |
 | `nearmrg` ★ | [24_ch_03](../chapters/ch06.qmd#24_ch_03) |
-| `net` | [60_ap_02](../chapters/appc.qmd#60_ap_02), [12_ch_10](../chapters/ch02.qmd#12_ch_10), [23_ch_02](../chapters/ch05.qmd#23_ch_02), [23_ch_21](../chapters/ch05.qmd#23_ch_21), [31_ch_08](../chapters/ch07.qmd#31_ch_08), [31_ch_14](../chapters/ch07.qmd#31_ch_14), [31_ch_18](../chapters/ch07.qmd#31_ch_18), [32_ch_10](../chapters/ch08.qmd#32_ch_10), [32_ch_13](../chapters/ch08.qmd#32_ch_13), [32_ch_18](../chapters/ch08.qmd#32_ch_18), [42_ch_03](../chapters/ch10.qmd#42_ch_03), [43_ch_04](../chapters/ch11.qmd#43_ch_04) and 6 more |
+| `net` | [60_ap_02](../chapters/appc.qmd#60_ap_02), [12_ch_10](../chapters/ch02.qmd#12_ch_10), [23_ch_02](../chapters/ch05.qmd#23_ch_02), [23_ch_21](../chapters/ch05.qmd#23_ch_21), [31_ch_08](../chapters/ch07.qmd#31_ch_08), [31_ch_14](../chapters/ch07.qmd#31_ch_14), [31_ch_18](../chapters/ch07.qmd#31_ch_18), [32_ch_10](../chapters/ch08.qmd#32_ch_10), [32_ch_18](../chapters/ch08.qmd#32_ch_18), [42_ch_03](../chapters/ch10.qmd#42_ch_03), [43_ch_04](../chapters/ch11.qmd#43_ch_04), [44_ch_01](../chapters/ch12.qmd#44_ch_01) and 5 more |
 | `nlsw88` | [53_ch_10](../chapters/ch15.qmd#53_ch_10) |
 | `nlsw88_chars` | [53_ch_10](../chapters/ch15.qmd#53_ch_10) |
 | `nlsw88_codebook` | [53_ch_10](../chapters/ch15.qmd#53_ch_10) |
@@ -181,8 +181,7 @@ Commands are read from the printed blocks. Commands from the book's own packages
 | `order` | [21_ch_06](../chapters/ch03.qmd#21_ch_06) |
 | `Other` | [12_ch_07](../chapters/ch02.qmd#12_ch_07) |
 | `other` | [51_ch_24c](../chapters/ch13.qmd#51_ch_24c) |
-| `peermatch` ★ | [32_ch_14](../chapters/ch08.qmd#32_ch_14) |
-| `peerpick` ★ | [60_ap_09](../chapters/appe.qmd#60_ap_09), [32_ch_11](../chapters/ch08.qmd#32_ch_11), [32_ch_12](../chapters/ch08.qmd#32_ch_12) |
+| `peerpick` ★ | [60_ap_09](../chapters/appe.qmd#60_ap_09), [32_ch_11](../chapters/ch08.qmd#32_ch_11), [32_ch_12](../chapters/ch08.qmd#32_ch_12), [32_ch_14](../chapters/ch08.qmd#32_ch_14) |
 | `Percentiles` | [32_ch_16](../chapters/ch08.qmd#32_ch_16) |
 | `post` | [24_ch_36](../chapters/ch06.qmd#24_ch_36), [32_ch_20](../chapters/ch08.qmd#32_ch_20), [51_ch_11](../chapters/ch13.qmd#51_ch_11) |
 | `postclose` | [24_ch_36](../chapters/ch06.qmd#24_ch_36), [51_ch_11](../chapters/ch13.qmd#51_ch_11) |

@@ -26,7 +26,6 @@
 - {name: rateshrink, group: built, install: rateshrink-stata-public, chapters: [7, 15], what: "Empirical-Bayes rate stabilization with reliability and reporting floors."}
 - {name: conformalpred, group: built, install: conformalpred-stata-public, chapters: [7], what: "Distribution-free prediction intervals."}
 - {name: hlmr2, group: built, install: hlmr2-stata-public, chapters: [7], what: "Nakagawa multilevel R-squared."}
-- {name: peermatch, group: built, install: peermatch-stata-public, chapters: [8], what: "Mahalanobis policy twins."}
 - {name: roisim, group: built, install: roisim-stata-public, chapters: [8], what: "Monte Carlo return on investment."}
 - {name: suppress, group: built, install: suppress-stata-public, chapters: [14], what: "Small-cell and complementary suppression."}
 - {name: riskscan, group: built, install: riskscan-stata-public, chapters: [14], what: "A k-anonymity scan."}

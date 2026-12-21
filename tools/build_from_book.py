@@ -396,7 +396,9 @@ def block_status(results, bid):
         reason = next((v[1] for v in mine.values() if v[0] == "skip"), "")
         reason = re.sub(r"^\s*VALIDATION SKIPPED on Stata [\d.]+:\s*", "", reason)
         s = "fail" if "FAIL" in st else ("skip" if "skip" in st else ("pass" if "pass" in st else "none"))
-        out[ver] = (s, reason, len(mine), main)
+        # the block's own script (not a __claim check on its text): only its skip marks the block
+        mreason = re.sub(r"^\s*VALIDATION SKIPPED on Stata [\d.]+:\s*", "", mine[main][1])
+        out[ver] = (s, reason, len(mine), main, mine[main][0], mreason)
     return out
 
 
@@ -506,9 +508,9 @@ def commands_in(text, kind):
 def needs_release(st):
     """The release a block needs, read from its 16.1 skip reason (for example 'Stata 18 or later'), or ''."""
     s16 = st.get("16.1", ("",))
-    if s16[0] != "skip":
+    if len(s16) < 6 or s16[4] != "skip":
         return ""
-    reason = s16[1]
+    reason = s16[5]
     if re.search(r"StataNow\s*19\.5", reason):
         return "StataNow 19.5"
     m = re.search(r"(?:Stata[~ ]?|version )(1[789])", reason)
@@ -934,7 +936,7 @@ def write_commands(idx):
 
 def write_packages():
     groups = [("ours-ssc", "The authors' packages on SSC", "Install with `ssc install <name>`."),
-              ("built", "The fourteen packages built for the book", "Each has its own `-stata-public` repository with tests and help; four are on SSC as well."),
+              ("built", "The thirteen packages built for the book", "Each has its own `-stata-public` repository with tests and help; four are on SSC as well."),
               ("ours-github", "The authors' packages on GitHub", "Install with `net install` from the repository, as shown."),
               ("companion", "Commands in the companion code folder",
                "These are not packages: each has its own subfolder of `code/`, and the companion do-files add it to the ado-path. "

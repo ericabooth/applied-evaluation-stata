@@ -98,7 +98,7 @@ graph export "$figures/ch10_sparkwall.png", ///
 ### 10.3 County maps that open offline
 
 ```{=html}
-<div class="block-head" id="42_ch_03"><span class="bid">42_ch_03</span>  <span class="bmeta">p. 216</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_03%20(Chapter%2010)">report a problem</a></div>
+<div class="block-head" id="42_ch_03"><span class="bid">42_ch_03</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 216</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_03%20(Chapter%2010)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -108,7 +108,7 @@ net install sparkta2, ///
 ```
 
 ```{=html}
-<div class="block-head" id="42_ch_04"><span class="bid">42_ch_04</span>  <span class="bmeta">p. 216</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_04%20(Chapter%2010)">report a problem</a></div>
+<div class="block-head" id="42_ch_04"><span class="bid">42_ch_04</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 216</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_04%20(Chapter%2010)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -161,7 +161,7 @@ googlechart uninsured, name(geo_code) type(geo)  ///
 ```
 
 ```{=html}
-<div class="block-head" id="42_ch_07"><span class="bid">42_ch_07</span>  <span class="bmeta">p. 222</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_07%20(Chapter%2010)">report a problem</a></div>
+<div class="block-head" id="42_ch_07"><span class="bid">42_ch_07</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 222</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_07%20(Chapter%2010)">report a problem</a></div>
 ```
 
 ``` {.python}
@@ -184,7 +184,7 @@ googlechart child_poverty premature_death,       ///
 ```
 
 ```{=html}
-<div class="block-head" id="42_ch_08"><span class="bid">42_ch_08</span>  <span class="bmeta">p. 223</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_08%20(Chapter%2010)">report a problem</a></div>
+<div class="block-head" id="42_ch_08"><span class="bid">42_ch_08</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 223</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_08%20(Chapter%2010)">report a problem</a></div>
 ```
 
 ``` {.python}
