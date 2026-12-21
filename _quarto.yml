@@ -109,6 +109,13 @@ website:
           - learn/workshops/index.qmd
           - learn/modules/index.qmd
           - learn/talks/index.qmd
+      - section: "Common questions"
+        href: how-to/index.qmd
+        contents:
+          - how-to/rows-lost-in-merge.qmd
+          - how-to/small-cell-suppression.qmd
+          - how-to/small-site-rates.qmd
+          - how-to/json-api-into-stata.qmd
       - section: "Resources"
         href: resources/index.qmd
         contents:

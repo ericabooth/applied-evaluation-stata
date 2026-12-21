@@ -1,0 +1,74 @@
+---
+title: "How do I find where rows were lost in a Stata merge?"
+subtitle: "Trace the row count through every merge and drop"
+---
+
+Check the row count after every step, not only after the merge. `merge` keeps unmatched rows from both files unless you tell it otherwise, so rows usually disappear in the `keep if _merge == 3` or `drop if` that follows. The `mergemap` command runs your do-file and reports the count after each of those lines.
+
+## Example
+
+Four sites are merged with scores for four sites, and two rows remain at the end.
+
+```{.stata}
+clear
+input id str8 county
+1 "Bexar"
+2 "Dallas"
+3 "Harris"
+4 "Travis"
+end
+save sites, replace
+
+clear
+input id score
+1 71
+2 .
+3 64
+5 80
+end
+save scores, replace
+```
+
+Save these lines as `build.do`:
+
+```{.stata}
+use sites, clear
+merge 1:1 id using scores
+tab _merge
+keep if _merge == 3
+drop _merge
+drop if missing(score)
+count
+```
+
+Then trace the file:
+
+```{.stata}
+ssc install mergemap
+mergemap run build.do
+```
+
+The table that `mergemap` prints shows this sequence:
+
+| Step | Rows after | What happened |
+|---|---|---|
+| `use sites` | 4 | |
+| `merge 1:1 id using scores` | 5 | 3 matched; site 4 is only in `sites`, site 5 only in `scores` |
+| `keep if _merge == 3` | 3 | 2 unmatched rows removed |
+| `drop if missing(score)` | 2 | site 2 had no score |
+
+The merge lost nothing. One of the four original sites was removed as unmatched, and another because its score was missing.
+
+## Without running the code
+
+`mergemap build.do`, without `run`, reads the do-file and lists each join and drop without executing it. That helps when you inherit code whose data you cannot open.
+
+## Built-in checks
+
+- `merge 1:1 id using scores, assert(match)` stops the do-file if any row fails to match.
+- `isid id` before the merge confirms that the key identifies each row.
+- Avoid `merge m:m`. It pairs rows by their order within each key, which is rarely what you want.
+
+## In the book
+
+[Chapter 6, Building longitudinal data you can trust](../chapters/ch06.qmd), covers linking files, documenting sources, and checking a new extract. The [`mergemap`](../packages/index.qmd#mergemap) entry has the install line.

@@ -1,0 +1,13 @@
+---
+title: "Common questions"
+subtitle: "Short answers with code you can run, each linked to the chapter that covers it"
+---
+
+Each page answers one question that comes up in evaluation work with Stata. The code runs as printed on Stata 16.1 and StataNow 19.5.
+
+- [How do I find where rows were lost in a Stata merge?](rows-lost-in-merge.qmd)
+- [How do I suppress small cells in a Stata table?](small-cell-suppression.qmd)
+- [How do I compare rates when some sites are very small?](small-site-rates.qmd)
+- [How do I read a JSON API into Stata?](json-api-into-stata.qmd)
+
+If your question is about an error message, see [Troubleshooting and FAQ](../start/troubleshooting.qmd).

@@ -1,0 +1,44 @@
+---
+title: "How do I compare rates when some sites are very small?"
+subtitle: "Steady small-site rates before you rank them"
+---
+
+Do not rank the raw rates. At a site with eight people, one person changes the rate by more than 12 points, so the smallest sites tend to fill both the top and the bottom of the list. Empirical-Bayes shrinkage moves each rate toward the overall average, and moves the smallest sites the most. The `rateshrink` command does this and reports an interval for each site.
+
+## Example
+
+```{.stata}
+clear
+input str8 site enrolled completed
+"North"    8   8
+"East"    12   5
+"Central" 60  42
+"South"  150 105
+"West"   400 288
+end
+generate raw = completed / enrolled
+rateshrink, success(completed) denominator(enrolled) generate(steady) ci(95) id(site)
+format raw steady steady_lb steady_ub %5.2f
+gsort -steady
+list site enrolled raw steady steady_lb steady_ub, noobs
+```
+
+| Site | Enrolled | Raw rate | Steadied rate | 95% interval |
+|---|---|---|---|---|
+| North | 8 | 1.00 | 0.88 | 0.67 to 0.99 |
+| West | 400 | 0.72 | 0.72 | 0.68 to 0.76 |
+| Central | 60 | 0.70 | 0.70 | 0.59 to 0.80 |
+| South | 150 | 0.70 | 0.70 | 0.63 to 0.77 |
+| East | 12 | 0.42 | 0.51 | 0.28 to 0.73 |
+
+North falls from 1.00 to 0.88, while West, with 400 people, does not change. North still ranks first, but its interval overlaps every other site's, so these data do not show that it is the best site.
+
+## Limits
+
+- Five sites keep the example short. With fewer than about 20, the average and spread that the method estimates are imprecise, and `rateshrink` prints a note saying so.
+- Shrinkage does not adjust for who each site serves. Sites with harder cases need a separate adjustment.
+- Publish the count beside the rate, so readers can see which sites are small.
+
+## In the book
+
+[Chapter 7, Making numbers trustworthy](../chapters/ch07.qmd), covers shrinkage and reporting floors, and [digital chapter D1](../digital/d01-reliability-floors/index.qmd) applies them to your own measures. The [`rateshrink`](../packages/index.qmd#rateshrink) entry has the install line.

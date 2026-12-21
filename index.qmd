@@ -1,5 +1,7 @@
 ---
 pagetitle: "Companion site"
+image: assets/img/social-card.jpg
+image-alt: "Applied Program Evaluation Using Stata, by Eric A. Booth and Elizabeth Teas"
 page-layout: full
 toc: false
 title-block-style: none
@@ -77,6 +79,11 @@ Course maps for a five-day workshop and a short course, and self-paced modules t
 [Packages](packages/index.qmd)
 
 The commands the book teaches, where to get them, and the chapters that use them.
+:::
+::: {}
+[Common questions](how-to/index.qmd)
+
+Short answers with code you can run, such as how to find rows lost in a merge or suppress small cells.
 :::
 ::: {}
 [Start here](start/index.qmd)

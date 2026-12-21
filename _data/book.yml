@@ -8,7 +8,7 @@ edition: "First edition, version 1.0"
 pubdate: "19 January 2027"
 released: false               # set true on launch day, with each store url below, and rebuild
 year: 2027
-pages: 406
+pages: 418
 trim: "8.5 x 11 in, color interior"
 isbn_paperback: "979-8-234-33243-1"
 lccn: "2026973758"            # assigned by the Library of Congress, 19 Dec 2026
@@ -21,6 +21,9 @@ publisher:
 book_repo: "https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata"
 site_url: "https://ericabooth.github.io/applied-evaluation-stata/"
 netfrom: "https://ericabooth.github.io/applied-evaluation-stata/stata/"
+# Paste the code each service gives you, then rebuild; both may stay empty.
+google_verification: ""        # Google Search Console, "HTML tag" method: the content value only
+bing_verification: ""          # Bing Webmaster Tools, the msvalidate.01 content value
 license_text: "CC BY-NC-SA 4.0"
 license_code: "MIT"
 description: >-

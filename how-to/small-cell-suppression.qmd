@@ -1,0 +1,42 @@
+---
+title: "How do I suppress small cells in a Stata table?"
+subtitle: "Hide small counts, and the other cells that would reveal them"
+---
+
+Blank every count below your threshold, then blank at least one more cell in any group whose total is published. Without the second step, a reader can subtract the visible cells from the total and recover the hidden count. The `suppress` command does both steps on a dataset with one row per table cell.
+
+## Example
+
+This table counts workers by industry and college degree. The threshold is 5, so counts from 1 to 4 are hidden.
+
+```{.stata}
+sysuse nlsw88, clear
+contract industry collgrad, freq(n)
+drop if missing(industry)
+suppress n, threshold(5) by(industry) complementary gens(n_public)
+list industry collgrad n n_public in 1/8, sepby(industry) noobs
+```
+
+The first five rows show both kinds of blank:
+
+| Industry | Degree | Count | Published |
+|---|---|---|---|
+| Ag/Forestry/Fisheries | Not college grad | 14 | * |
+| Ag/Forestry/Fisheries | College grad | 3 | <5 |
+| Mining | Not college grad | 4 | <5 |
+| Construction | Not college grad | 26 | * |
+| Construction | College grad | 3 | <5 |
+
+`<5` marks a count below the threshold. `*` marks a larger count that is hidden because it would reveal its neighbor.
+
+## Read the warning
+
+In this example `suppress` warns that Mining is not protected. Mining has only one row, so its published total is the hidden count. Combine it with another industry, or leave out its total.
+
+## Choose the threshold first
+
+The threshold is a rule set by your agency or data agreement, not by the software. Common choices differ, so ask before you publish. Suppression in one table also does not protect a count that another published table reveals.
+
+## In the book
+
+[Chapter 14, Sharing data and results safely](../chapters/ch14.qmd), covers suppression, re-identification risk, and synthetic data. The [`suppress`](../packages/index.qmd#suppress) entry has the install line.

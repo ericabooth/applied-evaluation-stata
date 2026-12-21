@@ -10,7 +10,9 @@ the authors still supply text: bios, reviews, answers, a store link.
 
 Exits 1 on any problem. Author: Eric A. Booth.
 """
+import html
 import html.parser
+import json
 import pathlib
 import re
 import sys
@@ -18,7 +20,7 @@ import urllib.parse
 import urllib.request
 
 SITE = pathlib.Path(__file__).resolve().parents[1] / "_site"
-problems, external, fills = [], {}, {}
+problems, external, fills, descriptions = [], {}, {}, {}
 # status phrases only; the book's own text uses "planned" and "not yet" in other senses
 STATUS = re.compile(r"\b(in preparation|to come(?=[.,;)])|none yet|coming soon|to be (?:set|announced)|preview build|"
                     r"test scripts? pass|passing on|scripts passed|(?:are|is) planned|"
@@ -49,6 +51,23 @@ for page in sorted(SITE.rglob("*.html")):
     # page ranges in reference entries keep the en dash, as in the book's own bibliography
     body_nb = re.sub(r'<div[^>]*class="csl-entry".*?</div>', " ", body, flags=re.S)
     visible = re.sub(r"<pre.*?</pre>|<code.*?</code>|<[^>]+>", " ", body_nb, flags=re.S)
+    # search tags (tools/seo.py): one description per page, none repeated, and valid JSON-LD
+    src = SITE.parent / rel.with_suffix(".qmd")
+    if src.exists() and "\ndraft: true" not in src.read_text() and str(rel) != "404.html":
+        ds = re.findall(r'<meta name="description" content="([^"]*)"', text)
+        if len(ds) != 1 or not 40 <= len(html.unescape(ds[0])) <= 175:
+            problems.append(f"{rel}: needs one search description of 40 to 175 characters (_data/descriptions.yml)")
+        elif ds[0] in descriptions:
+            problems.append(f"{rel}: same search description as {descriptions[ds[0]]}")
+        else:
+            descriptions[ds[0]] = str(rel)
+        if text.count('rel="canonical"') != 1:
+            problems.append(f"{rel}: needs one canonical address")
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+            try:
+                json.loads(block)
+            except ValueError as e:
+                problems.append(f"{rel}: search details are not valid JSON ({e})")
     n_fill = len(re.findall(r'class="fill\b', body))
     if n_fill:
         fills[str(rel)] = n_fill

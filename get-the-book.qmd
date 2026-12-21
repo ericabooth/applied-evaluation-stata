@@ -7,7 +7,7 @@ subtitle: "Applied Program Evaluation Using Stata: A Practical Workflow from Dat
 :::: {.store-intro}
 ![](assets/img/cover-front-sm.jpg){.store-cover fig-alt="Front cover"}
 
-The PDF is free under CC BY-NC-SA 4.0, and the code is under the MIT license. The paperback is for readers who want it in print. Published by [Applied Evidence Press](https://appliedevidencepress.org), 19 January 2027. ISBN 979-8-234-33243-1 (paperback), 406 pages, 8.5 x 11 in, color interior.
+The PDF is free under CC BY-NC-SA 4.0, and the code is under the MIT license. The paperback is for readers who want it in print. Published by [Applied Evidence Press](https://appliedevidencepress.org), 19 January 2027. ISBN 979-8-234-33243-1 (paperback), 418 pages, 8.5 x 11 in, color interior.
 ::::
 
 :::: {.store-list}

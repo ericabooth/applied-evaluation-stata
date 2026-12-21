@@ -53,6 +53,17 @@ outside code and reference entries, or if status wording ("in preparation", "to 
 reaches a page. It also counts the fill-in marks. Add `--external` to test outside links, and
 `--publish` before the site goes live.
 
+## Search and citation tags
+
+`build.sh` runs `tools/seo.py` after each render. It gives every page a search description, a canonical
+address, link-preview tags, and schema.org details, and it adds Google Scholar citation tags to the
+book page. Descriptions are in `_data/descriptions.yml`; add a line there for each new page, or give
+the page its own `description:`. `check_site.py` fails if a page has none or repeats another's.
+
+When `_data/book.yml` has `released: true`, the script also adds the DOI and the paperback link, cuts one
+PDF per chapter from the book PDF into `chapters/`, and gives each chapter page its citation tags.
+The Google and Bing verification codes go in `_data/book.yml`.
+
 ## What is generated and what is written by hand
 
 `tools/build_from_book.py` reads the book repository (path set in `tools/paths.yml`) and writes the
