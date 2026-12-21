@@ -3,7 +3,7 @@
 * Applied Program Evaluation Using Stata  (Booth & Teas)
 *
 * WHAT THIS FILE IS
-*   The suite CAPSTONE: "one evaluation, one folder." It sketches the whole
+*   The FULL PROJECT: "one evaluation, one folder." It sketches the whole
 *   toolkit end to end -- data in (webapi / googlesheets) -> charts
 *   (googlechart online, sparkta2 offline) -> an interactive dashboard
 *   (statashiny) -> a Bootstrap-5 report shell (webdoc2) that wraps them all
@@ -23,7 +23,7 @@
 *   Parts B to E hold the chapter's other listings, line for line and in
 *   the order the chapter prints them, inside `if 0 { ... }' blocks, so this
 *   file never opens a browser tab (the statashiny -open- option does) and
-*   never needs the analytic files the capstone sketch names. The listings
+*   never needs the analytic files the Part E sketch names. The listings
 *   of Parts B to D run as printed once the packages are installed
 *   (statashiny, webdoc, webdoc2; see 01_install.do and Appendix C); a
 *   webdoc2 document is built with -webdoc2 file.do-, not -do-. Part E is a
@@ -253,7 +253,7 @@ if 0 {   // DISPLAY-ONLY: belongs inside a webdoc or webdoc2 document
 
 
 ********************************************************************************
-* PART E -- THE CAPSTONE: one evaluation, one folder (DISPLAY-ONLY sketch)
+* PART E -- THE FULL PROJECT: one evaluation, one folder (DISPLAY-ONLY sketch)
 *   The whole suite in sequence. Each step names the chapter that teaches it.
 *   Guarded because it needs the whole suite installed and (for the live
 *   ones) network + OAuth. webapi/googlesheets/googlechart/statashiny/webdoc2
@@ -261,7 +261,7 @@ if 0 {   // DISPLAY-ONLY: belongs inside a webdoc or webdoc2 document
 ********************************************************************************
 if 0 {   // DISPLAY-ONLY: full-suite orchestration
 
-    * The four listings of the chapter's capstone, line for line. Before each
+    * The four listings of the chapter's full project, line for line. Before each
     * chart, load the analytic file that contains its variables (the chapter says
     * so): the CDC extract pulled in stage 1 has no uninsured or completion rates.
     * A live team sheet (Ch11, needs OAuth, Appendix A) can replace stage 1:
@@ -323,7 +323,7 @@ if 0 {   // DISPLAY-ONLY: full-suite orchestration
     *   git push -u origin main
     * then turn on Pages in the repo settings. Nothing here needs a server.
 
-}   // end DISPLAY-ONLY capstone
+}   // end DISPLAY-ONLY full project
 
 
 ********************************************************************************

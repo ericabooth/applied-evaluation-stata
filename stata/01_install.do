@@ -74,8 +74,8 @@ foreach pkg in webapi googlechart statashiny            ///
 }
 
 *--- The book's own packages on GitHub ----------------------------------------*
-* Nine of the packages built for this book, plus peerpick (Chapter 8 and the
-* capstone), tripcheck and driftcheck (Chapters 13 and 15), and datadeposit
+* Nine of the packages built for this book, plus peerpick (Chapter 8 and
+* Appendix E), tripcheck and driftcheck (Chapters 13 and 15), and datadeposit
 * (ch15_deposit.do), install from the authors' GitHub with one net line each.
 local gh "https://raw.githubusercontent.com/ericabooth"
 foreach pkg in cxchangelog rateshrink conformalpred hlmr2 roisim ///

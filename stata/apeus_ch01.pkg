@@ -1,7 +1,7 @@
 v 3
 d 'apeus_ch01': companion do-files for Chapter 1, The embedded evaluator
 d Applied Program Evaluation Using Stata (Booth and Teas, 2027)
-d Distribution-Date: 20261220
+d Distribution-Date: 20261221
 d Support: https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues
 f ch01_reach.do
 f 00_control.do
