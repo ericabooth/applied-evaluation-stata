@@ -15,6 +15,7 @@ project:
     - "about/*.bib"
     - "about/*.ris"
     - "resources/book.bib"
+    - "google610e4db36f5d603b.html"   # Google Search Console ownership; keep it
 
 website:
   title: "Applied Program Evaluation Using Stata"
