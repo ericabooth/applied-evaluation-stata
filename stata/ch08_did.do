@@ -247,11 +247,11 @@ di "FIGURE_EVENT_SAVED"
 *     This part works in a scratch folder, ch08_peerpick, in Stata's
 *     temporary directory (type -display c(tmpdir)- to see where that is).
 *     net get copies peerpick's example files there (tx_counties.dta, two
-*     more datasets, an example do-file, five test do-files with a runner,
+*     more datasets, an example do-file, six test do-files with a runner,
 *     and an HTML simulator), and the ledger() call writes ledger/twins.csv
 *     there, so none of them is written to code/. The part returns to the
 *     starting folder at the end.
-*     The chapter's numbers come from peerpick 0.2.0 (20 December 2026) and
+*     The chapter's numbers come from peerpick 0.2.1 (21 December 2026) and
 *     its example file, and roisim 0.1.1. The repositories have no release
 *     tags, so the installs read the main branch; the first freeze check
 *     stops the file if a version changes.
@@ -264,7 +264,7 @@ cd "`tmp'/ch08_peerpick"
 
 * freeze: the versions the chapter's numbers come from
 if "`freeze'" != "0" {
-    foreach pv in "peerpick 0.2.0" "roisim 0.1.1" {
+    foreach pv in "peerpick 0.2.1" "roisim 0.1.1" {
         gettoken pkg ver : pv
         local ver = strtrim("`ver'")
         quietly findfile `pkg'.ado
@@ -307,7 +307,7 @@ peerpick pov lpop hisp medage, id(fips5) focal(48479) ///
 * with an uninsured rate; the units line: Loving set aside for a missing
 * uninsured rate, 167 outside the metro pool, 75 not picked, 10 peers; the
 * check lines: Webb outside the candidates' range on percent Hispanic, and
-* two candidates are multivariate outliers
+* two counties outside the metro pool are multivariate outliers
 if "`freeze'" != "0" {
     matrix B = r(balance)
     assert r(k) == 10 & abs(r(focal_y) - 36.2) < 0.05
