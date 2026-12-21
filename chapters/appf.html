@@ -119,12 +119,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="../styles/site.css">
 <meta property="og:title" content="Appendix F. Checking LLM answers against a saved reference · Applied Program Evaluation Using Stata">
-<meta property="og:description" content="Appendices">
+<meta property="og:description" content="Save a checked set of LLM answers, then compare later answers with it in Stata to find out when the LLM&#x27;s output has changed.">
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/figures/app_driftcheck_flipmap.png">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
 <meta property="og:image:alt" content="Twenty checked records (rows, sorted by their reference code) and twenty runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220.">
 <meta property="og:image:height" content="1466">
 <meta property="og:image:width" content="2400">
+<!-- seo:start -->
+<meta name="description" content="Save a checked set of LLM answers, then compare later answers with it in Stata to find out when the LLM&#x27;s output has changed.">
+<link rel="canonical" href="https://ericabooth.github.io/applied-evaluation-stata/chapters/appf.html">
+<meta property="og:url" content="https://ericabooth.github.io/applied-evaluation-stata/chapters/appf.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Chapter", "@id": "https://ericabooth.github.io/applied-evaluation-stata/chapters/appf.html", "url": "https://ericabooth.github.io/applied-evaluation-stata/chapters/appf.html", "name": "Checking LLM answers against a saved reference", "description": "Save a checked set of LLM answers, then compare later answers with it in Stata to find out when the LLM's output has changed.", "author": [{"@type": "Person", "@id": "https://ericabooth.github.io/applied-evaluation-stata/about/authors.html#eric-a.-booth", "name": "Eric A. Booth"}, {"@type": "Person", "@id": "https://ericabooth.github.io/applied-evaluation-stata/about/authors.html#elizabeth-teas", "name": "Elizabeth Teas"}], "isPartOf": {"@type": "Book", "@id": "https://ericabooth.github.io/applied-evaluation-stata/#book", "name": "Applied Program Evaluation Using Stata"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ericabooth.github.io/applied-evaluation-stata/"}, {"@type": "ListItem", "position": 2, "name": "Chapters", "item": "https://ericabooth.github.io/applied-evaluation-stata/chapters/index.html"}, {"@type": "ListItem", "position": 3, "name": "Appendix F. Checking LLM answers against a saved reference", "item": "https://ericabooth.github.io/applied-evaluation-stata/chapters/appf.html"}]}]}</script>
+<!-- seo:end -->
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -655,13 +663,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">Resources</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Resources">
+            <a href="../how-to/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Common questions</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Common questions">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
       <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/rows-lost-in-merge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I find where rows were lost in a Stata merge?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/small-cell-suppression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I suppress small cells in a Stata table?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/small-site-rates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I compare rates when some sites are very small?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/json-api-into-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I read a JSON API into Stata?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Resources">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
@@ -733,12 +776,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../about/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">About</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: About">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: About">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../about/book.html" class="sidebar-item-text sidebar-link">
@@ -829,11 +872,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="unnumbered anchored" data-anchor-id="figures">Figures</h2>
 <div class="figure-grid">
 <div class="fig-card">
-<p><a href="../assets/figures/app_driftcheck_flipmap.png" class="lightbox" data-glightbox="description: .lightbox-desc-1;" data-gallery="appf"><img src="../assets/figures/app_driftcheck_flipmap.png" class="img-fluid" alt="Twenty checked records (rows, sorted by their reference code) and twenty runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220."></a></p>
+<p><a href="../assets/figures/app_driftcheck_flipmap.png" class="lightbox" data-gallery="appf" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/app_driftcheck_flipmap.png" class="img-fluid" alt="Twenty checked records (rows, sorted by their reference code) and twenty runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220."></a></p>
 <p><strong>Figure F.1.</strong> Twenty checked records (rows, sorted by their reference code) and twenty runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/app_driftcheck_refsize.png" class="lightbox" data-glightbox="description: .lightbox-desc-2;" data-gallery="appf"><img src="../assets/figures/app_driftcheck_refsize.png" class="img-fluid" alt="Left: if every record in a rerun agrees, the change rate that still cannot be ruled out, by the number of records in the reference. Right: the rule `driftcheck values` uses for numbers, shown for a tolerance of 0.01 with sixty simulated values. For reference values below 1 the allowed difference is a fixed 0.01; above 1 it is 1 percent of the value. Both axes are logarithmic. Simulated data, seed 20261221."></a></p>
+<p><a href="../assets/figures/app_driftcheck_refsize.png" class="lightbox" data-gallery="appf" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/app_driftcheck_refsize.png" class="img-fluid" alt="Left: if every record in a rerun agrees, the change rate that still cannot be ruled out, by the number of records in the reference. Right: the rule `driftcheck values` uses for numbers, shown for a tolerance of 0.01 with sixty simulated values. For reference values below 1 the allowed difference is a fixed 0.01; above 1 it is 1 percent of the value. Both axes are logarithmic. Simulated data, seed 20261221."></a></p>
 <p><strong>Figure F.2.</strong> Left: if every record in a rerun agrees, the change rate that still cannot be ruled out, by the number of records in the reference. Right: the rule <code>driftcheck values</code> uses for numbers, shown for a tolerance of 0.01 with sixty simulated values. For reference values below 1 the allowed difference is a fixed 0.01; above 1 it is 1 percent of the value. Both axes are logarithmic. Simulated data, seed 20261221.</p>
 </div>
 </div>

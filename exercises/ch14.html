@@ -145,11 +145,19 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles/site.css">
 <meta property="og:title" content="Exercises for Chapter 14 · Applied Program Evaluation Using Stata">
-<meta property="og:description" content="Sharing data and results safely">
+<meta property="og:description" content="Exercises for Chapter 14, Sharing data and results safely, with hints and worked answers in Stata.">
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/img/social-card.jpg">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
+<!-- seo:start -->
+<meta name="description" content="Exercises for Chapter 14, Sharing data and results safely, with hints and worked answers in Stata.">
+<link rel="canonical" href="https://ericabooth.github.io/applied-evaluation-stata/exercises/ch14.html">
+<meta property="og:url" content="https://ericabooth.github.io/applied-evaluation-stata/exercises/ch14.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ericabooth.github.io/applied-evaluation-stata/"}, {"@type": "ListItem", "position": 2, "name": "Exercises and answers", "item": "https://ericabooth.github.io/applied-evaluation-stata/exercises/index.html"}, {"@type": "ListItem", "position": 3, "name": "Exercises for Chapter 14", "item": "https://ericabooth.github.io/applied-evaluation-stata/exercises/ch14.html"}]}]}</script>
+<!-- seo:end -->
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -680,13 +688,48 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">Resources</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Resources">
+            <a href="../how-to/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Common questions</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Common questions">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
       <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/rows-lost-in-merge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I find where rows were lost in a Stata merge?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/small-cell-suppression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I suppress small cells in a Stata table?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/small-site-rates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I compare rates when some sites are very small?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/json-api-into-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I read a JSON API into Stata?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Resources">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
@@ -758,12 +801,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../about/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">About</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: About">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: About">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../about/book.html" class="sidebar-item-text sidebar-link">

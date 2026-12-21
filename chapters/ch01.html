@@ -119,12 +119,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="../styles/site.css">
 <meta property="og:title" content="1. The embedded evaluator · Applied Program Evaluation Using Stata">
-<meta property="og:description" content="Part I: The Embedded Evaluator Workflow">
+<meta property="og:description" content="How an embedded evaluator turns a vague request into a scoped question and a delivered answer, with Stata code for auditing a new data export.">
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/figures/diagram-fig-pipeline.png">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
 <meta property="og:image:alt" content="The pipeline this book follows, with the chapters for the stages of the work. Work flows left to right: you set up a project, get the data (from APIs, scraped files, and surveys), turn the data into evidence, communicate the evidence, and sustain the work for the next cycle. Each later chapter supplies the tools for one stage.">
 <meta property="og:image:height" content="294">
 <meta property="og:image:width" content="1235">
+<!-- seo:start -->
+<meta name="description" content="How an embedded evaluator turns a vague request into a scoped question and a delivered answer, with Stata code for auditing a new data export.">
+<link rel="canonical" href="https://ericabooth.github.io/applied-evaluation-stata/chapters/ch01.html">
+<meta property="og:url" content="https://ericabooth.github.io/applied-evaluation-stata/chapters/ch01.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Chapter", "@id": "https://ericabooth.github.io/applied-evaluation-stata/chapters/ch01.html", "url": "https://ericabooth.github.io/applied-evaluation-stata/chapters/ch01.html", "name": "The embedded evaluator", "description": "How an embedded evaluator turns a vague request into a scoped question and a delivered answer, with Stata code for auditing a new data export.", "author": [{"@type": "Person", "@id": "https://ericabooth.github.io/applied-evaluation-stata/about/authors.html#eric-a.-booth", "name": "Eric A. Booth"}, {"@type": "Person", "@id": "https://ericabooth.github.io/applied-evaluation-stata/about/authors.html#elizabeth-teas", "name": "Elizabeth Teas"}], "isPartOf": {"@type": "Book", "@id": "https://ericabooth.github.io/applied-evaluation-stata/#book", "name": "Applied Program Evaluation Using Stata"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ericabooth.github.io/applied-evaluation-stata/"}, {"@type": "ListItem", "position": 2, "name": "Chapters", "item": "https://ericabooth.github.io/applied-evaluation-stata/chapters/index.html"}, {"@type": "ListItem", "position": 3, "name": "1. The embedded evaluator", "item": "https://ericabooth.github.io/applied-evaluation-stata/chapters/ch01.html"}]}]}</script>
+<!-- seo:end -->
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -655,13 +663,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">Resources</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Resources">
+            <a href="../how-to/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Common questions</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Common questions">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
       <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/rows-lost-in-merge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I find where rows were lost in a Stata merge?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/small-cell-suppression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I suppress small cells in a Stata table?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/small-site-rates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I compare rates when some sites are very small?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/json-api-into-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I read a JSON API into Stata?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Resources">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
@@ -733,12 +776,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../about/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">About</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: About">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: About">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../about/book.html" class="sidebar-item-text sidebar-link">
@@ -900,15 +943,15 @@ wage       2246    967  7.766949  1.004952  40.74659  Hourly wage
 <h2 class="unnumbered anchored" data-anchor-id="figures">Figures</h2>
 <div class="figure-grid">
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-pipeline.png" class="lightbox" data-glightbox="description: .lightbox-desc-1;" data-gallery="ch01"><img src="../assets/figures/diagram-fig-pipeline.png" class="img-fluid" alt="The pipeline this book follows, with the chapters for the stages of the work. Work flows left to right: you set up a project, get the data (from APIs, scraped files, and surveys), turn the data into evidence, communicate the evidence, and sustain the work for the next cycle. Each later chapter supplies the tools for one stage."></a></p>
+<p><a href="../assets/figures/diagram-fig-pipeline.png" class="lightbox" data-gallery="ch01" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/diagram-fig-pipeline.png" class="img-fluid" alt="The pipeline this book follows, with the chapters for the stages of the work. Work flows left to right: you set up a project, get the data (from APIs, scraped files, and surveys), turn the data into evidence, communicate the evidence, and sustain the work for the next cycle. Each later chapter supplies the tools for one stage."></a></p>
 <p><strong>Figure 1.1.</strong> The pipeline this book follows, with the chapters for the stages of the work. Work flows left to right: you set up a project, get the data (from APIs, scraped files, and surveys), turn the data into evidence, communicate the evidence, and sustain the work for the next cycle. Each later chapter supplies the tools for one stage.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch01_reach.png" class="lightbox" data-glightbox="description: .lightbox-desc-2;" data-gallery="ch01"><img src="../assets/figures/ch01_reach.png" class="img-fluid" alt="Observed versus targeted rural enrollment share across five host sites, on simulated data (seed 20260704). Two sites clear their target and three fall short, with the largest shortfalls at Cedar and Fork. Reach is uneven across nameable sites, which is the pattern the funder asked about in the Thursday email. Built by `ch01_reach.do`, which also runs the codebook and QCEW examples of this chapter."></a></p>
+<p><a href="../assets/figures/ch01_reach.png" class="lightbox" data-gallery="ch01" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/ch01_reach.png" class="img-fluid" alt="Observed versus targeted rural enrollment share across five host sites, on simulated data (seed 20260704). Two sites clear their target and three fall short, with the largest shortfalls at Cedar and Fork. Reach is uneven across nameable sites, which is the pattern the funder asked about in the Thursday email. Built by `ch01_reach.do`, which also runs the codebook and QCEW examples of this chapter."></a></p>
 <p><strong>Figure 1.2.</strong> Observed versus targeted rural enrollment share across five host sites, on simulated data (seed 20260704). Two sites clear their target and three fall short, with the largest shortfalls at Cedar and Fork. Reach is uneven across nameable sites, which is the pattern the funder asked about in the Thursday email. Built by <code>ch01_reach.do</code>, which also runs the codebook and QCEW examples of this chapter.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch01-viz-logic.png" class="lightbox" data-glightbox="description: .lightbox-desc-3;" data-gallery="ch01"><img src="../assets/figures/diagram-fig-ch01-viz-logic.png" class="img-fluid" alt="A logic model wired to a named column and an agreed threshold. Read the top row left to right: inputs feed activities, activities produce outputs, and outputs are meant to move the outcome. The heavy arrow labeled &quot;link in doubt&quot; marks the one link a study tests. Below the outcome cell is the named column in the enrollment export, and to its left is the success threshold that evaluator and program agreed before the data were unblinded. With both in place, the evaluator knows which number to produce and program staff know which result would change their minds."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch01-viz-logic.png" class="lightbox" data-gallery="ch01" data-glightbox="description: .lightbox-desc-3;"><img src="../assets/figures/diagram-fig-ch01-viz-logic.png" class="img-fluid" alt="A logic model wired to a named column and an agreed threshold. Read the top row left to right: inputs feed activities, activities produce outputs, and outputs are meant to move the outcome. The heavy arrow labeled &quot;link in doubt&quot; marks the one link a study tests. Below the outcome cell is the named column in the enrollment export, and to its left is the success threshold that evaluator and program agreed before the data were unblinded. With both in place, the evaluator knows which number to produce and program staff know which result would change their minds."></a></p>
 <p><strong>Figure 1.3.</strong> A logic model wired to a named column and an agreed threshold. Read the top row left to right: inputs feed activities, activities produce outputs, and outputs are meant to move the outcome. The heavy arrow labeled “link in doubt” marks the one link a study tests. Below the outcome cell is the named column in the enrollment export, and to its left is the success threshold that evaluator and program agreed before the data were unblinded. With both in place, the evaluator knows which number to produce and program staff know which result would change their minds.</p>
 </div>
 </div>

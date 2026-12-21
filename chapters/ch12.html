@@ -119,12 +119,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="../styles/site.css">
 <meta property="og:title" content="12. Publishing self-contained reports and portals · Applied Program Evaluation Using Stata">
-<meta property="og:description" content="Part IV: Communicating Results">
+<meta property="og:description" content="Deliver a report and dashboard from Stata as one folder of files that opens in a browser without a server or an internet connection.">
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/figures/ch12_dashb_quick.png">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
 <meta property="og:image:alt" content="The two-minute build: one `init`, two `panel` calls, and one `build` produce a single HTML file with the data inlined. The CSV button on each panel and the PNG button on the chart are defaults, so every chart comes with its own numbers. Built by `ch12_dashboardbuilder.do`.">
 <meta property="og:image:height" content="2404">
 <meta property="og:image:width" content="2580">
+<!-- seo:start -->
+<meta name="description" content="Deliver a report and dashboard from Stata as one folder of files that opens in a browser without a server or an internet connection.">
+<link rel="canonical" href="https://ericabooth.github.io/applied-evaluation-stata/chapters/ch12.html">
+<meta property="og:url" content="https://ericabooth.github.io/applied-evaluation-stata/chapters/ch12.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Chapter", "@id": "https://ericabooth.github.io/applied-evaluation-stata/chapters/ch12.html", "url": "https://ericabooth.github.io/applied-evaluation-stata/chapters/ch12.html", "name": "Publishing self-contained reports and portals", "description": "Deliver a report and dashboard from Stata as one folder of files that opens in a browser without a server or an internet connection.", "author": [{"@type": "Person", "@id": "https://ericabooth.github.io/applied-evaluation-stata/about/authors.html#eric-a.-booth", "name": "Eric A. Booth"}, {"@type": "Person", "@id": "https://ericabooth.github.io/applied-evaluation-stata/about/authors.html#elizabeth-teas", "name": "Elizabeth Teas"}], "isPartOf": {"@type": "Book", "@id": "https://ericabooth.github.io/applied-evaluation-stata/#book", "name": "Applied Program Evaluation Using Stata"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ericabooth.github.io/applied-evaluation-stata/"}, {"@type": "ListItem", "position": 2, "name": "Chapters", "item": "https://ericabooth.github.io/applied-evaluation-stata/chapters/index.html"}, {"@type": "ListItem", "position": 3, "name": "12. Publishing self-contained reports and portals", "item": "https://ericabooth.github.io/applied-evaluation-stata/chapters/ch12.html"}]}]}</script>
+<!-- seo:end -->
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -655,13 +663,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">Resources</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Resources">
+            <a href="../how-to/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Common questions</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Common questions">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
       <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/rows-lost-in-merge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I find where rows were lost in a Stata merge?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/small-cell-suppression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I suppress small cells in a Stata table?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/small-site-rates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I compare rates when some sites are very small?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/json-api-into-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I read a JSON API into Stata?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Resources">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
@@ -733,12 +776,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../about/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">About</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: About">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: About">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../about/book.html" class="sidebar-item-text sidebar-link">
@@ -1073,27 +1116,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="unnumbered anchored" data-anchor-id="figures">Figures</h2>
 <div class="figure-grid">
 <div class="fig-card">
-<p><a href="../assets/figures/ch12_dashb_quick.png" class="lightbox" data-glightbox="description: .lightbox-desc-1;" data-gallery="ch12"><img src="../assets/figures/ch12_dashb_quick.png" class="img-fluid" alt="The two-minute build: one `init`, two `panel` calls, and one `build` produce a single HTML file with the data inlined. The CSV button on each panel and the PNG button on the chart are defaults, so every chart comes with its own numbers. Built by `ch12_dashboardbuilder.do`."></a></p>
+<p><a href="../assets/figures/ch12_dashb_quick.png" class="lightbox" data-gallery="ch12" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/ch12_dashb_quick.png" class="img-fluid" alt="The two-minute build: one `init`, two `panel` calls, and one `build` produce a single HTML file with the data inlined. The CSV button on each panel and the PNG button on the chart are defaults, so every chart comes with its own numbers. Built by `ch12_dashboardbuilder.do`."></a></p>
 <p><strong>Figure 12.1.</strong> The two-minute build: one <code>init</code>, two <code>panel</code> calls, and one <code>build</code> produce a single HTML file with the data inlined. The CSV button on each panel and the PNG button on the chart are defaults, so every chart comes with its own numbers. Built by <code>ch12_dashboardbuilder.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch12_dashb_explorer.png" class="lightbox" data-glightbox="description: .lightbox-desc-2;" data-gallery="ch12"><img src="../assets/figures/ch12_dashb_explorer.png" class="img-fluid" alt="The benchmark pattern: a unit selector with &quot;United States&quot; declared as the reference. Picking a state updates the KPI tiles and draws the state's bars against the national reference markers, and the Rankings tab shows a static top ten. The dashboard is one self-contained file. Built by `ch12_dashboardbuilder.do`."></a></p>
+<p><a href="../assets/figures/ch12_dashb_explorer.png" class="lightbox" data-gallery="ch12" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/ch12_dashb_explorer.png" class="img-fluid" alt="The benchmark pattern: a unit selector with &quot;United States&quot; declared as the reference. Picking a state updates the KPI tiles and draws the state's bars against the national reference markers, and the Rankings tab shows a static top ten. The dashboard is one self-contained file. Built by `ch12_dashboardbuilder.do`."></a></p>
 <p><strong>Figure 12.2.</strong> The benchmark pattern: a unit selector with “United States” declared as the reference. Picking a state updates the KPI tiles and draws the state’s bars against the national reference markers, and the Rankings tab shows a static top ten. The dashboard is one self-contained file. Built by <code>ch12_dashboardbuilder.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-portal.png" class="lightbox" data-glightbox="description: .lightbox-desc-3;" data-gallery="ch12"><img src="../assets/figures/diagram-fig-portal.png" class="img-fluid" alt="The self-contained portal folder. A landing page links to the compiled report and the interactive charts, with data embedded in the pages or stored in bundled files. Open `index.html` with the network disconnected to check that the intended offline panels work. Preserve the folder structure when copying the release."></a></p>
+<p><a href="../assets/figures/diagram-fig-portal.png" class="lightbox" data-gallery="ch12" data-glightbox="description: .lightbox-desc-3;"><img src="../assets/figures/diagram-fig-portal.png" class="img-fluid" alt="The self-contained portal folder. A landing page links to the compiled report and the interactive charts, with data embedded in the pages or stored in bundled files. Open `index.html` with the network disconnected to check that the intended offline panels work. Preserve the folder structure when copying the release."></a></p>
 <p><strong>Figure 12.3.</strong> The self-contained portal folder. A landing page links to the compiled report and the interactive charts, with data embedded in the pages or stored in bundled files. Open <code>index.html</code> with the network disconnected to check that the intended offline panels work. Preserve the folder structure when copying the release.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch12-viz-choose.png" class="lightbox" data-glightbox="description: .lightbox-desc-4;" data-gallery="ch12"><img src="../assets/figures/diagram-fig-ch12-viz-choose.png" class="img-fluid" alt="Questions for choosing a delivery format. Use the questions to begin the delivery discussion. A maintained online service can provide live refresh, a spreadsheet lets readers recalculate, a PDF is a fixed reading copy, and a static portal folder supports interaction with a bundled extract. The portal needs rebuilding and redistribution when the source data change."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch12-viz-choose.png" class="lightbox" data-gallery="ch12" data-glightbox="description: .lightbox-desc-4;"><img src="../assets/figures/diagram-fig-ch12-viz-choose.png" class="img-fluid" alt="Questions for choosing a delivery format. Use the questions to begin the delivery discussion. A maintained online service can provide live refresh, a spreadsheet lets readers recalculate, a PDF is a fixed reading copy, and a static portal folder supports interaction with a bundled extract. The portal needs rebuilding and redistribution when the source data change."></a></p>
 <p><strong>Figure 12.4.</strong> Questions for choosing a delivery format. Use the questions to begin the delivery discussion. A maintained online service can provide live refresh, a spreadsheet lets readers recalculate, a PDF is a fixed reading copy, and a static portal folder supports interaction with a bundled extract. The portal needs rebuilding and redistribution when the source data change.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch12-viz-footer.png" class="lightbox" data-glightbox="description: .lightbox-desc-5;" data-gallery="ch12"><img src="../assets/figures/diagram-fig-ch12-viz-footer.png" class="img-fluid" alt="The self-describing footer, read clause by clause. The top bar is the whole stamp as it appears on the page. The boxes below name one clause apiece, with the question the clause answers and the reader it serves. The run that produced the numbers also produces the stamp, and the stamp is checked against the build record before release."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch12-viz-footer.png" class="lightbox" data-gallery="ch12" data-glightbox="description: .lightbox-desc-5;"><img src="../assets/figures/diagram-fig-ch12-viz-footer.png" class="img-fluid" alt="The self-describing footer, read clause by clause. The top bar is the whole stamp as it appears on the page. The boxes below name one clause apiece, with the question the clause answers and the reader it serves. The run that produced the numbers also produces the stamp, and the stamp is checked against the build record before release."></a></p>
 <p><strong>Figure 12.5.</strong> The self-describing footer, read clause by clause. The top bar is the whole stamp as it appears on the page. The boxes below name one clause apiece, with the question the clause answers and the reader it serves. The run that produced the numbers also produces the stamp, and the stamp is checked against the build record before release.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-suiteflow.png" class="lightbox" data-glightbox="description: .lightbox-desc-6;" data-gallery="ch12"><img src="../assets/figures/diagram-fig-suiteflow.png" class="img-fluid" alt="The suite as one pipeline. `webapi` or `googlesheets` ingests the data. `googlechart` renders an online interactive chart, `sparkta2` an offline map, and `statashiny` an interactive dashboard. `webdoc2` combines the outputs into one `index.html`. The online chart and the `statashiny` dashboard still load external libraries when opened. For an entirely offline release, replace them with offline panels (`sparkta2` with `offline`, or `dashboardbuilder`). Each box names the chapter that teaches the tool. The companion file `ch12_portal.do` follows these arrows in code."></a></p>
+<p><a href="../assets/figures/diagram-fig-suiteflow.png" class="lightbox" data-gallery="ch12" data-glightbox="description: .lightbox-desc-6;"><img src="../assets/figures/diagram-fig-suiteflow.png" class="img-fluid" alt="The suite as one pipeline. `webapi` or `googlesheets` ingests the data. `googlechart` renders an online interactive chart, `sparkta2` an offline map, and `statashiny` an interactive dashboard. `webdoc2` combines the outputs into one `index.html`. The online chart and the `statashiny` dashboard still load external libraries when opened. For an entirely offline release, replace them with offline panels (`sparkta2` with `offline`, or `dashboardbuilder`). Each box names the chapter that teaches the tool. The companion file `ch12_portal.do` follows these arrows in code."></a></p>
 <p><strong>Figure 12.6.</strong> The suite as one pipeline. <code>webapi</code> or <code>googlesheets</code> ingests the data. <code>googlechart</code> renders an online interactive chart, <code>sparkta2</code> an offline map, and <code>statashiny</code> an interactive dashboard. <code>webdoc2</code> combines the outputs into one <code>index.html</code>. The online chart and the <code>statashiny</code> dashboard still load external libraries when opened. For an entirely offline release, replace them with offline panels (<code>sparkta2</code> with <code>offline</code>, or <code>dashboardbuilder</code>). Each box names the chapter that teaches the tool. The companion file <code>ch12_portal.do</code> follows these arrows in code.</p>
 </div>
 </div>

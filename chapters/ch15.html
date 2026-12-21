@@ -119,12 +119,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="../styles/site.css">
 <meta property="og:title" content="15. Turning scripts into shared tools · Applied Program Evaluation Using Stata">
-<meta property="og:description" content="Part V: Sustaining the Practice">
+<meta property="og:description" content="Turn a repeated do-file into a tested, versioned Stata command that a team can share, document, and publish.">
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/figures/diagram-fig-ch15-viz-lifecycle.png">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
 <meta property="og:image:alt" content="The life of a shared tool, which is also the map of this chapter. Figure 15.2 shows the hardening segment in detail, and Table 15.1 lists what a colleague checks before depending on the tool. Maintenance follows the semantic-versioning rules, and the archive (Section 15.7) pins the exact releases the analysis ran. The dashed return edge shows how a later project can reuse the installed tool.">
 <meta property="og:image:height" content="334">
 <meta property="og:image:width" content="1159">
+<!-- seo:start -->
+<meta name="description" content="Turn a repeated do-file into a tested, versioned Stata command that a team can share, document, and publish.">
+<link rel="canonical" href="https://ericabooth.github.io/applied-evaluation-stata/chapters/ch15.html">
+<meta property="og:url" content="https://ericabooth.github.io/applied-evaluation-stata/chapters/ch15.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Chapter", "@id": "https://ericabooth.github.io/applied-evaluation-stata/chapters/ch15.html", "url": "https://ericabooth.github.io/applied-evaluation-stata/chapters/ch15.html", "name": "Turning scripts into shared tools", "description": "Turn a repeated do-file into a tested, versioned Stata command that a team can share, document, and publish.", "author": [{"@type": "Person", "@id": "https://ericabooth.github.io/applied-evaluation-stata/about/authors.html#eric-a.-booth", "name": "Eric A. Booth"}, {"@type": "Person", "@id": "https://ericabooth.github.io/applied-evaluation-stata/about/authors.html#elizabeth-teas", "name": "Elizabeth Teas"}], "isPartOf": {"@type": "Book", "@id": "https://ericabooth.github.io/applied-evaluation-stata/#book", "name": "Applied Program Evaluation Using Stata"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ericabooth.github.io/applied-evaluation-stata/"}, {"@type": "ListItem", "position": 2, "name": "Chapters", "item": "https://ericabooth.github.io/applied-evaluation-stata/chapters/index.html"}, {"@type": "ListItem", "position": 3, "name": "15. Turning scripts into shared tools", "item": "https://ericabooth.github.io/applied-evaluation-stata/chapters/ch15.html"}]}]}</script>
+<!-- seo:end -->
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -655,13 +663,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">Resources</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Resources">
+            <a href="../how-to/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Common questions</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Common questions">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
       <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/rows-lost-in-merge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I find where rows were lost in a Stata merge?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/small-cell-suppression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I suppress small cells in a Stata table?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/small-site-rates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I compare rates when some sites are very small?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../how-to/json-api-into-stata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How do I read a JSON API into Stata?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Resources">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
@@ -733,12 +776,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../about/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">About</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: About">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: About">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../about/book.html" class="sidebar-item-text sidebar-link">
@@ -1059,19 +1102,19 @@ end</code></pre>
 <h2 class="unnumbered anchored" data-anchor-id="figures">Figures</h2>
 <div class="figure-grid">
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch15-viz-lifecycle.png" class="lightbox" data-gallery="ch15" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/diagram-fig-ch15-viz-lifecycle.png" class="img-fluid" alt="The life of a shared tool, which is also the map of this chapter. Figure 15.2 shows the hardening segment in detail, and Table 15.1 lists what a colleague checks before depending on the tool. Maintenance follows the semantic-versioning rules, and the archive (Section 15.7) pins the exact releases the analysis ran. The dashed return edge shows how a later project can reuse the installed tool."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch15-viz-lifecycle.png" class="lightbox" data-glightbox="description: .lightbox-desc-1;" data-gallery="ch15"><img src="../assets/figures/diagram-fig-ch15-viz-lifecycle.png" class="img-fluid" alt="The life of a shared tool, which is also the map of this chapter. Figure 15.2 shows the hardening segment in detail, and Table 15.1 lists what a colleague checks before depending on the tool. Maintenance follows the semantic-versioning rules, and the archive (Section 15.7) pins the exact releases the analysis ran. The dashed return edge shows how a later project can reuse the installed tool."></a></p>
 <p><strong>Figure 15.1.</strong> The life of a shared tool, which is also the map of this chapter. Figure 15.2 shows the hardening segment in detail, and Table 15.1 lists what a colleague checks before depending on the tool. Maintenance follows the semantic-versioning rules, and the archive (Section 15.7) pins the exact releases the analysis ran. The dashed return edge shows how a later project can reuse the installed tool.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch15-viz-harden.png" class="lightbox" data-gallery="ch15" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/diagram-fig-ch15-viz-harden.png" class="img-fluid" alt="The hardening path from a pasted block to a shared command. The block is generalized into an `.ado` file with a `syntax` line, documented with a help file, checked with a test battery, and pinned with a version line. The `.pkg` and `stata.toc` files then distribute the command, and a colleague installs it with one `net install` line. The seven-row checklist audits these steps. In `code` mode, `tripcheck` checks the battery itself: it plants one fault at a time in a copy of the `.ado` file and records whether a test fails."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch15-viz-harden.png" class="lightbox" data-glightbox="description: .lightbox-desc-2;" data-gallery="ch15"><img src="../assets/figures/diagram-fig-ch15-viz-harden.png" class="img-fluid" alt="The hardening path from a pasted block to a shared command. The block is generalized into an `.ado` file with a `syntax` line, documented with a help file, checked with a test battery, and pinned with a version line. The `.pkg` and `stata.toc` files then distribute the command, and a colleague installs it with one `net install` line. The seven-row checklist audits these steps. In `code` mode, `tripcheck` checks the battery itself: it plants one fault at a time in a copy of the `.ado` file and records whether a test fails."></a></p>
 <p><strong>Figure 15.2.</strong> The hardening path from a pasted block to a shared command. The block is generalized into an <code>.ado</code> file with a <code>syntax</code> line, documented with a help file, checked with a test battery, and pinned with a version line. The <code>.pkg</code> and <code>stata.toc</code> files then distribute the command, and a colleague installs it with one <code>net install</code> line. The seven-row checklist audits these steps. In <code>code</code> mode, <code>tripcheck</code> checks the battery itself: it plants one fault at a time in a copy of the <code>.ado</code> file and records whether a test fails.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch15-deposit-flow.png" class="lightbox" data-gallery="ch15" data-glightbox="description: .lightbox-desc-3;"><img src="../assets/figures/diagram-fig-ch15-deposit-flow.png" class="img-fluid" alt="When to write a deposit, and which kind. Most files take the top lane and get every format. A file over the 5 GB limit takes the middle lane, which keeps the Stata file and one portable csv and leaves the R and Python copies to the setup scripts. When the data are shared some other way, the bottom lane sends the documentation alone. Every lane ends in a folder for colleagues to open in their own software. A change by one of them returns as a new version, and the checked folder goes into the archive."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch15-deposit-flow.png" class="lightbox" data-glightbox="description: .lightbox-desc-3;" data-gallery="ch15"><img src="../assets/figures/diagram-fig-ch15-deposit-flow.png" class="img-fluid" alt="When to write a deposit, and which kind. Most files take the top lane and get every format. A file over the 5 GB limit takes the middle lane, which keeps the Stata file and one portable csv and leaves the R and Python copies to the setup scripts. When the data are shared some other way, the bottom lane sends the documentation alone. Every lane ends in a folder for colleagues to open in their own software. A change by one of them returns as a new version, and the checked folder goes into the archive."></a></p>
 <p><strong>Figure 15.3.</strong> When to write a deposit, and which kind. Most files take the top lane and get every format. A file over the 5 GB limit takes the middle lane, which keeps the Stata file and one portable csv and leaves the R and Python copies to the setup scripts. When the data are shared some other way, the bottom lane sends the documentation alone. Every lane ends in a folder for colleagues to open in their own software. A change by one of them returns as a new version, and the checked folder goes into the archive.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch15-deposit-folder.png" class="lightbox" data-gallery="ch15" data-glightbox="description: .lightbox-desc-4;"><img src="../assets/figures/diagram-fig-ch15-deposit-folder.png" class="img-fluid" alt="The folder written by `datadeposit` for the `nlsw88` extract, with a note on each file. The `metadata` tables are plain csv files that the three setup scripts read when they run, so a colleague who corrects a label in one of the tables and reruns a script gets the corrected label. Built by `ch15_deposit.do`."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch15-deposit-folder.png" class="lightbox" data-glightbox="description: .lightbox-desc-4;" data-gallery="ch15"><img src="../assets/figures/diagram-fig-ch15-deposit-folder.png" class="img-fluid" alt="The folder written by `datadeposit` for the `nlsw88` extract, with a note on each file. The `metadata` tables are plain csv files that the three setup scripts read when they run, so a colleague who corrects a label in one of the tables and reruns a script gets the corrected label. Built by `ch15_deposit.do`."></a></p>
 <p><strong>Figure 15.4.</strong> The folder written by <code>datadeposit</code> for the <code>nlsw88</code> extract, with a note on each file. The <code>metadata</code> tables are plain csv files that the three setup scripts read when they run, so a colleague who corrects a label in one of the tables and reruns a script gets the corrected label. Built by <code>ch15_deposit.do</code>.</p>
 </div>
 </div>
