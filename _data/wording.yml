@@ -54,16 +54,4 @@ bib:                  # so that the site's reference style prints what the book'
   remington2015rankings:
     "number = {11}": "pages = {11}"
 
-files:                # the copies in stata/ of the book's code files; only comments change
-  01_install.do:
-    "* dashboardbuilder (Chapter 12) also installs from GitHub, because SSC still\n* serves version 1.3.1 and Chapter 12 needs 1.3.5 or later. The check reads": "* dashboardbuilder (Chapter 12) also installs from GitHub here. SSC has the\n* same version, 1.3.5, and Chapter 12 needs 1.3.5 or later. The check reads"
-  ch12_dashboardbuilder.do:
-    "In December 2026 SSC serves 1.3.1, so install from GitHub. Releases": "SSC has had the same release since 10 December 2026. Releases"
-  00_control.do:
-    "* - capstone_chr.do (Appendix E) downloads its own file.": "* - capstone_chr.do (Appendix E) downloads its own file.\n* - ch04_stream.do needs Python 3 with ijson and an internet connection.\n* - ch13_tripwires.do works in a temporary folder and needs tripcheck and\n*   driftcheck.\n* - app_driftcheck.do draws the figures of Appendix F."
-  README.md:
-    "`00_control.do` needs Stata 18 or later.": "`00_control.do` declares Stata 18.\nTo run it on Stata 16 or 17, change its `version` and `set scheme` lines as\nChapter 2 shows."
-    "authors' GitHub, including `statashiny`, `dashboardbuilder`, `webdoc2`,\n   `mergemap`, and, on Stata 17 or later, `googlesheets` and `sparkta2`.\n   `ch12_dashboardbuilder.do` needs `dashboardbuilder` 1.3.5 or later, and\n   SSC still has 1.3.1, so `01_install.do` installs that package from the\n   authors' GitHub and replaces any older copy.": "authors' GitHub. On Stata 17 or later it also installs `googlesheets` and\n   `sparkta2`. `ch12_dashboardbuilder.do` needs `dashboardbuilder` 1.3.5 or\n   later, so `01_install.do` replaces any older copy."
-    "## The fourteen book packages": "## The thirteen book packages"
-    "`01_install.do` installs all fourteen.": "`01_install.do` installs all thirteen."
-    "Needs `dashboardbuilder` 1.3.5 or later, from the authors' GitHub (SSC has 1.3.1; see Setup step 3); with an older copy": "Needs `dashboardbuilder` 1.3.5 or later, from SSC or the authors' GitHub; with an older copy"
+files: {}             # site-side corrections to the served copies of the book's code files: {file: {book text: site text}}; empty while the two agree
