@@ -20,6 +20,15 @@ The open-access PDF, under CC BY-NC-SA 4.0. The link opens the newest version.
 Available 19 January 2027. Until then, the preprint is on GitHub: [Read the preprint PDF](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/blob/main/StataBook_main.pdf){.btn .btn-primary}
 :::
 
+::: {.store-item #stata-bookstore}
+[Paperback]{.si-name}\
+[Stata Bookstore]{.si-where}
+
+StataCorp's online bookstore. Orders go through Amazon.
+
+The listing will be linked here.
+:::
+
 ::: {.store-item #amazon}
 [Paperback]{.si-name}\
 [Amazon]{.si-where}

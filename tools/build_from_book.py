@@ -1137,7 +1137,11 @@ def write_store():
            ":::: {.store-list}"]
     released = CFG.get("released", True)
     for s in CFG["stores"]:
-        if not released and s["id"] != "publisher":
+        if s.get("pending") and not s.get("url"):
+            out += [f"::: {{.store-item #{s['id']}}}", f"[{s['name']}]{{.si-name}}\\", f"[{s['where']}]{{.si-where}}", "",
+                    s["note"], "", s["pending"], ":::", ""]
+            continue
+        if not released and not (s.get("pending") and s.get("url")) and s["id"] != "publisher":
             act = f"Available {CFG['pubdate']}."
             if s["id"] == "zenodo":
                 act += (f" Until then, the preprint is on GitHub: "
