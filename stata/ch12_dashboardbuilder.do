@@ -25,7 +25,7 @@
 *   local gh "https://raw.githubusercontent.com/ericabooth"
 *   net install dashboardbuilder, ///
 *       from("`gh'/dashboardbuilder-stata-public/main/") replace force
-*   In December 2026 SSC serves 1.3.1, so install from GitHub. Releases
+*   SSC has had the same release since 10 December 2026. Releases
 *   before 1.3.5 draw an empty box above the first panel, and releases
 *   before 1.3.3 store r(bytes) as text, which makes the asserts below stop
 *   with a type mismatch. The version check at the top of the file stops

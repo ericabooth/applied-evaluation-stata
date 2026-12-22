@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -141,7 +122,7 @@ div.csl-indent {
 <meta property="og:description" content="Set up a Stata project that runs on any computer: folder layout, a control do-file, portable paths, and a record of where each variable came from.">
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/figures/diagram-fig-ch02-viz-handoff.png">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
-<meta property="og:image:alt" content="The handoff test, informed by @pilgrim2023code: after inspecting the control file, a successor runs a working copy of the inherited pipeline and compares the rebuilt outputs with the archived report. If execution fails, investigate paths, installations, and versions. If the numbers differ, compare the inputs and analysis decisions as well.">
+<meta property="og:image:alt" content="The handoff test, informed by Pilgrim et al. (2023): after inspecting the control file, a successor runs a working copy of the inherited pipeline and compares the rebuilt outputs with the archived report. If execution fails, investigate paths, installations, and versions. If the numbers differ, compare the inputs and analysis decisions as well.">
 <meta property="og:image:height" content="645">
 <meta property="og:image:width" content="960">
 <!-- seo:start -->
@@ -154,7 +135,7 @@ div.csl-indent {
 <!-- seo:end -->
 </head>
 
-<body class="nav-sidebar docked nav-fixed slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -429,12 +410,18 @@ div.csl-indent {
             </button> 
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Worked Examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch01-funder.html" class="sidebar-item-text sidebar-link">
@@ -507,37 +494,17 @@ div.csl-indent {
  <span class="menu-text">Turning a one-off script into a shared tool</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../exercises/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Exercises and answers</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Exercises and answers">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Exercises and answers</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Exercises and answers">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Exercises</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../exercises/ch01.html" class="sidebar-item-text sidebar-link">
@@ -630,23 +597,15 @@ div.csl-indent {
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../digital/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-8-label">Digital chapters</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Digital chapters">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Digital chapters</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Digital chapters">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-9-label">Digital</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../digital/d01-reliability-floors/index.html" class="sidebar-item-text sidebar-link">
@@ -655,17 +614,15 @@ div.csl-indent {
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../learn/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-10-label">Workshops and modules</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Workshops and modules</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../learn/workshops/index.html" class="sidebar-item-text sidebar-link">
@@ -683,12 +640,12 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../how-to/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">Common questions</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Common questions">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Common questions</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Common questions">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../how-to/rows-lost-in-merge.html" class="sidebar-item-text sidebar-link">
@@ -718,12 +675,12 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">Resources</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Resources">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false" aria-label="Toggle section: Resources">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
@@ -795,12 +752,12 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../about/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-13-label">About</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: About">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: About">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../about/book.html" class="sidebar-item-text sidebar-link">
@@ -862,7 +819,7 @@ div.csl-indent {
 </nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/index.html">Chapters</a></li><li class="breadcrumb-item"><a href="../chapters/ch02.html">2. Setting up a project that survives deadlines</a></li></ol></nav>
 <div class="quarto-title">
@@ -884,14 +841,13 @@ div.csl-indent {
 </header>
 
 
-<!-- GENERATED by tools/build_from_book.py from the book repository. Edit the generator, the book, or _data/, not this file. -->
 <div class="chapter-meta">
-<p>Book pages from 19 · 14 printed code blocks · 5 figures · <a href="../exercises/ch02.html">6 exercises</a></p>
+<p>Starts on book page 19 · 14 printed code blocks · 5 figures · <a href="../exercises/ch02.html">6 exercises</a></p>
 </div>
-<section id="what-this-chapter-does" class="level2 unnumbered page-columns page-full">
+<section id="what-this-chapter-does" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-this-chapter-does">What this chapter does</h2>
-<p>You wrote a do-file that ran perfectly last month. Today it dies on your coworker’s laptop over a hard-coded path, and you cannot remember which of three folders contains the version that made the figure the client already saw. A control file fixes the first problem by making every path portable across machines, and a consistent folder layout fixes the second by giving every file a predictable place.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;We use one absolute root rather than relative paths everywhere, because Stata’s working directory changes when you <code>cd</code> between projects, and a double-clicked do-file starts in a different directory than one run from the command line. Relative paths break under those changes, and a single absolute <code>$root</code>, set once at the top of the control file, is the only anchor that does not.</p></div></div><div class="callout callout-style-default callout-note no-icon callout-titled">
+<p>We build the setup in the order you would assemble it: install the packages, lay out the folders, write the control file that sets every path in one place, and adopt the numbered-pipeline convention that lets the whole project rebuild from top to bottom. By the end, you will be able to hand a colleague a project folder that rebuilds every table and figure from the raw downloads with a single command, complete with package versions frozen inside the project, a dated log for every run, and a tracking spine (one small side file that records the decisions behind the code). That is what you want in hand the week a funder asks where a number came from, or the month a successor opens the folder after you have taken another job. Each habit serves the replicable principle, and once you have set it up on one project you can carry it unchanged to the next.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -905,10 +861,10 @@ div.csl-indent {
 <div class="callout-body-container callout-body">
 <p>Stata 16 or later, and</p>
 <ul>
-<li>an internet connection for the blocks that download data</li>
-<li>free API keys (Census, BLS), stored as Chapter 3 shows</li>
+<li>an internet connection for the blocks that download data or install packages</li>
+<li><code>convertanything</code> and <code>combineall</code>, which <code>projectbuilder</code> calls to convert and append files (without them it skips that step)</li>
 <li>a newer Stata release for the blocks marked with one below</li>
-<li>packages: <a href="../packages/index.html#srctag"><code>srctag</code></a>, <a href="../packages/index.html#convertanything"><code>convertanything</code></a>, <a href="../packages/index.html#writeinput"><code>writeinput</code></a>, <a href="../packages/index.html#usepackage"><code>usepackage</code></a>, <a href="../packages/index.html#projectbuilder"><code>projectbuilder</code></a>, <a href="../packages/index.html#combineall"><code>combineall</code></a>, <a href="../packages/index.html#webdoc2"><code>webdoc2</code></a></li>
+<li>the packages its blocks call: <a href="../packages/index.html#projectbuilder"><code>projectbuilder</code></a></li>
 </ul>
 <p>Get this chapter’s files with <code>net from https://ericabooth.github.io/applied-evaluation-stata/stata/</code> and then <code>net get apeus_ch02</code>. <a href="../start/install.html">Install and set up</a> has the details.</p>
 </div>
@@ -917,7 +873,7 @@ div.csl-indent {
 </section>
 <section id="before-you-trust-the-result" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="before-you-trust-the-result">Before you trust the result</h2>
-<p>The chapter flags these conditions. Each pairs a condition the method needs with the symptom you see when it fails.</p>
+<p>These boxes from the chapter say what its results depend on.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -938,7 +894,7 @@ div.csl-indent {
 <li><p>Every random step has a seed set in the code.</p></li>
 <li><p>The files in <code>raw/</code> are never edited.</p></li>
 </ol>
-<p>Break any one of these and the rerun can stop replicating your results, yet only the first two break loudly. Table&nbsp;2.1 shows how the first four breaks appear and the order to check them in.</p>
+<p>Break any one of these and the rerun can stop replicating your results, yet only the first two break loudly. Table&nbsp;2.1 (book p.&nbsp;30) shows how the first four breaks appear and the order to check them in.</p>
 </div>
 </div>
 </div>
@@ -952,7 +908,7 @@ div.csl-indent {
 </section>
 <section id="the-code-block-by-block" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="the-code-block-by-block">The code, block by block</h2>
-<p>Every printed block, in book order, with its output where the book prints it and its page in the book.</p>
+<p>Every printed block, section by section, with its output where the book prints it and its page in the book. Boxes can float to a nearby page in print, so a few page numbers run out of order. Section, table, and figure numbers are the book’s. Some blocks are excerpts or continue the block before them; the companion do-files run from start to finish.</p>
 <section id="installing-the-packages-the-book-uses" class="level3">
 <h3 class="anchored" data-anchor-id="installing-the-packages-the-book-uses">2.2 Installing the packages the book uses</h3>
 <div class="block-head" id="12_ch_01"><span class="bid">12_ch_01</span>  <span class="bmeta">p. 22</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_01%20(Chapter%202)">report a problem</a></div>
@@ -1015,45 +971,45 @@ div.csl-indent {
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    description(<span class="st">"County budget CSVs, one per FY"</span>) <span class="co">///</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    outcomes(total_spend) over(dept)          <span class="co">///</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    publicfacing(unsure)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="12_ch_07"><span class="bid">12_ch_07</span>  <span class="bmeta">p. 28</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_07%20(Chapter%202)">report a problem</a></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>projectbuilder: scaffolding .../CountyBudgets</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>projectbuilder: copied <span class="dv">2</span> <span class="kw">file</span>(s) from <span class="kw">drop</span> into <span class="dv">01</span>_raw/</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>projectbuilder: converting <span class="dv">01</span>_raw/ -&gt; <span class="dv">01</span>_raw/_converted/ ...</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>projectbuilder: appending converted files -&gt; <span class="dv">02</span>_cleaned/CountyBudgets_analytic.</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>&gt; dta ...</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>projectbuilder OK  (v2.<span class="fl">0.1</span>)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  Project       : CountyBudgets</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  Location      : .../CountyBudgets</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  Description   : County budget CSVs, one per FY</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  Source URL    : (none recorded)</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  Raw files     : <span class="dv">2</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  Converted     : <span class="dv">2</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  Outcomes      : total_spend</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  Over          : dept</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  Descsave      : no</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  Topic         : (not recorded)</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  Public-facing : unsure</span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  Timeline      : (not recorded)</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  Other <span class="kw">notes</span>   : (not recorded)</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  Mode          : fresh scaffold</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="12_ch_08"><span class="bid">12_ch_08</span>  <span class="bmeta">p. 29</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_08%20(Chapter%202)">report a problem</a></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>CountyBudgets/</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>+-- <span class="dv">01</span>_raw/              the two CSVs, write-once</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>|   +-- _converted/      one .dta per raw <span class="kw">file</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>+-- <span class="dv">02</span>_cleaned/          CountyBudgets_analytic.dta</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>+-- <span class="dv">03</span>_output/           logs, tables, exhibits</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>+-- _code/</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>|   +-- <span class="dv">000</span>_control.<span class="kw">do</span>   every path <span class="cf">in</span> one place</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>|   +-- <span class="dv">100</span>_data_download.<span class="kw">do</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>|   +-- <span class="dv">200</span>_data_management.<span class="kw">do</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>|   +-- <span class="dv">300</span>_labels.<span class="kw">do</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>|   +-- <span class="dv">400</span>_data_profiler.<span class="kw">do</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>|   +-- <span class="dv">500</span>_aggregation.<span class="kw">do</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>|   +-- <span class="dv">600</span>_analysis.<span class="kw">do</span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>+-- _documentation/      Readme, metadata, website/index.html</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>+-- _archive/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="12_ch_07"><span class="bid">12_ch_07</span> <span class="kind">Output</span>  <span class="bmeta">p. 28</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_07%20(Chapter%202)">report a problem</a></div>
+<pre class="text"><code>projectbuilder: scaffolding .../CountyBudgets
+projectbuilder: copied 2 file(s) from drop into 01_raw/
+projectbuilder: converting 01_raw/ -&gt; 01_raw/_converted/ ...
+projectbuilder: appending converted files -&gt; 02_cleaned/CountyBudgets_analytic.
+&gt; dta ...
+------------------------------------------------------------------
+projectbuilder OK  (v2.0.1)
+  Project       : CountyBudgets
+  Location      : .../CountyBudgets
+  Description   : County budget CSVs, one per FY
+  Source URL    : (none recorded)
+  Raw files     : 2
+  Converted     : 2
+  Outcomes      : total_spend
+  Over          : dept
+  Descsave      : no
+  Topic         : (not recorded)
+  Public-facing : unsure
+  Timeline      : (not recorded)
+  Other notes   : (not recorded)
+  Mode          : fresh scaffold
+------------------------------------------------------------------</code></pre>
+<div class="block-head" id="12_ch_08"><span class="bid">12_ch_08</span> <span class="kind">Text</span>  <span class="bmeta">p. 29</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_08%20(Chapter%202)">report a problem</a></div>
+<pre class="text"><code>CountyBudgets/
++-- 01_raw/              the two CSVs, write-once
+|   +-- _converted/      one .dta per raw file
++-- 02_cleaned/          CountyBudgets_analytic.dta
++-- 03_output/           logs, tables, exhibits
++-- _code/
+|   +-- 000_control.do   every path in one place
+|   +-- 100_data_download.do
+|   +-- 200_data_management.do
+|   +-- 300_labels.do
+|   +-- 400_data_profiler.do
+|   +-- 500_aggregation.do
+|   +-- 600_analysis.do
++-- _documentation/      Readme, metadata, website/index.html
++-- _archive/</code></pre>
 <div class="block-head" id="12_ch_09"><span class="bid">12_ch_09</span>  <span class="bmeta">p. 29</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_09%20(Chapter%202)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>projectbuilder CountyBudgets, rebuild</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="block-head" id="12_ch_10"><span class="bid">12_ch_10</span>  <span class="bmeta">p. 31</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_10%20(Chapter%202)">report a problem</a></div>
@@ -1104,24 +1060,24 @@ div.csl-indent {
 <h2 class="unnumbered anchored" data-anchor-id="figures">Figures</h2>
 <div class="figure-grid">
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch02-viz-handoff.png" class="lightbox" data-gallery="ch02" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/diagram-fig-ch02-viz-handoff.png" class="img-fluid" alt="The handoff test, informed by @pilgrim2023code: after inspecting the control file, a successor runs a working copy of the inherited pipeline and compares the rebuilt outputs with the archived report. If execution fails, investigate paths, installations, and versions. If the numbers differ, compare the inputs and analysis decisions as well."></a></p>
-<p><strong>Figure 2.1.</strong> The handoff test, informed by <span class="citation" data-cites="pilgrim2023code">Pilgrim et al. (<a href="#ref-pilgrim2023code" role="doc-biblioref">2023</a>)</span>: after inspecting the control file, a successor runs a working copy of the inherited pipeline and compares the rebuilt outputs with the archived report. If execution fails, investigate paths, installations, and versions. If the numbers differ, compare the inputs and analysis decisions as well.</p>
+<p><a href="../assets/figures/diagram-fig-ch02-viz-handoff.png" class="lightbox" data-gallery="ch02" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/diagram-fig-ch02-viz-handoff.png" class="img-fluid" alt="The handoff test, informed by Pilgrim et al. (2023): after inspecting the control file, a successor runs a working copy of the inherited pipeline and compares the rebuilt outputs with the archived report. If execution fails, investigate paths, installations, and versions. If the numbers differ, compare the inputs and analysis decisions as well."></a></p>
+<p><strong>Figure 2.1.</strong> The handoff test, informed by Pilgrim et al.&nbsp;(2023): after inspecting the control file, a successor runs a working copy of the inherited pipeline and compares the rebuilt outputs with the archived report. If execution fails, investigate paths, installations, and versions. If the numbers differ, compare the inputs and analysis decisions as well.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-foldertree.png" class="lightbox" data-gallery="ch02" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/diagram-fig-foldertree.png" class="img-fluid" alt="The project folder tree. One root folder contains five folders, each with one job. The central split is between `raw/` and `clean/`. Raw files are write-once, and one rerun repairs a botched cleaning step without losing the original."></a></p>
+<p><a href="../assets/figures/diagram-fig-foldertree.png" class="lightbox" data-gallery="ch02" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/diagram-fig-foldertree.png" class="img-fluid" alt="The project folder tree. One root folder contains five folders, each with one job. The central split is between raw/ and clean/. Raw files are write-once, and one rerun repairs a botched cleaning step without losing the original."></a></p>
 <p><strong>Figure 2.2.</strong> The project folder tree. One root folder contains five folders, each with one job. The central split is between <code>raw/</code> and <code>clean/</code>. Raw files are write-once, and one rerun repairs a botched cleaning step without losing the original.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-numbered.png" class="lightbox" data-gallery="ch02" data-glightbox="description: .lightbox-desc-3;"><img src="../assets/figures/diagram-fig-numbered.png" class="img-fluid" alt="The numbered pipeline. The control file sets the paths and then runs the stages in order. Numbering by hundreds leaves room to insert a `250_` step later without renaming the other files."></a></p>
+<p><a href="../assets/figures/diagram-fig-numbered.png" class="lightbox" data-gallery="ch02" data-glightbox="description: .lightbox-desc-3;"><img src="../assets/figures/diagram-fig-numbered.png" class="img-fluid" alt="The numbered pipeline. The control file sets the paths and then runs the stages in order. Numbering by hundreds leaves room to insert a 250_ step later without renaming the other files."></a></p>
 <p><strong>Figure 2.3.</strong> The numbered pipeline. The control file sets the paths and then runs the stages in order. Numbering by hundreds leaves room to insert a <code>250_</code> step later without renaming the other files.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch02-viz-pbpaths.png" class="lightbox" data-gallery="ch02" data-glightbox="description: .lightbox-desc-4;"><img src="../assets/figures/diagram-fig-ch02-viz-pbpaths.png" class="img-fluid" alt="The decision that starts a project, and what `projectbuilder` builds for each answer. The paths differ only in what you hand `projectbuilder` on the first call, and all of them end with the same folder tree and the same refresh call. An empty shell costs nothing later, because the `rebuild` call ingests the data whenever they arrive."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch02-viz-pbpaths.png" class="lightbox" data-gallery="ch02" data-glightbox="description: .lightbox-desc-4;"><img src="../assets/figures/diagram-fig-ch02-viz-pbpaths.png" class="img-fluid" alt="The decision that starts a project, and what projectbuilder builds for each answer. The paths differ only in what you hand projectbuilder on the first call, and all of them end with the same folder tree and the same refresh call. An empty shell costs nothing later, because the rebuild call ingests the data whenever they arrive."></a></p>
 <p><strong>Figure 2.4.</strong> The decision that starts a project, and what <code>projectbuilder</code> builds for each answer. The paths differ only in what you hand <code>projectbuilder</code> on the first call, and all of them end with the same folder tree and the same refresh call. An empty shell costs nothing later, because the <code>rebuild</code> call ingests the data whenever they arrive.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch02_benchmark.png" class="lightbox" data-gallery="ch02" data-glightbox="description: .lightbox-desc-5;"><img src="../assets/figures/ch02_benchmark.png" class="img-fluid" alt="Seconds per run for four operations on a two-million-row file built by expanding `nlsw88`, native Stata versus `gtools`, mean of five runs in StataNow/MP 19.5 on an Apple-silicon Mac held to one processor core, as in Stata/SE. `gtools` is about 13 to 17 times faster on `egen`, where the native command is slow, and only slightly faster on `collapse`, where the native command is already fast. The bars report the same numbers as the first four rows of Table 2.2. Built by `ch02_benchmark.do`."></a></p>
-<p><strong>Figure 2.5.</strong> Seconds per run for four operations on a two-million-row file built by expanding <code>nlsw88</code>, native Stata versus <code>gtools</code>, mean of five runs in StataNow/MP 19.5 on an Apple-silicon Mac held to one processor core, as in Stata/SE. <code>gtools</code> is about 13 to 17 times faster on <code>egen</code>, where the native command is slow, and only slightly faster on <code>collapse</code>, where the native command is already fast. The bars report the same numbers as the first four rows of Table 2.2. Built by <code>ch02_benchmark.do</code>.</p>
+<p><a href="../assets/figures/ch02_benchmark.png" class="lightbox" data-gallery="ch02" data-glightbox="description: .lightbox-desc-5;"><img src="../assets/figures/ch02_benchmark.png" class="img-fluid" alt="Seconds per run for four operations on a two-million-row file built by expanding nlsw88, native Stata versus gtools, mean of five runs in StataNow/MP 19.5 on an Apple-silicon Mac held to one processor core, as in Stata/SE. gtools is about 13 to 17 times faster on egen, where the native command is slow, and only slightly faster on collapse, where the native command is already fast. The bars report the same numbers as the first four rows of Table 2.2 (book p. 35). Built by ch02_benchmark.do."></a></p>
+<p><strong>Figure 2.5.</strong> Seconds per run for four operations on a two-million-row file built by expanding <code>nlsw88</code>, native Stata versus <code>gtools</code>, mean of five runs in StataNow/MP 19.5 on an Apple-silicon Mac held to one processor core, as in Stata/SE. <code>gtools</code> is about 13 to 17 times faster on <code>egen</code>, where the native command is slow, and only slightly faster on <code>collapse</code>, where the native command is already fast. The bars report the same numbers as the first four rows of Table 2.2 (book p.&nbsp;35). Built by <code>ch02_benchmark.do</code>.</p>
 </div>
 </div>
 </section>
@@ -1132,30 +1088,24 @@ div.csl-indent {
 
 <div class="hidden" aria-hidden="true">
 <div class="glightbox-desc lightbox-desc-1">
-<p>The handoff test, informed by <span class="citation" data-cites="pilgrim2023code">Pilgrim et al. (<a href="#ref-pilgrim2023code" role="doc-biblioref">2023</a>)</span>: after inspecting the control file, a successor runs a working copy of the inherited pipeline and compares the rebuilt outputs with the archived report. If execution fails, investigate paths, installations, and versions. If the numbers differ, compare the inputs and analysis decisions as well.</p>
+<p>The handoff test, informed by Pilgrim et al. (2023): after inspecting the control file, a successor runs a working copy of the inherited pipeline and compares the rebuilt outputs with the archived report. If execution fails, investigate paths, installations, and versions. If the numbers differ, compare the inputs and analysis decisions as well.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-2">
-<p>The project folder tree. One root folder contains five folders, each with one job. The central split is between <code>raw/</code> and <code>clean/</code>. Raw files are write-once, and one rerun repairs a botched cleaning step without losing the original.</p>
+<p>The project folder tree. One root folder contains five folders, each with one job. The central split is between raw/ and clean/. Raw files are write-once, and one rerun repairs a botched cleaning step without losing the original.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-3">
-<p>The numbered pipeline. The control file sets the paths and then runs the stages in order. Numbering by hundreds leaves room to insert a <code>250_</code> step later without renaming the other files.</p>
+<p>The numbered pipeline. The control file sets the paths and then runs the stages in order. Numbering by hundreds leaves room to insert a 250_ step later without renaming the other files.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-4">
-<p>The decision that starts a project, and what <code>projectbuilder</code> builds for each answer. The paths differ only in what you hand <code>projectbuilder</code> on the first call, and all of them end with the same folder tree and the same refresh call. An empty shell costs nothing later, because the <code>rebuild</code> call ingests the data whenever they arrive.</p>
+<p>The decision that starts a project, and what projectbuilder builds for each answer. The paths differ only in what you hand projectbuilder on the first call, and all of them end with the same folder tree and the same refresh call. An empty shell costs nothing later, because the rebuild call ingests the data whenever they arrive.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-5">
-<p>Seconds per run for four operations on a two-million-row file built by expanding <code>nlsw88</code>, native Stata versus <code>gtools</code>, mean of five runs in StataNow/MP 19.5 on an Apple-silicon Mac held to one processor core, as in Stata/SE. <code>gtools</code> is about 13 to 17 times faster on <code>egen</code>, where the native command is slow, and only slightly faster on <code>collapse</code>, where the native command is already fast. The bars report the same numbers as the first four rows of Table 2.2. Built by <code>ch02_benchmark.do</code>.</p>
+<p>Seconds per run for four operations on a two-million-row file built by expanding nlsw88, native Stata versus gtools, mean of five runs in StataNow/MP 19.5 on an Apple-silicon Mac held to one processor core, as in Stata/SE. gtools is about 13 to 17 times faster on egen, where the native command is slow, and only slightly faster on collapse, where the native command is already fast. The bars report the same numbers as the first four rows of Table 2.2 (book p.&nbsp;35). Built by ch02_benchmark.do.</p>
 </div>
 </div>
-
 </section>
 
-
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-pilgrim2023code" class="csl-entry" role="listitem">
-Pilgrim, Charlie, Paul Kent, Kasra Hosseini, and Ed Chalstrey. 2023. <span>“Ten Simple Rules for Working with Other People’s Code.”</span> <em>PLOS Computational Biology</em> 19 (4): e1011031. <a href="https://doi.org/10.1371/journal.pcbi.1011031">https://doi.org/10.1371/journal.pcbi.1011031</a>.
-</div>
-</div></section></div></main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script>
 // "Test yourself" questions: a wrong choice is struck through and the reader tries again;
 // the explanation appears with the right answer.

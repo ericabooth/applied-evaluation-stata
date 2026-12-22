@@ -23,13 +23,17 @@
     ]
   },
   {
-    "listing": "/learn/index.html",
+    "listing": "/learn/modules/index.html",
     "items": [
-      "/learn/workshops/five-day.html",
-      "/learn/workshops/short-course.html",
       "/learn/modules/m1-api-to-panel.html",
       "/learn/modules/m2-trustworthy-numbers.html",
       "/learn/modules/m3-ai-workflow.html"
+    ]
+  },
+  {
+    "listing": "/digital/index.html",
+    "items": [
+      "/digital/d01-reliability-floors/index.html"
     ]
   },
   {
@@ -40,14 +44,10 @@
     ]
   },
   {
-    "listing": "/digital/index.html",
+    "listing": "/learn/index.html",
     "items": [
-      "/digital/d01-reliability-floors/index.html"
-    ]
-  },
-  {
-    "listing": "/learn/modules/index.html",
-    "items": [
+      "/learn/workshops/five-day.html",
+      "/learn/workshops/short-course.html",
       "/learn/modules/m1-api-to-panel.html",
       "/learn/modules/m2-trustworthy-numbers.html",
       "/learn/modules/m3-ai-workflow.html"

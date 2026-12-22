@@ -122,7 +122,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:description" content="Get public data into Stata when a site has only download buttons: script the requests, cache the raw files, and check them before analysis.">
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/figures/ch04_chr_scatter.png">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
-<meta property="og:image:alt" content="Premature death against child poverty for Texas counties with observed values on both measures, from the County Health Rankings 2024 analytic file. The five labeled counties, in the upper-right high-need quadrant, are the five listed in Table 4.2. Dashed lines mark the official statewide values. The printed plotting command is a shortened version. The do-file adds label placement, colors, and titles. One macro, `yr`, sets the vintage, and the script rebuilds the figure for any release from 2019 on (earlier files are at a different path). The figure is built end to end from a plain CSV that you can download without an API key. Built by `ch04_chr.do`.">
+<meta property="og:image:alt" content="Premature death against child poverty for Texas counties with observed values on both measures, from the County Health Rankings 2024 analytic file. The five labeled counties, in the upper-right high-need quadrant, are the five listed in Table 4.2 (book p. 72). Dashed lines mark the official statewide values. The chapter shows a shortened plotting command. The do-file adds label placement, colors, and titles. One macro, yr, sets the vintage, and the script rebuilds the figure for any release from 2019 on (earlier files are at a different path). The figure is built end to end from a plain CSV that you can download without an API key. Built by ch04_chr.do.">
 <meta property="og:image:height" content="1333">
 <meta property="og:image:width" content="2400">
 <!-- seo:start -->
@@ -410,12 +410,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             </button> 
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Worked Examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch01-funder.html" class="sidebar-item-text sidebar-link">
@@ -488,37 +494,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Turning a one-off script into a shared tool</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../exercises/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Exercises and answers</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Exercises and answers">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Exercises and answers</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Exercises and answers">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Exercises</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../exercises/ch01.html" class="sidebar-item-text sidebar-link">
@@ -611,23 +597,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../digital/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-8-label">Digital chapters</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Digital chapters">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Digital chapters</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Digital chapters">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-9-label">Digital</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../digital/d01-reliability-floors/index.html" class="sidebar-item-text sidebar-link">
@@ -636,17 +614,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../learn/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-10-label">Workshops and modules</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Workshops and modules</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../learn/workshops/index.html" class="sidebar-item-text sidebar-link">
@@ -664,12 +640,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../how-to/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">Common questions</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Common questions">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Common questions</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Common questions">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../how-to/rows-lost-in-merge.html" class="sidebar-item-text sidebar-link">
@@ -699,12 +675,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">Resources</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Resources">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false" aria-label="Toggle section: Resources">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
@@ -776,12 +752,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../about/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-13-label">About</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: About">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: About">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../about/book.html" class="sidebar-item-text sidebar-link">
@@ -861,13 +837,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<!-- GENERATED by tools/build_from_book.py from the book repository. Edit the generator, the book, or _data/, not this file. -->
 <div class="chapter-meta">
-<p>Book pages from 63 · 13 printed code blocks · 2 figures · <a href="../exercises/ch04.html">7 exercises</a></p>
+<p>Starts on book page 63 · 13 printed code blocks · 2 figures · <a href="../exercises/ch04.html">7 exercises</a></p>
 </div>
 <section id="what-this-chapter-does" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-this-chapter-does">What this chapter does</h2>
-<p>The data you need are right there on the state’s website, in the very report you want, published as eighty-four separate files behind individual download buttons, with one button per district per year. The agency offers no API, so we write a script to request all of the files, keep a record of what was downloaded, cache the raw copies in <code>$raw/</code>, and check the results before analysis.</p>
+<p>We start with how to read a site responsibly and the methods literature behind that practice. We then work through a real thirteen-year scrape of Texas school report cards, pull a national health file from a direct URL, and clean up the mess it arrives in. Last, we filter data too large to download whole and convert the mixed-format files that partners drop in a shared drive. In the worked examples and exercises, you plan a download loop that keeps a manifest and resumes where it stopped, stack vintages with changing column names into one harmonized panel, rebuild a county need index and the figure that goes with it by changing the year in one macro, and convert a partner’s folder of spreadsheets into clean datasets with one call. Each one replaces a round of manual clicking with a scripted step that runs the same way every time, and you can hand that step to a partner, who refreshes the numbers next fall without you.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -882,9 +857,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <p>Stata 16 or later, and</p>
 <ul>
-<li>an internet connection for the blocks that download data</li>
-<li>Python 3 linked to Stata (<code>python search</code>, then <code>python set exec</code>)</li>
-<li>packages: <a href="../packages/index.html#convertanything"><code>convertanything</code></a>, <a href="../packages/index.html#importr"><code>importr</code></a>, <a href="../packages/index.html#combineall"><code>combineall</code></a></li>
+<li>an internet connection for the blocks that download data or install packages</li>
+<li>Python 3 linked to Stata, with the <code>ijson</code> package (<code>pip install ijson</code>), for the streaming example only</li>
+<li>R with its <code>haven</code> package, or Python with <code>pyreadr</code>, for the <code>importr</code> block only</li>
+<li>the packages its blocks call: <a href="../packages/index.html#convertanything"><code>convertanything</code></a>, <a href="../packages/index.html#importr"><code>importr</code></a>, <a href="../packages/index.html#combineall"><code>combineall</code></a></li>
 </ul>
 <p>Get this chapter’s files with <code>net from https://ericabooth.github.io/applied-evaluation-stata/stata/</code> and then <code>net get apeus_ch04</code>. <a href="../start/install.html">Install and set up</a> has the details.</p>
 </div>
@@ -900,7 +876,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="the-code-block-by-block" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="the-code-block-by-block">The code, block by block</h2>
-<p>Every printed block, in book order, with its output where the book prints it and its page in the book.</p>
+<p>Every printed block, section by section, with its output where the book prints it and its page in the book. Boxes can float to a nearby page in print, so a few page numbers run out of order. Section, table, and figure numbers are the book’s. Some blocks are excerpts or continue the block before them; the companion do-files run from start to finish.</p>
 <section id="a-real-case-downloading-thirteen-years-of-texas-school-report-cards" class="level3">
 <h3 class="anchored" data-anchor-id="a-real-case-downloading-thirteen-years-of-texas-school-report-cards">4.3 A real case: downloading thirteen years of Texas school report cards</h3>
 <div class="block-head" id="22_ch_01"><span class="bid">22_ch_01</span>  <span class="bmeta">p. 68</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_01%20(Chapter%204)">report a problem</a></div>
@@ -927,12 +903,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="downloading-the-county-health-rankings-file-from-its-web-address" class="level3">
 <h3 class="anchored" data-anchor-id="downloading-the-county-health-rankings-file-from-its-web-address">4.4 Downloading the County Health Rankings file from its web address</h3>
 <div class="block-head" id="22_ch_04"><span class="bid">22_ch_04</span>  <span class="bmeta">p. 69</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_04%20(Chapter%204)">report a problem</a></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>local yr   <span class="dv">2024</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>local site <span class="st">"https://www.countyhealthrankings.org"</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>local path <span class="st">"sites/default/files/media/document"</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>copy <span class="st">"`site'/`path'/analytic_data`yr'.csv"</span> <span class="op">///</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>     <span class="co">"$raw/chr`yr'.csv"</span>, replace</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> delimited <span class="st">"$raw/chr`yr'.csv"</span>, clear varnames(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> yr   <span class="dv">2024</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> site <span class="st">"https://www.countyhealthrankings.org"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> path <span class="st">"sites/default/files/media/document"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">copy</span> <span class="st">"</span><span class="va">`site'</span><span class="st">/</span><span class="va">`path'</span><span class="st">/analytic_data</span><span class="va">`yr'</span><span class="st">.csv"</span> <span class="co">///</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>     <span class="st">"$raw/chr</span><span class="va">`yr'</span><span class="st">.csv"</span>, <span class="kw">replace</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> delimited <span class="st">"$raw/chr</span><span class="va">`yr'</span><span class="st">.csv"</span>, <span class="kw">clear</span> varnames(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="block-head" id="22_ch_05"><span class="bid">22_ch_05</span>  <span class="bmeta">p. 70</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_05%20(Chapter%204)">report a problem</a></div>
 <pre class="stata-log"><code>. describe prematuredeathrawvalue childreninpovertyrawvalue
 
@@ -976,7 +952,7 @@ childreninpo~ue str13   %13s                  Children in Poverty raw value</cod
 </section>
 <section id="streaming-files-too-large-to-download-whole" class="level3">
 <h3 class="anchored" data-anchor-id="streaming-files-too-large-to-download-whole">4.5 Streaming files too large to download whole</h3>
-<div class="block-head" id="22_ch_08a"><span class="bid">22_ch_08a</span>  <span class="bmeta">p. 75</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_08a%20(Chapter%204)">report a problem</a></div>
+<div class="block-head" id="22_ch_08a"><span class="bid">22_ch_08a</span> <span class="kind">Python</span>  <span class="bmeta">p. 75</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_08a%20(Chapter%204)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># sieve.py: stream a rate file and keep only some billing codes</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> gzip, io, sys, urllib.request, ijson</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sfi <span class="im">import</span> Data</span>
@@ -998,12 +974,12 @@ childreninpo~ue str13   %13s                  Children in Poverty raw value</cod
 <span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>Data.addObs(<span class="bu">len</span>(rows))</span>
 <span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>Data.store([<span class="st">"code"</span>, <span class="st">"ntype"</span>, <span class="st">"rate"</span>], <span class="va">None</span>, rows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="block-head" id="22_ch_08b"><span class="bid">22_ch_08b</span>  <span class="bmeta">p. 75</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_08b%20(Chapter%204)">report a problem</a></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">clear</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">local</span> <span class="va">u</span> <span class="st">"https://raw.githubusercontent.com/CMSgov"</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">local</span> <span class="va">u</span> <span class="st">"</span><span class="kw">`</span><span class="ex">u</span><span class="st">'/price-transparency-guide/master/examples"</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="st">local f "in-network-rates-all-negotiated-types-sample.json"</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="st">python script sieve.py, args("`u'</span><span class="ex">/in-network-rates/</span><span class="kw">`</span><span class="st">f'"</span> 27447 99285<span class="er">)</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="ex">list,</span> sepby<span class="er">(</span><span class="ex">code</span><span class="kw">)</span> <span class="ex">noobs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> u <span class="st">"https://raw.githubusercontent.com/CMSgov"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> u <span class="st">"</span><span class="va">`u'</span><span class="st">/price-transparency-guide/master/examples"</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> f <span class="st">"in-network-rates-all-negotiated-types-sample.json"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">python</span> script sieve.py, <span class="cf">args</span>(<span class="st">"</span><span class="va">`u'</span><span class="st">/in-network-rates/</span><span class="va">`f'</span><span class="st">"</span> <span class="dv">27447</span> <span class="dv">99285</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="kw">list</span>, sepby(code) noobs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="converting-whatever-arrives-in-the-shared-drive" class="level3">
 <h3 class="anchored" data-anchor-id="converting-whatever-arrives-in-the-shared-drive">4.6 Converting whatever arrives in the shared drive</h3>
@@ -1017,27 +993,27 @@ childreninpo~ue str13   %13s                  Children in Poverty raw value</cod
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install importr</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>importr <span class="cf">using</span> <span class="st">"$raw/partner_model_frame.Rdata"</span>, <span class="kw">clear</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="block-head" id="22_ch_11"><span class="bid">22_ch_11</span>  <span class="bmeta">p. 77</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_11%20(Chapter%204)">report a problem</a></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> excel using <span class="st">"$data/$fname"</span>, <span class="op">///</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    sheet(<span class="st">"Depression"</span>) cellrange(A4:F36) clear</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>rename (A B C D E F) <span class="op">///</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> excel <span class="cf">using</span> <span class="st">"$data/$fname"</span>, <span class="co">///</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    sheet(<span class="st">"Depression"</span>) cellrange(A4:F36) <span class="kw">clear</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">rename</span> (A B C D E F) <span class="co">///</span></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    (state N_unwt n_unwt dep_before dep_before_lo dep_before_hi)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>drop N_unwt n_unwt</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>drop <span class="cf">if</span> state <span class="op">==</span> <span class="st">"Sites aggregated*"</span>   <span class="op">//</span> a literal <span class="op">*</span>, <span class="kw">not</span> a wildcard</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>foreach v of varlist dep_before dep_before_lo dep_before_hi {</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    destring `v<span class="st">', replace force</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="er">save "$out/prams22_master.dta", replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="kw">drop</span> N_unwt n_unwt</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="kw">drop</span> <span class="cf">if</span> state == <span class="st">"Sites aggregated*"</span>   <span class="co">// a literal *, not a wildcard</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="cf">foreach</span> v <span class="cf">of</span> varlist dep_before dep_before_lo dep_before_hi {</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">destring</span> <span class="va">`v'</span>, <span class="kw">replace</span> force</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="kw">save</span> <span class="st">"$out/prams22_master.dta"</span>, <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="figures" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="figures">Figures</h2>
 <div class="figure-grid">
 <div class="fig-card">
-<p><a href="../assets/figures/ch04_chr_scatter.png" class="lightbox" data-glightbox="description: .lightbox-desc-1;" data-gallery="ch04"><img src="../assets/figures/ch04_chr_scatter.png" class="img-fluid" alt="Premature death against child poverty for Texas counties with observed values on both measures, from the County Health Rankings 2024 analytic file. The five labeled counties, in the upper-right high-need quadrant, are the five listed in Table 4.2. Dashed lines mark the official statewide values. The printed plotting command is a shortened version. The do-file adds label placement, colors, and titles. One macro, `yr`, sets the vintage, and the script rebuilds the figure for any release from 2019 on (earlier files are at a different path). The figure is built end to end from a plain CSV that you can download without an API key. Built by `ch04_chr.do`."></a></p>
-<p><strong>Figure 4.1.</strong> Premature death against child poverty for Texas counties with observed values on both measures, from the County Health Rankings 2024 analytic file. The five labeled counties, in the upper-right high-need quadrant, are the five listed in Table 4.2. Dashed lines mark the official statewide values. The printed plotting command is a shortened version. The do-file adds label placement, colors, and titles. One macro, <code>yr</code>, sets the vintage, and the script rebuilds the figure for any release from 2019 on (earlier files are at a different path). The figure is built end to end from a plain CSV that you can download without an API key. Built by <code>ch04_chr.do</code>.</p>
+<p><a href="../assets/figures/ch04_chr_scatter.png" class="lightbox" data-gallery="ch04" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/ch04_chr_scatter.png" class="img-fluid" alt="Premature death against child poverty for Texas counties with observed values on both measures, from the County Health Rankings 2024 analytic file. The five labeled counties, in the upper-right high-need quadrant, are the five listed in Table 4.2 (book p. 72). Dashed lines mark the official statewide values. The chapter shows a shortened plotting command. The do-file adds label placement, colors, and titles. One macro, yr, sets the vintage, and the script rebuilds the figure for any release from 2019 on (earlier files are at a different path). The figure is built end to end from a plain CSV that you can download without an API key. Built by ch04_chr.do."></a></p>
+<p><strong>Figure 4.1.</strong> Premature death against child poverty for Texas counties with observed values on both measures, from the County Health Rankings 2024 analytic file. The five labeled counties, in the upper-right high-need quadrant, are the five listed in Table 4.2 (book p.&nbsp;72). Dashed lines mark the official statewide values. The chapter shows a shortened plotting command. The do-file adds label placement, colors, and titles. One macro, <code>yr</code>, sets the vintage, and the script rebuilds the figure for any release from 2019 on (earlier files are at a different path). The figure is built end to end from a plain CSV that you can download without an API key. Built by <code>ch04_chr.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch04-viz-sieve.png" class="lightbox" data-glightbox="description: .lightbox-desc-2;" data-gallery="ch04"><img src="../assets/figures/diagram-fig-ch04-viz-sieve.png" class="img-fluid" alt="Streaming sieve for a file larger than memory. A streaming parser walks the cloud file event by event and tests the records against the target procedure codes. Matching records are kept and the rest are discarded, which frees memory at every step. Only the matched records are written to a `.dta`. Because the document is never loaded whole, a laptop can process a file far larger than its memory."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch04-viz-sieve.png" class="lightbox" data-gallery="ch04" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/diagram-fig-ch04-viz-sieve.png" class="img-fluid" alt="Streaming sieve for a file larger than memory. A streaming parser walks the cloud file event by event and tests the records against the target procedure codes. Matching records are kept and the rest are discarded, which frees memory at every step. Only the matched records are written to a .dta. Because the document is never loaded whole, a laptop can process a file far larger than its memory."></a></p>
 <p><strong>Figure 4.2.</strong> Streaming sieve for a file larger than memory. A streaming parser walks the cloud file event by event and tests the records against the target procedure codes. Matching records are kept and the rest are discarded, which frees memory at every step. Only the matched records are written to a <code>.dta</code>. Because the document is never loaded whole, a laptop can process a file far larger than its memory.</p>
 </div>
 </div>
@@ -1049,10 +1025,10 @@ childreninpo~ue str13   %13s                  Children in Poverty raw value</cod
 
 <div class="hidden" aria-hidden="true">
 <div class="glightbox-desc lightbox-desc-1">
-<p>Premature death against child poverty for Texas counties with observed values on both measures, from the County Health Rankings 2024 analytic file. The five labeled counties, in the upper-right high-need quadrant, are the five listed in Table 4.2. Dashed lines mark the official statewide values. The printed plotting command is a shortened version. The do-file adds label placement, colors, and titles. One macro, <code>yr</code>, sets the vintage, and the script rebuilds the figure for any release from 2019 on (earlier files are at a different path). The figure is built end to end from a plain CSV that you can download without an API key. Built by <code>ch04_chr.do</code>.</p>
+<p>Premature death against child poverty for Texas counties with observed values on both measures, from the County Health Rankings 2024 analytic file. The five labeled counties, in the upper-right high-need quadrant, are the five listed in Table 4.2 (book p.&nbsp;72). Dashed lines mark the official statewide values. The chapter shows a shortened plotting command. The do-file adds label placement, colors, and titles. One macro, yr, sets the vintage, and the script rebuilds the figure for any release from 2019 on (earlier files are at a different path). The figure is built end to end from a plain CSV that you can download without an API key. Built by ch04_chr.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-2">
-<p>Streaming sieve for a file larger than memory. A streaming parser walks the cloud file event by event and tests the records against the target procedure codes. Matching records are kept and the rest are discarded, which frees memory at every step. Only the matched records are written to a <code>.dta</code>. Because the document is never loaded whole, a laptop can process a file far larger than its memory.</p>
+<p>Streaming sieve for a file larger than memory. A streaming parser walks the cloud file event by event and tests the records against the target procedure codes. Matching records are kept and the rest are discarded, which frees memory at every step. Only the matched records are written to a .dta. Because the document is never loaded whole, a laptop can process a file far larger than its memory.</p>
 </div>
 </div>
 </section>

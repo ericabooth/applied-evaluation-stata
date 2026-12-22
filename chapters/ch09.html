@@ -151,7 +151,7 @@ window.Quarto = {
 <meta property="og:description" content="Make Stata graphs that busy readers understand: category charts, coefficient plots with intervals, annotated trends, and clear captions.">
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/figures/ch09_ink.png">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
-<meta property="og:image:alt" content="Mean hourly wage by occupation from `sysuse nlsw88`, drawn twice. Managers and professionals earn the most and farm laborers the least. The *left* panel is cluttered, with a filled background, gridlines, a legend, and bars in code order. The *right* panel shows the same data with the non-data ink erased and the bars sorted and labeled with their values. The two `graph hbar` commands are printed above and joined with `graph combine`, and the do-file adds the panel titles and sizing. Built by `ch09_graphs.do`.">
+<meta property="og:image:alt" content="Mean hourly wage by occupation from sysuse nlsw88, drawn twice. Managers and professionals earn the most and farm laborers the least. The left panel is cluttered, with a filled background, gridlines, a legend, and bars in code order. The right panel shows the same data with the non-data ink erased and the bars sorted and labeled with their values. The two graph hbar commands are in the chapter’s code and joined with graph combine, and the do-file adds the panel titles and sizing. Built by ch09_graphs.do.">
 <meta property="og:image:height" content="1263">
 <meta property="og:image:width" content="2400">
 <!-- seo:start -->
@@ -439,12 +439,18 @@ window.Quarto = {
             </button> 
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Worked Examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch01-funder.html" class="sidebar-item-text sidebar-link">
@@ -517,37 +523,17 @@ window.Quarto = {
  <span class="menu-text">Turning a one-off script into a shared tool</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../exercises/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Exercises and answers</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Exercises and answers">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Exercises and answers</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Exercises and answers">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Exercises</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../exercises/ch01.html" class="sidebar-item-text sidebar-link">
@@ -640,23 +626,15 @@ window.Quarto = {
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../digital/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-8-label">Digital chapters</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Digital chapters">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Digital chapters</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Digital chapters">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-9-label">Digital</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../digital/d01-reliability-floors/index.html" class="sidebar-item-text sidebar-link">
@@ -665,17 +643,15 @@ window.Quarto = {
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../learn/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-10-label">Workshops and modules</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Workshops and modules</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../learn/workshops/index.html" class="sidebar-item-text sidebar-link">
@@ -693,12 +669,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../how-to/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">Common questions</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Common questions">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Common questions</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Common questions">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../how-to/rows-lost-in-merge.html" class="sidebar-item-text sidebar-link">
@@ -728,12 +704,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">Resources</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Resources">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false" aria-label="Toggle section: Resources">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
@@ -805,12 +781,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../about/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-13-label">About</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: About">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: About">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../about/book.html" class="sidebar-item-text sidebar-link">
@@ -890,9 +866,8 @@ window.Quarto = {
 </header>
 
 
-<!-- GENERATED by tools/build_from_book.py from the book repository. Edit the generator, the book, or _data/, not this file. -->
 <div class="chapter-meta">
-<p>Book pages from 195 · 8 printed code blocks · 7 figures · <a href="../exercises/ch09.html">7 exercises</a></p>
+<p>Starts on book page 195 · 8 printed code blocks · 7 figures · <a href="../exercises/ch09.html">7 exercises</a></p>
 </div>
 <section id="what-this-chapter-does" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-this-chapter-does">What this chapter does</h2>
@@ -911,7 +886,7 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <p>Stata 16 or later, and</p>
 <ul>
-<li>packages: <a href="../packages/index.html#statplot"><code>statplot</code></a></li>
+<li>the packages its blocks call: <a href="../packages/index.html#statplot"><code>statplot</code></a>, <a href="../packages/index.html#coefplot"><code>coefplot</code></a></li>
 </ul>
 <p>Get this chapter’s files with <code>net from https://ericabooth.github.io/applied-evaluation-stata/stata/</code> and then <code>net get apeus_ch09</code>. <a href="../start/install.html">Install and set up</a> has the details.</p>
 </div>
@@ -927,7 +902,7 @@ window.Quarto = {
 </section>
 <section id="the-code-block-by-block" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="the-code-block-by-block">The code, block by block</h2>
-<p>Every printed block, in book order, with its output where the book prints it and its page in the book.</p>
+<p>Every printed block, section by section, with its output where the book prints it and its page in the book. Boxes can float to a nearby page in print, so a few page numbers run out of order. Section, table, and figure numbers are the book’s. Some blocks are excerpts or continue the block before them; the companion do-files run from start to finish.</p>
 <section id="spend-ink-on-the-data" class="level3">
 <h3 class="anchored" data-anchor-id="spend-ink-on-the-data">9.1 Spend ink on the data</h3>
 <div class="block-head" id="41_ch_01"><span class="bid">41_ch_01</span>  <span class="bmeta">p. 196</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2041_ch_01%20(Chapter%209)">report a problem</a></div>
@@ -967,21 +942,21 @@ window.Quarto = {
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>             union = <span class="st">"{bf:Work and education}"</span>) <span class="co">///</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    xtitle(<span class="st">"percent of respondents"</span>) <span class="cf">frame</span>(snapshot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="block-head" id="41_ch_04"><span class="bid">41_ch_04</span>  <span class="bmeta">p. 200</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2041_ch_04%20(Chapter%209)">report a problem</a></div>
-<pre class="text"><code>frame snapshot: format mean %9.1f
-frame snapshot: list, noobs
-
-  +----------------------+
-  |      variable   mean |
-  |----------------------|
-  |       married   64.2 |
-  | never_married   10.4 |
-  |         south   41.9 |
-  |          smsa   70.4 |
-  |        c_city   29.2 |
-  |----------------------|
-  |         union   24.5 |
-  |      collgrad   23.7 |
-  +----------------------+</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">frame</span> snapshot: <span class="kw">format</span> mean %<span class="fl">9.1</span>f</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">frame</span> snapshot: <span class="kw">list</span>, noobs</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  +----------------------+</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  |      variable   mean |</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  |----------------------|</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  |       married   <span class="fl">64.2</span> |</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  | never_married   <span class="fl">10.4</span> |</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  |         south   <span class="fl">41.9</span> |</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  |          smsa   <span class="fl">70.4</span> |</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  |        c_city   <span class="fl">29.2</span> |</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  |----------------------|</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  |         union   <span class="fl">24.5</span> |</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  |      collgrad   <span class="fl">23.7</span> |</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  +----------------------+</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="block-head" id="41_ch_05"><span class="bid">41_ch_05</span>  <span class="bmeta">p. 202</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2041_ch_05%20(Chapter%209)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>statplot wage, over(occupation) ci <span class="kw">sort</span> descending <span class="co">///</span></span>
@@ -1054,32 +1029,32 @@ frame snapshot: list, noobs
 <h2 class="unnumbered anchored" data-anchor-id="figures">Figures</h2>
 <div class="figure-grid">
 <div class="fig-card">
-<p><a href="../assets/figures/ch09_ink.png" class="lightbox" data-glightbox="description: .lightbox-desc-1;" data-gallery="ch09"><img src="../assets/figures/ch09_ink.png" class="img-fluid" alt="Mean hourly wage by occupation from `sysuse nlsw88`, drawn twice. Managers and professionals earn the most and farm laborers the least. The *left* panel is cluttered, with a filled background, gridlines, a legend, and bars in code order. The *right* panel shows the same data with the non-data ink erased and the bars sorted and labeled with their values. The two `graph hbar` commands are printed above and joined with `graph combine`, and the do-file adds the panel titles and sizing. Built by `ch09_graphs.do`."></a></p>
-<p><strong>Figure 9.1.</strong> Mean hourly wage by occupation from <code>sysuse nlsw88</code>, drawn twice. Managers and professionals earn the most and farm laborers the least. The <em>left</em> panel is cluttered, with a filled background, gridlines, a legend, and bars in code order. The <em>right</em> panel shows the same data with the non-data ink erased and the bars sorted and labeled with their values. The two <code>graph hbar</code> commands are printed above and joined with <code>graph combine</code>, and the do-file adds the panel titles and sizing. Built by <code>ch09_graphs.do</code>.</p>
+<p><a href="../assets/figures/ch09_ink.png" class="lightbox" data-gallery="ch09" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/ch09_ink.png" class="img-fluid" alt="Mean hourly wage by occupation from sysuse nlsw88, drawn twice. Managers and professionals earn the most and farm laborers the least. The left panel is cluttered, with a filled background, gridlines, a legend, and bars in code order. The right panel shows the same data with the non-data ink erased and the bars sorted and labeled with their values. The two graph hbar commands are in the chapter’s code and joined with graph combine, and the do-file adds the panel titles and sizing. Built by ch09_graphs.do."></a></p>
+<p><strong>Figure 9.1.</strong> Mean hourly wage by occupation from <code>sysuse nlsw88</code>, drawn twice. Managers and professionals earn the most and farm laborers the least. The <em>left</em> panel is cluttered, with a filled background, gridlines, a legend, and bars in code order. The <em>right</em> panel shows the same data with the non-data ink erased and the bars sorted and labeled with their values. The two <code>graph hbar</code> commands are in the chapter’s code and joined with <code>graph combine</code>, and the do-file adds the panel titles and sizing. Built by <code>ch09_graphs.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch09_statplot2.png" class="lightbox" data-glightbox="description: .lightbox-desc-2;" data-gallery="ch09"><img src="../assets/figures/ch09_statplot2.png" class="img-fluid" alt="Seven indicator variables from `nlsw88` as ranked percentages, drawn by one `statplot` call with `percent sort descending wrap(12)`. Metro residence leads at 70 percent, and never-married comes last at 10 percent. The bar labels are curated variable labels, wrapped instead of abbreviated. Built by `ch09_graphs.do`."></a></p>
+<p><a href="../assets/figures/ch09_statplot2.png" class="lightbox" data-gallery="ch09" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/ch09_statplot2.png" class="img-fluid" alt="Seven indicator variables from nlsw88 as ranked percentages, drawn by one statplot call with percent sort descending wrap(12). Metro residence leads at 70 percent, and never-married comes last at 10 percent. The bar labels are curated variable labels, wrapped instead of abbreviated. Built by ch09_graphs.do."></a></p>
 <p><strong>Figure 9.2.</strong> Seven indicator variables from <code>nlsw88</code> as ranked percentages, drawn by one <code>statplot</code> call with <code>percent sort descending wrap(12)</code>. Metro residence leads at 70 percent, and never-married comes last at 10 percent. The bar labels are curated variable labels, wrapped instead of abbreviated. Built by <code>ch09_graphs.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch09_statplot3.png" class="lightbox" data-glightbox="description: .lightbox-desc-3;" data-gallery="ch09"><img src="../assets/figures/ch09_statplot3.png" class="img-fluid" alt="The reporting version of Figure 9.2, with the `nlsw88` percentages in fixed template order under `headings()` section rows. One call draws the funder-ready panel, and the `frame()` option saves the seven-row results set behind the bars in a frame for reuse. Built by `ch09_graphs.do`."></a></p>
+<p><a href="../assets/figures/ch09_statplot3.png" class="lightbox" data-gallery="ch09" data-glightbox="description: .lightbox-desc-3;"><img src="../assets/figures/ch09_statplot3.png" class="img-fluid" alt="The reporting version of Figure 9.2, with the nlsw88 percentages in fixed template order under headings() section rows. One call draws the funder-ready panel, and the frame() option saves the seven-row results set behind the bars in a frame for reuse. Built by ch09_graphs.do."></a></p>
 <p><strong>Figure 9.3.</strong> The reporting version of Figure 9.2, with the <code>nlsw88</code> percentages in fixed template order under <code>headings()</code> section rows. One call draws the funder-ready panel, and the <code>frame()</code> option saves the seven-row results set behind the bars in a frame for reuse. Built by <code>ch09_graphs.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch09_statplot.png" class="lightbox" data-glightbox="description: .lightbox-desc-4;" data-gallery="ch09"><img src="../assets/figures/ch09_statplot.png" class="img-fluid" alt="Mean hourly wage across thirteen occupations in the `nlsw88` extract, drawn by one `statplot` call with `ci sort descending wrap(14)`, with a 95 percent interval wherever the data can support one. Managers/Admin tops the ranking at \$10.90, and farm laborers close the ranking at \$3.08. The household-workers interval ($N=2$) spans \$3.58 to \$9.20. The farmers category has a single observation and no estimable within-category sampling variance, so its bar has no whisker. A missing whisker means the interval cannot be computed; it does not mean the estimate is precise. The do-file adds a source note to the printed call. Built by `ch09_graphs.do`."></a></p>
+<p><a href="../assets/figures/ch09_statplot.png" class="lightbox" data-gallery="ch09" data-glightbox="description: .lightbox-desc-4;"><img src="../assets/figures/ch09_statplot.png" class="img-fluid" alt="Mean hourly wage across thirteen occupations in the nlsw88 extract, drawn by one statplot call with ci sort descending wrap(14), with a 95 percent interval wherever the data can support one. Managers/Admin tops the ranking at $10.90, and farm laborers close the ranking at $3.08. The household-workers interval (N = 2) spans $3.58 to $9.20. The farmers category has a single observation and no estimable within-category sampling variance, so its bar has no whisker. A missing whisker means the interval cannot be computed; it does not mean the estimate is precise. The do-file adds a source note to the printed call. Built by ch09_graphs.do."></a></p>
 <p><strong>Figure 9.4.</strong> Mean hourly wage across thirteen occupations in the <code>nlsw88</code> extract, drawn by one <code>statplot</code> call with <code>ci sort descending wrap(14)</code>, with a 95 percent interval wherever the data can support one. Managers/Admin tops the ranking at $10.90, and farm laborers close the ranking at $3.08. The household-workers interval (<span class="math inline">\(N=2\)</span>) spans $3.58 to $9.20. The farmers category has a single observation and no estimable within-category sampling variance, so its bar has no whisker. A missing whisker means the interval cannot be computed; it does not mean the estimate is precise. The do-file adds a source note to the printed call. Built by <code>ch09_graphs.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch09_likert.png" class="lightbox" data-glightbox="description: .lightbox-desc-5;" data-gallery="ch09"><img src="../assets/figures/ch09_likert.png" class="img-fluid" alt="Three illustrative survey items drawn as diverging bars with `twoway rbar`. The affordability item is furthest left, with 64 percent disagreeing and 20 percent agreeing. Disagreement extends left of the center line, agreement extends right, and the neutral share is split evenly across the line. The data are illustrative and do not come from a real poll. Built by `ch09_graphs.do`."></a></p>
+<p><a href="../assets/figures/ch09_likert.png" class="lightbox" data-gallery="ch09" data-glightbox="description: .lightbox-desc-5;"><img src="../assets/figures/ch09_likert.png" class="img-fluid" alt="Three illustrative survey items drawn as diverging bars with twoway rbar. The affordability item is furthest left, with 64 percent disagreeing and 20 percent agreeing. Disagreement extends left of the center line, agreement extends right, and the neutral share is split evenly across the line. The data are illustrative and do not come from a real poll. Built by ch09_graphs.do."></a></p>
 <p><strong>Figure 9.5.</strong> Three illustrative survey items drawn as diverging bars with <code>twoway rbar</code>. The affordability item is furthest left, with 64 percent disagreeing and 20 percent agreeing. Disagreement extends left of the center line, agreement extends right, and the neutral share is split evenly across the line. The data are illustrative and do not come from a real poll. Built by <code>ch09_graphs.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch09_coefplot.png" class="lightbox" data-glightbox="description: .lightbox-desc-6;" data-gallery="ch09"><img src="../assets/figures/ch09_coefplot.png" class="img-fluid" alt="The union coefficient from three separate regressions on `sysuse nlsw88`, with one panel per outcome. The wage and hours intervals exclude zero, and the experience interval just crosses zero. Points are estimates and caps are 95 percent confidence intervals. The panels have separate scales with dashed zero lines because dollars, hours, and years do not share a unit. All three estimates are adjusted associations, and these regressions cannot separate selection into unions from a causal effect of membership. The commands are printed above, and the do-file adds a title and note. Built by `ch09_graphs.do`."></a></p>
-<p><strong>Figure 9.6.</strong> The union coefficient from three separate regressions on <code>sysuse nlsw88</code>, with one panel per outcome. The wage and hours intervals exclude zero, and the experience interval just crosses zero. Points are estimates and caps are 95 percent confidence intervals. The panels have separate scales with dashed zero lines because dollars, hours, and years do not share a unit. All three estimates are adjusted associations, and these regressions cannot separate selection into unions from a causal effect of membership. The commands are printed above, and the do-file adds a title and note. Built by <code>ch09_graphs.do</code>.</p>
+<p><a href="../assets/figures/ch09_coefplot.png" class="lightbox" data-gallery="ch09" data-glightbox="description: .lightbox-desc-6;"><img src="../assets/figures/ch09_coefplot.png" class="img-fluid" alt="The union coefficient from three separate regressions on sysuse nlsw88, with one panel per outcome. The wage and hours intervals exclude zero, and the experience interval just crosses zero. Points are estimates and caps are 95 percent confidence intervals. The panels have separate scales with dashed zero lines because dollars, hours, and years do not share a unit. All three estimates are adjusted associations, and these regressions cannot separate selection into unions from a causal effect of membership. The commands are in the chapter’s code, and the do-file adds a title and note. Built by ch09_graphs.do."></a></p>
+<p><strong>Figure 9.6.</strong> The union coefficient from three separate regressions on <code>sysuse nlsw88</code>, with one panel per outcome. The wage and hours intervals exclude zero, and the experience interval just crosses zero. Points are estimates and caps are 95 percent confidence intervals. The panels have separate scales with dashed zero lines because dollars, hours, and years do not share a unit. All three estimates are adjusted associations, and these regressions cannot separate selection into unions from a causal effect of membership. The commands are in the chapter’s code, and the do-file adds a title and note. Built by <code>ch09_graphs.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch09_runchart.png" class="lightbox" data-glightbox="description: .lightbox-desc-7;" data-gallery="ch09"><img src="../assets/figures/ch09_runchart.png" class="img-fluid" alt="A simulated monthly service metric, average days to placement, over three years, with a dashed reference line at the go-live of a new intake process. The metric runs near 22 days and settles near 18 after the change. A single before-after series cannot rule out other causes of the shift. The commands are printed above, and the do-file adds a title, a note, and sizing. Built by `ch09_graphs.do`."></a></p>
-<p><strong>Figure 9.7.</strong> A simulated monthly service metric, average days to placement, over three years, with a dashed reference line at the go-live of a new intake process. The metric runs near 22 days and settles near 18 after the change. A single before-after series cannot rule out other causes of the shift. The commands are printed above, and the do-file adds a title, a note, and sizing. Built by <code>ch09_graphs.do</code>.</p>
+<p><a href="../assets/figures/ch09_runchart.png" class="lightbox" data-gallery="ch09" data-glightbox="description: .lightbox-desc-7;"><img src="../assets/figures/ch09_runchart.png" class="img-fluid" alt="A simulated monthly service metric, average days to placement, over three years, with a dashed reference line at the go-live of a new intake process. The metric runs near 22 days and settles near 18 after the change. A single before-after series cannot rule out other causes of the shift. The commands are in the chapter’s code, and the do-file adds a title, a note, and sizing. Built by ch09_graphs.do."></a></p>
+<p><strong>Figure 9.7.</strong> A simulated monthly service metric, average days to placement, over three years, with a dashed reference line at the go-live of a new intake process. The metric runs near 22 days and settles near 18 after the change. A single before-after series cannot rule out other causes of the shift. The commands are in the chapter’s code, and the do-file adds a title, a note, and sizing. Built by <code>ch09_graphs.do</code>.</p>
 </div>
 </div>
 </section>
@@ -1090,25 +1065,25 @@ frame snapshot: list, noobs
 
 <div class="hidden" aria-hidden="true">
 <div class="glightbox-desc lightbox-desc-1">
-<p>Mean hourly wage by occupation from <code>sysuse nlsw88</code>, drawn twice. Managers and professionals earn the most and farm laborers the least. The <em>left</em> panel is cluttered, with a filled background, gridlines, a legend, and bars in code order. The <em>right</em> panel shows the same data with the non-data ink erased and the bars sorted and labeled with their values. The two <code>graph hbar</code> commands are printed above and joined with <code>graph combine</code>, and the do-file adds the panel titles and sizing. Built by <code>ch09_graphs.do</code>.</p>
+<p>Mean hourly wage by occupation from sysuse nlsw88, drawn twice. Managers and professionals earn the most and farm laborers the least. The left panel is cluttered, with a filled background, gridlines, a legend, and bars in code order. The right panel shows the same data with the non-data ink erased and the bars sorted and labeled with their values. The two graph hbar commands are in the chapter’s code and joined with graph combine, and the do-file adds the panel titles and sizing. Built by ch09_graphs.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-2">
-<p>Seven indicator variables from <code>nlsw88</code> as ranked percentages, drawn by one <code>statplot</code> call with <code>percent sort descending wrap(12)</code>. Metro residence leads at 70 percent, and never-married comes last at 10 percent. The bar labels are curated variable labels, wrapped instead of abbreviated. Built by <code>ch09_graphs.do</code>.</p>
+<p>Seven indicator variables from nlsw88 as ranked percentages, drawn by one statplot call with percent sort descending wrap(12). Metro residence leads at 70 percent, and never-married comes last at 10 percent. The bar labels are curated variable labels, wrapped instead of abbreviated. Built by ch09_graphs.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-3">
-<p>The reporting version of Figure 9.2, with the <code>nlsw88</code> percentages in fixed template order under <code>headings()</code> section rows. One call draws the funder-ready panel, and the <code>frame()</code> option saves the seven-row results set behind the bars in a frame for reuse. Built by <code>ch09_graphs.do</code>.</p>
+<p>The reporting version of Figure 9.2, with the nlsw88 percentages in fixed template order under headings() section rows. One call draws the funder-ready panel, and the frame() option saves the seven-row results set behind the bars in a frame for reuse. Built by ch09_graphs.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-4">
-<p>Mean hourly wage across thirteen occupations in the <code>nlsw88</code> extract, drawn by one <code>statplot</code> call with <code>ci sort descending wrap(14)</code>, with a 95 percent interval wherever the data can support one. Managers/Admin tops the ranking at $10.90, and farm laborers close the ranking at $3.08. The household-workers interval (<span class="math inline">\(N=2\)</span>) spans $3.58 to $9.20. The farmers category has a single observation and no estimable within-category sampling variance, so its bar has no whisker. A missing whisker means the interval cannot be computed; it does not mean the estimate is precise. The do-file adds a source note to the printed call. Built by <code>ch09_graphs.do</code>.</p>
+<p>Mean hourly wage across thirteen occupations in the nlsw88 extract, drawn by one statplot call with ci sort descending wrap(14), with a 95 percent interval wherever the data can support one. Managers/Admin tops the ranking at $10.90, and farm laborers close the ranking at $3.08. The household-workers interval (N = 2) spans $3.58 to $9.20. The farmers category has a single observation and no estimable within-category sampling variance, so its bar has no whisker. A missing whisker means the interval cannot be computed; it does not mean the estimate is precise. The do-file adds a source note to the printed call. Built by ch09_graphs.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-5">
-<p>Three illustrative survey items drawn as diverging bars with <code>twoway rbar</code>. The affordability item is furthest left, with 64 percent disagreeing and 20 percent agreeing. Disagreement extends left of the center line, agreement extends right, and the neutral share is split evenly across the line. The data are illustrative and do not come from a real poll. Built by <code>ch09_graphs.do</code>.</p>
+<p>Three illustrative survey items drawn as diverging bars with twoway rbar. The affordability item is furthest left, with 64 percent disagreeing and 20 percent agreeing. Disagreement extends left of the center line, agreement extends right, and the neutral share is split evenly across the line. The data are illustrative and do not come from a real poll. Built by ch09_graphs.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-6">
-<p>The union coefficient from three separate regressions on <code>sysuse nlsw88</code>, with one panel per outcome. The wage and hours intervals exclude zero, and the experience interval just crosses zero. Points are estimates and caps are 95 percent confidence intervals. The panels have separate scales with dashed zero lines because dollars, hours, and years do not share a unit. All three estimates are adjusted associations, and these regressions cannot separate selection into unions from a causal effect of membership. The commands are printed above, and the do-file adds a title and note. Built by <code>ch09_graphs.do</code>.</p>
+<p>The union coefficient from three separate regressions on sysuse nlsw88, with one panel per outcome. The wage and hours intervals exclude zero, and the experience interval just crosses zero. Points are estimates and caps are 95 percent confidence intervals. The panels have separate scales with dashed zero lines because dollars, hours, and years do not share a unit. All three estimates are adjusted associations, and these regressions cannot separate selection into unions from a causal effect of membership. The commands are in the chapter’s code, and the do-file adds a title and note. Built by ch09_graphs.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-7">
-<p>A simulated monthly service metric, average days to placement, over three years, with a dashed reference line at the go-live of a new intake process. The metric runs near 22 days and settles near 18 after the change. A single before-after series cannot rule out other causes of the shift. The commands are printed above, and the do-file adds a title, a note, and sizing. Built by <code>ch09_graphs.do</code>.</p>
+<p>A simulated monthly service metric, average days to placement, over three years, with a dashed reference line at the go-live of a new intake process. The metric runs near 22 days and settles near 18 after the change. A single before-after series cannot rule out other causes of the shift. The commands are in the chapter’s code, and the do-file adds a title, a note, and sizing. Built by ch09_graphs.do.</p>
 </div>
 </div>
 </section>

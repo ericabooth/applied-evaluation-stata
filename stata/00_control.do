@@ -105,3 +105,7 @@ if `run_all' {
 * - ch06_frames.do, ch06_reshapehelper.do, ch08_subgroups.do,
 *   ch13_claims.do, and ch13_injection_gate.do are stand-alone examples.
 * - capstone_chr.do (Appendix E) downloads its own file.
+* - ch04_stream.do needs Python 3 with ijson and an internet connection.
+* - ch13_tripwires.do works in a temporary folder and needs tripcheck and
+*   driftcheck.
+* - app_driftcheck.do draws the figures of Appendix F.

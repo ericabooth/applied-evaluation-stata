@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -141,7 +122,7 @@ div.csl-indent {
 <meta property="og:description" content="Build interactive maps, charts, and searchable tables from Stata that open in a browser, and check that readers can use them.">
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/figures/diagram-fig-suite-pipeline.png">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
-<meta property="og:image:alt" content="The suite as one pipeline. Data come in through `webapi` (JSON APIs, Chapter [3](ch03.qmd)) or `googlesheets` (live Google Sheets, Chapter [11](ch11.qmd)). `googlechart` (online) or `sparkta2` (offline) renders data as a chart. `statashiny` or `dashboardbuilder` renders data as an interactive dashboard, and `webdoc2` assembles results into one report or GitHub-Pages portal ready to publish (these three in Chapter [12](ch12.qmd)). This chapter covers the two chart tools in the render column.">
+<meta property="og:image:alt" content="The suite as one pipeline. Data come in through webapi (JSON APIs, Chapter 3) or googlesheets (live Google Sheets, Chapter 11). googlechart (online) or sparkta2 (offline) renders data as a chart. statashiny or dashboardbuilder renders data as an interactive dashboard, and webdoc2 assembles results into one report or GitHub-Pages portal ready to publish (these three in Chapter 12). Chapter 10 covers the two chart tools in the render column.">
 <meta property="og:image:height" content="324">
 <meta property="og:image:width" content="850">
 <!-- seo:start -->
@@ -429,12 +410,18 @@ div.csl-indent {
             </button> 
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Worked Examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch01-funder.html" class="sidebar-item-text sidebar-link">
@@ -507,37 +494,17 @@ div.csl-indent {
  <span class="menu-text">Turning a one-off script into a shared tool</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../exercises/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Exercises and answers</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Exercises and answers">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Exercises and answers</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Exercises and answers">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Exercises</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../exercises/ch01.html" class="sidebar-item-text sidebar-link">
@@ -630,23 +597,15 @@ div.csl-indent {
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../digital/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-8-label">Digital chapters</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Digital chapters">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Digital chapters</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Digital chapters">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-9-label">Digital</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../digital/d01-reliability-floors/index.html" class="sidebar-item-text sidebar-link">
@@ -655,17 +614,15 @@ div.csl-indent {
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../learn/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-10-label">Workshops and modules</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Workshops and modules</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../learn/workshops/index.html" class="sidebar-item-text sidebar-link">
@@ -683,12 +640,12 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../how-to/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">Common questions</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Common questions">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Common questions</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Common questions">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../how-to/rows-lost-in-merge.html" class="sidebar-item-text sidebar-link">
@@ -718,12 +675,12 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">Resources</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Resources">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false" aria-label="Toggle section: Resources">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
@@ -795,12 +752,12 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../about/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-13-label">About</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: About">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: About">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../about/book.html" class="sidebar-item-text sidebar-link">
@@ -880,9 +837,8 @@ div.csl-indent {
 </header>
 
 
-<!-- GENERATED by tools/build_from_book.py from the book repository. Edit the generator, the book, or _data/, not this file. -->
 <div class="chapter-meta">
-<p>Book pages from 211 · 9 printed code blocks · 8 figures · <a href="../exercises/ch10.html">8 exercises</a></p>
+<p>Starts on book page 211 · 9 printed code blocks · 8 figures · <a href="../exercises/ch10.html">8 exercises</a></p>
 </div>
 <section id="what-this-chapter-does" class="level2 unnumbered page-columns page-full">
 <h2 class="unnumbered anchored" data-anchor-id="what-this-chapter-does">What this chapter does</h2>
@@ -901,11 +857,11 @@ div.csl-indent {
 <div class="callout-body-container callout-body">
 <p>Stata 16 or later, and</p>
 <ul>
-<li>an internet connection for the blocks that download data</li>
+<li>an internet connection for the blocks that download data or install packages</li>
 <li>a newer Stata release for the blocks marked with one below</li>
-<li>packages: <a href="../packages/index.html#webapi"><code>webapi</code></a>, <a href="../packages/index.html#googlechart"><code>googlechart</code></a>, <a href="../packages/index.html#statashiny"><code>statashiny</code></a>, <a href="../packages/index.html#googlesheets"><code>googlesheets</code></a>, <a href="../packages/index.html#dashboardbuilder"><code>dashboardbuilder</code></a>, <a href="../packages/index.html#webdoc2"><code>webdoc2</code></a>, <a href="../packages/index.html#sparkta2"><code>sparkta2</code></a></li>
+<li>the packages its blocks call: <a href="../packages/index.html#googlechart"><code>googlechart</code></a>, <a href="../packages/index.html#sparkta2"><code>sparkta2</code></a></li>
 </ul>
-<p>Get this chapter’s files with <code>net from https://ericabooth.github.io/applied-evaluation-stata/stata/</code> and then <code>net get apeus_ch10</code>. <a href="../start/install.html">Install and set up</a> has the details.</p>
+<p>Get this chapter’s files with <code>net from https://ericabooth.github.io/applied-evaluation-stata/stata/</code> and then <code>net get apeus_ch10</code>. Some of its do-files also read data files or companion commands that come only with the full download. <a href="../start/install.html">Install and set up</a> has the details.</p>
 </div>
 </div>
 </div>
@@ -919,7 +875,7 @@ div.csl-indent {
 </section>
 <section id="the-code-block-by-block" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="the-code-block-by-block">The code, block by block</h2>
-<p>Every printed block, in book order, with its output where the book prints it and its page in the book.</p>
+<p>Every printed block, section by section, with its output where the book prints it and its page in the book. Boxes can float to a nearby page in print, so a few page numbers run out of order. Section, table, and figure numbers are the book’s. Some blocks are excerpts or continue the block before them; the companion do-files run from start to finish.</p>
 <section id="showing-trends-with-word-sized-sparklines" class="level3">
 <h3 class="anchored" data-anchor-id="showing-trends-with-word-sized-sparklines">10.2 Showing trends with word-sized sparklines</h3>
 <div class="block-head" id="42_ch_01"><span class="bid">42_ch_01</span>  <span class="bmeta">p. 213</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_01%20(Chapter%2010)">report a problem</a></div>
@@ -982,52 +938,52 @@ div.csl-indent {
 </section>
 <section id="fourteen-chart-types-from-one-command" class="level3">
 <h3 class="anchored" data-anchor-id="fourteen-chart-types-from-one-command">10.4 Fourteen chart types from one command</h3>
-<div class="block-head" id="42_ch_05"><span class="bid">42_ch_05</span>  <span class="bmeta">p. 220</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_05%20(Chapter%2010)">report a problem</a></div>
+<div class="block-head" id="42_ch_05"><span class="bid">42_ch_05</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 220</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_05%20(Chapter%2010)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install googlechart</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="block-head" id="42_ch_06"><span class="bid">42_ch_06</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 220</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_06%20(Chapter%2010)">report a problem</a></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>local DATA <span class="st">"`c(pwd)'/data"</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>local OUT  <span class="st">"`c(pwd)'/googlechart_charts"</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>capture mkdir <span class="st">"`OUT'"</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> delimited using <span class="op">///</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"`DATA'/chr_states_2025.csv"</span>, varnames(<span class="dv">1</span>) clear</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>googlechart uninsured, name(geo_code) <span class="bu">type</span>(geo)  <span class="op">///</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    georegion(<span class="st">"US"</span>) georesolution(<span class="st">"us-states"</span>)   <span class="op">///</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    scheme(blues)                                 <span class="op">///</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    download datatable downloadpos(below)         <span class="op">///</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    title(<span class="st">"Uninsured rate by state, CHR 2025 release"</span>) <span class="op">///</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    note(<span class="st">"Source: County Health Rankings &amp; Roadmaps 2025."</span>) <span class="op">///</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    width(<span class="dv">960</span>) height(<span class="dv">560</span>) noopen                 <span class="op">///</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    export(<span class="st">"`OUT'/01_geo_uninsured.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> DATA <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/data"</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> OUT  <span class="st">"</span><span class="va">`c(pwd)'</span><span class="st">/googlechart_charts"</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">capture</span> <span class="kw">mkdir</span> <span class="st">"</span><span class="va">`OUT'</span><span class="st">"</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> delimited <span class="cf">using</span> <span class="co">///</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="va">`DATA'</span><span class="st">/chr_states_2025.csv"</span>, varnames(<span class="dv">1</span>) <span class="kw">clear</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>googlechart uninsured, name(geo_code) type(geo)  <span class="co">///</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    georegion(<span class="st">"US"</span>) georesolution(<span class="st">"us-states"</span>)   <span class="co">///</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    scheme(blues)                                 <span class="co">///</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    download datatable downloadpos(below)         <span class="co">///</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    title(<span class="st">"Uninsured rate by state, CHR 2025 release"</span>) <span class="co">///</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    note(<span class="st">"Source: County Health Rankings &amp; Roadmaps 2025."</span>) <span class="co">///</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    width(<span class="dv">960</span>) height(<span class="dv">560</span>) noopen                 <span class="co">///</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">export</span>(<span class="st">"</span><span class="va">`OUT'</span><span class="st">/01_geo_uninsured.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="block-head" id="42_ch_07"><span class="bid">42_ch_07</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 222</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_07%20(Chapter%2010)">report a problem</a></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> delimited using <span class="op">///</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"`DATA'/chr_states_panel.csv"</span>, varnames(<span class="dv">1</span>) clear</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>gen byte highunins <span class="op">=</span> uninsured <span class="op">&gt;=</span> <span class="dv">10</span> <span class="cf">if</span> <span class="op">!</span>missing(uninsured)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>label define hu <span class="dv">0</span> <span class="st">"Uninsured &lt; 10%"</span> <span class="dv">1</span> <span class="st">"Uninsured &gt;= 10%"</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>label values highunins hu</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>googlechart child_poverty premature_death,       <span class="op">///</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    name(usps) over(highunins)                    <span class="op">///</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    sizevar(pct_rural) time(year) <span class="bu">type</span>(bubble)    <span class="op">///</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    tooltipvars(uninsured)                         <span class="op">///</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    download datatable downloadpos(below) <span class="op">///</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    title(<span class="st">"Child poverty vs premature death (press Play: 2016 to 2025)"</span>) <span class="op">///</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    xlabel(<span class="st">"Children in poverty (%)"</span>)             <span class="op">///</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    ylabel(<span class="st">"Premature death (YPLL per 100,000)"</span>)  <span class="op">///</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    width(<span class="dv">920</span>) height(<span class="dv">560</span>) noopen                 <span class="op">///</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    export(<span class="st">"`OUT'/04_bubble.html"</span>)                <span class="op">///</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> delimited <span class="cf">using</span> <span class="co">///</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="va">`DATA'</span><span class="st">/chr_states_panel.csv"</span>, varnames(<span class="dv">1</span>) <span class="kw">clear</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> byte highunins = uninsured &gt;= <span class="dv">10</span> <span class="cf">if</span> !missing(uninsured)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">label</span> define hu <span class="dv">0</span> <span class="st">"Uninsured &lt; 10%"</span> <span class="dv">1</span> <span class="st">"Uninsured &gt;= 10%"</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">label</span> values highunins hu</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>googlechart child_poverty premature_death,       <span class="co">///</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    name(usps) over(highunins)                    <span class="co">///</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    sizevar(pct_rural) time(year) type(bubble)    <span class="co">///</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    tooltipvars(uninsured)                         <span class="co">///</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    download datatable downloadpos(below) <span class="co">///</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    title(<span class="st">"Child poverty vs premature death (press Play: 2016 to 2025)"</span>) <span class="co">///</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    xlabel(<span class="st">"Children in poverty (%)"</span>)             <span class="co">///</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    ylabel(<span class="st">"Premature death (YPLL per 100,000)"</span>)  <span class="co">///</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    width(<span class="dv">920</span>) height(<span class="dv">560</span>) noopen                 <span class="co">///</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">export</span>(<span class="st">"</span><span class="va">`OUT'</span><span class="st">/04_bubble.html"</span>)                <span class="co">///</span></span>
 <span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    note(<span class="st">"2024-2025 actual CHR releases; 2016-2023 simulated to demo Play."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="block-head" id="42_ch_08"><span class="bid">42_ch_08</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 223</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_08%20(Chapter%2010)">report a problem</a></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> delimited using <span class="op">///</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"`DATA'/chr_states_2025.csv"</span>, varnames(<span class="dv">1</span>) clear</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>googlechart, <span class="bu">type</span>(table)                          <span class="op">///</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    tooltipvars(state uninsured median_income     <span class="op">///</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>                premature_death obesity           <span class="op">///</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>                child_poverty unemployment        <span class="op">///</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                pct_rural)                         <span class="op">///</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    tablesearch tableheadersticky                 <span class="op">///</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    download datatable downloadpos(below) <span class="op">///</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    title(<span class="st">"2025 County Health Rankings: state measures (searchable)"</span>)  <span class="op">///</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    width(<span class="dv">980</span>) height(<span class="dv">460</span>) noopen                 <span class="op">///</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    export(<span class="st">"`OUT'/05_table.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> delimited <span class="cf">using</span> <span class="co">///</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"</span><span class="va">`DATA'</span><span class="st">/chr_states_2025.csv"</span>, varnames(<span class="dv">1</span>) <span class="kw">clear</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>googlechart, type(<span class="kw">table</span>)                          <span class="co">///</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    tooltipvars(state uninsured median_income     <span class="co">///</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>                premature_death obesity           <span class="co">///</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>                child_poverty unemployment        <span class="co">///</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                pct_rural)                         <span class="co">///</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    tablesearch tableheadersticky                 <span class="co">///</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    download datatable downloadpos(below) <span class="co">///</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    title(<span class="st">"2025 County Health Rankings: state measures (searchable)"</span>)  <span class="co">///</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    width(<span class="dv">980</span>) height(<span class="dv">460</span>) noopen                 <span class="co">///</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">export</span>(<span class="st">"</span><span class="va">`OUT'</span><span class="st">/05_table.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="block-head" id="42_ch_09"><span class="bid">42_ch_09</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 225</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_09%20(Chapter%2010)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> lv <span class="st">"Strongly disagree|Disagree|Neutral"</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> lv <span class="st">"</span><span class="va">`lv'</span><span class="st">|Agree|Strongly agree"</span></span>
@@ -1046,36 +1002,36 @@ div.csl-indent {
 <h2 class="unnumbered anchored" data-anchor-id="figures">Figures</h2>
 <div class="figure-grid">
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-suite-pipeline.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/diagram-fig-suite-pipeline.png" class="img-fluid" alt="The suite as one pipeline. Data come in through `webapi` (JSON APIs, Chapter [3](ch03.qmd)) or `googlesheets` (live Google Sheets, Chapter [11](ch11.qmd)). `googlechart` (online) or `sparkta2` (offline) renders data as a chart. `statashiny` or `dashboardbuilder` renders data as an interactive dashboard, and `webdoc2` assembles results into one report or GitHub-Pages portal ready to publish (these three in Chapter [12](ch12.qmd)). This chapter covers the two chart tools in the render column."></a></p>
-<p><strong>Figure 10.1.</strong> The suite as one pipeline. Data come in through <code>webapi</code> (JSON APIs, Chapter <a href="../chapters/ch03.html">3</a>) or <code>googlesheets</code> (live Google Sheets, Chapter <a href="../chapters/ch11.html">11</a>). <code>googlechart</code> (online) or <code>sparkta2</code> (offline) renders data as a chart. <code>statashiny</code> or <code>dashboardbuilder</code> renders data as an interactive dashboard, and <code>webdoc2</code> assembles results into one report or GitHub-Pages portal ready to publish (these three in Chapter <a href="../chapters/ch12.html">12</a>). This chapter covers the two chart tools in the render column.</p>
+<p><a href="../assets/figures/diagram-fig-suite-pipeline.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/diagram-fig-suite-pipeline.png" class="img-fluid" alt="The suite as one pipeline. Data come in through webapi (JSON APIs, Chapter 3) or googlesheets (live Google Sheets, Chapter 11). googlechart (online) or sparkta2 (offline) renders data as a chart. statashiny or dashboardbuilder renders data as an interactive dashboard, and webdoc2 assembles results into one report or GitHub-Pages portal ready to publish (these three in Chapter 12). Chapter 10 covers the two chart tools in the render column."></a></p>
+<p><strong>Figure 10.1.</strong> The suite as one pipeline. Data come in through <code>webapi</code> (JSON APIs, Chapter <a href="../chapters/ch03.html">3</a>) or <code>googlesheets</code> (live Google Sheets, Chapter <a href="../chapters/ch11.html">11</a>). <code>googlechart</code> (online) or <code>sparkta2</code> (offline) renders data as a chart. <code>statashiny</code> or <code>dashboardbuilder</code> renders data as an interactive dashboard, and <code>webdoc2</code> assembles results into one report or GitHub-Pages portal ready to publish (these three in Chapter <a href="../chapters/ch12.html">12</a>). Chapter 10 covers the two chart tools in the render column.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch10_sparkwall.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/ch10_sparkwall.png" class="img-fluid" alt="Private-sector average weekly wage for six Texas counties, 2019q1 to 2024q4, from public BLS QCEW area CSVs that you can download without an API key. Wages rose in all six counties, and the gap in wage levels between counties remained. Panels are stripped-down sparklines on one shared y-scale, which lets readers compare the shapes of county trajectories and the gaps in levels at a glance. The `twoway line` command printed above draws the panels, while the do-file adds the title, a longer source note, county names, and small styling options (label angle, panel-title size, and margins). Adding a FIPS code to the `counties` local adds a panel. Built by `ch10_smallmult.do`."></a></p>
-<p><strong>Figure 10.2.</strong> Private-sector average weekly wage for six Texas counties, 2019q1 to 2024q4, from public BLS QCEW area CSVs that you can download without an API key. Wages rose in all six counties, and the gap in wage levels between counties remained. Panels are stripped-down sparklines on one shared y-scale, which lets readers compare the shapes of county trajectories and the gaps in levels at a glance. The <code>twoway line</code> command printed above draws the panels, while the do-file adds the title, a longer source note, county names, and small styling options (label angle, panel-title size, and margins). Adding a FIPS code to the <code>counties</code> local adds a panel. Built by <code>ch10_smallmult.do</code>.</p>
+<p><a href="../assets/figures/ch10_sparkwall.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/ch10_sparkwall.png" class="img-fluid" alt="Private-sector average weekly wage for six Texas counties, 2019q1 to 2024q4, from public BLS QCEW area CSVs that you can download without an API key. Wages rose in all six counties, and the gap in wage levels between counties remained. Panels are stripped-down sparklines on one shared y-scale, which lets readers compare the shapes of county trajectories and the gaps in levels at a glance. The twoway line command in the chapter draws the panels, while the do-file adds the title, a longer source note, county names, and small styling options (label angle, panel-title size, and margins). Adding a FIPS code to the counties local adds a panel. Built by ch10_smallmult.do."></a></p>
+<p><strong>Figure 10.2.</strong> Private-sector average weekly wage for six Texas counties, 2019q1 to 2024q4, from public BLS QCEW area CSVs that you can download without an API key. Wages rose in all six counties, and the gap in wage levels between counties remained. Panels are stripped-down sparklines on one shared y-scale, which lets readers compare the shapes of county trajectories and the gaps in levels at a glance. The <code>twoway line</code> command in the chapter draws the panels, while the do-file adds the title, a longer source note, county names, and small styling options (label angle, panel-title size, and margins). Adding a FIPS code to the <code>counties</code> local adds a panel. Built by <code>ch10_smallmult.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch10_sp2_county.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-3;"><img src="../assets/figures/ch10_sp2_county.png" class="img-fluid" alt="Uninsured rate in the 254 Texas counties, County Health Rankings 2024, drawn as a `type(choropleth)` map with the command printed above. The two darkest shades cluster along the Rio Grande, in far West Texas, and in the Panhandle. Darker is higher, and the legend gives the cut values of the seven classes. In the browser, readers hover over a county for its values, type a name in the search box, zoom, and export the picture or the data. Built by `ch10_sparkta2.do`."></a></p>
-<p><strong>Figure 10.3.</strong> Uninsured rate in the 254 Texas counties, County Health Rankings 2024, drawn as a <code>type(choropleth)</code> map with the command printed above. The two darkest shades cluster along the Rio Grande, in far West Texas, and in the Panhandle. Darker is higher, and the legend gives the cut values of the seven classes. In the browser, readers hover over a county for its values, type a name in the search box, zoom, and export the picture or the data. Built by <code>ch10_sparkta2.do</code>.</p>
+<p><a href="../assets/figures/ch10_sp2_county.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-3;"><img src="../assets/figures/ch10_sp2_county.png" class="img-fluid" alt="Uninsured rate in the 254 Texas counties, County Health Rankings 2024, drawn as a type(choropleth) map with the command in the chapter. The two darkest shades cluster along the Rio Grande, in far West Texas, and in the Panhandle. Darker is higher, and the legend gives the cut values of the seven classes. In the browser, readers hover over a county for its values, type a name in the search box, zoom, and export the picture or the data. Built by ch10_sparkta2.do."></a></p>
+<p><strong>Figure 10.3.</strong> Uninsured rate in the 254 Texas counties, County Health Rankings 2024, drawn as a <code>type(choropleth)</code> map with the command in the chapter. The two darkest shades cluster along the Rio Grande, in far West Texas, and in the Panhandle. Darker is higher, and the legend gives the cut values of the seven classes. In the browser, readers hover over a county for its values, type a name in the search box, zoom, and export the picture or the data. Built by <code>ch10_sparkta2.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch10_gc_geo.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-4;"><img src="../assets/figures/ch10_gc_geo.png" class="img-fluid" alt="Uninsured rate by state, from the CHR 2025 state extract, drawn as a `type(geo)` choropleth with the command printed above. Texas is the darkest state, and darker means higher, with a legend running from 2.9 to 18.8 percent. In the browser, hovering over a state shows its exact value. The `geo` type of `googlechart` stops at the state level, and a Texas county map needs `sparkta2` (Section 10.3). Built by `ch10_googlechart.do`."></a></p>
-<p><strong>Figure 10.4.</strong> Uninsured rate by state, from the CHR 2025 state extract, drawn as a <code>type(geo)</code> choropleth with the command printed above. Texas is the darkest state, and darker means higher, with a legend running from 2.9 to 18.8 percent. In the browser, hovering over a state shows its exact value. The <code>geo</code> type of <code>googlechart</code> stops at the state level, and a Texas county map needs <code>sparkta2</code> (Section 10.3). Built by <code>ch10_googlechart.do</code>.</p>
+<p><a href="../assets/figures/ch10_gc_geo.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-4;"><img src="../assets/figures/ch10_gc_geo.png" class="img-fluid" alt="Uninsured rate by state, from the CHR 2025 state extract, drawn as a type(geo) choropleth with the command in the chapter. Texas is the darkest state, and darker means higher, with a legend running from 2.9 to 18.8 percent. In the browser, hovering over a state shows its exact value. The geo type of googlechart stops at the state level, and a Texas county map needs sparkta2 (Section 10.3). Built by ch10_googlechart.do."></a></p>
+<p><strong>Figure 10.4.</strong> Uninsured rate by state, from the CHR 2025 state extract, drawn as a <code>type(geo)</code> choropleth with the command in the chapter. Texas is the darkest state, and darker means higher, with a legend running from 2.9 to 18.8 percent. In the browser, hovering over a state shows its exact value. The <code>geo</code> type of <code>googlechart</code> stops at the state level, and a Texas county map needs <code>sparkta2</code> (Section 10.3). Built by <code>ch10_googlechart.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch10_gc_bubble.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-5;"><img src="../assets/figures/ch10_gc_bubble.png" class="img-fluid" alt="Child poverty against premature death by state, drawn as a `type(bubble)` chart with `time(year)` and shown at one frame. Circles are states, sized by rurality and colored by an uninsured rate of ten percent or more. In the browser, a Play button moves all fifty states and DC from 2016 to 2025, and here we print the opening frame. Only 2024 and 2025 use observed CHR releases, while earlier frames are simulated for the demonstration and do not document a historical trajectory. Built by `ch10_googlechart.do`."></a></p>
-<p><strong>Figure 10.5.</strong> Child poverty against premature death by state, drawn as a <code>type(bubble)</code> chart with <code>time(year)</code> and shown at one frame. Circles are states, sized by rurality and colored by an uninsured rate of ten percent or more. In the browser, a Play button moves all fifty states and DC from 2016 to 2025, and here we print the opening frame. Only 2024 and 2025 use observed CHR releases, while earlier frames are simulated for the demonstration and do not document a historical trajectory. Built by <code>ch10_googlechart.do</code>.</p>
+<p><a href="../assets/figures/ch10_gc_bubble.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-5;"><img src="../assets/figures/ch10_gc_bubble.png" class="img-fluid" alt="Child poverty against premature death by state, drawn as a type(bubble) chart with time(year) and shown at one frame. Circles are states, sized by rurality and colored by an uninsured rate of ten percent or more. In the browser, a Play button moves all fifty states and DC from 2016 to 2025, and the figure shows the opening frame. Only 2024 and 2025 use observed CHR releases, while earlier frames are simulated for the demonstration and do not document a historical trajectory. Built by ch10_googlechart.do."></a></p>
+<p><strong>Figure 10.5.</strong> Child poverty against premature death by state, drawn as a <code>type(bubble)</code> chart with <code>time(year)</code> and shown at one frame. Circles are states, sized by rurality and colored by an uninsured rate of ten percent or more. In the browser, a Play button moves all fifty states and DC from 2016 to 2025, and the figure shows the opening frame. Only 2024 and 2025 use observed CHR releases, while earlier frames are simulated for the demonstration and do not document a historical trajectory. Built by <code>ch10_googlechart.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch10_gc_table.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-6;"><img src="../assets/figures/ch10_gc_table.png" class="img-fluid" alt="State measures from the County Health Rankings, drawn as `type(table)` output with `tablesearch` and `tableheadersticky`. The table shows all 51 rows (fifty states plus DC) on three pages, with the state name and seven measures. The search box at the top filters as the reader types, and the sticky header keeps column names in view. A click on a column header sorts by that column. The columns come from `tooltipvars()` instead of a varlist, which is the one syntax quirk of the table type. Built by `ch10_googlechart.do`."></a></p>
+<p><a href="../assets/figures/ch10_gc_table.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-6;"><img src="../assets/figures/ch10_gc_table.png" class="img-fluid" alt="State measures from the County Health Rankings, drawn as type(table) output with tablesearch and tableheadersticky. The table shows all 51 rows (fifty states plus DC) on three pages, with the state name and seven measures. The search box at the top filters as the reader types, and the sticky header keeps column names in view. A click on a column header sorts by that column. The columns come from tooltipvars() instead of a varlist, which is the one syntax quirk of the table type. Built by ch10_googlechart.do."></a></p>
 <p><strong>Figure 10.6.</strong> State measures from the County Health Rankings, drawn as <code>type(table)</code> output with <code>tablesearch</code> and <code>tableheadersticky</code>. The table shows all 51 rows (fifty states plus DC) on three pages, with the state name and seven measures. The search box at the top filters as the reader types, and the sticky header keeps column names in view. A click on a column header sorts by that column. The columns come from <code>tooltipvars()</code> instead of a varlist, which is the one syntax quirk of the table type. Built by <code>ch10_googlechart.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch10_gc_divbar.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-7;"><img src="../assets/figures/ch10_gc_divbar.png" class="img-fluid" alt="Illustrative Likert responses to three policy statements, drawn as a `type(divbar)` chart in the Pew style. The `centerlevel(Neutral)` option marks the split, and `splitcenter` divides that level across zero. The two disagree levels are sign-flipped to the left of zero, the agree levels run to the right, and the neutral share is split half on either side, which lets readers compare the balance of opinion item by item. The underlying numbers are synthetic and shown only for shape. Built by `ch10_googlechart.do`."></a></p>
+<p><a href="../assets/figures/ch10_gc_divbar.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-7;"><img src="../assets/figures/ch10_gc_divbar.png" class="img-fluid" alt="Illustrative Likert responses to three policy statements, drawn as a type(divbar) chart in the Pew style. The centerlevel(Neutral) option marks the split, and splitcenter divides that level across zero. The two disagree levels are sign-flipped to the left of zero, the agree levels run to the right, and the neutral share is split half on either side, which lets readers compare the balance of opinion item by item. The underlying numbers are synthetic and shown only for shape. Built by ch10_googlechart.do."></a></p>
 <p><strong>Figure 10.7.</strong> Illustrative Likert responses to three policy statements, drawn as a <code>type(divbar)</code> chart in the Pew style. The <code>centerlevel(Neutral)</code> option marks the split, and <code>splitcenter</code> divides that level across zero. The two disagree levels are sign-flipped to the left of zero, the agree levels run to the right, and the neutral share is split half on either side, which lets readers compare the balance of opinion item by item. The underlying numbers are synthetic and shown only for shape. Built by <code>ch10_googlechart.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch10-viz-spectrum.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-8;"><img src="../assets/figures/diagram-fig-ch10-viz-spectrum.png" class="img-fluid" alt="The author-driven end of the @segel2010narrative spectrum and two of their narrative structures, arranged left to right as control passes from maker to reader and tagged with the venues they fit. Hand a full board the author-driven slide, a briefing the martini-glass that states the headline before opening up, and a manager portal the drill-down that opens on the whole field."></a></p>
-<p><strong>Figure 10.8.</strong> The author-driven end of the <span class="citation" data-cites="segel2010narrative">Segel and Heer (<a href="#ref-segel2010narrative" role="doc-biblioref">2010</a>)</span> spectrum and two of their narrative structures, arranged left to right as control passes from maker to reader and tagged with the venues they fit. Hand a full board the author-driven slide, a briefing the martini-glass that states the headline before opening up, and a manager portal the drill-down that opens on the whole field.</p>
+<p><a href="../assets/figures/diagram-fig-ch10-viz-spectrum.png" class="lightbox" data-gallery="ch10" data-glightbox="description: .lightbox-desc-8;"><img src="../assets/figures/diagram-fig-ch10-viz-spectrum.png" class="img-fluid" alt="The author-driven end of the Segel and Heer (2010) spectrum and two of their narrative structures, arranged left to right as control passes from maker to reader and tagged with the venues they fit. Hand a full board the author-driven slide, a briefing the martini-glass that states the headline before opening up, and a manager portal the drill-down that opens on the whole field."></a></p>
+<p><strong>Figure 10.8.</strong> The author-driven end of the Segel and Heer (2010) spectrum and two of their narrative structures, arranged left to right as control passes from maker to reader and tagged with the venues they fit. Hand a full board the author-driven slide, a briefing the martini-glass that states the headline before opening up, and a manager portal the drill-down that opens on the whole field.</p>
 </div>
 </div>
 </section>
@@ -1092,39 +1048,34 @@ div.csl-indent {
 
 <div class="hidden" aria-hidden="true">
 <div class="glightbox-desc lightbox-desc-1">
-<p>The suite as one pipeline. Data come in through <code>webapi</code> (JSON APIs, Chapter <a href="../chapters/ch03.html">3</a>) or <code>googlesheets</code> (live Google Sheets, Chapter <a href="../chapters/ch11.html">11</a>). <code>googlechart</code> (online) or <code>sparkta2</code> (offline) renders data as a chart. <code>statashiny</code> or <code>dashboardbuilder</code> renders data as an interactive dashboard, and <code>webdoc2</code> assembles results into one report or GitHub-Pages portal ready to publish (these three in Chapter <a href="../chapters/ch12.html">12</a>). This chapter covers the two chart tools in the render column.</p>
+<p>The suite as one pipeline. Data come in through webapi (JSON APIs, Chapter 3) or googlesheets (live Google Sheets, Chapter 11). googlechart (online) or sparkta2 (offline) renders data as a chart. statashiny or dashboardbuilder renders data as an interactive dashboard, and webdoc2 assembles results into one report or GitHub-Pages portal ready to publish (these three in Chapter 12). Chapter 10 covers the two chart tools in the render column.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-2">
-<p>Private-sector average weekly wage for six Texas counties, 2019q1 to 2024q4, from public BLS QCEW area CSVs that you can download without an API key. Wages rose in all six counties, and the gap in wage levels between counties remained. Panels are stripped-down sparklines on one shared y-scale, which lets readers compare the shapes of county trajectories and the gaps in levels at a glance. The <code>twoway line</code> command printed above draws the panels, while the do-file adds the title, a longer source note, county names, and small styling options (label angle, panel-title size, and margins). Adding a FIPS code to the <code>counties</code> local adds a panel. Built by <code>ch10_smallmult.do</code>.</p>
+<p>Private-sector average weekly wage for six Texas counties, 2019q1 to 2024q4, from public BLS QCEW area CSVs that you can download without an API key. Wages rose in all six counties, and the gap in wage levels between counties remained. Panels are stripped-down sparklines on one shared y-scale, which lets readers compare the shapes of county trajectories and the gaps in levels at a glance. The twoway line command in the chapter draws the panels, while the do-file adds the title, a longer source note, county names, and small styling options (label angle, panel-title size, and margins). Adding a FIPS code to the counties local adds a panel. Built by ch10_smallmult.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-3">
-<p>Uninsured rate in the 254 Texas counties, County Health Rankings 2024, drawn as a <code>type(choropleth)</code> map with the command printed above. The two darkest shades cluster along the Rio Grande, in far West Texas, and in the Panhandle. Darker is higher, and the legend gives the cut values of the seven classes. In the browser, readers hover over a county for its values, type a name in the search box, zoom, and export the picture or the data. Built by <code>ch10_sparkta2.do</code>.</p>
+<p>Uninsured rate in the 254 Texas counties, County Health Rankings 2024, drawn as a type(choropleth) map with the command in the chapter. The two darkest shades cluster along the Rio Grande, in far West Texas, and in the Panhandle. Darker is higher, and the legend gives the cut values of the seven classes. In the browser, readers hover over a county for its values, type a name in the search box, zoom, and export the picture or the data. Built by ch10_sparkta2.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-4">
-<p>Uninsured rate by state, from the CHR 2025 state extract, drawn as a <code>type(geo)</code> choropleth with the command printed above. Texas is the darkest state, and darker means higher, with a legend running from 2.9 to 18.8 percent. In the browser, hovering over a state shows its exact value. The <code>geo</code> type of <code>googlechart</code> stops at the state level, and a Texas county map needs <code>sparkta2</code> (Section 10.3). Built by <code>ch10_googlechart.do</code>.</p>
+<p>Uninsured rate by state, from the CHR 2025 state extract, drawn as a type(geo) choropleth with the command in the chapter. Texas is the darkest state, and darker means higher, with a legend running from 2.9 to 18.8 percent. In the browser, hovering over a state shows its exact value. The geo type of googlechart stops at the state level, and a Texas county map needs sparkta2 (Section 10.3). Built by ch10_googlechart.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-5">
-<p>Child poverty against premature death by state, drawn as a <code>type(bubble)</code> chart with <code>time(year)</code> and shown at one frame. Circles are states, sized by rurality and colored by an uninsured rate of ten percent or more. In the browser, a Play button moves all fifty states and DC from 2016 to 2025, and here we print the opening frame. Only 2024 and 2025 use observed CHR releases, while earlier frames are simulated for the demonstration and do not document a historical trajectory. Built by <code>ch10_googlechart.do</code>.</p>
+<p>Child poverty against premature death by state, drawn as a type(bubble) chart with time(year) and shown at one frame. Circles are states, sized by rurality and colored by an uninsured rate of ten percent or more. In the browser, a Play button moves all fifty states and DC from 2016 to 2025, and the figure shows the opening frame. Only 2024 and 2025 use observed CHR releases, while earlier frames are simulated for the demonstration and do not document a historical trajectory. Built by ch10_googlechart.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-6">
-<p>State measures from the County Health Rankings, drawn as <code>type(table)</code> output with <code>tablesearch</code> and <code>tableheadersticky</code>. The table shows all 51 rows (fifty states plus DC) on three pages, with the state name and seven measures. The search box at the top filters as the reader types, and the sticky header keeps column names in view. A click on a column header sorts by that column. The columns come from <code>tooltipvars()</code> instead of a varlist, which is the one syntax quirk of the table type. Built by <code>ch10_googlechart.do</code>.</p>
+<p>State measures from the County Health Rankings, drawn as type(table) output with tablesearch and tableheadersticky. The table shows all 51 rows (fifty states plus DC) on three pages, with the state name and seven measures. The search box at the top filters as the reader types, and the sticky header keeps column names in view. A click on a column header sorts by that column. The columns come from tooltipvars() instead of a varlist, which is the one syntax quirk of the table type. Built by ch10_googlechart.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-7">
-<p>Illustrative Likert responses to three policy statements, drawn as a <code>type(divbar)</code> chart in the Pew style. The <code>centerlevel(Neutral)</code> option marks the split, and <code>splitcenter</code> divides that level across zero. The two disagree levels are sign-flipped to the left of zero, the agree levels run to the right, and the neutral share is split half on either side, which lets readers compare the balance of opinion item by item. The underlying numbers are synthetic and shown only for shape. Built by <code>ch10_googlechart.do</code>.</p>
+<p>Illustrative Likert responses to three policy statements, drawn as a type(divbar) chart in the Pew style. The centerlevel(Neutral) option marks the split, and splitcenter divides that level across zero. The two disagree levels are sign-flipped to the left of zero, the agree levels run to the right, and the neutral share is split half on either side, which lets readers compare the balance of opinion item by item. The underlying numbers are synthetic and shown only for shape. Built by ch10_googlechart.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-8">
-<p>The author-driven end of the <span class="citation" data-cites="segel2010narrative">Segel and Heer (<a href="#ref-segel2010narrative" role="doc-biblioref">2010</a>)</span> spectrum and two of their narrative structures, arranged left to right as control passes from maker to reader and tagged with the venues they fit. Hand a full board the author-driven slide, a briefing the martini-glass that states the headline before opening up, and a manager portal the drill-down that opens on the whole field.</p>
+<p>The author-driven end of the Segel and Heer (2010) spectrum and two of their narrative structures, arranged left to right as control passes from maker to reader and tagged with the venues they fit. Hand a full board the author-driven slide, a briefing the martini-glass that states the headline before opening up, and a manager portal the drill-down that opens on the whole field.</p>
 </div>
 </div>
-
 </section>
 
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-segel2010narrative" class="csl-entry" role="listitem">
-Segel, Edward, and Jeffrey Heer. 2010. <span>“Narrative Visualization: Telling Stories with Data.”</span> <em>IEEE Transactions on Visualization and Computer Graphics</em> 16 (6): 1139–48. <a href="https://doi.org/10.1109/TVCG.2010.179">https://doi.org/10.1109/TVCG.2010.179</a>.
-</div>
-</div></section></div></main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script>
 // "Test yourself" questions: a wrong choice is struck through and the reader tries again;
 // the explanation appears with the right answer.

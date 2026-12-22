@@ -91,8 +91,8 @@ if c(stata_version) >= 17 {
     if _rc net install googlesheets, ///
         from("`gh'/googlesheets-stata-public/main/") replace force
 }
-* dashboardbuilder (Chapter 12) also installs from GitHub, because SSC still
-* serves version 1.3.1 and Chapter 12 needs 1.3.5 or later. The check reads
+* dashboardbuilder (Chapter 12) also installs from GitHub here. SSC has the
+* same version, 1.3.5, and Chapter 12 needs 1.3.5 or later. The check reads
 * the version line of any installed copy, so an older SSC copy is replaced.
 local dbver 0
 capture findfile dashboardbuilder.ado

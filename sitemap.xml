@@ -2,35 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/index.html</loc>
-    <lastmod>2026-12-21T14:35:45.803Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.256Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/appd-1.html</loc>
-    <lastmod>2026-12-21T14:35:46.176Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.304Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/ae-ch13-reanalysis.html</loc>
-    <lastmod>2026-12-21T14:35:46.403Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.542Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/ae-ch13-harness.html</loc>
-    <lastmod>2026-12-21T14:35:46.424Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.565Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/ae-ch11-tracker.html</loc>
-    <lastmod>2026-12-21T14:35:46.363Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.498Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/ae-ch07-scorecard.html</loc>
-    <lastmod>2026-12-21T14:35:46.322Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.454Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/ae-ch06-lineage.html</loc>
-    <lastmod>2026-12-21T14:35:46.284Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.411Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/ae-ch01-funder.html</loc>
-    <lastmod>2026-12-21T14:35:46.244Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.368Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/updates/index.html</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/start/index.html</loc>
-    <lastmod>2026-12-19T19:44:16.494Z</lastmod>
+    <lastmod>2026-12-22T13:49:11.713Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/resources/templates.html</loc>
@@ -50,15 +50,15 @@
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/resources/index.html</loc>
-    <lastmod>2026-12-18T15:42:52.134Z</lastmod>
+    <lastmod>2026-12-22T13:38:47.850Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/resources/figures.html</loc>
-    <lastmod>2026-12-21T14:35:47.947Z</lastmod>
+    <lastmod>2026-12-22T13:53:57.781Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/resources/code-and-data.html</loc>
-    <lastmod>2026-12-18T15:42:52.134Z</lastmod>
+    <lastmod>2026-12-22T13:38:47.850Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/learn/workshops/short-course.html</loc>
@@ -66,247 +66,247 @@
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/learn/workshops/five-day.html</loc>
-    <lastmod>2026-12-19T19:44:16.493Z</lastmod>
+    <lastmod>2026-12-22T13:38:47.851Z</lastmod>
   </url>
   <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/learn/modules/m3-ai-workflow.html</loc>
-    <lastmod>2026-12-19T19:44:16.493Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/learn/modules/m1-api-to-panel.html</loc>
-    <lastmod>2026-12-19T19:44:24.415Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/learn/index.html</loc>
-    <lastmod>2026-12-19T19:44:16.493Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/index.html</loc>
-    <lastmod>2026-12-21T14:37:22.545Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/how-to/small-cell-suppression.html</loc>
-    <lastmod>2026-12-21T14:34:51.491Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/how-to/json-api-into-stata.html</loc>
-    <lastmod>2026-12-21T14:34:51.496Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/get-the-book.html</loc>
-    <lastmod>2026-12-21T14:35:47.950Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch15.html</loc>
-    <lastmod>2026-12-21T14:35:45.803Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch13.html</loc>
-    <lastmod>2026-12-21T14:35:45.521Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch11.html</loc>
-    <lastmod>2026-12-21T14:35:45.221Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch09.html</loc>
-    <lastmod>2026-12-21T14:35:44.933Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch07.html</loc>
-    <lastmod>2026-12-21T14:35:44.669Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch05.html</loc>
-    <lastmod>2026-12-21T14:35:44.376Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch03.html</loc>
-    <lastmod>2026-12-21T14:35:44.120Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch01.html</loc>
-    <lastmod>2026-12-21T14:35:43.881Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/digital/d01-reliability-floors/index.html</loc>
-    <lastmod>2026-12-19T19:54:05.229Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch15.html</loc>
-    <lastmod>2026-12-21T14:35:43.653Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch13.html</loc>
-    <lastmod>2026-12-21T14:35:43.130Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch11.html</loc>
-    <lastmod>2026-12-21T14:35:42.482Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch09.html</loc>
-    <lastmod>2026-12-21T14:35:41.861Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch07.html</loc>
-    <lastmod>2026-12-21T14:35:41.234Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch05.html</loc>
-    <lastmod>2026-12-21T14:35:40.426Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch03.html</loc>
-    <lastmod>2026-12-21T14:35:39.830Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch01.html</loc>
-    <lastmod>2026-12-21T14:35:39.241Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appf.html</loc>
-    <lastmod>2026-12-21T14:35:43.723Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appd.html</loc>
-    <lastmod>2026-12-21T14:35:43.660Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appb.html</loc>
-    <lastmod>2026-12-21T14:35:43.657Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/about/report.html</loc>
-    <lastmod>2026-12-19T19:44:16.492Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/about/index.html</loc>
-    <lastmod>2026-12-15T18:32:36.415Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/about/book.html</loc>
-    <lastmod>2026-12-17T15:36:42.172Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/about/authors.html</loc>
-    <lastmod>2026-12-20T16:08:13.220Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/about/cite.html</loc>
-    <lastmod>2026-12-21T14:35:47.951Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/about/librarians.html</loc>
-    <lastmod>2026-12-21T14:35:47.951Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appa.html</loc>
-    <lastmod>2026-12-21T14:35:43.656Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appc.html</loc>
-    <lastmod>2026-12-21T14:35:43.658Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appe.html</loc>
-    <lastmod>2026-12-21T14:35:43.682Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appg.html</loc>
-    <lastmod>2026-12-21T14:35:43.723Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch02.html</loc>
-    <lastmod>2026-12-21T14:35:39.567Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch04.html</loc>
-    <lastmod>2026-12-21T14:35:40.073Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch06.html</loc>
-    <lastmod>2026-12-21T14:35:40.829Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch08.html</loc>
-    <lastmod>2026-12-21T14:35:41.538Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch10.html</loc>
-    <lastmod>2026-12-21T14:35:42.224Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch12.html</loc>
-    <lastmod>2026-12-21T14:35:42.810Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch14.html</loc>
-    <lastmod>2026-12-21T14:35:43.386Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/index.html</loc>
-    <lastmod>2026-12-21T14:35:43.723Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/digital/index.html</loc>
-    <lastmod>2026-12-19T19:44:16.492Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch02.html</loc>
-    <lastmod>2026-12-21T14:35:44.003Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch04.html</loc>
-    <lastmod>2026-12-21T14:35:44.258Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch06.html</loc>
-    <lastmod>2026-12-21T14:35:44.512Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch08.html</loc>
-    <lastmod>2026-12-21T14:35:44.803Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch10.html</loc>
-    <lastmod>2026-12-21T14:35:45.087Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch12.html</loc>
-    <lastmod>2026-12-21T14:35:45.371Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch14.html</loc>
-    <lastmod>2026-12-21T14:35:45.653Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/index.html</loc>
-    <lastmod>2026-12-21T14:35:45.803Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/how-to/index.html</loc>
-    <lastmod>2026-12-21T14:34:51.485Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/how-to/rows-lost-in-merge.html</loc>
-    <lastmod>2026-12-21T14:34:51.488Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/how-to/small-site-rates.html</loc>
-    <lastmod>2026-12-21T14:34:51.494Z</lastmod>
-  </url>
-  <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/instructors.html</loc>
-    <lastmod>2026-12-21T13:57:50.010Z</lastmod>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/learn/modules/m2-trustworthy-numbers.html</loc>
+    <lastmod>2026-12-17T15:35:12.027Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/learn/modules/index.html</loc>
     <lastmod>2026-12-19T19:44:24.415Z</lastmod>
   </url>
   <url>
-    <loc>https://ericabooth.github.io/applied-evaluation-stata/learn/modules/m2-trustworthy-numbers.html</loc>
-    <lastmod>2026-12-17T15:35:12.027Z</lastmod>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/instructors.html</loc>
+    <lastmod>2026-12-22T13:49:11.715Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/how-to/small-site-rates.html</loc>
+    <lastmod>2026-12-22T13:39:34.474Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/how-to/rows-lost-in-merge.html</loc>
+    <lastmod>2026-12-22T13:39:43.801Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/how-to/index.html</loc>
+    <lastmod>2026-12-21T14:34:51.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/index.html</loc>
+    <lastmod>2026-12-22T13:53:54.256Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch14.html</loc>
+    <lastmod>2026-12-22T13:53:54.089Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch12.html</loc>
+    <lastmod>2026-12-22T13:53:53.774Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch10.html</loc>
+    <lastmod>2026-12-22T13:53:53.464Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch08.html</loc>
+    <lastmod>2026-12-22T13:53:53.139Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch06.html</loc>
+    <lastmod>2026-12-22T13:53:52.822Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch04.html</loc>
+    <lastmod>2026-12-22T13:53:52.552Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch02.html</loc>
+    <lastmod>2026-12-22T13:53:52.271Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/digital/index.html</loc>
+    <lastmod>2026-12-19T19:44:16.492Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/index.html</loc>
+    <lastmod>2026-12-22T13:53:51.979Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch14.html</loc>
+    <lastmod>2026-12-22T13:53:49.666Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch12.html</loc>
+    <lastmod>2026-12-22T13:53:48.471Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch10.html</loc>
+    <lastmod>2026-12-22T13:53:47.129Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch08.html</loc>
+    <lastmod>2026-12-22T13:53:45.257Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch06.html</loc>
+    <lastmod>2026-12-22T13:53:43.842Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch04.html</loc>
+    <lastmod>2026-12-22T13:53:42.123Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch02.html</loc>
+    <lastmod>2026-12-22T13:53:41.215Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appg.html</loc>
+    <lastmod>2026-12-22T13:53:51.978Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appe.html</loc>
+    <lastmod>2026-12-22T13:53:50.517Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appc.html</loc>
+    <lastmod>2026-12-22T13:53:50.411Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appa.html</loc>
+    <lastmod>2026-12-22T13:53:50.234Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/about/librarians.html</loc>
+    <lastmod>2026-12-22T13:53:57.784Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/about/cite.html</loc>
+    <lastmod>2026-12-22T13:53:57.784Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/about/authors.html</loc>
+    <lastmod>2026-12-22T13:49:11.714Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/about/book.html</loc>
+    <lastmod>2026-12-17T15:36:42.172Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/about/index.html</loc>
+    <lastmod>2026-12-15T18:32:36.415Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/about/report.html</loc>
+    <lastmod>2026-12-19T19:44:16.492Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appb.html</loc>
+    <lastmod>2026-12-22T13:53:50.409Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appd.html</loc>
+    <lastmod>2026-12-22T13:53:50.413Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/appf.html</loc>
+    <lastmod>2026-12-22T13:53:50.732Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch01.html</loc>
+    <lastmod>2026-12-22T13:53:40.466Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch03.html</loc>
+    <lastmod>2026-12-22T13:53:41.716Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch05.html</loc>
+    <lastmod>2026-12-22T13:53:42.984Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch07.html</loc>
+    <lastmod>2026-12-22T13:53:44.636Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch09.html</loc>
+    <lastmod>2026-12-22T13:53:46.096Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch11.html</loc>
+    <lastmod>2026-12-22T13:53:47.692Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch13.html</loc>
+    <lastmod>2026-12-22T13:53:49.185Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/chapters/ch15.html</loc>
+    <lastmod>2026-12-22T13:53:50.234Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/digital/d01-reliability-floors/index.html</loc>
+    <lastmod>2026-12-22T13:53:28.836Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch01.html</loc>
+    <lastmod>2026-12-22T13:53:52.148Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch03.html</loc>
+    <lastmod>2026-12-22T13:53:52.404Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch05.html</loc>
+    <lastmod>2026-12-22T13:53:52.681Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch07.html</loc>
+    <lastmod>2026-12-22T13:53:52.987Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch09.html</loc>
+    <lastmod>2026-12-22T13:53:53.291Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch11.html</loc>
+    <lastmod>2026-12-22T13:53:53.606Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch13.html</loc>
+    <lastmod>2026-12-22T13:53:53.939Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/exercises/ch15.html</loc>
+    <lastmod>2026-12-22T13:53:54.256Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/get-the-book.html</loc>
+    <lastmod>2026-12-22T13:53:57.784Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/how-to/json-api-into-stata.html</loc>
+    <lastmod>2026-12-22T13:39:34.473Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/how-to/small-cell-suppression.html</loc>
+    <lastmod>2026-12-22T13:39:34.474Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/index.html</loc>
+    <lastmod>2026-12-21T14:37:22.545Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/learn/index.html</loc>
+    <lastmod>2026-12-22T13:49:11.714Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/learn/modules/m1-api-to-panel.html</loc>
+    <lastmod>2026-12-19T19:44:24.415Z</lastmod>
+  </url>
+  <url>
+    <loc>https://ericabooth.github.io/applied-evaluation-stata/learn/modules/m3-ai-workflow.html</loc>
+    <lastmod>2026-12-19T19:44:16.493Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/learn/workshops/index.html</loc>
@@ -314,15 +314,15 @@
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/packages/index.html</loc>
-    <lastmod>2026-12-21T14:35:47.950Z</lastmod>
+    <lastmod>2026-12-22T13:53:57.783Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/resources/commands.html</loc>
-    <lastmod>2026-12-21T14:35:47.950Z</lastmod>
+    <lastmod>2026-12-22T13:53:57.783Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/resources/glossary.html</loc>
-    <lastmod>2026-12-21T14:35:47.949Z</lastmod>
+    <lastmod>2026-12-22T13:53:57.782Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/resources/references.html</loc>
@@ -330,46 +330,46 @@
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/reviews.html</loc>
-    <lastmod>2026-12-20T14:02:07.081Z</lastmod>
+    <lastmod>2026-12-22T13:38:47.853Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/start/install.html</loc>
-    <lastmod>2026-12-19T19:44:16.494Z</lastmod>
+    <lastmod>2026-12-22T13:49:11.714Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/start/troubleshooting.html</loc>
-    <lastmod>2026-12-19T19:44:16.494Z</lastmod>
+    <lastmod>2026-12-22T13:38:47.849Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/updates/posts/2027-01-19-site-opens.html</loc>
-    <lastmod>2026-12-15T18:20:52.911Z</lastmod>
+    <lastmod>2026-12-22T13:38:47.852Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/ae-ch03-countypanel.html</loc>
-    <lastmod>2026-12-21T14:35:46.264Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.390Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/ae-ch07-floor.html</loc>
-    <lastmod>2026-12-21T14:35:46.302Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.434Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/ae-ch10-threedeliv.html</loc>
-    <lastmod>2026-12-21T14:35:46.343Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.475Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/ae-ch12-onefolder.html</loc>
-    <lastmod>2026-12-21T14:35:46.383Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.522Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/ae-ch13-notes.html</loc>
-    <lastmod>2026-12-21T14:35:46.444Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.587Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/ae-ch15-sharedtool.html</loc>
-    <lastmod>2026-12-21T14:35:46.464Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.610Z</lastmod>
   </url>
   <url>
     <loc>https://ericabooth.github.io/applied-evaluation-stata/worked-examples/appd-2.html</loc>
-    <lastmod>2026-12-21T14:35:46.224Z</lastmod>
+    <lastmod>2026-12-22T13:53:54.346Z</lastmod>
   </url>
 </urlset>

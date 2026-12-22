@@ -151,7 +151,7 @@ window.Quarto = {
 <meta property="og:description" content="Share data and tables safely with Stata: measure re-identification risk, suppress small cells, and build synthetic data for partners.">
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/figures/diagram-fig-ch14-viz-pipeline.png">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
-<meta property="og:image:alt" content="The chapter as one pipeline. A file being shared takes the top lane: scan with `riskscan`, then coarsen and rescan until the smallest quasi-identifier cell clears the agreed threshold. A table being published takes the bottom lane: blank the small cells, plus the complementary blanks that keep printed totals from undoing them. Both products stop at the same one-page checklist before anything leaves. A synthetic stand-in (Section 14.3), used when real records cannot be shared at all, is not drawn here and needs its own disclosure review.">
+<meta property="og:image:alt" content="The chapter as one pipeline. A file being shared takes the top lane: scan with riskscan, then coarsen and rescan until the smallest quasi-identifier cell clears the agreed threshold. A table being published takes the bottom lane: blank the small cells, plus the complementary blanks that keep printed totals from undoing them. Both products stop at the same one-page checklist before anything leaves. A synthetic stand-in (Section 14.3), used when real records cannot be shared at all, is not drawn here and needs its own disclosure review.">
 <meta property="og:image:height" content="694">
 <meta property="og:image:width" content="1336">
 <!-- seo:start -->
@@ -439,12 +439,18 @@ window.Quarto = {
             </button> 
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Worked Examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../worked-examples/ae-ch01-funder.html" class="sidebar-item-text sidebar-link">
@@ -517,37 +523,17 @@ window.Quarto = {
  <span class="menu-text">Turning a one-off script into a shared tool</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../worked-examples/appd-1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">D.1 Maternal health, from a messy workbook to an ecological regression</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../worked-examples/appd-2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">D.2 Education policy, from big administrative data to a careful comparison</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../exercises/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Exercises and answers</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Exercises and answers">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Exercises and answers</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Exercises and answers">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Exercises</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../exercises/ch01.html" class="sidebar-item-text sidebar-link">
@@ -640,23 +626,15 @@ window.Quarto = {
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../digital/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-8-label">Digital chapters</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Digital chapters">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Digital chapters</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Digital chapters">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-9-label">Digital</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../digital/d01-reliability-floors/index.html" class="sidebar-item-text sidebar-link">
@@ -665,17 +643,15 @@ window.Quarto = {
 </li>
       </ul>
   </li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../learn/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-10-label">Workshops and modules</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Workshops and modules</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: Workshops and modules">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../learn/workshops/index.html" class="sidebar-item-text sidebar-link">
@@ -693,12 +669,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../how-to/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">Common questions</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: Common questions">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Common questions</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section: Common questions">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../how-to/rows-lost-in-merge.html" class="sidebar-item-text sidebar-link">
@@ -728,12 +704,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">Resources</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: Resources">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Resources</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false" aria-label="Toggle section: Resources">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resources/code-and-data.html" class="sidebar-item-text sidebar-link">
@@ -805,12 +781,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../about/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-13-label">About</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: About">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: About">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../about/book.html" class="sidebar-item-text sidebar-link">
@@ -891,9 +867,8 @@ window.Quarto = {
 </header>
 
 
-<!-- GENERATED by tools/build_from_book.py from the book repository. Edit the generator, the book, or _data/, not this file. -->
 <div class="chapter-meta">
-<p>Book pages from 315 · 12 printed code blocks · 3 figures · <a href="../exercises/ch14.html">7 exercises</a></p>
+<p>Starts on book page 315 · 12 printed code blocks · 3 figures · <a href="../exercises/ch14.html">7 exercises</a></p>
 </div>
 <section id="what-this-chapter-does" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-this-chapter-does">What this chapter does</h2>
@@ -912,16 +887,17 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <p>Stata 16 or later, and</p>
 <ul>
-<li>packages: <a href="../packages/index.html#suppress"><code>suppress</code></a>, <a href="../packages/index.html#riskscan"><code>riskscan</code></a>, <a href="../packages/index.html#synthgen"><code>synthgen</code></a>, <a href="../packages/index.html#ai_privacy_gate"><code>ai_privacy_gate</code></a>, <a href="../packages/index.html#rawsweep"><code>rawsweep</code></a></li>
+<li>the packages its blocks call: <a href="../packages/index.html#suppress"><code>suppress</code></a>, <a href="../packages/index.html#riskscan"><code>riskscan</code></a>, <a href="../packages/index.html#synthgen"><code>synthgen</code></a></li>
+<li>the companion commands its blocks call, from the <code>code/</code> folder of the full download: <a href="../packages/index.html#rawsweep"><code>rawsweep</code></a></li>
 </ul>
-<p>Get this chapter’s files with <code>net from https://ericabooth.github.io/applied-evaluation-stata/stata/</code> and then <code>net get apeus_ch14</code>. <a href="../start/install.html">Install and set up</a> has the details.</p>
+<p>Get this chapter’s files with <code>net from https://ericabooth.github.io/applied-evaluation-stata/stata/</code> and then <code>net get apeus_ch14</code>. Some of its do-files also read data files or companion commands that come only with the full download. <a href="../start/install.html">Install and set up</a> has the details.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="before-you-trust-the-result" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="before-you-trust-the-result">Before you trust the result</h2>
-<p>The chapter flags these conditions. Each pairs a condition the method needs with the symptom you see when it fails.</p>
+<p>These boxes from the chapter say what its results depend on. Where the text says “Noticed by”, it names the symptom you see when a condition fails.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -952,7 +928,7 @@ window.Quarto = {
 </section>
 <section id="the-code-block-by-block" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="the-code-block-by-block">The code, block by block</h2>
-<p>Every printed block, in book order, with its output where the book prints it and its page in the book.</p>
+<p>Every printed block, section by section, with its output where the book prints it and its page in the book. Boxes can float to a nearby page in print, so a few page numbers run out of order. Section, table, and figure numbers are the book’s. Some blocks are excerpts or continue the block before them; the companion do-files run from start to finish.</p>
 <section id="why-removing-names-is-not-enough-when-quasi-identifiers-remain" class="level3">
 <h3 class="anchored" data-anchor-id="why-removing-names-is-not-enough-when-quasi-identifiers-remain">14.1 Why removing names is not enough when quasi-identifiers remain</h3>
 <div class="block-head" id="52_ch_01"><span class="bid">52_ch_01</span>  <span class="bmeta">p. 317</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_01%20(Chapter%2014)">report a problem</a></div>
@@ -973,8 +949,8 @@ window.Quarto = {
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="cf">restore</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="block-head" id="52_ch_03"><span class="bid">52_ch_03</span>  <span class="bmeta">p. 318</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_03%20(Chapter%2014)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">count</span> <span class="cf">if</span> k==<span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="52_ch_04"><span class="bid">52_ch_04</span>  <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_04%20(Chapter%2014)">report a problem</a></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>  <span class="dv">24</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="52_ch_04"><span class="bid">52_ch_04</span> <span class="kind">Output</span>  <span class="bmeta">p. 318</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_04%20(Chapter%2014)">report a problem</a></div>
+<pre class="text"><code>  24</code></pre>
 <div class="block-head" id="52_ch_05"><span class="bid">52_ch_05</span>  <span class="bmeta">p. 318</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_05%20(Chapter%2014)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>riskscan race married collgrad industry</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="block-head" id="52_ch_06"><span class="bid">52_ch_06</span>  <span class="bmeta">p. 319</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_06%20(Chapter%2014)">report a problem</a></div>
@@ -997,14 +973,14 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="suppressing-small-cells-without-lying">14.2 Suppressing small cells without lying</h3>
 <div class="block-head" id="52_ch_08"><span class="bid">52_ch_08</span>  <span class="bmeta">p. 321</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_08%20(Chapter%2014)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">tabulate</span> collgrad industry <span class="cf">if</span> industry&lt;=<span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="52_ch_09"><span class="bid">52_ch_09</span>  <span class="bmeta">p. 322</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_09%20(Chapter%2014)">report a problem</a></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>                 |                  Industry</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>College graduate | Ag/Forest     Mining  Construct  Manufactu |     Total</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>-----------------+--------------------------------------------+----------</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>Not college grad |        <span class="dv">14</span>          <span class="dv">4</span>         <span class="dv">26</span>        <span class="dv">334</span> |       <span class="dv">378</span> </span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    College grad |         <span class="dv">3</span>          <span class="dv">0</span>          <span class="dv">3</span>         <span class="dv">33</span> |        <span class="dv">39</span> </span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>-----------------+--------------------------------------------+----------</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>           Total |        <span class="dv">17</span>          <span class="dv">4</span>         <span class="dv">29</span>        <span class="dv">367</span> |       <span class="dv">417</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="block-head" id="52_ch_09"><span class="bid">52_ch_09</span> <span class="kind">Output</span>  <span class="bmeta">p. 322</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_09%20(Chapter%2014)">report a problem</a></div>
+<pre class="text"><code>                 |                  Industry
+College graduate | Ag/Forest     Mining  Construct  Manufactu |     Total
+-----------------+--------------------------------------------+----------
+Not college grad |        14          4         26        334 |       378 
+    College grad |         3          0          3         33 |        39 
+-----------------+--------------------------------------------+----------
+           Total |        17          4         29        367 |       417</code></pre>
 <div class="block-head" id="52_ch_10"><span class="bid">52_ch_10</span>  <span class="bmeta">p. 323</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_10%20(Chapter%2014)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">* contract: one row per collgrad-industry cell, count in n</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>contract collgrad industry <span class="cf">if</span> industry&lt;=<span class="dv">4</span>, <span class="co">///</span></span>
@@ -1036,15 +1012,15 @@ rawsweep: 3 file(s) in raw/intake
 <h2 class="unnumbered anchored" data-anchor-id="figures">Figures</h2>
 <div class="figure-grid">
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch14-viz-pipeline.png" class="lightbox" data-glightbox="description: .lightbox-desc-1;" data-gallery="ch14"><img src="../assets/figures/diagram-fig-ch14-viz-pipeline.png" class="img-fluid" alt="The chapter as one pipeline. A file being shared takes the top lane: scan with `riskscan`, then coarsen and rescan until the smallest quasi-identifier cell clears the agreed threshold. A table being published takes the bottom lane: blank the small cells, plus the complementary blanks that keep printed totals from undoing them. Both products stop at the same one-page checklist before anything leaves. A synthetic stand-in (Section 14.3), used when real records cannot be shared at all, is not drawn here and needs its own disclosure review."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch14-viz-pipeline.png" class="lightbox" data-gallery="ch14" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/diagram-fig-ch14-viz-pipeline.png" class="img-fluid" alt="The chapter as one pipeline. A file being shared takes the top lane: scan with riskscan, then coarsen and rescan until the smallest quasi-identifier cell clears the agreed threshold. A table being published takes the bottom lane: blank the small cells, plus the complementary blanks that keep printed totals from undoing them. Both products stop at the same one-page checklist before anything leaves. A synthetic stand-in (Section 14.3), used when real records cannot be shared at all, is not drawn here and needs its own disclosure review."></a></p>
 <p><strong>Figure 14.1.</strong> The chapter as one pipeline. A file being shared takes the top lane: scan with <code>riskscan</code>, then coarsen and rescan until the smallest quasi-identifier cell clears the agreed threshold. A table being published takes the bottom lane: blank the small cells, plus the complementary blanks that keep printed totals from undoing them. Both products stop at the same one-page checklist before anything leaves. A synthetic stand-in (Section 14.3), used when real records cannot be shared at all, is not drawn here and needs its own disclosure review.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch14_kdist.png" class="lightbox" data-glightbox="description: .lightbox-desc-2;" data-gallery="ch14"><img src="../assets/figures/ch14_kdist.png" class="img-fluid" alt="Number of cells at each cell size, over race, married, collgrad, and industry in the `nlsw88` stand-in. In the plot, 24 cells contain a single person and 15 more contain two people, so dozens of records are uniquely or nearly uniquely distinguished by four ordinary columns. Those thin cells form the tall spike at the left. Cells of 30 or more people, where the quasi-identifiers distinguish fewer people, are pooled at the right. Coarsening and suppression aim to move the mass on the left toward the right. The do-file runs the command printed above and then draws the styled figure shown, which adds a title, a note, colors, fuller axis titles, and an $x$-axis label that marks the pooled bin as 30+. Built by `ch14_kanon.do`."></a></p>
-<p><strong>Figure 14.2.</strong> Number of cells at each cell size, over race, married, collgrad, and industry in the <code>nlsw88</code> stand-in. In the plot, 24 cells contain a single person and 15 more contain two people, so dozens of records are uniquely or nearly uniquely distinguished by four ordinary columns. Those thin cells form the tall spike at the left. Cells of 30 or more people, where the quasi-identifiers distinguish fewer people, are pooled at the right. Coarsening and suppression aim to move the mass on the left toward the right. The do-file runs the command printed above and then draws the styled figure shown, which adds a title, a note, colors, fuller axis titles, and an <span class="math inline">\(x\)</span>-axis label that marks the pooled bin as 30+. Built by <code>ch14_kanon.do</code>.</p>
+<p><a href="../assets/figures/ch14_kdist.png" class="lightbox" data-gallery="ch14" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/ch14_kdist.png" class="img-fluid" alt="Number of cells at each cell size, over race, married, collgrad, and industry in the nlsw88 stand-in. In the plot, 24 cells contain a single person and 15 more contain two people, so dozens of records are uniquely or nearly uniquely distinguished by four ordinary columns. Those thin cells form the tall spike at the left. Cells of 30 or more people, where the quasi-identifiers distinguish fewer people, are pooled at the right. Coarsening and suppression aim to move the mass on the left toward the right. The do-file runs the command in the chapter and then draws the styled figure shown, which adds a title, a note, colors, fuller axis titles, and an x-axis label that marks the pooled bin as 30+. Built by ch14_kanon.do."></a></p>
+<p><strong>Figure 14.2.</strong> Number of cells at each cell size, over race, married, collgrad, and industry in the <code>nlsw88</code> stand-in. In the plot, 24 cells contain a single person and 15 more contain two people, so dozens of records are uniquely or nearly uniquely distinguished by four ordinary columns. Those thin cells form the tall spike at the left. Cells of 30 or more people, where the quasi-identifiers distinguish fewer people, are pooled at the right. Coarsening and suppression aim to move the mass on the left toward the right. The do-file runs the command in the chapter and then draws the styled figure shown, which adds a title, a note, colors, fuller axis titles, and an <span class="math inline">\(x\)</span>-axis label that marks the pooled bin as 30+. Built by <code>ch14_kanon.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch14-viz-suppress.png" class="lightbox" data-glightbox="description: .lightbox-desc-3;" data-gallery="ch14"><img src="../assets/figures/diagram-fig-ch14-viz-suppress.png" class="img-fluid" alt="Decision path of the routine for one cell. A positive cell below the threshold $t$ is a primary suppression. The routine then rechecks the line. While a reader who knows the rule could still deduce a hidden cell from the visible total, the routine blanks the smallest surviving cell at or above $t$ (never a zero), so that the total can no longer be differenced back to the hidden value. A cell at or above $t$ may therefore be hidden as a complementary suppression. When no such cell remains, the routine reports the line as not protected. All released lines need review against their visible totals. Because of the `recheck` loop, a very thin group can consume several complementary blanks before the group is safe."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch14-viz-suppress.png" class="lightbox" data-gallery="ch14" data-glightbox="description: .lightbox-desc-3;"><img src="../assets/figures/diagram-fig-ch14-viz-suppress.png" class="img-fluid" alt="Decision path of the routine for one cell. A positive cell below the threshold t is a primary suppression. The routine then rechecks the line. While a reader who knows the rule could still deduce a hidden cell from the visible total, the routine blanks the smallest surviving cell at or above t (never a zero), so that the total can no longer be differenced back to the hidden value. A cell at or above t may therefore be hidden as a complementary suppression. When no such cell remains, the routine reports the line as not protected. All released lines need review against their visible totals. Because of the recheck loop, a very thin group can consume several complementary blanks before the group is safe."></a></p>
 <p><strong>Figure 14.3.</strong> Decision path of the routine for one cell. A positive cell below the threshold <span class="math inline">\(t\)</span> is a primary suppression. The routine then rechecks the line. While a reader who knows the rule could still deduce a hidden cell from the visible total, the routine blanks the smallest surviving cell at or above <span class="math inline">\(t\)</span> (never a zero), so that the total can no longer be differenced back to the hidden value. A cell at or above <span class="math inline">\(t\)</span> may therefore be hidden as a complementary suppression. When no such cell remains, the routine reports the line as not protected. All released lines need review against their visible totals. Because of the <code>recheck</code> loop, a very thin group can consume several complementary blanks before the group is safe.</p>
 </div>
 </div>
@@ -1056,13 +1032,13 @@ rawsweep: 3 file(s) in raw/intake
 
 <div class="hidden" aria-hidden="true">
 <div class="glightbox-desc lightbox-desc-1">
-<p>The chapter as one pipeline. A file being shared takes the top lane: scan with <code>riskscan</code>, then coarsen and rescan until the smallest quasi-identifier cell clears the agreed threshold. A table being published takes the bottom lane: blank the small cells, plus the complementary blanks that keep printed totals from undoing them. Both products stop at the same one-page checklist before anything leaves. A synthetic stand-in (Section 14.3), used when real records cannot be shared at all, is not drawn here and needs its own disclosure review.</p>
+<p>The chapter as one pipeline. A file being shared takes the top lane: scan with riskscan, then coarsen and rescan until the smallest quasi-identifier cell clears the agreed threshold. A table being published takes the bottom lane: blank the small cells, plus the complementary blanks that keep printed totals from undoing them. Both products stop at the same one-page checklist before anything leaves. A synthetic stand-in (Section 14.3), used when real records cannot be shared at all, is not drawn here and needs its own disclosure review.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-2">
-<p>Number of cells at each cell size, over race, married, collgrad, and industry in the <code>nlsw88</code> stand-in. In the plot, 24 cells contain a single person and 15 more contain two people, so dozens of records are uniquely or nearly uniquely distinguished by four ordinary columns. Those thin cells form the tall spike at the left. Cells of 30 or more people, where the quasi-identifiers distinguish fewer people, are pooled at the right. Coarsening and suppression aim to move the mass on the left toward the right. The do-file runs the command printed above and then draws the styled figure shown, which adds a title, a note, colors, fuller axis titles, and an <span class="math inline">\(x\)</span>-axis label that marks the pooled bin as 30+. Built by <code>ch14_kanon.do</code>.</p>
+<p>Number of cells at each cell size, over race, married, collgrad, and industry in the nlsw88 stand-in. In the plot, 24 cells contain a single person and 15 more contain two people, so dozens of records are uniquely or nearly uniquely distinguished by four ordinary columns. Those thin cells form the tall spike at the left. Cells of 30 or more people, where the quasi-identifiers distinguish fewer people, are pooled at the right. Coarsening and suppression aim to move the mass on the left toward the right. The do-file runs the command in the chapter and then draws the styled figure shown, which adds a title, a note, colors, fuller axis titles, and an x-axis label that marks the pooled bin as 30+. Built by ch14_kanon.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-3">
-<p>Decision path of the routine for one cell. A positive cell below the threshold <span class="math inline">\(t\)</span> is a primary suppression. The routine then rechecks the line. While a reader who knows the rule could still deduce a hidden cell from the visible total, the routine blanks the smallest surviving cell at or above <span class="math inline">\(t\)</span> (never a zero), so that the total can no longer be differenced back to the hidden value. A cell at or above <span class="math inline">\(t\)</span> may therefore be hidden as a complementary suppression. When no such cell remains, the routine reports the line as not protected. All released lines need review against their visible totals. Because of the <code>recheck</code> loop, a very thin group can consume several complementary blanks before the group is safe.</p>
+<p>Decision path of the routine for one cell. A positive cell below the threshold t is a primary suppression. The routine then rechecks the line. While a reader who knows the rule could still deduce a hidden cell from the visible total, the routine blanks the smallest surviving cell at or above t (never a zero), so that the total can no longer be differenced back to the hidden value. A cell at or above t may therefore be hidden as a complementary suppression. When no such cell remains, the routine reports the line as not protected. All released lines need review against their visible totals. Because of the recheck loop, a very thin group can consume several complementary blanks before the group is safe.</p>
 </div>
 </div>
 </section>
