@@ -1,0 +1,34 @@
+# The opening text of each appendix page (tools/build_from_book.py).
+A: >-
+  This appendix covers the setup behind the chapter examples: which Stata release each part needs, installing
+  the packages, storing API keys in `profile.do`, the two ways the book's tools use Python, the one-time Google
+  sign-in for `googlesheets`, and connecting a hosted or local LLM. It prints no code blocks. The steps most
+  readers need are on [Install and set up](../start/install.qmd), and fixes for common errors are on
+  [Troubleshooting](../start/troubleshooting.qmd).
+B: >-
+  [Chapter 8](ch08.qmd) develops difference-in-differences. This appendix is a short guide to eight related
+  situations. For each one it names the Stata commands to look at and a caution about the assumption you would
+  have to defend. It prints no code blocks. The entries are:
+C: >-
+  This appendix lists every tool the book uses, with its purpose and the chapter that uses it, and prints the
+  loops below that install the packages and add the companion commands to Stata's search path. The
+  [Packages](../packages/index.qmd) page has the same list with an install line for each tool.
+D: >-
+  The chapters present the workflow a piece at a time. This appendix runs it from start to finish on real files
+  in two examples: a small, messy CDC workbook of maternal health indicators, and a large set of Texas test-score
+  files that will not fit in memory at once. The full walk-throughs, with their code and output, are
+  [D.1, maternal health](../worked-examples/appd-1.qmd) and
+  [D.2, education policy](../worked-examples/appd-2.qmd). The two blocks the book prints are below.
+E: >-
+  This appendix runs one complete project on a public file of US counties, from the download to the finished
+  report. It asks whether counties with higher poverty lose more years of life, and whether the link remains once
+  health-insurance coverage is held fixed. You need no account or API key, and the whole project runs in a few
+  minutes. The companion do-file is `capstone_chr.do`.
+F: >-
+  An LLM's answers can change when the vendor updates it, and they vary a little from one run to the next. This
+  appendix shows how to save a small set of answers that a person has checked, compare each later run with them,
+  and stop the do-file when the answers change by more than you allow. It uses
+  [`driftcheck`](../packages/index.qmd#driftcheck), and the companion do-file is `app_driftcheck.do`.
+G: >-
+  This appendix lists the datasets the book's examples use, where each one comes from, what one row represents,
+  and the chapters that use it.

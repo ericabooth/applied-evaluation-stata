@@ -9,6 +9,7 @@ project:
     - "!README.md"
     - "!digital/_template/"
     - "!learn/_template.qmd"
+    - "!learn/talks/index.qmd"      # no talk yet; put this page back when learn/talks/ has one
   resources:
     - "stata/**"
     - "assets/**"
@@ -97,19 +98,48 @@ website:
               - chapters/appg.qmd
       - section: "Worked examples"
         href: worked-examples/index.qmd
-        contents: "worked-examples/a*.qmd"
+        contents:
+          - worked-examples/appd-1.qmd
+          - worked-examples/appd-2.qmd
+          - worked-examples/ae-ch01-funder.qmd
+          - worked-examples/ae-ch03-countypanel.qmd
+          - worked-examples/ae-ch06-lineage.qmd
+          - worked-examples/ae-ch07-floor.qmd
+          - worked-examples/ae-ch07-scorecard.qmd
+          - worked-examples/ae-ch10-threedeliv.qmd
+          - worked-examples/ae-ch11-tracker.qmd
+          - worked-examples/ae-ch12-onefolder.qmd
+          - worked-examples/ae-ch13-reanalysis.qmd
+          - worked-examples/ae-ch13-harness.qmd
+          - worked-examples/ae-ch13-notes.qmd
+          - worked-examples/ae-ch15-sharedtool.qmd
       - section: "Exercises and answers"
         href: exercises/index.qmd
-        contents: "exercises/ch*.qmd"
+        contents:
+          - exercises/ch01.qmd
+          - exercises/ch02.qmd
+          - exercises/ch03.qmd
+          - exercises/ch04.qmd
+          - exercises/ch05.qmd
+          - exercises/ch06.qmd
+          - exercises/ch07.qmd
+          - exercises/ch08.qmd
+          - exercises/ch09.qmd
+          - exercises/ch10.qmd
+          - exercises/ch11.qmd
+          - exercises/ch12.qmd
+          - exercises/ch13.qmd
+          - exercises/ch14.qmd
+          - exercises/ch15.qmd
       - section: "Digital chapters"
         href: digital/index.qmd
-        contents: "digital/d*/index.qmd"
+        contents:
+          - digital/d01-reliability-floors/index.qmd
       - section: "Workshops and modules"
         href: learn/index.qmd
         contents:
           - learn/workshops/index.qmd
           - learn/modules/index.qmd
-          - learn/talks/index.qmd
       - section: "Common questions"
         href: how-to/index.qmd
         contents:

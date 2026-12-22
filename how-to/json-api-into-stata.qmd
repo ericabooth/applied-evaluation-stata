@@ -7,7 +7,7 @@ Use `webapi get` with the address and the filters you want. It sends the request
 
 ## Example
 
-The CDC PLACES county file needs no key. This request returns the estimated share of adults aged 18 to 64 without health insurance in each Texas county.
+The CDC PLACES county file needs no key. This request returns the estimated age-adjusted share of adults aged 18 to 64 without health insurance in each Texas county.
 
 ```{.stata}
 ssc install webapi

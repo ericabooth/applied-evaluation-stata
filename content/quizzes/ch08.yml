@@ -5,7 +5,7 @@
     - "The label, after dropping students whose scores fall near the cut"
     - "The continuous score, converting to proficiency rates only when you report"
   answer: 3
-  why: "A proficiency label discards most of the score's information, and near the cut it is largely measurement error. Estimating on the score counts movement by any student, and you can still convert to the rates accountability audiences plan in. When the two disagree, the chapter says to trust the scores."
+  why: "A proficiency label discards most of the score's information, and near the cut, measurement error often decides the label. Estimating on the score counts movement by any student, and you can still convert to the rates accountability audiences plan in. When the two disagree, the chapter says to trust the scores."
   section: "Comparisons first"
   source: "32_ch08.tex:40"
 

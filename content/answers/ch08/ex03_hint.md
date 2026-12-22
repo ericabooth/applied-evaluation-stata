@@ -1,1 +1,1 @@
-Ask what the regression subtracts when it uses the early cohort as a control for the late cohort after period 9. The margin note in [Section 8.3.2](../chapters/ch08.qmd) gives the rule for effects that grow and for effects that fade.
+Ask what the regression subtracts when it uses the early cohort as a control for the late cohort after period 9. The book's margin note in [Section 8.3.2](../chapters/ch08.qmd) gives the rule for effects that grow and for effects that fade.

@@ -1,6 +1,6 @@
 ---
-title: "The full workflow in five days"
-description: "One part of the book a day, from setting up a project folder to delivering a portal."
+title: "The workflow in five days"
+description: "Chapters 1 to 12 in five days, from setting up a project folder to delivering a portal."
 order: 1
 categories: [Five days, In person or online]
 ---

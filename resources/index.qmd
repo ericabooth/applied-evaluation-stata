@@ -6,7 +6,7 @@ subtitle: "Files, figures, commands, templates, and references"
 ::: {.card-grid}
 ::: {}
 ### [Code and data](code-and-data.qmd)
-Download every companion file, and see where each dataset comes from and how to load it.
+Download every companion file, and see where each dataset comes from.
 :::
 ::: {}
 ### [Figure gallery](figures.qmd)
@@ -14,15 +14,15 @@ Every figure in the book, linked to its chapter.
 :::
 ::: {}
 ### [Command index](commands.qmd)
-Every command used in a printed block, with links to each use.
+Every Stata command typed in a printed block, with links to each use.
 :::
 ::: {}
 ### [Templates and checklists](templates.qmd)
 The scoping note, evidence ledger, handoff test, and the other working documents the book teaches.
 :::
 ::: {}
-### [Glossary](glossary.qmd)
-Terms the book defines, each with the chapter that teaches it.
+### [Index of terms](glossary.qmd)
+The book's index, with each page number linked to its chapter.
 :::
 ::: {}
 ### [References](references.qmd)

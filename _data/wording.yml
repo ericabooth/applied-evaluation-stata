@@ -1,0 +1,69 @@
+# Site wording for book text that leans on the printed page, or that has gone out of date since printing.
+# tools/build_from_book.py replaces each quoted string and stops if the book no longer contains it, so an
+# entry cannot outlive the sentence it changes. The left side is the text after conversion to Markdown,
+# except under bib and files, where it is the source file's own text.
+
+orientation_start:    # the paragraph that says what the chapter does, where the general rule would pick the opening story
+  ch02: "We build the setup in the order"
+  ch04: "We start with how to read a site"
+
+orientation:          # the "What this chapter does" paragraph
+  ch13:
+    "we answer those questions inside a logged Stata workflow": "we use a logged Stata workflow to answer four questions a funder or a privacy officer will ask about an LLM's labels: whether the notes may leave your building, whether the labels will be the same if you run the job again next month, whether any of them were invented, and how often they are wrong"
+
+exercises:
+  "10.8":
+    "the applied example above": "Applied Example 10.1"
+
+applied_examples:
+  ch07-floor:
+    "In the simulation above": "In the simulation of Section 7.3.1"
+  ch07-scorecard:
+    "In our first shrinkage simulation": "In the first shrinkage simulation of Section 7.3"
+    "in this chapter's example": "in the Chapter 7 example"
+    "the skeptical program officer from the chapter's opening": "the skeptical program officer who opens Chapter 7"
+  ch13-notes:
+    "In the simulated run above": "In the chapter's simulated run"
+
+drawings:             # alt text for a drawing inside an Applied Example box
+  ch11-tracker: "The entry tab of the Google Sheets workbook, with columns site, week_of, enrolled, and status, three example rows, and tabs named Entry, Summary (auto), Charts (auto), and Dictionary (auto). The enrolled cell that contains the word twelve is outlined in red."
+
+bib:                  # so that the site's reference style prints what the book's bibliography prints
+  tabassi2023airmf:
+    "{National Institute of Standards and Technology}": "{{National Institute of Standards and Technology}}"
+  wwc2022handbook:
+    "{U.S. Department of Education, Institute of Education Sciences, National Center for Education Evaluation and Regional Assistance}": "{{U.S. Department of Education, Institute of Education Sciences, National Center for Education Evaluation and Regional Assistance}}"
+  xie2015dynamic:
+    "{Chapman and Hall/CRC}": "{{Chapman and Hall/CRC}}"
+  card2010administrative:
+    "{{NSF} {SBE} 2020 white paper}": "{NSF SBE 2020 white paper}"
+  cattaneo2025scpi:
+    "{scpi: Uncertainty": "{{scpi}: Uncertainty"
+  dwork2006diffpriv:
+    "{Lecture Notes in Computer Science}": "{{Lecture Notes in Computer Science}}"
+  few2013dashboard:
+    "At-a-Glance": "{At-a-Glance}"
+  narayanan2008deanon:
+    "De-anonymization": "{De-anonymization}"
+  greshake2023injection:
+    "Signed Up For:": "{Signed Up For}:"
+  lee2009bounds:
+    "pages   = {1071--1102}": "pages   = {1071--1102},\n  doi     = {10.1111/j.1467-937X.2009.00536.x}"
+  tauchmann2014leebounds:
+    "pages   = {884--894}": "pages   = {884--894},\n  doi     = {10.1177/1536867X1401400411}"
+  remington2015rankings:
+    "number = {11}": "pages = {11}"
+
+files:                # the copies in stata/ of the book's code files; only comments change
+  01_install.do:
+    "* dashboardbuilder (Chapter 12) also installs from GitHub, because SSC still\n* serves version 1.3.1 and Chapter 12 needs 1.3.5 or later. The check reads": "* dashboardbuilder (Chapter 12) also installs from GitHub here. SSC has the\n* same version, 1.3.5, and Chapter 12 needs 1.3.5 or later. The check reads"
+  ch12_dashboardbuilder.do:
+    "In December 2026 SSC serves 1.3.1, so install from GitHub. Releases": "SSC has had the same release since 10 December 2026. Releases"
+  00_control.do:
+    "* - capstone_chr.do (Appendix E) downloads its own file.": "* - capstone_chr.do (Appendix E) downloads its own file.\n* - ch04_stream.do needs Python 3 with ijson and an internet connection.\n* - ch13_tripwires.do works in a temporary folder and needs tripcheck and\n*   driftcheck.\n* - app_driftcheck.do draws the figures of Appendix F."
+  README.md:
+    "`00_control.do` needs Stata 18 or later.": "`00_control.do` declares Stata 18.\nTo run it on Stata 16 or 17, change its `version` and `set scheme` lines as\nChapter 2 shows."
+    "authors' GitHub, including `statashiny`, `dashboardbuilder`, `webdoc2`,\n   `mergemap`, and, on Stata 17 or later, `googlesheets` and `sparkta2`.\n   `ch12_dashboardbuilder.do` needs `dashboardbuilder` 1.3.5 or later, and\n   SSC still has 1.3.1, so `01_install.do` installs that package from the\n   authors' GitHub and replaces any older copy.": "authors' GitHub. On Stata 17 or later it also installs `googlesheets` and\n   `sparkta2`. `ch12_dashboardbuilder.do` needs `dashboardbuilder` 1.3.5 or\n   later, so `01_install.do` replaces any older copy."
+    "## The fourteen book packages": "## The thirteen book packages"
+    "`01_install.do` installs all fourteen.": "`01_install.do` installs all thirteen."
+    "Needs `dashboardbuilder` 1.3.5 or later, from the authors' GitHub (SSC has 1.3.1; see Setup step 3); with an older copy": "Needs `dashboardbuilder` 1.3.5 or later, from SSC or the authors' GitHub; with an older copy"

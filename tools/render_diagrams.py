@@ -80,6 +80,13 @@ def drawn_figures():
                 clean = strip_cmd(strip_cmd(strip_cmd(body, "caption"), "label"), "marginnote")
                 figs.append(dict(label=lab.group(1), env=env, body=clean.strip(),
                                  hash=hashlib.md5((env + clean).encode()).hexdigest()))
+        # a drawing inside an Applied Example box (tools/build_from_book.py shows it on the example's page)
+        for m in re.finditer(r"\\begin\{appliedexample\}(.*?)\\end\{appliedexample\}", tex, re.S):
+            lab = re.search(r"\\label\{(ae:[^}]+)\}", m.group(1))
+            pic = re.search(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", m.group(1), re.S)
+            if lab and pic:
+                figs.append(dict(label=lab.group(1), env="figure", body=pic.group(0),
+                                 hash=hashlib.md5(pic.group(0).encode()).hexdigest()))
     return figs
 
 

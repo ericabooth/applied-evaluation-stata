@@ -32,4 +32,4 @@ Students need Stata 16 or later. The control file declares Stata 18, and Chapter
 
 ## Copies for a course
 
-Campus bookstores can order the paperback at wholesale through IngramSpark by ISBN 979-8-234-33243-1. For an examination copy, write to the publisher, [Applied Evidence Press](https://appliedevidencepress.org).
+Campus bookstores can order the paperback at wholesale through IngramSpark by ISBN 979-8-234-33243-1. For an examination copy, [ask the authors](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Desk%20copy%20request).

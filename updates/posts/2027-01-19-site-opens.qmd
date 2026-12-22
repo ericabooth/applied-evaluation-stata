@@ -4,4 +4,4 @@ date: 2027-01-19
 categories: [Site]
 ---
 
-*Applied Program Evaluation Using Stata* is published today by [Applied Evidence Press](https://appliedevidencepress.org), and this companion site opens with it. Each chapter page lists the chapter's code in book order with its output and its page in the book. The site also has the worked examples, the end-of-chapter exercises with answers, the figure gallery, the command index, and the first digital chapter, [D1 on reliability and reporting floors](../../digital/d01-reliability-floors/index.qmd).
+*Applied Program Evaluation Using Stata* is published on 19 January 2027 by [Applied Evidence Press](https://appliedevidencepress.org), and this companion site opens with it. Each chapter page lists the chapter's code with its output and its page in the book. The site also has the worked examples, the end-of-chapter exercises with answers, the figure gallery, the command index, and the first digital chapter, [D1 on reliability and reporting floors](../../digital/d01-reliability-floors/index.qmd).

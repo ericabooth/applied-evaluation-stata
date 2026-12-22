@@ -31,7 +31,7 @@ This chapter uses two data sets, and both are simulated. The first is the 99 cou
 
 The program in this chapter runs a job-training course at 60 sites. Each year it reports two measures for each site: the share of the year's enrollees who completed the course (the completion rate) and the share who were placed in a registered apprenticeship (the apprenticeship rate). The caseload of a site is its number of enrollees that year. The board asks for the five sites with the lowest completion rates, and the funder's contract sets a completion benchmark of 0.45.
 
-The block below builds the scorecard. True completion rates come from a Beta(12, 9) distribution, which has a mean of 0.57, and true apprenticeship rates come from a Beta(4, 46) distribution, which has a mean of 0.08. Each site's count of completers and apprentices is a binomial draw at its true rate. The last four lines add last year's counts from the same true rates, with caseloads within 20 percent of this year's. Section 4 uses last year's data to set the floor.
+The block below builds the scorecard. True completion rates come from a Beta(12, 9) distribution, which has a mean of 0.57, and true apprenticeship rates come from a Beta(4, 46) distribution, which has a mean of 0.08. Each site's count of completers and apprentices is a binomial draw at its true rate. The lines for `n0`, `y0_comp`, and `y0_appr` add last year's counts from the same true rates, with caseloads within 20 percent of this year's, and the last two lines compute this year's raw rates. Section 4 uses last year's data to set the floor.
 
 ``` {.stata}
 * simulated: a training program with 60 sites, one program year
@@ -71,7 +71,7 @@ list site n y_comp raw_c in 1/5, noobs
 
 Three of the five sites have fewer than 30 enrollees. Site 24 is last with one completer among 10 enrollees. Sites 20 and 3 are also on the list, with 259 and 149 enrollees.
 
-The size of the problem shows in the binomial standard error, the typical distance between an observed rate and the true rate that comes from chance alone. For a true rate near 0.55 it equals $\sqrt{0.55 \times 0.45 / n}$, which is 0.157 at 10 enrollees and 0.029 at 300 enrollees. Under a normal approximation, a 10-person site's raw rate misses its true rate by more than 0.157 about one year in three. A chance error of that size can move a site from the middle of the ranking to the bottom.
+The size of the problem shows in the binomial standard error, the typical distance between an observed rate and the true rate that comes from chance alone. For a true rate near 0.55 it equals $\sqrt{0.55 \times 0.45 / n}$, which is 0.157 at 10 enrollees and 0.029 at 300 enrollees. By the exact binomial probabilities, a 10-person site's raw rate misses a true rate of 0.55 by more than 0.157 about one year in five. A chance error of that size can move a site from the middle of the ranking to the bottom.
 
 The raw list mixes two kinds of site. Sites 20 and 3 have low rates measured on large caseloads, while sites 24, 48, and 8 have low rates measured on so few enrollees that chance could produce them. From the list alone, the board cannot tell the two kinds apart. Chapter 7 proposed the remedy: publish shrunken rates with their reliability, and keep a site off the bottom-five list until its reliability clears a floor agreed with the program team.
 
@@ -82,6 +82,7 @@ Empirical-Bayes shrinkage starts from a *prior*, a distribution that describes h
 `rateshrink` estimates the prior by the method of moments: it matches the mean and variance of the observed rates after it subtracts the variance that binomial chance alone would produce. The `ci(90)` option adds a 90 percent posterior interval, and `rel()` writes each site's reliability. Version 0.3.0 adds `method(ml)`, which fits the prior by maximum likelihood as the methods paper does. Every number on this page uses the default moment estimator, which gives the same results in 0.3.0 as in 0.2.0.
 
 ``` {.stata}
+sort site
 rateshrink, success(y_comp) denominator(n) generate(eb_c) ///
     ci(90) rel(rel_c) id(site)
 
@@ -99,9 +100,9 @@ Section 7.3.1 of the book showed that a site's reliability and its shrinkage wei
 $$
 \operatorname{rel}_i \;=\; \frac{n_i}{n_i + \alpha + \beta} \;=\; \frac{n_i}{n_i + M} \;=\; w_i ,
 \qquad
-\hat p_i \;=\; w_i \, \frac{y_i}{n_i} + (1 - w_i)\,\bar p ,
+\tilde p_i \;=\; w_i \, \frac{y_i}{n_i} + (1 - w_i)\,\bar p ,
 $$
-where $y_i$ is the count of completers at site $i$, $n_i$ its caseload, $\bar p$ the prior mean, and $\hat p_i$ the shrunken rate. For site 24, the reliability is $10/(10 + 25.87) = 0.279$, and the shrunken rate is $0.537 + 0.279 \times (0.100 - 0.537) = 0.415$. You can read the reliability as a share: site 24's shrunken rate gives 28 percent of the weight to the site's own raw rate and 72 percent to the program mean. `d01.do` checks the identity for all 60 sites.
+where $y_i$ is the count of completers at site $i$, $n_i$ its caseload, $\bar p$ the prior mean, and $\tilde p_i$ the shrunken rate. For site 24, the reliability is $10/(10 + 25.87) = 0.279$, and the shrunken rate is $0.537 + 0.279 \times (0.100 - 0.537) = 0.415$. You can read the reliability as a share: site 24's shrunken rate gives 28 percent of the weight to the site's own raw rate and 72 percent to the program mean. `d01.do` checks the identity for all 60 sites.
 
 The five sites from the raw bottom five look like this after shrinkage:
 
@@ -125,14 +126,15 @@ The rates of the two large sites barely move. Site 20's rate goes from 0.278 to 
 
 Field et al. (2026) show that $n_i/(n_i + \alpha + \beta)$ is also a reliability in the sense of classical test theory, the framework behind Cronbach's alpha in Section 7.1. It is the share of the variance in observed rates that comes from true differences between sites. They present it as a more coherent alternative to the Adams statistic of Section 3 below.
 
-The reliability is only as good as the prior behind it, and three conditions apply. First, one prior describes all sites, so nothing known in advance should lead you to expect one site's true rate to be higher than another's. If urban and rural sites differ for known reasons, shrink within each group with `rateshrink ... if` or fit a multilevel model, as Chapter 7 describes. Second, the prior is estimated from the sites themselves, so with few sites the estimate of $M$ is noisy; the `rateshrink` help file includes a warning about using fewer than about 10 units. Third, the estimate depends on the estimator. The R code in the paper's replication materials fits the beta-binomial prior by maximum likelihood, the method that picks the $\alpha$ and $\beta$ under which the observed counts are most probable. Stata has no built-in beta-binomial command, but `mlexp` fits the same model from its log likelihood:
+The reliability is only as good as the prior behind it, and three conditions apply. First, one prior describes all sites, so nothing known in advance should lead you to expect one site's true rate to be higher than another's. If urban and rural sites differ for known reasons, shrink within each group with `rateshrink ... if` or fit a multilevel model, as Chapter 7 describes. Second, the prior is estimated from the sites themselves, so with few sites the estimate of $M$ is noisy; the `rateshrink` help file warns about using fewer than about 20 units, and version 0.3.0 prints a note when there are fewer than 20. Third, the estimate depends on the estimator. The R code in the paper's replication materials fits the beta-binomial prior by maximum likelihood, the method that picks the $\alpha$ and $\beta$ under which the observed counts are most probable. Stata has no built-in beta-binomial command, but `mlexp` fits the same model from its log likelihood:
 
 ``` {.stata}
 mlexp (lngamma(y_comp + exp({la})) + lngamma(n - y_comp + exp({lb}))     ///
      - lngamma(n + exp({la}) + exp({lb})) - lngamma(exp({la}))           ///
      - lngamma(exp({lb})) + lngamma(exp({la}) + exp({lb}))               ///
      + lngamma(n + 1) - lngamma(y_comp + 1) - lngamma(n - y_comp + 1))
-display exp(_b[la:_cons]) + exp(_b[lb:_cons])
+scalar Mml_c = exp(_b[la:_cons]) + exp(_b[lb:_cons])
+display %5.2f Mml_c
 ```
 
 We write $\alpha = e^{la}$ and $\beta = e^{lb}$ so that both stay positive. The maximum-likelihood prior sample size is 30.95, against 25.87 from the moment estimator, and site 24's reliability under it is 0.244 instead of 0.279. The identity between reliability and shrinkage weight is the same under either estimator, but the numbers move.
@@ -158,7 +160,9 @@ On the completion measure, where rates are near the middle, the two statistics a
 
 ``` {.stata}
 rateshrink, success(y_comp) denominator(n) generate(tmp) adams(adams_c)
+drop tmp
 gen gap_c = adams_c - rel_c
+format adams_c %5.3f
 list site n y_comp raw_c rel_c adams_c if abs(gap_c) > 0.05, noobs
 
   +----------------------------------------------+
@@ -178,6 +182,10 @@ On the apprenticeship measure, where rates are near 0.09, the two statistics dif
 ``` {.stata}
 rateshrink, success(y_appr) denominator(n) generate(eb_a) ///
     rel(rel_a) adams(adams_a) id(site)
+scalar a_a  = r(alpha)
+scalar b_a  = r(beta)
+scalar M_a  = a_a + b_a
+scalar sig2 = a_a*b_a/(M_a^2*(M_a + 1))     // the signal, used in Exercise 2
 
 Empirical-Bayes shrinkage (ebbeta), 60 units
   prior: Beta(alpha, beta); prior sample size = alpha + beta
@@ -237,13 +245,19 @@ foreach m in comp appr {
         drop tmp
     }
 }
+display "last year's M:    completion " %6.2f M0_comp ///
+    "   apprenticeship " %6.2f M0_appr
+display "last year floors: completion " floor0_comp_5 " and " floor0_comp_7 ///
+    "   apprenticeship " floor0_appr_5 " and " floor0_appr_7
+display "this year floors: completion " floor1_comp_5 " and " floor1_comp_7 ///
+    "   apprenticeship " floor1_appr_5 " and " floor1_appr_7
 
 last year's M:    completion  21.48   apprenticeship 120.29
 last year floors: completion 22 and 51   apprenticeship 121 and 281
 this year floors: completion 26 and 61   apprenticeship 78 and 181
 ```
 
-The table also gives the number of this year's sites under each caseload.
+The table below repeats the caseloads and adds the number of this year's sites under each one.
 
 | Target reliability | Completion, last year's prior | Completion, this year's prior | Apprenticeship, last year's prior | Apprenticeship, this year's prior |
 |---|---|---|---|---|
@@ -253,14 +267,16 @@ The table also gives the number of this year's sites under each caseload.
 
 The floor differs by measure. A site's completion rate reaches a reliability of 0.7 at 51 enrollees under last year's prior, while its apprenticeship rate needs 281. The difference comes from the spread of true rates relative to chance. Under this year's priors, true completion rates have a standard deviation of 0.0962 around 0.54, and true apprenticeship rates have a standard deviation of 0.0324 around 0.09. When true rates differ less from site to site, a site needs more cases before we can tell its rate apart from the others.
 
-The floor moves from year to year. The completion ranking floor is 51 from last year's data and 61 from this year's, and the apprenticeship floor is 281 and 181. The true rates are the same in both years of the simulation, so the whole change is estimation noise in $M$. The noise is largest for the low-rate measure, where most sites have only a few events. The maximum-likelihood estimates of Section 2 add a further spread (Exercise 5). Round the floor, keep it for the year, report this year's $M$ in the methods note, and revisit the floor with several years of data.
+The floor moves from year to year. The completion ranking floor is 51 from last year's data and 61 from this year's, and the apprenticeship floor is 281 and 181. The true rates are the same in both years of the simulation, so the whole change is estimation noise in $M$. The noise is largest for the low-rate measure, where half the sites have seven or fewer events. The maximum-likelihood estimates of Section 2 add a further spread (Exercise 5). Round the floor, keep it for the year, report this year's $M$ in the methods note, and revisit the floor with several years of data.
 
 A floor can rule out a ranking altogether. Under the plan, 44 of the 60 sites fall under the apprenticeship ranking floor of 281, so only 16 sites could be ranked. For a measure like this, the program can report apprenticeship placement for the program as a whole, or pool two or three years for each site before it ranks anyone.
 
-A simulation can also show what the floor protects against, because there we know the true rates. The table below shows, by caseload band, the mean distance between each site's raw or shrunken completion rate and its true completion rate. This is a *simulation only* check.
+A simulation can also show what the floor protects against, because there we know the true rates. The table below shows, by caseload band, the mean distance between each site's raw or shrunken completion rate and its true completion rate. This is a *simulation-only* check.
 
 ``` {.stata}
 gen band = cond(n < 22, 1, cond(n < 51, 2, 3))
+label define band 1 "under 22" 2 "22 to 50" 3 "51 or more"
+label values band band
 gen err_raw = abs(raw_c - true_c)
 gen err_eb  = abs(eb_c  - true_c)
 tabstat err_raw err_eb, by(band) statistics(mean n) format(%5.3f) nototal
@@ -287,33 +303,34 @@ The floor determines whose rate can be ranked. A separate question is whether a 
 ``` {.stata}
 rateshrink, success(y_comp) denominator(n) generate(tmp) ///
     threshold(0.45) pbelow(pb_c)
+drop tmp
 format pb_c %5.3f
 list site n y_comp raw_c eb_c rel_c pb_c if raw_c < 0.45, noobs
 
-  +----------------------------------------------------+
-  | site     n   y_comp   raw_c    eb_c   rel_c   pb_c |
-  |----------------------------------------------------|
+  +-----------------------------------------------------+
+  | site     n   y_comp   raw_c    eb_c   rel_c    pb_c |
+  |-----------------------------------------------------|
   |    1    63       28   0.444   0.471   0.709   0.346 |
   |    3   149       52   0.349   0.377   0.852   0.976 |
   |    6   377      150   0.398   0.407   0.936   0.960 |
   |    8    29        9   0.310   0.417   0.529   0.693 |
   |   14   299      117   0.391   0.403   0.920   0.957 |
-  |----------------------------------------------------|
+  |-----------------------------------------------------|
   |   19    27       11   0.407   0.471   0.511   0.384 |
   |   20   259       72   0.278   0.301   0.909   1.000 |
   |   24    10        1   0.100   0.415   0.279   0.670 |
   |   31    25       11   0.440   0.489   0.491   0.290 |
   |   48    14        4   0.286   0.448   0.351   0.512 |
-  |----------------------------------------------------|
+  |-----------------------------------------------------|
   |   57    13        5   0.385   0.486   0.334   0.330 |
-  +----------------------------------------------------+
+  +-----------------------------------------------------+
 ```
 
 Eleven sites have raw completion rates under 0.45. Four of them, sites 3, 6, 14, and 20, have a probability of 0.9 or more that their true rate is below the benchmark, and each has at least 149 enrollees. Site 24, last on the raw list, has a probability of 0.670. Site 1 has a raw rate of 0.444, just under the benchmark, and a probability of 0.346, because with 63 enrollees we cannot tell a rate of 0.444 from 0.45, and the prior mean is 0.537. Applied Example 7.1 flags a county only when this probability is at least 0.9, and the plan here uses the same rule.
 
 The probability treats the fitted $\alpha$ and $\beta$ as known, so it leaves out the uncertainty in the prior, and with few sites it can overstate the evidence; we have not measured the size of that effect here. It also assumes the beta prior describes the sites, the same condition as in Section 2.
 
-The simulation lets us check both rules against the truth. This is a *simulation only* check. Ten sites have true completion rates below 0.45.
+The simulation lets us check both rules against the truth. This is a *simulation-only* check. Ten sites have true completion rates below 0.45.
 
 ``` {.stata}
 gen byte raw_below  = raw_c  < 0.45
@@ -386,6 +403,7 @@ list site n raw_c eb_c eb_c_lb eb_c_ub pb_c flag if rank_c <= 5, noobs
 Fourth, list the small sites from the raw bottom five as the scorecard will show them:
 
 ``` {.stata}
+sort site
 list site n raw_c eb_c eb_c_lb eb_c_ub pb_c status ///
     if inlist(site, 24, 48, 8), noobs
 
@@ -406,7 +424,7 @@ Forty sites are ranked, 8 are shown with a caution, and 12 are shown pooled. The
 
 Two of the raw bottom five, sites 20 and 3, are also in the ranked bottom five. The other three are small sites. Site 24 had one completer among 10 enrollees. The scorecard shows its shrunken rate of 0.415 with an interval from 0.284 to 0.551, and the note says the site has too few enrollees to rank.
 
-The floor keeps site 24 out of the ranking, but the site's problem may still be real. In the simulation we know that site 24 has the second-lowest true completion rate in the program, 0.321. This is a *simulation only* fact, and no real scorecard could show it. The scorecard's own numbers are consistent with it: a probability of 0.670 that the true rate is below 0.45. A site of this size cannot reach the ranking floor soon. At about 10 enrollees a year, even five years of pooled data would leave site 24 short of 51. For sites this small, a file review or a site visit is a better way than a rate to answer the board's question.
+The floor keeps site 24 out of the ranking, but the site's problem may still be real. In the simulation we know that site 24 has the second-lowest true completion rate in the program, 0.321. This is a *simulation-only* fact, and no real scorecard could show it. The scorecard's own numbers are consistent with it: a probability of 0.670 that the true rate is below 0.45. A site of this size cannot reach the ranking floor soon. At about 10 enrollees a year, even five years of pooled data would leave site 24 short of 51. For sites this small, a file review or a site visit is a better way than a rate to answer the board's question.
 
 A methods note for this scorecard could read:
 
@@ -452,6 +470,7 @@ $M = 25.87$, so $n \ge 25.87 \times 0.8/0.2 = 103.47$, and the smallest whole ca
 rateshrink, success(y_comp) denominator(n) generate(tmp) minrel(0.8)
 display r(minn)
 count if n < r(minn)
+drop tmp
 ```
 
 `minrel(0.8)` reports 104, and 28 of the 60 sites have fewer than 104 enrollees. Under this year's prior, raising the ranking target from 0.7 to 0.8 moves the floor from 61 to 104 enrollees and the count of unranked sites from 23 to 28.
@@ -516,13 +535,18 @@ Apply the flag rule to apprenticeship placement with a benchmark of 0.05. No sit
 ::: {.callout-tip collapse="true"}
 ## Hint
 
-Run `rateshrink` with `threshold(0.05) pbelow(pb_a)`, then `display %4.2f pb_a[51]` and `display %6.4f pb_a[51]`.
+Run `rateshrink` with `threshold(0.05) pbelow(pb_a)`, then `sort site`, so that observation 51 is site 51, and `display %4.2f pb_a[51]` and `display %6.4f pb_a[51]`.
 :::
 
 ::: {.callout-note collapse="true"}
 ## Answer
 
 ``` {.stata}
+rateshrink, success(y_appr) denominator(n) generate(tmp) ///
+    threshold(0.05) pbelow(pb_a)
+drop tmp
+format pb_a %5.3f
+sort site
 list site n y_appr raw_a pb_a if pb_a >= 0.7, noobs
 
   +-------------------------------------+
@@ -554,6 +578,11 @@ Copy the `mlexp` line from Section 2 and replace `y_comp` with `y_appr`. The flo
 The maximum-likelihood prior sample sizes are 30.95 for completion and 52.69 for apprenticeship, against 25.87 and 77.15 from the moment estimator. The ranking floors become 73 enrollees for completion and 123 for apprenticeship.
 
 ``` {.stata}
+mlexp (lngamma(y_appr + exp({la})) + lngamma(n - y_appr + exp({lb}))     ///
+     - lngamma(n + exp({la}) + exp({lb})) - lngamma(exp({la}))           ///
+     - lngamma(exp({lb})) + lngamma(exp({la}) + exp({lb}))               ///
+     + lngamma(n + 1) - lngamma(y_appr + 1) - lngamma(n - y_appr + 1))
+scalar Mml_a = exp(_b[la:_cons]) + exp(_b[lb:_cons])
 display ceil(Mml_c*7/3) "  " ceil(Mml_a*7/3)
 count if n >= 51 & n < 73
 ```
@@ -575,6 +604,12 @@ Regenerate the counties with the book's seed (part A of `d01.do`, or part (c) of
 ## Answer
 
 ``` {.stata}
+clear
+set seed 20261205
+set obs 99
+gen county = _n
+gen n = 15 + int(1200*runiform()^3)
+gen y = rbinomial(n, rbeta(6, 74))
 rateshrink, success(y) denominator(n) generate(pshrunk) ///
     minrel(0.7) threshold(0.05) pbelow(pbelow)
 count if n >= r(minn)
@@ -598,6 +633,6 @@ Booth, E. A., and Teas, E. (2027). D1: Reliability and reporting floors for your
 
 ## References
 
-Adams, J. L. (2009). *The reliability of provider profiling: a tutorial*. RAND Corporation, TR-653.
+Adams, J. L. (2009). *The reliability of provider profiling: a tutorial*. RAND Corporation, TR-653-NCQA.
 
 Field, S., Malone, P., Dong, F., Booth, E., and Hastings, P. (2026). Rethinking "signal-to-noise": a coherent beta-binomial reliability formulation for assessing quality measures. *Health Services and Outcomes Research Methodology*. <https://doi.org/10.1007/s10742-026-00403-x>

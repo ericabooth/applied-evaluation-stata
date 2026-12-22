@@ -48,7 +48,7 @@ ssc install mergemap
 mergemap run build.do
 ```
 
-The table that `mergemap` prints shows this sequence:
+The table that `mergemap` prints shows this sequence (the `drop _merge` line, which removes no rows, is left out here):
 
 | Step | Rows after | What happened |
 |---|---|---|

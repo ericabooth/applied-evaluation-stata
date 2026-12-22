@@ -1,0 +1,58 @@
+# The language of each printed block that is not plain Stata input, read by tools/build_from_book.py
+# (the syntax color on the chapter pages) and tools/stata_commands.py (the command index).
+# A block that starts with the ". " prompt is a Stata session and needs no entry. Every other block
+# not listed here must be Stata input: the build stops if one of its lines starts with a word that is
+# not in _data/commands.yml.
+#   output    Stata output printed on its own
+#   text      a note, prompt, log, folder tree, or package file
+#   stata N   Stata input on the first N lines, then its output
+12_ch_07: output
+12_ch_08: text
+21_ch_04: output
+21_ch_07: output
+21_ch_10: output
+21_ch_13: output
+21_ch_15: stata 3
+22_ch_08a: python
+23_ch_08: text
+24_ch_04: output
+24_ch_23: output
+24_ch_30: output
+24_ch_33: output
+24_ch_35: output
+31_ch_02: output
+31_ch_06: stata 5
+31_ch_09a: stata 12
+31_ch_11: output
+32_ch_05: output
+32_ch_08: output
+32_ch_16: output
+41_ch_04: stata 2
+44_ch_11: html
+51_ch_01: text
+51_ch_02: text
+51_ch_04: bash
+51_ch_06: bash
+51_ch_07: bash
+51_ch_10: bash
+51_ch_12: output
+51_ch_13: latex
+51_ch_14: output
+51_ch_18: output
+51_ch_23: output
+51_ch_24: text
+51_ch_24c: output
+51_ch_25: text
+51_ch_27: output
+51_ch_29: output
+51_ch_31: text
+52_ch_04: output
+52_ch_09: output
+53_ch_02: text
+53_ch_04: text
+53_ch_06b: output
+53_ch_09: output
+53_ch_10: text
+53_ch_11: r
+53_ch_12: output
+53_ch_13: python

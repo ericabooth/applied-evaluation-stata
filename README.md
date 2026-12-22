@@ -50,7 +50,9 @@ fonttools, brotli, and pypdf into it. A full render takes about a minute.
 `build.sh` ends with `tools/check_site.py`, which fails if any internal link or image is broken,
 if a placeholder token from the generator leaked into a page, if an em or en dash appears
 outside code and reference entries, or if status wording ("in preparation", "to come", test counts)
-reaches a page. It also counts the fill-in marks. Add `--external` to test outside links, and
+reaches a page. It also fails on template text, comments left in a page, empty sections, markup in an
+image description, a `net get` line for a package the site does not serve, and any entry of the
+command index that is not in `_data/commands.yml`. It counts the fill-in marks. Add `--external` to test outside links, and
 `--publish` before the site goes live.
 
 ## Search and citation tags
@@ -70,9 +72,20 @@ The Google and Bing verification codes go in `_data/book.yml`.
 pages listed below. Each generated page starts with a `GENERATED` comment; edit the generator, the
 book, or `_data/`, never the page.
 
+Six files in `_data/` hold what the book's source cannot supply. The build stops when one of them no
+longer matches the book:
+
+| File | What it holds |
+|---|---|
+| `commands.yml` | every command the printed blocks use, and where it comes from. A word in a Stata block that is not listed stops the build, so printed output cannot enter the command index. After adding one, run `tools/check_commands.py` with StataNow, which asks Stata about each entry |
+| `block_languages.yml` | the printed blocks that are not Stata input (output, shell, Python, R, HTML, plain text) |
+| `needs.yml` | the setup each chapter needs besides packages, and release tags the validation results do not give |
+| `appendices.yml` | the opening text of each appendix page |
+| `captions.yml`, `wording.yml` | site wording for captions and sentences that point around the printed page |
+
 | Generated | From |
 |---|---|
-| `chapters/ch01.qmd` to `ch15.qmd`, `appa.qmd` to `appf.qmd`, `chapters/index.qmd` | chapter LaTeX, `blocks.json` (the printed code blocks), the book PDF (printed page numbers), and the 16.1 validation results, used only to tag the blocks that need a newer release ("Stata 17 or later") |
+| `chapters/ch01.qmd` to `ch15.qmd`, `appa.qmd` to `appg.qmd`, `chapters/index.qmd` | chapter LaTeX, `blocks.json` (the printed code blocks), the book PDF (printed page numbers), and the 16.1 validation results, used only to tag the blocks that need a newer release ("Stata 17 or later") |
 | `exercises/` | the exercise lists in each chapter, plus answers from `content/answers/` |
 | `worked-examples/` | the Applied Example boxes |
 | `resources/figures.qmd`, `resources/commands.qmd`, `resources/glossary.qmd`, `resources/book.bib` | the figures, the command index, the book's index (`main.ind`, as the index of terms), the bibliography |
@@ -90,13 +103,15 @@ redesign (the Tested code page and two pre-publication updates) are in `_retired
 
 ## Adding content
 
-- **A digital chapter.** Copy `digital/_template/` to `digital/dNN-short-name/` and fill it in. It is
+- **A digital chapter.** Copy `digital/_template/` to `digital/dNN-short-name/` and fill it in, add it to the
+  sidebar in `_quarto.yml`, then run `tools/digital_pdf.py dNN-short-name` to typeset its PDF (again after each edit). It is
   listed on the Digital chapters page and on the home page automatically. Folders whose names start
   with `_` are not published.
 - **A workshop, module, or talk.** Copy `learn/_template.qmd` into `learn/workshops/`,
   `learn/modules/`, or `learn/talks/`. A Quarto listing with no items breaks the page's listing
-  script, so `tools/prerender.py` (run before every render) keeps the Talks page as a draft (left out
-  of the site) and the Talks section off the Workshops page until the first talk page exists.
+  script, so `tools/prerender.py` (run before every render) keeps the Talks section off the Workshops page
+  until the first talk page exists. Before that first talk, also take the `learn/talks/index.qmd` line out
+  of the `render` list in `_quarto.yml` and add the page to the sidebar there.
 - **An update or erratum.** Add a dated `.qmd` file to `updates/posts/`. It appears on the Updates
   page, on the home page, and in the RSS feed.
 - **An exercise answer.** Add `content/answers/chNN/exKK.md` (and, if you want one,
@@ -111,9 +126,9 @@ Each of these shows a fill-in mark until it is supplied (`check_site.py` lists t
 
 - **Store links** in `_data/book.yml`. Until a store's `url` is set, Amazon, Barnes & Noble, and
   Google Play link to a search by the ISBN, and Leanpub shows a fill-in mark.
-- **Elizabeth Teas's biography** in `about/authors.qmd`, matching the back cover.
-- **The second blurb and the four reviews** in `reviews.qmd` (the first blurb, from Nathan K. Mitchell, is in).
-- **The D1 PDF and DOI** on `digital/d01-reliability-floors/index.qmd`, with the chapter's text.
+
+Two pages show what exists now and take more text when it arrives: Elizabeth Teas's biography in
+`about/authors.qmd` (to match the book's About the Authors page) and further blurbs or reviews in `reviews.qmd`.
 
 ## Publishing
 

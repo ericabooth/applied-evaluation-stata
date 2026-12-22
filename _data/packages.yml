@@ -1,5 +1,5 @@
 # Packages the book teaches, from Appendix C ("The book's toolkit").
-# group: ours-ssc | ours-github | built (the fourteen built for the book) | companion (code/ folder) | other (other authors' packages Appendix C lists)
+# group: ours-ssc | ours-github | built (the thirteen built for the book) | companion (code/ folder) | other (other authors' packages Appendix C lists)
 # install: "ssc" or a GitHub repository under github.com/ericabooth (net install from raw.githubusercontent.com)
 # chapters: a fallback only. The generator reads the chapters that use each package from the book text at each build,
 # and uses this list only if the book names the package nowhere.
@@ -11,7 +11,7 @@
 - {name: surveymap, group: ours-ssc, install: ssc, chapters: [5], what: "For each survey item, who answered, who declined, and who was never shown it, with flow and band maps of the questionnaire."}
 - {name: mergemap, group: ours-ssc, install: ssc, chapters: [6], what: "Reads a build's do-files and reports every join and row-changing step, with observed counts in run mode."}
 - {name: convertanything, group: ours-ssc, install: ssc, chapters: [4], what: "Folder trees of mixed formats to clean datasets."}
-- {name: nearmrg, group: ours-ssc, install: ssc, chapters: [6], what: "Nearest-value merges on dates and amounts, optionally within exact-match groups and with a match direction and a distance limit."}
+- {name: nearmrg, group: ours-ssc, install: ssc, chapters: [6], what: "Nearest-value merges on dates and amounts, optionally within exact-match groups and with a match direction and a distance limit. First written by Michael Blasnik and Katherine Smith."}
 - {name: validemail, group: ours-ssc, install: ssc, chapters: [5], what: "Three-tier email validation."}
 - {name: writeinput, group: ours-ssc, install: ssc, chapters: [15], what: "Write a dataset back out as input commands for replication."}
 - {name: editanything, group: ours-ssc, install: ssc, chapters: [15], what: "Open any text file for editing from the Stata command line; it finds the file on the ado-path and refuses to overwrite base files."}
@@ -30,14 +30,14 @@
 - {name: suppress, group: built, install: suppress-stata-public, chapters: [14], what: "Small-cell and complementary suppression."}
 - {name: riskscan, group: built, install: riskscan-stata-public, chapters: [14], what: "A k-anonymity scan."}
 - {name: synthgen, group: built, install: synthgen-stata-public, chapters: [14], what: "Synthetic stand-ins that approximate rank associations, with fidelity and match diagnostics."}
-- {name: peerpick, group: ours-github, install: peerpick-stata-public, chapters: [8], what: "Pick a comparison group for one unit by any of ten methods, with a balance table, a specification curve, placebo gaps, and a stability check.", note: "Add net get peerpick for the example county data."}
+- {name: peerpick, group: ours-github, install: peerpick-stata-public, chapters: [8], what: "Pick a comparison group for one unit by any of ten methods, with a balance table, a specification curve, placebo gaps, and a stability check.", note: "`net get peerpick`, with the same address, copies the example county data."}
 - {name: datadeposit, group: ours-github, install: datadeposit, chapters: [15], what: "Archive-style folders of data, codebook, and setup scripts that open the same way in Stata, R, Python, and Excel.", note: "The repository also contains the R and Python packages."}
 - {name: tripcheck, group: ours-github, install: tripcheck-stata-public, chapters: [13, 15], what: "Plant one defect at a time in a dataset, or one fault at a time in a do-file or an ado-file, rerun your checks, and report which ones they caught and which they missed."}
-- {name: driftcheck, group: ours-github, install: driftcheck-stata-public, chapters: [13], what: "Save checked answers with a data signature as a reference, and stop a later run whose answers depart from it.", note: "Add net get driftcheck for the two example files."}
-- {name: googlesheets, group: ours-github, install: googlesheets-stata-public, chapters: [3, 11, 12], what: "Read, write, format, and chart Google Sheets from Stata.", note: "Also on SSC, but install this GitHub copy, which includes all of the package's helper files."}
-- {name: dashboardbuilder, group: ours-github, install: dashboardbuilder-stata-public, chapters: [12], what: "Self-contained KPI dashboards with tiles, tabs, a benchmark selector, and per-panel CSV and PNG export, without a CDN.", note: "Also on SSC, but SSC still has version 1.3.1 and Chapter 12 needs 1.3.5, so install from GitHub."}
-- {name: webdoc2, group: ours-github, install: webdoc2-stata-public, chapters: [12], what: "Bootstrap 5 dynamic HTML reports over webdoc.", note: "Also needs ssc install webdoc and net get webdoc2."}
-- {name: sparkta2, group: ours-github, install: sparkta2-stata-public, chapters: [10], what: "Interactive maps and charts, each one HTML file, which opens without a network connection with the offline option.", note: "The first map call downloads the drawing code and boundary files."}
+- {name: driftcheck, group: ours-github, install: driftcheck-stata-public, chapters: [13], what: "Save checked answers with a data signature as a reference, and stop a later run whose answers depart from it.", note: "`net get driftcheck`, with the same address, copies the example files, including the two that Chapter 13 uses. Needs Python linked to Stata, with no extra Python packages."}
+- {name: googlesheets, group: ours-github, install: googlesheets-stata-public, chapters: [3, 11, 12], what: "Read, write, format, and chart Google Sheets from Stata.", note: "Also on SSC: `ssc install googlesheets`. Needs Stata 17 or later and a one-time Google sign-in."}
+- {name: dashboardbuilder, group: ours-github, install: dashboardbuilder-stata-public, chapters: [12], what: "Self-contained KPI dashboards with tiles, tabs, a benchmark selector, and per-panel CSV and PNG export, without a CDN.", note: "Also on SSC: `ssc install dashboardbuilder`. Chapter 12 needs version 1.3.5 or later, which SSC has had since 10 December 2026."}
+- {name: webdoc2, group: ours-github, install: webdoc2-stata-public, chapters: [12], what: "Bootstrap 5 dynamic HTML reports over webdoc.", note: "Needs `webdoc` first (`ssc install webdoc`). Optional: `net get webdoc2`, with the same address, copies the page header file so that you can edit it."}
+- {name: sparkta2, group: ours-github, install: sparkta2-stata-public, chapters: [10], what: "Interactive maps and charts, each saved as one HTML file. With the `offline` option, the file opens without a network connection.", note: "Needs Stata 17 or later. The first map call downloads the drawing code and boundary files."}
 - {name: scrapessc, group: ours-github, install: scrapessc-stata-public, chapters: [15], what: "Build a local catalog of SSC package metadata on a connected machine, so an analyst on a machine with no internet access can still search for packages."}
 - {name: reachcheck, group: companion, install: code, chapters: [5], what: "Compare a responding sample's composition against target-population margins."}
 - {name: surveypull, group: companion, install: code, chapters: [5], what: "Platform-aware survey downloads built on webapi, with a dry-run option that prints the call without sending it."}
@@ -50,3 +50,17 @@
 - {name: faircheck, group: companion, install: code, chapters: [13], what: "A group-wise error audit of a binary prediction."}
 - {name: rawsweep, group: companion, install: code, chapters: [14], what: "A manifest of an intake folder, with pattern flags from a sample of each file's lines."}
 - {name: lstrfun, group: other, install: ssc, chapters: [15], what: "A community-contributed package by Dan Blanchette that applied Mata's string functions to local macros longer than Stata's own string functions could then handle."}
+- {name: estout, group: other, install: ssc, chapters: [9, 11], what: "Regression tables from stored estimates, with `eststo` and `esttab`. By Ben Jann."}
+- {name: coefplot, group: other, install: ssc, chapters: [9], what: "Plots of regression estimates with their confidence intervals. By Ben Jann."}
+- {name: webdoc, group: other, install: ssc, chapters: [12], what: "HTML or Markdown documents that include Stata output. `webdoc2` builds on it. By Ben Jann."}
+- {name: reghdfe, group: other, install: ssc, chapters: [2, 8], what: "Regression with many fixed effects. Needs `ftools` and `require`. By Sergio Correia and Noah Constantine."}
+- {name: ftools, group: other, install: ssc, chapters: [2], what: "Faster versions of common data commands for large datasets; `reghdfe` depends on it. By Sergio Correia."}
+- {name: require, group: other, install: ssc, chapters: [2], what: "Checks that installed packages have a minimum or exact version; `reghdfe` depends on it. By Sergio Correia and Matthew P. Seay."}
+- {name: gtools, group: other, install: ssc, chapters: [2], what: "Fast versions of common group commands. By Mauricio Caceres Bravo."}
+- {name: csdid, group: other, install: ssc, chapters: [8], what: "Difference-in-differences with more than two periods and staggered adoption (Callaway and Sant'Anna). By Fernando Rios-Avila, Pedro H. C. Sant'Anna, and Brantly Callaway."}
+- {name: drdid, group: other, install: ssc, chapters: [8], what: "Doubly robust difference-in-differences estimators; version 1 of `csdid` depends on it. By Fernando Rios-Avila, Pedro H. C. Sant'Anna, and Asjad Naqvi."}
+- {name: oaxaca, group: other, install: ssc, chapters: [8], what: "The Blinder-Oaxaca decomposition of a gap between two groups. By Ben Jann."}
+- {name: getcensus, group: other, install: ssc, chapters: [2, 3], what: "American Community Survey tables from the Census Bureau's API. Needs `jsonio` and a free key. By Claire Zippel, Matt Saenz, Raheem Chaudhry, and Vincent Palacios."}
+- {name: jsonio, group: other, install: ssc, chapters: [2], what: "Reads and writes JSON; `getcensus` depends on it. By Billy Buchanan."}
+- {name: educationdata, group: other, install: ssc, chapters: [3], what: "School and college data from the Urban Institute's Education Data Portal. Needs `libjson`. By Graham MacDonald."}
+- {name: libjson, group: other, install: ssc, chapters: [3], what: "A Mata library for JSON; `educationdata` depends on it. By Erik Lindsley."}

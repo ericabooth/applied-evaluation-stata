@@ -8,7 +8,7 @@ Begin with the setup for the example you intend to run. After setup, run that ex
 ## What you need
 
 - **Stata 16 or later.** The few blocks that need a newer release are marked on the chapter pages. Each companion do-file sets a `version` near its top, from 16 to 18: run it on that release or a newer one.
-- **Stata 17 or later** for three of our packages: `googlechart`, `googlesheets`, and `sparkta2`. The control file `00_control.do` needs Stata 18 or later.
+- **Stata 17 or later** for three of our packages: `googlechart`, `googlesheets`, and `sparkta2`. The control file `00_control.do` declares Stata 18. To run it on Stata 16 or 17, change its `version` and `set scheme` lines as Chapter 2 shows.
 - **Python 3** only for the chapters that call it (see [Python](#python) below).
 - **An internet connection** for the blocks that download data.
 
@@ -19,9 +19,12 @@ Example datasets that ship with Stata change between releases. Stata 16.1's copy
 **From inside Stata.** The site is a Stata download location:
 
 ```{.stata}
+* go to the site's download folder and list what it has
 net from https://ericabooth.github.io/applied-evaluation-stata/stata/
-net describe apeus          // every companion do-file
-net get apeus_ch04          // or one chapter at a time
+* copy every companion do-file into the working folder
+net get apeus
+* or copy one chapter's files
+net get apeus_ch04
 ```
 
 `net get` copies the files into your current working folder. The data files and the subfolders of `code/` (the Appendix D worked examples and the ten companion commands) come with the full download below.
@@ -42,7 +45,7 @@ Run the companion file once per machine:
 do 01_install.do
 ```
 
-It installs our packages and the community-contributed packages the chapters use. Each package is free, and `capture` lets the file rerun without error. The [Packages](../packages/index.qmd) page lists every command with its install line and the chapters that use it.
+It installs the packages the companion do-files call, and it skips any you already have. It leaves out `googlesheets` and `sparkta2` on Stata 16, because both need Stata 17. Install any other package, such as `validemail` or `scrapessc`, with its line on the Packages page. Every package is free. The [Packages](../packages/index.qmd) page lists every command with its install line and the chapters that use it.
 
 ## Store API keys outside your do-files
 
@@ -59,7 +62,7 @@ Never paste a key into a do-file you will commit to a repository. Git keeps ever
 
 Two kinds of tools in the book use Python, with different requirements.
 
-- **Stata's built-in Python integration** (the LLM examples, `dashboardbuilder`, and the streaming example in Chapter 4). Type `python query` to see which interpreter Stata uses. The interpreter must be a shared-library build; if it fails to load, point Stata at a working one with `python set exec`. Chapter 4's sieve also needs `pip install ijson` in that Python.
+- **Stata's built-in Python integration** (the LLM examples, `dashboardbuilder`, `driftcheck`, and the streaming example in Chapter 4). Type `python query` to see which interpreter Stata uses. The interpreter must be a shared-library build; if it fails to load, point Stata at a working one with `python set exec`. Chapter 4's sieve also needs `pip install ijson` in that Python.
 - **A `python3` on the system path** (`webapi` and `googlesheets`). The only requirement is that `shell python3 --version` prints a version. `webapi` needs nothing beyond Python's standard library; `googlesheets` builds its own private environment on first run.
 
 ## Google Sheets
@@ -68,7 +71,7 @@ Two kinds of tools in the book use Python, with different requirements.
 
 ## Check that it worked
 
-Run this from the `code/` folder. Each line prints a version or a path. If a line fails, revisit the setup step for the command on that line.
+Run this from the `code/` folder. Each line prints a version, a path, or, for the last line, whether your Census key is set. If a line fails, revisit the setup step for the command on that line.
 
 ```{.stata}
 display c(stata_version)

@@ -15,7 +15,7 @@ Start Stata in the `code/` folder, so each do-file finds its data and helpers by
 
 ## Data catalog
 
-Appendix F of the book, *Data used in this book*, lists each dataset with where it comes from, what one row represents, and the chapters that use it.
+[Appendix G](../chapters/appg.qmd) of the book, *Data used in this book*, lists each dataset with where it comes from, what one row represents, and the chapters that use it.
 
 ## Frozen pulls
 

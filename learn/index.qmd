@@ -18,7 +18,7 @@ listing:
     filter-ui: false
 ---
 
-You can learn the workflow in a workshop led by the authors or on your own in self-paced modules, each of which covers one stretch of the workflow. Each entry links to the chapters, worked examples, and exercises it uses.
+You can learn the workflow in a workshop led by the authors or on your own in self-paced modules, each of which covers one stretch of the workflow. Each entry links to the parts of the book and the site it uses.
 
 ## Workshops
 

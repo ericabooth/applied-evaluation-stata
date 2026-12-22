@@ -26,7 +26,7 @@ Each [chapter page](../chapters/index.qmd) follows the same order:
 
 1. **What this chapter does**, in the book's own words.
 2. **What you need** to run its code: Stata release, packages, keys, internet, and Python.
-3. **Before you trust the result**: the chapter's "What this depends on" boxes, each pairing a condition with the symptom you see when it fails.
+3. **Before you trust the result**, in the chapters that have it (2, 6, 7, 8, and 14): the "What this depends on" boxes, each pairing a condition with the symptom you see when it fails.
 4. **Test yourself**: three questions on the chapter's main decisions.
 5. **The code, block by block**, with a copy button, the page in the book, and a note on any block that needs a release newer than Stata 16.
 6. **Figures**, enlarged on click.

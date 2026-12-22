@@ -11,21 +11,21 @@ that lists its do-files, and worked answers to the exercises.
 
 The do-files were run on Stata 19 (StataNow 19.5). Each one opens with a
 `version` line naming the Stata release it was written for, from 16 to 18;
-run it on that release or a newer one. `00_control.do` needs Stata 18 or later.
+run it on that release or a newer one. `00_control.do` declares Stata 18.
+To run it on Stata 16 or 17, change its `version` and `set scheme` lines as
+Chapter 2 shows.
 
 1. Put this project folder anywhere on your machine.
 2. Open `00_control.do` and edit the single `global root` line to point at the
    project folder. That is the only path you ever edit.
 3. Run `01_install.do` once. It installs the community-contributed packages
    and the authors' packages that these do-files call, from SSC or from the
-   authors' GitHub, including `statashiny`, `dashboardbuilder`, `webdoc2`,
-   `mergemap`, and, on Stata 17 or later, `googlesheets` and `sparkta2`.
-   `ch12_dashboardbuilder.do` needs `dashboardbuilder` 1.3.5 or later, and
-   SSC still has 1.3.1, so `01_install.do` installs that package from the
-   authors' GitHub and replaces any older copy. The Chapter 12 box and the
+   authors' GitHub. On Stata 17 or later it also installs `googlesheets` and
+   `sparkta2`. `ch12_dashboardbuilder.do` needs `dashboardbuilder` 1.3.5 or
+   later, so `01_install.do` replaces any older copy. The Chapter 12 box and the
    header of `ch12_dashboardbuilder.do` give the same lines.
 
-## The fourteen book packages
+## The thirteen book packages
 
 Thirteen tools the book teaches were built alongside it, each in its own
 `<name>-stata-public/` folder one level up from this one: `projectbuilder`
@@ -45,7 +45,7 @@ Each folder contains the ado, a SMCL help file, a `test_<name>.do` battery that
 runs on synthetic data or Stata's example data, and installation files.
 `projectbuilder`, `combineall`, `datadictionary`, and `reshapehelper` are on
 SSC; the other nine install from the authors' GitHub (`<name>-stata-public`
-repositories). `01_install.do` installs all fourteen.
+repositories). `01_install.do` installs all thirteen.
 
 `projectbuilder` composes the others: it calls `convertanything` to turn a
 raw drop into `.dta`, then `combineall` to append those into the analytic
@@ -116,7 +116,7 @@ The Appendix D examples run from their own folders: `cd` to
 | `ch10_sparkta2.do` | 10 | Two `sparkta2` offline maps of the 254 Texas counties (uninsured-rate choropleth, child poverty by uninsured bivariate) from the CHR 2024 file that `ch04_chr.do` saves; needs `sparkta2` installed and Stata 17 or later. |
 | `ch11_tables.do` | 11 | Simulated participant earnings; builds the LaTeX earnings table the manuscript reads with `\input`, and the same table through `putexcel`. |
 | `ch11_googlesheets.do` | 11 | `googlesheets` workflow on CHR data (export, format, put matrix, native live charts). Runs only after the Appendix A sign-in and once you set `global SS` to your own Sheet; otherwise it prints a message and stops. |
-| `ch12_dashboardbuilder.do` | 12 | Two `dashboardbuilder` KPI dashboards (two-minute build; benchmark explorer with selector/refvalue) into `dashboards/`; self-contained HTML, no CDN; tripwires guard the (rawsum) reference row. Needs `dashboardbuilder` 1.3.5 or later, from the authors' GitHub (SSC has 1.3.1; see Setup step 3); with an older copy it stops and prints the GitHub install lines. |
+| `ch12_dashboardbuilder.do` | 12 | Two `dashboardbuilder` KPI dashboards (two-minute build; benchmark explorer with selector/refvalue) into `dashboards/`; self-contained HTML, no CDN; tripwires guard the (rawsum) reference row. Needs `dashboardbuilder` 1.3.5 or later, from SSC or the authors' GitHub; with an older copy it stops and prints the GitHub install lines. |
 | `ch12_portal.do` | 12 | Part A writes a small simulated `sites.dta` and runs the chapter's webdoc skeleton on it (needs `webdoc`). Parts B to E keep the other suite listings (webdoc2, statashiny, the footer stamp, and the webapi/googlesheets to googlechart/statashiny to webdoc2 pipeline) inside `if 0` blocks, because they need the packages and open a browser. Part F scaffolds the portal folder and a stamped README with no packages or network. Works in a `ch12_portal` folder under Stata's temporary folder. |
 | `ch13_backbone.do` | 13 | The Stata-as-backbone loop, meant for a batch run from `code/`: (a) an LLM-proposed step (`120_clean.do`) made trustworthy by `assert` tripwires, with the two wrong guesses replayed; (b) the option-name test of "Testing for the machines you do not have" (it passes on StataNow 19.5 and gives rc 9 on Stata 16.1); (c) `test_paths.do`, written to a `ch13_paths` folder under Stata's temporary folder, whose path the file prints, for the shell test the chapter runs there. |
 | `ch13_parallel.do` | 13 | Parallel patterns: a bootstrap split into four chunks, run one after another here and combined to 1,000 replicates. The header gives the shell lines that run the chunks at once and the fan-out review harness that judges each run by its log, not its exit code. Works in a `ch13_parallel` folder under Stata's temporary folder, where it writes and keeps `boot_worker.do` and `boot_combine.do` for the parallel launch, and prints that folder's path. |

@@ -8,9 +8,9 @@ Each entry starts from what you see. Most came up when we ran the book's code on
 ## Python
 
 ::: {.callout-note collapse="true" icon="false"}
-## Stata 16.1 stops on a `for` loop or `with` block inside `python:` with an IndentationError, r(7102)
+## Stata 16.1 stops on a `for` loop inside `python:` with an IndentationError, r(7102)
 
-**Cause.** Stata 16.1 rejects compound Python statements (`for`, `with`, `if`) typed inside a `python:` block. StataNow 19.5 accepts the same lines.
+**Cause.** Stata 16.1 can reject a loop typed inside a `python:` block, as it did with the loop in Chapter 4's streaming example. StataNow 19.5 accepts the same lines.
 
 **Fix.** Save the Python lines in a file and run it with `python script myfile.py, args(...)`, which works on both releases. Chapter 4's streaming example does this for the same reason.
 :::
@@ -48,7 +48,7 @@ Each entry starts from what you see. Most came up when we ran the book's code on
 
 **Cause.** An older copy of the package is installed, for example from an earlier SSC release.
 
-**Fix.** Rerun the package's own install line with the `replace` option: `ssc install <name>, replace` for a package from SSC, or the `net install` line on the [Packages](../packages/index.qmd) page for a package from GitHub. `dashboardbuilder` must come from GitHub, because SSC has an older release. `ado update, update` updates every package installed from SSC. Run `which <name>` to see the version you have.
+**Fix.** Rerun the package's own install line with the `replace` option: `ssc install <name>, replace` for a package from SSC, or the `net install` line on the [Packages](../packages/index.qmd) page for a package from GitHub. Run `which <name>` to see the version you have. Chapter 12 needs `dashboardbuilder` 1.3.5 or later, and `ssc install dashboardbuilder, replace` installs it. `ado update, update` updates every installed package, from SSC or GitHub, so run it only when you mean to update them all (Chapter 2 shows how to keep versions fixed).
 :::
 
 ::: {.callout-note collapse="true" icon="false"}

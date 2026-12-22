@@ -1,0 +1,34 @@
+# Setup a chapter's code needs beyond Stata and packages, shown in its "What you need" box
+# (tools/build_from_book.py). Written by hand, because the code alone does not say it: checked against
+# Appendix A and the packages' own files, 22 December 2026.
+ch02:
+  - "`convertanything` and `combineall`, which `projectbuilder` calls to convert and append files (without them it skips that step)"
+ch03:
+  - "a free Census API key for the `getcensus` block, stored as [Install and set up](../start/install.qmd) shows (the other sources need no key)"
+  - "a `python3` on the system path, which `webapi` uses"
+ch04:
+  - "Python 3 linked to Stata, with the `ijson` package (`pip install ijson`), for the streaming example only"
+  - "R with its `haven` package, or Python with `pyreadr`, for the `importr` block only"
+ch05:
+  - "a `python3` on the system path if you use `surveypull` to download responses"
+ch06:
+  - "`convertanything`, which `projectbuilder` calls to convert the files it takes in"
+ch11:
+  - "a `python3` on the system path and a one-time Google sign-in for `googlesheets` ([Install and set up](../start/install.qmd))"
+ch12:
+  - "Python 3 linked to Stata for `dashboardbuilder`"
+  - "a `python3` on the system path for `webapi`, if you rebuild the portal"
+ch13:
+  - "Python 3 linked to Stata for `driftcheck`"
+ch15:
+  - "R with its `haven` package, or Python with `pandas`, only for the lines that open the deposit in those languages (`datadeposit` also uses R to write the `.rds` copy, and skips that file if R is not installed)"
+# do-files of these chapters also read data/, clean/, or a subfolder of code/, which net get does not copy
+full_download: [ch05, ch10, ch11, ch13, ch14, ch15]
+releases:      # blocks whose validation script gives a different reason for not running on 16.1
+  32_ch_06: "Stata 18 or later"
+  42_ch_05: "Stata 17 or later"
+  44_ch_14: "Stata 17 or later"
+appf:
+  - "Python 3 linked to Stata for `driftcheck`"
+  - "the package's example files, which `net get driftcheck` copies to your folder (its line is on the [Packages](../packages/index.qmd#driftcheck) page)"
+  - "`notes_ref.dta`, the saved reference, which you make by running block [51_ch_24b](ch13.qmd#51_ch_24b) of Chapter 13 first"
