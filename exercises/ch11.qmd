@@ -124,7 +124,7 @@ Two cautions follow from this. First, the coefficient on hours stayed near the t
 
 ## Exercise 11.3
 
-In `ch11_googlesheets.do`, add a `formula()` call beside the `value()` call in `N3` that computes the same mean from the uninsured column in the Sheet, for example `cell(O3) formula("=ROUND(AVERAGE(H2:H52),1)")`. Edit an uninsured rate in column H in the browser, and confirm that `O3` updates while `N3` stays as written.
+In `ch11_googlesheets.do`, find the `value()` call that writes `N3`, and add a `formula()` call beside it that computes the same mean from the uninsured column in the Sheet, for example `cell(O3) formula("=ROUND(AVERAGE(H2:H52),1)")`. Edit an uninsured rate in column H in the browser, and confirm that `O3` updates while `N3` stays as written.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -156,7 +156,7 @@ The two cells mean different things. `N3` is a snapshot of what the do-file comp
 
 ## Exercise 11.4
 
-Break the read-back check on purpose. Change the `assert _N == 51` line to expect `52` rows, rerun the import step, and confirm the do-file stops with an assertion error rather than passing silently.
+Break the read-back check on purpose. In the line `assert _N == 51`, change 51 to 52, rerun the import step, and confirm that the do-file stops with an assertion error.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -285,7 +285,7 @@ list, noobs
 
 The code-written cells moved (the mean to 8.6, the maximum to Oklahoma's 14.3). The typed cell still shows 8.8, and nothing in the table marks it as stale, because it is formatted like the cells around it.
 
-**Comparison with Reinhart and Rogoff.** Herndon, Ash, and Pollin (2014) found a formula whose range stopped five rows short, so an average covered fifteen of twenty countries. The mechanism differs (there a range that was too short, here a number that was never linked), but the result is the same class of error: a cell that looks like the others and no longer agrees with the data it is supposed to summarize, with no warning in the rendered table. In both cases the defense is the same: write every client-facing number from code, and read the output back and compare it with what the code computed ([Section 11.1.1](../chapters/ch11.qmd)).
+**Comparison with Reinhart and Rogoff.** Herndon, Ash, and Pollin (2014) found a formula whose range stopped five rows short, so an average covered 15 of 20 countries. The mechanism differs (there a range that was too short, here a number that was never linked), but the result is the same class of error: a cell that looks like the others and no longer agrees with the data it is supposed to summarize, with no warning in the rendered table. In both cases the defense is the same: write every client-facing number from code, and read the output back and compare it with what the code computed ([Section 11.1.1](../chapters/ch11.qmd)).
 :::
 
 ## Exercise 11.7

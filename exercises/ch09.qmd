@@ -20,7 +20,7 @@ Start from the two `graph hbar` commands in [Section 9.1](../chapters/ch09.qmd) 
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Your own outcome is the real test. The worked version uses the industry of each woman in `nlsw88`, a categorical variable with twelve values, drawn first in the cluttered style of the left panel of Figure 9.1 and then stripped and sorted:
+Your own outcome is the real test. The worked version uses the industry of each woman in `nlsw88`, a categorical variable with 12 values, drawn first in the cluttered style of the left panel of Figure 9.1 and then stripped and sorted:
 
 ```stata
 sysuse nlsw88, clear
@@ -140,7 +140,7 @@ With four panels in one row, the do-file sets the panel titles in a smaller size
 
 ## Exercise 9.3
 
-Predict, before you compute it, whether the wage interval in Figure 9.6 stays clear of zero after you drop `south` as a control. Rerun the three regressions without `south` and check your prediction.
+Predict, before you compute it, whether the union wage estimate in Figure 9.6 grows or shrinks after you drop `south` as a control, and say why. Rerun the three regressions without `south` and check your prediction, including whether the wage interval still clears zero.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -300,7 +300,7 @@ What got easier to see in the redraw:
 
 - The order of the middle categories. Public administration (12.2 percent) and transport, communications, and utilities (10.5 percent) are slices of similar size in the pie, and in the bar chart their order is immediate.
 - The small categories. Six industries account for under 2 percent each; in the pie they are slivers in similar colors, and two of them (agriculture and business services) are hard to tell apart in the legend.
-- The values themselves, which are printed on the bars, so the legend of eleven entries is gone.
+- The values themselves, which are printed on the bars, so the legend of 11 entries is gone.
 
 Both releases draw the same charts; Stata 16.1 capitalizes some labels differently. A good answer on your own figure covers these points:
 
@@ -311,7 +311,7 @@ Both releases draw the same charts; Stata 16.1 capitalizes some labels different
 
 ## Exercise 9.7
 
-Draft a figure inventory for a report you have already delivered, with one row per exhibit and columns for its message sentence, audience, source do-file, and status. Mark every row whose message fails the so-what test of Section 9.6.
+Draft a figure inventory for a report you have already delivered, with one row per exhibit and columns for its message sentence, audience and venue, source do-file, and status. Mark every row whose message fails the so-what test of Section 9.6.
 
 ::: {.callout-tip collapse="true"}
 ## Hint

@@ -30,7 +30,7 @@ This appendix lists the datasets the book's examples use, where each one comes f
 | CDC PRAMS | One public Excel workbook of 2022 indicators, included in `code/appendix_d/prams/` | jurisdiction | [4](ch04.qmd), [D](appd.qmd) |
 | Texas STAAR | Education Data Center repository, version 3.1. A 1.6 MB extract is included in `code/appendix_d/staar/` | school-grade-subject-year | [2](ch02.qmd), [6](ch06.qmd), [D](appd.qmd) |
 | Census and ACS endpoints | The API patterns of Chapter [3](ch03.qmd) | varies by pull | [3](ch03.qmd) |
-| Simulated data | Built in each chapter's do-file with a fixed seed (most use `set seed 20260704`) | varies by demonstration | [1](ch01.qmd), [5](ch05.qmd), [6](ch06.qmd), [7](ch07.qmd), [8](ch08.qmd), [9](ch09.qmd), [10](ch10.qmd), [11](ch11.qmd), [12](ch12.qmd), [13](ch13.qmd), [15](ch15.qmd) |
+| Simulated data | Built in each chapter's do-file with a fixed seed (most use `set seed 20260704`) | varies by demonstration | [1](ch01.qmd), [5](ch05.qmd), [6](ch06.qmd), [7](ch07.qmd), [8](ch08.qmd), [9](ch09.qmd), [10](ch10.qmd), [11](ch11.qmd), [12](ch12.qmd), [13](ch13.qmd), [15](ch15.qmd), [F](appf.qmd) |
 
 ## Updates and errata {.unnumbered}
 

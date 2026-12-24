@@ -6,7 +6,7 @@
     - "A file the agency masked under FERPA; decode the masking codes in cleaning"
   answer: 1
   why: "In the triage read, a file a tenth the size of its siblings is usually an error page saved under a data filename, and a zero-byte file is a failed download even when the manifest says done. Re-pull any file that fails the size check before you do other work on the tree."
-  section: "A real case: downloading thirteen years of Texas school report cards"
+  section: "A real case: downloading 13 years of Texas school report cards"
   source: "22_ch04.tex:51"
 
 - q: "The chapter's county need index is the mean of each county's premature-death and child-poverty z-scores. A county one standard deviation above the Texas mean on premature death and exactly at the mean on child poverty gets what index, and what does it mean?"

@@ -5,7 +5,7 @@
     - "The column with the most missing values"
     - "The sensitive outcome column, such as a diagnosis"
   answer: 0
-  why: "Singleton cells cluster in rare combinations, and those almost always involve the variable with the most categories. Collapsing industry from twelve groups to three cut the number of unique people from 24 to 3."
+  why: "Singleton cells cluster in rare combinations, and those almost always involve the variable with the most categories. Collapsing industry from 12 groups to three cut the number of unique people from 24 to 3."
   section: "Why removing names is not enough when quasi-identifiers remain"
   source: "52_ch14.tex:172"
 

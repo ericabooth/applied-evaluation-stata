@@ -385,7 +385,7 @@ A good answer covers:
 
 ## Exercise 10.8
 
-*Write the refresh calendar.* Following Section 10.7, draft a one-page refresh note for the portal deliverable of Applied Example 10.1. Name the person responsible for reruns of `ch10_smallmult.do`, the trigger that prompts a rerun, and a filename pattern for archiving superseded HTML. Confirm that the next-quarter refresh is a one-line change by finding the single line you must edit at rerun time, and move this value into a header local.
+*Write the refresh calendar.* Following Section 10.7, draft a one-page refresh note for the portal deliverable of Applied Example 10.1. Name the person responsible for reruns of `ch10_smallmult.do`, the trigger that prompts a rerun, and a filename pattern for archiving superseded HTML. Confirm that the next-quarter refresh is a one-line change by finding the single line you must edit at rerun time, and move this value into a header local.
 
 ::: {.callout-tip collapse="true"}
 ## Hint

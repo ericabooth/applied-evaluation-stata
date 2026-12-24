@@ -65,7 +65,7 @@ Every printed block, section by section, with its output where the book prints i
 ```
 
 ```{=html}
-<div class="block-head" id="51_ch_02"><span class="bid">51_ch_02</span> <span class="kind">Text</span>  <span class="bmeta">p. 282</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2051_ch_02%20(Chapter%2013)">report a problem</a></div>
+<div class="block-head" id="51_ch_02"><span class="bid">51_ch_02</span> <span class="kind">Text</span>  <span class="bmeta">p. 281</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2051_ch_02%20(Chapter%2013)">report a problem</a></div>
 ```
 
 ``` {.text}
@@ -246,7 +246,7 @@ HOME="$PWD/fakehome" TMPDIR="$PWD/tmp dir/" stata-se -b do test_paths.do
 ### 13.2 An evidence ledger for every number and reference
 
 ```{=html}
-<div class="block-head" id="51_ch_11"><span class="bid">51_ch_11</span>  <span class="bmeta">p. 291</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2051_ch_11%20(Chapter%2013)">report a problem</a></div>
+<div class="block-head" id="51_ch_11"><span class="bid">51_ch_11</span>  <span class="bmeta">p. 290</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2051_ch_11%20(Chapter%2013)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -467,7 +467,7 @@ divergent delta=0.6500 route=HUMAN
 ### 13.6 Making an LLM's answers replicable
 
 ```{=html}
-<div class="block-head" id="51_ch_24"><span class="bid">51_ch_24</span> <span class="kind">Text</span>  <span class="bmeta">p. 304</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2051_ch_24%20(Chapter%2013)">report a problem</a></div>
+<div class="block-head" id="51_ch_24"><span class="bid">51_ch_24</span> <span class="kind">Text</span>  <span class="bmeta">p. 303</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2051_ch_24%20(Chapter%2013)">report a problem</a></div>
 ```
 
 ``` {.text}

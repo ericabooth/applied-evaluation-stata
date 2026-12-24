@@ -62,17 +62,17 @@ twoway (scatter row run if !differs, msymbol(square) msize(medlarge) ///
        (scatter row run if differs, msymbol(square) msize(medlarge) ///
             mcolor(navy) mlcolor(navy)), ///
     xline(10.5, lpattern(dash) lcolor(maroon)) ///
-    xlabel(1(1)20, labsize(vsmall)) ///
-    xlabel(`labs', axis(2) labsize(vsmall) noticks) ///
-    xtitle("Run", size(small)) ///
-    xtitle("Percent of records that agree with the reference", axis(2) size(small)) ///
-    ylabel(`ylabs', angle(0) labsize(vsmall) noticks nogrid) ///
+    xlabel(1(1)20, labsize(small)) ///
+    xlabel(`labs', axis(2) labsize(small) noticks) ///
+    xtitle("Run", size(medsmall)) ///
+    xtitle("Percent of records that agree with the reference", axis(2) size(medsmall)) ///
+    ylabel(`ylabs', angle(0) labsize(small) noticks nogrid) ///
     yscale(reverse) ytitle("") ///
-    text(21.4 5.5 "Version A: 10 replicate runs", size(small)) ///
-    text(21.4 15.5 "Version B", size(small)) ///
+    text(21.4 5.5 "Version A: 10 replicate runs", size(medsmall)) ///
+    text(21.4 15.5 "Version B", size(medsmall)) ///
     yscale(range(0.5 21.8)) ///
     legend(order(2 "Answer differs from the reference" 1 "Same answer") ///
-        rows(1) size(small) position(6)) ///
+        rows(1) size(medsmall) position(6)) ///
     xsize(7.2) ysize(4.4) graphregion(margin(l=1 r=3 t=1 b=1))
 graph export "$figures/app_driftcheck_flipmap.png", replace width(2400)
 
@@ -86,12 +86,12 @@ generate double bound = 100 * (1 - 0.05^(1/n))
 generate str6 lab = string(bound, "%3.1f") + "%" if inlist(n, 20, 30, 50, 100)
 twoway (line bound n, lcolor(navy) lwidth(medthick)) ///
        (scatter bound n if lab != "", mcolor(navy) msize(medium) ///
-            mlabel(lab) mlabposition(1) mlabsize(small) mlabcolor(black)), ///
-    xlabel(10 20 30 50 100 150 200, labsize(small)) ///
-    ylabel(0(5)30, angle(0) labsize(small) format(%2.0f)) ///
-    xtitle("Records in the reference", size(small)) ///
-    ytitle("Change rate not ruled out (%)", size(small)) ///
-    legend(off) xsize(4.6) ysize(3.4) graphregion(margin(l=1 r=4 t=2 b=1))
+            mlabel(lab) mlabposition(1) mlabsize(medium) mlabcolor(black)), ///
+    xlabel(10 20 30 50 100 150 200, labsize(medium)) ///
+    ylabel(0(5)30, angle(0) labsize(medium) format(%2.0f)) ///
+    xtitle("Records in the reference", size(medium)) ///
+    ytitle("Change rate not ruled out (%)", size(medium)) ///
+    legend(off) xsize(4.6) ysize(3.4) graphregion(margin(l=1 r=5 t=2 b=1))
 graph export "$figures/app_driftcheck_refsize.png", replace width(2400)
 
 *--- (c) Tolerance band ---------------------------------------------------------*
@@ -114,13 +114,13 @@ twoway (rarea floor_ band r_, color(navy%12) lwidth(none)) ///
        (scatter diff ref if !outside, mcolor(gs8) msize(small) msymbol(circle)) ///
        (scatter diff ref if outside, mcolor(maroon) msize(medium) msymbol(diamond)), ///
     xscale(log) yscale(log range(1e-4 200)) ///
-    xlabel(.01 "0.01" 1 "1" 100 "100" 10000 "10,000", labsize(small)) ///
-    ylabel(1e-4 "0.0001" .01 "0.01" 1 "1" 100 "100", angle(0) labsize(small)) ///
-    xtitle("Reference value", size(small)) ///
-    ytitle("|now - reference|", size(small)) ///
-    text(0.016 0.06 "flat: absolute", size(small) placement(e)) ///
-    text(4 120 "rising: relative", size(small) placement(w)) ///
+    xlabel(.01 "0.01" 1 "1" 100 "100" 10000 "10,000", labsize(medium)) ///
+    ylabel(1e-4 "0.0001" .01 "0.01" 1 "1" 100 "100", angle(0) labsize(medium)) ///
+    xtitle("Reference value", size(medium)) ///
+    ytitle("|now - reference|", size(medium)) ///
+    text(0.035 0.02 "flat: absolute", size(medium) placement(e)) ///
+    text(4 120 "rising: relative", size(medium) placement(w)) ///
     legend(order(2 "Tolerance 0.01 x max(1, |reference|)" 3 "Within" 4 "Outside: stops the run") ///
-        rows(3) size(small) position(6)) ///
-    xsize(4.6) ysize(3.4) graphregion(margin(l=1 r=4 t=2 b=1))
+        rows(3) size(medium) position(6)) ///
+    xsize(4.6) ysize(3.4) graphregion(margin(l=1 r=5 t=2 b=1))
 graph export "$figures/app_driftcheck_tolerance.png", replace width(2400)

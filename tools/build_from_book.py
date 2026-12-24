@@ -1053,11 +1053,11 @@ def write_commands(idx):
 
 def write_packages():
     groups = [("ours-ssc", "The authors' packages on SSC", "Install with `ssc install <name>`."),
-              ("built", "The thirteen packages built for the book", "Each has its own `-stata-public` repository with tests and help; four are on SSC as well."),
+              ("built", "The 13 packages built for the book", "Each has its own `-stata-public` repository with tests and help; four are on SSC as well."),
               ("ours-github", "The authors' packages on GitHub", "Install with `net install` from the repository, as shown."),
               ("companion", "Commands in the companion code folder",
                "These are not packages: each has its own subfolder of `code/`, and the companion do-files add it to the ado-path. "
-               "To add all ten for a session, run this loop from `code/`, as Appendix C shows:\n\n```{.stata}\n"
+               "To add all 10 for a session, run this loop from `code/`, as Appendix C shows:\n\n```{.stata}\n"
                "foreach t in reachcheck surveypull nonresponse loebias ///\n    surveytracker likertscale ai_privacy_gate llmsieve ///\n"
                "    faircheck rawsweep {\n    adopath ++ \"`c(pwd)'/`t'\"\n}\n```"),
               ("other", "Other packages the book relies on",

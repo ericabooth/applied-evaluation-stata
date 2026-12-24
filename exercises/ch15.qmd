@@ -220,14 +220,14 @@ The timer report on our machine (Apple silicon, one core, as in the chapter):
    3:      6.42 /        1 =       6.4220
 ```
 
-The loop took about 47 times as long as `gen` in both releases (5.716 / 0.121 and 6.422 / 0.136). At one million rows, the same machine gave ratios of 58 (Stata 16.1) and 60 (StataNow 19.5), so the ratio fell somewhat at five million rows. The loop's time grew about in proportion to the rows (from 1.1 to 5.7 seconds in Stata 16.1), while `gen` grew a little faster than that (from 0.019 to 0.121 seconds). At times this small, `gen`'s figure is sensitive to memory allocation and to whatever else the machine is doing, so a single run gives the order of magnitude (about fifty) and should not be read as a precise multiplier.
+The loop took about 47 times as long as `gen` in both releases (5.716 / 0.121 and 6.422 / 0.136). At one million rows, the same machine gave ratios of 58 (Stata 16.1) and 60 (StataNow 19.5), so the ratio fell somewhat at five million rows. The loop's time grew about in proportion to the rows (from 1.1 to 5.7 seconds in Stata 16.1), while `gen` grew a little faster than that (from 0.019 to 0.121 seconds). At times this small, `gen`'s figure is sensitive to memory allocation and to whatever else the machine is doing, so a single run gives the order of magnitude (about 50) and should not be read as a precise multiplier.
 
-Your times will differ with your machine and your Stata edition. The point to take from the comparison is that the loop stays tens of times slower at any size, and that a five-second step at five million rows becomes a minute at fifty million, which is when the choice of method starts to matter.
+Your times will differ with your machine and your Stata edition. The point to take from the comparison is that the loop stays tens of times slower at any size, and that a five-second step at 5 million rows becomes a minute at 50 million, which is when the choice of method starts to matter.
 :::
 
 ## Exercise 15.5
 
-Break the benchmark on purpose. Change the loop body in `ch15_bench.do` so it computes `x^3` instead of `x^2`, rerun the do-file, and confirm that the `assert` comparing the three columns stops the run instead of letting the mismatched column pass silently.
+Break the benchmark on purpose. In `ch15_bench.do`, change the loop body to compute `x^3` instead of `x^2`, rerun the do-file, and confirm that the `assert` comparing the three columns stops the run instead of letting the mismatched column pass silently.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -405,7 +405,7 @@ A good answer to this exercise covers these points: the syntax line and the batt
 
 ## Exercise 15.8
 
-Run `ch15_deposit.do`. It writes the deposit to a `ch15_deposit` folder inside Stata's temporary folder and prints that folder's path at the end. In the deposit's `metadata` folder, open `nlsw88_variables.csv` in a spreadsheet, improve the label of one variable, and rerun the Stata setup script from the deposit folder (`cd` to the printed path, then `cd nlsw88_deposit` and `do setup/nlsw88_setup.do`). Confirm with `describe` that your label arrived, and say in one sentence why `datadeposit verify` now reports a problem with the folder and what you would do about it before sharing the change.
+Run `ch15_deposit.do`. It writes the deposit to a `ch15_deposit` folder inside Stata's temporary folder and prints that folder's path at the end. In the deposit's `metadata` folder, open the file `nlsw88_variables.csv` in a spreadsheet, improve the label of one variable, and rerun the Stata setup script from the deposit folder (`cd` to the printed path, then `cd nlsw88_deposit` and `do setup/nlsw88_setup.do`). Confirm with `describe` that your label arrived, and say in one sentence why `datadeposit verify` now reports a problem with the folder and what you would do about it before sharing the change.
 
 ::: {.callout-tip collapse="true"}
 ## Hint

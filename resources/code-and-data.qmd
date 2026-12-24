@@ -8,7 +8,7 @@ subtitle: "Every companion file, and where each dataset comes from"
 | Route | What you get | How |
 |---|---|---|
 | From Stata | The companion do-files and helper scripts, all at once or one chapter at a time (the data and the command subfolders come with the full download) | `net from https://ericabooth.github.io/applied-evaluation-stata/stata/`, then `net get apeus` or `net get apeus_ch04` |
-| From GitHub | The whole `code/` folder with data, subfolders, and the ten companion commands | [Download the repository as a zip](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/archive/refs/heads/main.zip), or clone it |
+| From GitHub | The whole `code/` folder with data, subfolders, and the 10 companion commands | [Download the repository as a zip](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/archive/refs/heads/main.zip), or clone it |
 | From Zenodo | An archived copy of the code and PDF of each release | Linked from [Get the book](../get-the-book.qmd) |
 
 Start Stata in the `code/` folder, so each do-file finds its data and helpers by relative path. The [`code/README.md`](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/blob/main/code/README.md) file lists every do-file with the chapter it belongs to.

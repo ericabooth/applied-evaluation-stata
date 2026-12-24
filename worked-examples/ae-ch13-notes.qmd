@@ -22,13 +22,13 @@ bibliography: ../resources/book.bib
 
 3.  **Sieve.** Run `llmsieve` across two LLMs, log the prompts and exact LLM version identifiers, and set the temperature to zero where the service allows.
 
-4.  **Verify.** Compare LLM labels with the gold standard and require kappa $\ge 0.75$ before scaling. In the chapter's simulated run, kappa was 0.82 with a bootstrap interval from 0.75 to 0.89, which is a pass, though a narrow one.
+4.  **Verify.** Compare LLM labels with the gold standard and require a point estimate of kappa $\ge 0.75$ before scaling. In the chapter's simulated run, kappa was 0.82 with a bootstrap interval from 0.75 to 0.89, which is a pass, though a narrow one.
 
 5.  **Cache.** Freeze the verified classifications to a saved dataset so the API is never called again.
 
 6.  **Correct.** For labels used in an estimate, apply the prediction-powered correction of Section 7.6 using the same random gold subset to estimate the correction, and for labels that enter a regression, use an estimand-specific correction.
 
-7.  **Disclose.** Report the method, the validation kappa, the correction, and the residual error rate (the share of gold-standard notes whose final label still differs from the human label) in the write-up.
+7.  **Disclose.** Report the method, the validation kappa, the correction, and the residual error rate (the share of gold-standard notes whose final label still differs from the human label) in the write-up. The board sentence gives the corrected barrier shares, the funder's paragraph adds the validation kappa and the correction, and the technical appendix contains the prompt-and-version log, the confusion matrix, and the residual error rate.
 
 Each guardrail appears once in the example, and the order matters: the gate runs before any note leaves its approved environment, and validation runs before any label is cached or used in an estimate.
 

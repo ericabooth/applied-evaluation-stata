@@ -47,20 +47,20 @@ capture noisily driftcheck barrier using notes_ref, id(id) ///
 
 :::: {.figure-grid}
 ::: {.fig-card}
-![](../assets/figures/app_driftcheck_flipmap.png){.lightbox group="appf" description="Twenty checked records (rows, sorted by their reference code) and twenty runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220." fig-alt="Twenty checked records (rows, sorted by their reference code) and twenty runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220."}
+![](../assets/figures/app_driftcheck_flipmap.png){.lightbox group="appf" description="Twenty checked records (rows, sorted by their reference code) and 20 runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220." fig-alt="Twenty checked records (rows, sorted by their reference code) and 20 runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220."}
 
-**Figure F.1.** Twenty checked records (rows, sorted by their reference code) and twenty runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220.
+**Figure F.1.** Twenty checked records (rows, sorted by their reference code) and 20 runs (columns). A dark tile marks an answer that differs from the reference. Runs 1 to 10 come from version A, runs 11 to 20 from version B. The numbers above the columns give the percent of records that agree with the reference in each run. Simulated data, seed 20261220.
 :::
 
 ::: {.fig-card}
 ::: {.fig-panels}
 ![](../assets/figures/app_driftcheck_refsize.png){.lightbox group="appf" description="If every record in a rerun agrees, the change rate that still cannot be ruled out, by the number of records in the reference." fig-alt="If every record in a rerun agrees, the change rate that still cannot be ruled out, by the number of records in the reference."}
 
-![](../assets/figures/app_driftcheck_tolerance.png){.lightbox group="appf" description="The rule driftcheck values uses for numbers, shown for a tolerance of 0.01 with sixty simulated values. For reference values below 1 the allowed difference is a fixed 0.01; above 1 it is 1 percent of the value. Both axes are logarithmic. Simulated data, seed 20261221." fig-alt="The rule driftcheck values uses for numbers, shown for a tolerance of 0.01 with sixty simulated values. For reference values below 1 the allowed difference is a fixed 0.01; above 1 it is 1 percent of the value. Both axes are logarithmic. Simulated data, seed 20261221."}
+![](../assets/figures/app_driftcheck_tolerance.png){.lightbox group="appf" description="The rule driftcheck values uses for numbers, shown for a tolerance of 0.01 with 60 simulated values. For reference values below 1 the allowed difference is a fixed 0.01; above 1 it is 1 percent of the value. Both axes are logarithmic. Simulated data, seed 20261221." fig-alt="The rule driftcheck values uses for numbers, shown for a tolerance of 0.01 with 60 simulated values. For reference values below 1 the allowed difference is a fixed 0.01; above 1 it is 1 percent of the value. Both axes are logarithmic. Simulated data, seed 20261221."}
 
 :::
 
-**Figure F.2.** Left: if every record in a rerun agrees, the change rate that still cannot be ruled out, by the number of records in the reference. Right: the rule `driftcheck values` uses for numbers, shown for a tolerance of 0.01 with sixty simulated values. For reference values below 1 the allowed difference is a fixed 0.01; above 1 it is 1 percent of the value. Both axes of the right panel are logarithmic. Simulated data, seed 20261221.
+**Figure F.2.** Left: if every record in a rerun agrees, the change rate that still cannot be ruled out, by the number of records in the reference. Right: the rule `driftcheck values` uses for numbers, shown for a tolerance of 0.01 with 60 simulated values. For reference values below 1 the allowed difference is a fixed 0.01; above 1 it is 1 percent of the value. Both axes of the right panel are logarithmic. Simulated data, seed 20261221.
 :::
 
 ::::

@@ -7,7 +7,7 @@ bibliography: ../resources/book.bib
 ---
 
 ::: {.chapter-meta}
-Starts on book page 109 · 36 printed code blocks · 6 figures · [7 exercises](../exercises/ch06.qmd)
+Starts on book page 107 · 36 printed code blocks · 6 figures · [7 exercises](../exercises/ch06.qmd)
 :::
 
 ## What this chapter does {.unnumbered}
@@ -63,7 +63,7 @@ Every printed block, section by section, with its output where the book prints i
 ### 6.1 Merging the unmergeable
 
 ```{=html}
-<div class="block-head" id="24_ch_01"><span class="bid">24_ch_01</span>  <span class="bmeta">p. 110</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_01%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_01"><span class="bid">24_ch_01</span>  <span class="bmeta">p. 108</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_01%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -81,7 +81,7 @@ sort id_a id_b
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_02"><span class="bid">24_ch_02</span>  <span class="bmeta">p. 110</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_02%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_02"><span class="bid">24_ch_02</span>  <span class="bmeta">p. 108</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_02%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -96,7 +96,7 @@ sort id_a id_b
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_03"><span class="bid">24_ch_03</span>  <span class="bmeta">p. 113</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_03%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_03"><span class="bid">24_ch_03</span>  <span class="bmeta">p. 111</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_03%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -108,7 +108,7 @@ list id paydate spellstart days, noobs abbreviate(10)
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_04"><span class="bid">24_ch_04</span> <span class="kind">Output</span>  <span class="bmeta">p. 113</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_04%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_04"><span class="bid">24_ch_04</span> <span class="kind">Output</span>  <span class="bmeta">p. 111</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_04%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.text}
@@ -124,7 +124,7 @@ list id paydate spellstart days, noobs abbreviate(10)
 ### 6.4 Where did this number come from?
 
 ```{=html}
-<div class="block-head" id="24_ch_05"><span class="bid">24_ch_05</span>  <span class="bmeta">p. 117</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_05%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_05"><span class="bid">24_ch_05</span>  <span class="bmeta">p. 115</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_05%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -138,7 +138,7 @@ q_hours         TWC wage file (2026q2)
 ### 6.5 Checking changes in extract structure and comparability
 
 ```{=html}
-<div class="block-head" id="24_ch_06"><span class="bid">24_ch_06</span>  <span class="bmeta">p. 118</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_06%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_06"><span class="bid">24_ch_06</span>  <span class="bmeta">p. 116</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_06%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -150,7 +150,7 @@ assert wage > 0 & wage < 500000 if !missing(wage)
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_07"><span class="bid">24_ch_07</span>  <span class="bmeta">p. 118</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_07%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_07"><span class="bid">24_ch_07</span>  <span class="bmeta">p. 116</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_07%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -163,7 +163,7 @@ r(9);
 ### 6.6 Where did the rows go?
 
 ```{=html}
-<div class="block-head" id="24_ch_08"><span class="bid">24_ch_08</span>  <span class="bmeta">p. 121</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_08%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_08"><span class="bid">24_ch_08</span>  <span class="bmeta">p. 119</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_08%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -171,7 +171,7 @@ ssc install mergemap
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_09"><span class="bid">24_ch_09</span>  <span class="bmeta">p. 121</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_09%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_09"><span class="bid">24_ch_09</span>  <span class="bmeta">p. 119</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_09%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -183,7 +183,7 @@ mergemap detail 7                  // one join, in full
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_10"><span class="bid">24_ch_10</span>  <span class="bmeta">p. 119</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_10%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_10"><span class="bid">24_ch_10</span>  <span class="bmeta">p. 118</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_10%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -218,7 +218,7 @@ mergemap: 12 events written to journal.tsv
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_11"><span class="bid">24_ch_11</span>  <span class="bmeta">p. 121</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_11%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_11"><span class="bid">24_ch_11</span>  <span class="bmeta">p. 119</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_11%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -247,7 +247,7 @@ mergemap: keep if cohort >= 2023   (30_analyze.do line 4)
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_12"><span class="bid">24_ch_12</span>  <span class="bmeta">p. 123</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_12%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_12"><span class="bid">24_ch_12</span>  <span class="bmeta">p. 121</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_12%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -259,7 +259,7 @@ mergemap draw if class == "join" & n_out < n_in   // only joins that lost rows
 ### 6.7 Document the panel as you combine the yearly files
 
 ```{=html}
-<div class="block-head" id="24_ch_13"><span class="bid">24_ch_13</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_13%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_13"><span class="bid">24_ch_13</span>  <span class="bmeta">p. 124</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_13%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -270,7 +270,7 @@ projectbuilder TWCwages, data("drop")                        ///
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_14"><span class="bid">24_ch_14</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_14%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_14"><span class="bid">24_ch_14</span>  <span class="bmeta">p. 124</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_14%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -280,7 +280,7 @@ projectbuilder TWCwages, data("drop")                        ///
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_15"><span class="bid">24_ch_15</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_15%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_15"><span class="bid">24_ch_15</span>  <span class="bmeta">p. 124</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_15%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -306,7 +306,7 @@ combineall: 3 file(s), 120 observations, 4 variables, years 2019 2020 2021
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_16"><span class="bid">24_ch_16</span>  <span class="bmeta">p. 127</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_16%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_16"><span class="bid">24_ch_16</span>  <span class="bmeta">p. 125</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_16%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -319,7 +319,7 @@ save, replace
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_17"><span class="bid">24_ch_17</span>  <span class="bmeta">p. 127</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_17%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_17"><span class="bid">24_ch_17</span>  <span class="bmeta">p. 125</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_17%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -328,11 +328,11 @@ datadictionary, dofile("TWCwages/_code/310_relabel.do") replace
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_18"><span class="bid">24_ch_18</span>  <span class="bmeta">p. 127</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_18%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_18"><span class="bid">24_ch_18</span>  <span class="bmeta">p. 125</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_18%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
-srcfind , all noreport saving("TWCwages/_documentation/lineage.dta", replace)
+srcfind, all noreport saving("TWCwages/_documentation/lineage.dta", replace)
 * the reviewer's fix: the four vintage rows name the quarters
 preserve
 use "TWCwages/_documentation/lineage.dta", clear
@@ -343,7 +343,7 @@ restore
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_19"><span class="bid">24_ch_19</span>  <span class="bmeta">p. 128</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_19%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_19"><span class="bid">24_ch_19</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_19%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -356,7 +356,7 @@ srctag apply: 2 tag(s) applied, 8 already current
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_20"><span class="bid">24_ch_20</span>  <span class="bmeta">p. 128</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_20%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_20"><span class="bid">24_ch_20</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_20%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -367,7 +367,7 @@ datadictionary, dofile("TWCwages/_code/310_relabel.do") replace
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_21"><span class="bid">24_ch_21</span>  <span class="bmeta">p. 128</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_21%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_21"><span class="bid">24_ch_21</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_21%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -375,7 +375,7 @@ datadictionary, dofile("TWCwages/_code/310_relabel.do") replace
 wage            TWC (2019q1-2021q4)
 hours           TWC (2019q1-2021q4)
 
-. srcfind , untagged noreport
+. srcfind, untagged noreport
 . assert r(n) == 0
 . srctag verify
 srctag verify: data unchanged since signing (26 Nov 2026 08:15:28)
@@ -384,7 +384,7 @@ srctag verify: data unchanged since signing (26 Nov 2026 08:15:28)
 ### 6.8 Declaring the panel: xtset and xtdescribe
 
 ```{=html}
-<div class="block-head" id="24_ch_22"><span class="bid">24_ch_22</span>  <span class="bmeta">p. 129</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_22%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_22"><span class="bid">24_ch_22</span>  <span class="bmeta">p. 127</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_22%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -394,7 +394,7 @@ xtdescribe, patterns(0)
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_23"><span class="bid">24_ch_23</span> <span class="kind">Output</span>  <span class="bmeta">p. 129</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_23%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_23"><span class="bid">24_ch_23</span> <span class="kind">Output</span>  <span class="bmeta">p. 127</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_23%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.text}
@@ -409,7 +409,7 @@ Distribution of T_i:   min      5%     25%       50%       75%     95%     max
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_24"><span class="bid">24_ch_24</span>  <span class="bmeta">p. 130</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_24%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_24"><span class="bid">24_ch_24</span>  <span class="bmeta">p. 128</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_24%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -422,7 +422,7 @@ ttest grade   if first & year == 68, by(leaver)
 ### 6.9 Reshaping into analysis-ready panels
 
 ```{=html}
-<div class="block-head" id="24_ch_25"><span class="bid">24_ch_25</span>  <span class="bmeta">p. 132</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_25%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_25"><span class="bid">24_ch_25</span>  <span class="bmeta">p. 130</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_25%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -461,7 +461,7 @@ suggested command (dry-run PASSED on 3 sample obs):
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_26"><span class="bid">24_ch_26</span>  <span class="bmeta">p. 134</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_26%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_26"><span class="bid">24_ch_26</span>  <span class="bmeta">p. 132</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_26%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -469,7 +469,7 @@ ssc install reshapehelper
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_27"><span class="bid">24_ch_27</span>  <span class="bmeta">p. 133</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_27%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_27"><span class="bid">24_ch_27</span>  <span class="bmeta">p. 131</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_27%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -482,7 +482,7 @@ tab wq wq_next, row nofreq
 ### 6.10 Where should all these files be stored?
 
 ```{=html}
-<div class="block-head" id="24_ch_28"><span class="bid">24_ch_28</span>  <span class="bmeta">p. 136</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_28%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_28"><span class="bid">24_ch_28</span>  <span class="bmeta">p. 134</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_28%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -492,7 +492,7 @@ duplicates report studentid     // if not, how bad is it?
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_29"><span class="bid">24_ch_29</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_29%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_29"><span class="bid">24_ch_29</span>  <span class="bmeta">p. 136</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_29%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -509,7 +509,7 @@ frame indlevel {
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_30"><span class="bid">24_ch_30</span> <span class="kind">Output</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_30%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_30"><span class="bid">24_ch_30</span> <span class="kind">Output</span>  <span class="bmeta">p. 136</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_30%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.text}
@@ -524,7 +524,7 @@ frame indlevel {
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_31"><span class="bid">24_ch_31</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_31%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_31"><span class="bid">24_ch_31</span>  <span class="bmeta">p. 136</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_31%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -533,7 +533,7 @@ frget ind_wage n_women, from(indlevel)
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_32"><span class="bid">24_ch_32</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_32%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_32"><span class="bid">24_ch_32</span>  <span class="bmeta">p. 136</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_32%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -544,7 +544,7 @@ tabulate above
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_33"><span class="bid">24_ch_33</span> <span class="kind">Output</span>  <span class="bmeta">p. 139</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_33%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_33"><span class="bid">24_ch_33</span> <span class="kind">Output</span>  <span class="bmeta">p. 137</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_33%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.text}
@@ -559,7 +559,7 @@ at or below |      1,442       64.61       64.61
 ### 6.11 Diagnosing and reporting missing data
 
 ```{=html}
-<div class="block-head" id="24_ch_34"><span class="bid">24_ch_34</span>  <span class="bmeta">p. 140</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_34%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_34"><span class="bid">24_ch_34</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_34%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -572,7 +572,7 @@ misstable patterns ln_wage hours ///
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_35"><span class="bid">24_ch_35</span> <span class="kind">Output</span>  <span class="bmeta">p. 140</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_35%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_35"><span class="bid">24_ch_35</span> <span class="kind">Output</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_35%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.text}
@@ -597,7 +597,7 @@ misstable patterns ln_wage hours ///
 ```
 
 ```{=html}
-<div class="block-head" id="24_ch_36"><span class="bid">24_ch_36</span>  <span class="bmeta">p. 141</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_36%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_36"><span class="bid">24_ch_36</span>  <span class="bmeta">p. 139</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_36%20(Chapter%206)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -629,9 +629,9 @@ graph export "ch06_missmap.png", replace width(2400)
 :::
 
 ::: {.fig-card}
-![](../assets/figures/ch06_mergemap_flow.png){.lightbox group="ch06" description="The linking do-file after mergemap run, drawn horizontally with the run’s observed counts inside the boxes. The roster’s 2,400 rows meet the earnings file at a 1:1 merge covering 97 percent of the master and every row of the using file, and 73 unmatched participants stay in the data because the call said keep(1 3). The county merge to its right narrows the file to 1,967, with coverage of 82 percent of the master and the flagged line !! 433 master-only dropped by keep(match). The figure draws one do-file of the three, and mergemap reported this choice as “hidden: 8 by the if; 4 of 12 events drawn”. The receipt in the chapter’s code lists all twelve events. The do-file runs the build twice, and the second run, drawn here, replaced the analysis.dta that the first run saved, so the box reads “[overwritten]”. Built by ch06_mergemap.do." fig-alt="The linking do-file after mergemap run, drawn horizontally with the run’s observed counts inside the boxes. The roster’s 2,400 rows meet the earnings file at a 1:1 merge covering 97 percent of the master and every row of the using file, and 73 unmatched participants stay in the data because the call said keep(1 3). The county merge to its right narrows the file to 1,967, with coverage of 82 percent of the master and the flagged line !! 433 master-only dropped by keep(match). The figure draws one do-file of the three, and mergemap reported this choice as “hidden: 8 by the if; 4 of 12 events drawn”. The receipt in the chapter’s code lists all twelve events. The do-file runs the build twice, and the second run, drawn here, replaced the analysis.dta that the first run saved, so the box reads “[overwritten]”. Built by ch06_mergemap.do."}
+![](../assets/figures/ch06_mergemap_flow.png){.lightbox group="ch06" description="The linking do-file after mergemap run, drawn horizontally with the run’s observed counts inside the boxes. The roster’s 2,400 rows meet the earnings file at a 1:1 merge covering 97 percent of the master and every row of the using file, and 73 unmatched participants stay in the data because the call said keep(1 3). The county merge to its right narrows the file to 1,967, with coverage of 82 percent of the master and the flagged line !! 433 master-only dropped by keep(match). The figure draws one do-file of the three, and mergemap reported this choice as “hidden: 8 by the if; 4 of 12 events drawn”. The receipt in the chapter’s code lists all 12 events, and the small gray number above a box is that event’s number in the receipt. The do-file runs the build twice, and the second run, drawn here, replaced the analysis.dta that the first run saved, so the box reads “[overwritten]”. Built by ch06_mergemap.do." fig-alt="The linking do-file after mergemap run, drawn horizontally with the run’s observed counts inside the boxes. The roster’s 2,400 rows meet the earnings file at a 1:1 merge covering 97 percent of the master and every row of the using file, and 73 unmatched participants stay in the data because the call said keep(1 3). The county merge to its right narrows the file to 1,967, with coverage of 82 percent of the master and the flagged line !! 433 master-only dropped by keep(match). The figure draws one do-file of the three, and mergemap reported this choice as “hidden: 8 by the if; 4 of 12 events drawn”. The receipt in the chapter’s code lists all 12 events, and the small gray number above a box is that event’s number in the receipt. The do-file runs the build twice, and the second run, drawn here, replaced the analysis.dta that the first run saved, so the box reads “[overwritten]”. Built by ch06_mergemap.do."}
 
-**Figure 6.2.** The linking do-file after `mergemap run`, drawn horizontally with the run's observed counts inside the boxes. The roster's 2,400 rows meet the earnings file at a 1:1 merge covering 97 percent of the master and every row of the using file, and 73 unmatched participants stay in the data because the call said `keep(1 3)`. The county merge to its right narrows the file to 1,967, with coverage of 82 percent of the master and the flagged line `!! 433 master-only dropped by keep(match)`. The figure draws one do-file of the three, and `mergemap` reported this choice as "hidden: 8 by the if; 4 of 12 events drawn". The receipt in the chapter's code lists all twelve events. The do-file runs the build twice, and the second run, drawn here, replaced the `analysis.dta` that the first run saved, so the box reads "\[overwritten\]". Built by `ch06_mergemap.do`.
+**Figure 6.2.** The linking do-file after `mergemap run`, drawn horizontally with the run's observed counts inside the boxes. The roster's 2,400 rows meet the earnings file at a 1:1 merge covering 97 percent of the master and every row of the using file, and 73 unmatched participants stay in the data because the call said `keep(1 3)`. The county merge to its right narrows the file to 1,967, with coverage of 82 percent of the master and the flagged line `!! 433 master-only dropped by keep(match)`. The figure draws one do-file of the three, and `mergemap` reported this choice as "hidden: 8 by the if; 4 of 12 events drawn". The receipt in the chapter's code lists all 12 events, and the small gray number above a box is that event's number in the receipt. The do-file runs the build twice, and the second run, drawn here, replaced the `analysis.dta` that the first run saved, so the box reads "\[overwritten\]". Built by `ch06_mergemap.do`.
 :::
 
 ::: {.fig-card}
@@ -647,9 +647,9 @@ graph export "ch06_missmap.png", replace width(2400)
 :::
 
 ::: {.fig-card}
-![](../assets/figures/diagram-fig-ch06-combine.png){.lightbox group="ch06" description="The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p. 139) lists the questions for that conversation." fig-alt="The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p. 139) lists the questions for that conversation."}
+![](../assets/figures/diagram-fig-ch06-combine.png){.lightbox group="ch06" description="The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p. 137) lists the questions for that conversation." fig-alt="The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p. 137) lists the questions for that conversation."}
 
-**Figure 6.5.** The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p. 139) lists the questions for that conversation.
+**Figure 6.5.** The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p. 137) lists the questions for that conversation.
 :::
 
 ::: {.fig-card}

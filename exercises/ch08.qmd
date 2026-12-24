@@ -342,7 +342,7 @@ Pr(ROI>0)  = 0.971
 
 `r(p50)` is 1.479, within about 0.01 of the hand-coded median of 1.47. The small difference comes from the different seed and from `roisim` drawing costs from a uniform distribution where the loop draws them from a normal one. Both releases print the same output.
 
-The tornado sweep ranks the inputs as Figure 8.4 does: effect, horizon, cost, discount. The effect's swing (3.01) is ten times the discount rate's (0.30), because moving the effect across its plausible range takes the ROI from near break-even (0.06) to 3.07, while moving the discount rate from 2 to 7 percent changes it only from 1.72 to 1.42.
+The tornado sweep ranks the inputs as Figure 8.4 does: effect, horizon, cost, discount. The effect's swing (3.01) is 10 times the discount rate's (0.30), because moving the effect across its plausible range takes the ROI from near break-even (0.06) to 3.07, while moving the discount rate from 2 to 7 percent changes it only from 1.72 to 1.42.
 
 In one sentence: the board should argue first about the earnings-gain estimate, because its uncertainty alone moves the ROI from about zero to about three, whereas every discount rate between 2 and 7 percent leaves the ROI between 1.4 and 1.7 at the central values of the other inputs, so the choice of rate does not change the decision.
 :::
@@ -439,7 +439,7 @@ Both releases produce the same rows. Read them in order:
 
 - Switching the comparison group to the not-yet-treated breeds moves the estimate by less than 2 registrations.
 - Dropping the 2036 cohort, the three breeds whose registrations rose the year before their movie (exercise 1), raises the estimate to 2,172, a change of about 0.6 standard errors.
-- The placebo outcome failed as a test. `best` (won best in show in the past ten years) never changes within a breed, and the `csdid` output shows it: every ATT(g,t) is 0 with no standard error. A placebo outcome has to vary over time and be something the treatment cannot move. The `akc` data contain no such variable, so we record the row in the ledger as unusable and add a placebo in time: on the years before each breed's movie, the adoption date is moved two years early. That estimate is 33 (s.e. 147), close to zero, as it should be if registrations were not already diverging. On your own data, prefer a real placebo outcome, for example an outcome measured for a group the program could not reach.
+- The placebo outcome failed as a test. `best` (won best in show in the past 10 years) never changes within a breed, and the `csdid` output shows it: every ATT(g,t) is 0 with no standard error. A placebo outcome has to vary over time and be something the treatment cannot move. The `akc` data contain no such variable, so we record the row in the ledger as unusable and add a placebo in time: on the years before each breed's movie, the adoption date is moved two years early. That estimate is 33 (s.e. 147), close to zero, as it should be if registrations were not already diverging. On your own data, prefer a real placebo outcome, for example an outcome measured for a group the program could not reach.
 
 The board version of the ledger, in one sentence: "A movie appearance raised a breed's registrations by about 2,100 a year, the estimate stayed between 2,090 and 2,180 under every alternative we tried, and a test with a false movie date two years early found no effect."
 

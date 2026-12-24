@@ -266,8 +266,8 @@ graph hbar (mean) pctmiss, ///
     ytitle("percent of 200 sampled rows missing", ///
         size(small)) ///
     ylabel(0(10)30, labsize(small)) ///
-    title("Where the gaps are: percent missing" ///
-        "by variable", size(medium)) ///
+    title("Where the gaps are: percent missing by variable", ///
+        size(medium)) ///
     subtitle("nlswork panel, 200 sampled rows", ///
         size(small)) ///
     note("A 200-row sample (seed 20260704). The gaps concentrate in union and wks_ue, so casewise" ///

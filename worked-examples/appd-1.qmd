@@ -13,7 +13,7 @@ This page reproduces the walk-through from Appendix D, so you can follow it besi
 If you want to set up this example before reading on, the box below lists the files, the do-file to run, and the outputs to expect.
 
 ::: kaobox
-**Data:** CDC PRAMS Maternal and Child Health Indicators, 2022: one public Excel workbook, `PRAMS-MCH-Indicators-2022-508.xlsx`, which is included in the folder. The workbook is published by CDC at `cdc.gov/prams`, and a copy is archived by openICPSR as study 221043. **Run:** `do prams_2022_analysis.do` from `code/appendix_d/prams/` in the companion repository. **Outputs:** `output_2022/` (a master `.dta`/`.csv` and seven figures) and a log. **Unit:** state/jurisdiction ($N=32$). The code runs in seconds in Stata 16 or later and needs no special hardware. *Install note:* the code needs `estout` and `coefplot` (`ssc install`).
+**Data:** CDC PRAMS Maternal and Child Health Indicators, 2022: one public Excel workbook, `PRAMS-MCH-Indicators-2022-508.xlsx`, which is included in the folder. The workbook is published by CDC at `cdc.gov/prams`, and a copy is archived by openICPSR as study 221043. **Run:** `do prams_2022_analysis.do` from `code/appendix_d/prams/` in the companion repository. **Outputs:** the folder `output_2022/`, with a master `.dta`/`.csv` and seven figures, and a log. **Unit:** state/jurisdiction ($N=32$). The code runs in seconds in Stata 16 or later and needs no special hardware. *Install note:* the code needs `estout` and `coefplot` (`ssc install`).
 :::
 
 #### The question.

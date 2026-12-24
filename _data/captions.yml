@@ -3,8 +3,8 @@
 fig:reach: {book: "the pattern the funder asked about in the Thursday email", site: "the pattern the funder asked about"}
 fig:qcew: {book: "The command above draws the figure as printed.", site: "The command in the chapter draws the figure as printed."}
 fig:chr: {book: "The printed plotting command is a shortened version. The do-file adds", site: "The chapter shows a shortened plotting command. The do-file adds"}
-fig:ch06-mergemap: {book: "The receipt above lists all twelve events.", site: "The receipt in the chapter's code lists all twelve events."}
-fig:missmap: {book: "The command is printed above the figure.", site: "The command is in the chapter's code."}
+fig:ch06-mergemap: {book: "The receipt above lists all 12 events,", site: "The receipt in the chapter's code lists all 12 events,"}
+fig:missmap: {book: "The text prints the command.", site: "The command is in the chapter's code."}
 fig:shrink: {book: "The three most-moved sites listed above all have small denominators.", site: "The three sites that moved most all have small denominators."}
 fig:ch07-viz-recipe: {book: "The equation in the text gives", site: "The equation in Section 7.5 of the book gives"}
 fig:tornado: {book: "command printed in the text draws", site: "command in the chapter draws"}
@@ -15,8 +15,7 @@ fig:suite-pipeline: {book: "This chapter covers the two chart tools", site: "Cha
 fig:sparkwall: {book: "command printed above draws", site: "command in the chapter draws"}
 fig:sp2-county: {book: "map with the command printed above.", site: "map with the command in the chapter."}
 fig:gc-geo: {book: "choropleth with the command printed above.", site: "choropleth with the command in the chapter."}
-fig:gc-bubble: {book: "here we print the opening frame", site: "the figure shows the opening frame"}
+fig:gc-bubble: {book: "we print the 2025 frame here", site: "the figure shows the 2025 frame"}
 fig:agreement: {book: "runs this command, and exports the figure", site: "draws the bar chart, and exports the figure"}
 fig:kdist: {book: "The do-file runs the command printed above and then draws", site: "The do-file runs the command in the chapter and then draws"}
 fig:ch15-viz-lifecycle: {book: "which is also the map of this chapter", site: "which is also the map of Chapter 15"}
-fig:app-sizes: {book: "Both axes are logarithmic.", site: "Both axes of the right panel are logarithmic."}

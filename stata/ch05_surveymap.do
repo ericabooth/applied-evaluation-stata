@@ -69,13 +69,15 @@ assert abs(`pct' - 50.8) < .05 & abs(`rt' - 88.9) < .05
 
 
 * ---- 5. the two figures ----------------------------------------------------
-* the band chart: one column per item, any instrument length, one page
-surveymap band, saving("ch05_surveymap_band.png") replace
+* the band chart: one column per item, any instrument length, one page. The
+* figure's caption states the denominator, so note() leaves the small print out.
+surveymap band, saving("ch05_surveymap_band.png") note(" ") replace
 
-* the flow map: structure rather than length.  Four columns is what fits a
-* printed page and stays legible; the browser page shows the whole map.
+* the flow map: structure rather than length.  Three columns keep the text
+* legible on a printed page; the browser page shows the whole map.
 preserve
-    keep consent employed wage hh_income
+    keep employed wage hh_income
+    label variable hh_income "Income"   // short enough for its box
     quietly surveymap, branch(employed) out("short_journal.tsv") replace
     * width(3000) gives a print-resolution PNG; surveymap before 0.8.7 has
     * no width() and draws at its fixed 2000 px, so fall back to that.

@@ -39,12 +39,34 @@ These boxes from the chapter say what its results depend on. Where the text says
 3.  Every release of the same records is counted together. *Noticed by:* two safe-looking cuts that intersect to a cell of one.
 :::
 
+::: {.callout-warning collapse="true"}
+## What a passing `suppress` check does not cover
+
+1.  Margins outside the groups in `by()`. The command protects blanks only within the groups you name, here the industry columns. *Noticed by:* a row total that still leaves a single blank in its row.
+
+2.  Other tables that share these margins. *Noticed by:* a second published table from the same records whose totals, set beside this one, recover a blank by subtraction.
+
+3.  What a reader already knows. *Noticed by:* a coworker or neighbor who knows that one particular person is in a thin cell.
+:::
+
+::: {.callout-warning collapse="true"}
+## What the `synthgen` diagnostics do not cover
+
+1.  The disclosure risk itself. The three returned scalars describe fidelity and exact matches. They do not estimate membership or attribute-disclosure risk. *Noticed by:* a reviewer who asks how likely a match is to identify someone and finds no number that answers.
+
+2.  How rare a match is in the source. A scan of the generated file alone cannot tell you, so compare the matches with source frequencies, as part 7 of `ch14_kanon.do` does. *Noticed by:* a row that looks common in the synthetic file but matches a combination that occurs once in the confidential one.
+
+3.  Whether the remaining matches are harmless. A low overall match rate does not answer this. *Noticed by:* near matches on an unusual combination, which an exact-match count misses.
+
+4.  Any claim that no synthetic row corresponds to a real person. Make this claim in the sharing documentation only if your assessment supports it. *Noticed by:* documentation that claims more than the checks showed.
+:::
+
 ## Test yourself {.unnumbered}
 
 Three questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
 
 ```{=html}
-<div class="quiz" data-answer="0"><p class="quiz-q"><span class="quiz-n">Q1</span> Four quasi-identifiers (race, marital status, college graduation, and industry) leave 24 people unique in a file you plan to share. Which column does the chapter suggest you coarsen first?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">The column with the most categories, here industry</button></li><li><button type="button" data-i="1">The binary column, because each split halves every cell</button></li><li><button type="button" data-i="2">The column with the most missing values</button></li><li><button type="button" data-i="3">The sensitive outcome column, such as a diagnosis</button></li></ol><p class="quiz-why" hidden>Singleton cells cluster in rare combinations, and those almost always involve the variable with the most categories. Collapsing industry from twelve groups to three cut the number of unique people from 24 to 3. <span class=quiz-sec>Section: Why removing names is not enough when quasi-identifiers remain</span></p></div>
+<div class="quiz" data-answer="0"><p class="quiz-q"><span class="quiz-n">Q1</span> Four quasi-identifiers (race, marital status, college graduation, and industry) leave 24 people unique in a file you plan to share. Which column does the chapter suggest you coarsen first?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">The column with the most categories, here industry</button></li><li><button type="button" data-i="1">The binary column, because each split halves every cell</button></li><li><button type="button" data-i="2">The column with the most missing values</button></li><li><button type="button" data-i="3">The sensitive outcome column, such as a diagnosis</button></li></ol><p class="quiz-why" hidden>Singleton cells cluster in rare combinations, and those almost always involve the variable with the most categories. Collapsing industry from 12 groups to three cut the number of unique people from 24 to 3. <span class=quiz-sec>Section: Why removing names is not enough when quasi-identifiers remain</span></p></div>
 ```
 
 ```{=html}
@@ -179,7 +201,7 @@ suppress n, threshold(5) by(industry) ///
 ### 14.3 Sharing the structure of the data with synthetic stand-ins
 
 ```{=html}
-<div class="block-head" id="52_ch_11"><span class="bid">52_ch_11</span>  <span class="bmeta">p. 325</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_11%20(Chapter%2014)">report a problem</a></div>
+<div class="block-head" id="52_ch_11"><span class="bid">52_ch_11</span>  <span class="bmeta">p. 326</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_11%20(Chapter%2014)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -191,7 +213,7 @@ synthgen race married collgrad industry wage, ///
 ### 14.4 Sanitizing raw files with a human in the loop
 
 ```{=html}
-<div class="block-head" id="52_ch_12"><span class="bid">52_ch_12</span>  <span class="bmeta">p. 327</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_12%20(Chapter%2014)">report a problem</a></div>
+<div class="block-head" id="52_ch_12"><span class="bid">52_ch_12</span>  <span class="bmeta">p. 328</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_12%20(Chapter%2014)">report a problem</a></div>
 ```
 
 ``` {.stata-log}

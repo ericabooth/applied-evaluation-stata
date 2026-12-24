@@ -231,7 +231,7 @@ dashboardbuilder describe        // show the registered plan before building
 * time) so the page stays fully self-contained.
 dashboardbuilder build using ///
     "dashboards/state_explorer.html", replace pdf noopen ///
-    callout("A teaching example on 1980 census extracts; the point is the layout, not the vintage.") ///
+    callout("A teaching example on 1980 census extracts, chosen to show the layout.") ///
     sourcenote("Source: sysuse census (1980 US census extract shipped with Stata).")
 
 di "built: " r(file) " (" r(bytes) " bytes)"

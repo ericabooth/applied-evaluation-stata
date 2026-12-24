@@ -135,7 +135,7 @@ googlechart child_poverty premature_death,       ///
     title("Child poverty vs premature death (press Play: 2016 to 2025)") ///
     xlabel("Children in poverty (%)")             ///
     ylabel("Premature death (YPLL per 100,000)")  ///
-    width(920) height(560) noopen                 ///
+    width(920) height(720) noopen                 ///
     export("`OUT'/04_bubble.html")                ///
     note("2024-2025 actual CHR releases; 2016-2023 simulated to demo Play.")
 
@@ -144,8 +144,8 @@ googlechart child_poverty premature_death,       ///
 * 5. TABLE -- searchable, sticky-header table of every state measure
 *------------------------------------------------------------------------------*
 * type(table) usually takes NO varlist: the columns come from tooltipvars().
-* tablesearch adds the search box; the header row stays visible on scroll
-* (tableheadersticky is accepted but no longer needed: headers always stick). The reader types their state and finds their own row. FIGURE:
+* tablesearch adds the search box, and the header row stays visible on scroll.
+* The reader types their state and finds their own row. FIGURE:
 * ch10_gc_table.png
 *==============================================================================*
 import delimited using ///
@@ -155,10 +155,10 @@ googlechart, type(table)                          ///
                 premature_death obesity           ///
                 child_poverty unemployment        ///
                 pct_rural)                         ///
-    tablesearch tableheadersticky                 ///
+    tablesearch                                   ///
     download datatable downloadpos(below) ///
     title("2025 County Health Rankings: state measures (searchable)")  ///
-    width(980) height(460) noopen                 ///
+    width(980) height(480) noopen                 ///
     export("`OUT'/05_table.html")
 
 
@@ -201,7 +201,7 @@ googlechart share, name(q) level(response)        ///
     download datatable downloadpos(below) ///
     title("Texans on state policy (illustrative survey data)")        ///
     subtitle("Diverging stacked bar; disagree left of zero, agree right") ///
-    width(1040) height(420) noopen                ///
+    width(860) height(360) noopen                 ///
     export("`OUT'/06_divbar.html")
 restore
 

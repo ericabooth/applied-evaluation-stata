@@ -27,7 +27,7 @@ net get apeus
 net get apeus_ch04
 ```
 
-`net get` copies the files into your current working folder. The data files and the subfolders of `code/` (the Appendix D worked examples and the ten companion commands) come with the full download below.
+`net get` copies the files into your current working folder. The data files and the subfolders of `code/` (the Appendix D worked examples and the 10 companion commands) come with the full download below.
 
 **The whole folder.** Download the [book repository](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata) as a zip from GitHub, or clone it:
 

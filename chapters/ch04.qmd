@@ -12,7 +12,7 @@ Starts on book page 63 · 13 printed code blocks · 2 figures · [7 exercises](.
 
 ## What this chapter does {.unnumbered}
 
-We start with how to read a site responsibly and the methods literature behind that practice. We then work through a real thirteen-year scrape of Texas school report cards, pull a national health file from a direct URL, and clean up the mess it arrives in. Last, we filter data too large to download whole and convert the mixed-format files that partners drop in a shared drive. In the worked examples and exercises, you plan a download loop that keeps a manifest and resumes where it stopped, stack vintages with changing column names into one harmonized panel, rebuild a county need index and the figure that goes with it by changing the year in one macro, and convert a partner's folder of spreadsheets into clean datasets with one call. Each one replaces a round of manual clicking with a scripted step that runs the same way every time, and you can hand that step to a partner, who refreshes the numbers next fall without you.
+We start with how to read a site responsibly and the methods literature behind that practice. We then work through a real 13-year scrape of Texas school report cards, pull a national health file from a direct URL, and clean up the mess it arrives in. Last, we filter data too large to download whole and convert the mixed-format files that partners drop in a shared drive. In the worked examples and exercises, you plan a download loop that keeps a manifest and resumes where it stopped, stack vintages with changing column names into one harmonized panel, rebuild a county need index and the figure that goes with it by changing the year in one macro, and convert a partner's folder of spreadsheets into clean datasets with one call. Each one replaces a round of manual clicking with a scripted step that runs the same way every time, and you can hand that step to a partner, who refreshes the numbers next fall without you.
 
 ::: {.callout-note collapse="false" icon="false"}
 ## What you need
@@ -32,7 +32,7 @@ Get this chapter's files with `net from https://ericabooth.github.io/applied-eva
 Three questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
 
 ```{=html}
-<div class="quiz" data-answer="1"><p class="quiz-q"><span class="quiz-n">Q1</span> After a long download loop, you sort the manifest by file size. One file marked <code>done</code> is about a tenth the size of its siblings. What does the chapter say it usually is, and what do you do?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">A complete file for a small district; keep it, since the manifest says done</button></li><li><button type="button" data-i="1">An error page saved under a data filename; re-pull it before other work</button></li><li><button type="button" data-i="2">A vintage whose columns changed; study it first when building the rename map</button></li><li><button type="button" data-i="3">A file the agency masked under FERPA; decode the masking codes in cleaning</button></li></ol><p class="quiz-why" hidden>In the triage read, a file a tenth the size of its siblings is usually an error page saved under a data filename, and a zero-byte file is a failed download even when the manifest says done. Re-pull any file that fails the size check before you do other work on the tree. <span class=quiz-sec>Section: A real case: downloading thirteen years of Texas school report cards</span></p></div>
+<div class="quiz" data-answer="1"><p class="quiz-q"><span class="quiz-n">Q1</span> After a long download loop, you sort the manifest by file size. One file marked <code>done</code> is about a tenth the size of its siblings. What does the chapter say it usually is, and what do you do?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">A complete file for a small district; keep it, since the manifest says done</button></li><li><button type="button" data-i="1">An error page saved under a data filename; re-pull it before other work</button></li><li><button type="button" data-i="2">A vintage whose columns changed; study it first when building the rename map</button></li><li><button type="button" data-i="3">A file the agency masked under FERPA; decode the masking codes in cleaning</button></li></ol><p class="quiz-why" hidden>In the triage read, a file a tenth the size of its siblings is usually an error page saved under a data filename, and a zero-byte file is a failed download even when the manifest says done. Re-pull any file that fails the size check before you do other work on the tree. <span class=quiz-sec>Section: A real case: downloading 13 years of Texas school report cards</span></p></div>
 ```
 
 ```{=html}
@@ -47,10 +47,10 @@ Three questions on the chapter's main decisions. Choose an answer to see why it 
 
 Every printed block, section by section, with its output where the book prints it and its page in the book. Boxes can float to a nearby page in print, so a few page numbers run out of order. Section, table, and figure numbers are the book's. Some blocks are excerpts or continue the block before them; the companion do-files run from start to finish.
 
-### 4.3 A real case: downloading thirteen years of Texas school report cards
+### 4.3 A real case: downloading 13 years of Texas school report cards
 
 ```{=html}
-<div class="block-head" id="22_ch_01"><span class="bid">22_ch_01</span>  <span class="bmeta">p. 68</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_01%20(Chapter%204)">report a problem</a></div>
+<div class="block-head" id="22_ch_01"><span class="bid">22_ch_01</span>  <span class="bmeta">p. 67</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_01%20(Chapter%204)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -58,7 +58,7 @@ ssc install combineall
 ```
 
 ```{=html}
-<div class="block-head" id="22_ch_02"><span class="bid">22_ch_02</span>  <span class="bmeta">p. 67</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_02%20(Chapter%204)">report a problem</a></div>
+<div class="block-head" id="22_ch_02"><span class="bid">22_ch_02</span>  <span class="bmeta">p. 68</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_02%20(Chapter%204)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -75,7 +75,7 @@ file close map
 ```
 
 ```{=html}
-<div class="block-head" id="22_ch_03"><span class="bid">22_ch_03</span>  <span class="bmeta">p. 67</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_03%20(Chapter%204)">report a problem</a></div>
+<div class="block-head" id="22_ch_03"><span class="bid">22_ch_03</span>  <span class="bmeta">p. 68</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_03%20(Chapter%204)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -103,7 +103,7 @@ import delimited "$raw/chr`yr'.csv", clear varnames(1)
 ```
 
 ```{=html}
-<div class="block-head" id="22_ch_05"><span class="bid">22_ch_05</span>  <span class="bmeta">p. 70</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_05%20(Chapter%204)">report a problem</a></div>
+<div class="block-head" id="22_ch_05"><span class="bid">22_ch_05</span>  <span class="bmeta">p. 69</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_05%20(Chapter%204)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -132,7 +132,7 @@ destring yrslost childpov uninsured, replace
 ```
 
 ```{=html}
-<div class="block-head" id="22_ch_07"><span class="bid">22_ch_07</span>  <span class="bmeta">p. 71</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_07%20(Chapter%204)">report a problem</a></div>
+<div class="block-head" id="22_ch_07"><span class="bid">22_ch_07</span>  <span class="bmeta">p. 70</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_07%20(Chapter%204)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -151,7 +151,7 @@ list cname yrslost childpov uninsured in 1/5, ///
 ```
 
 ```{=html}
-<div class="block-head" id="22_ch_08"><span class="bid">22_ch_08</span>  <span class="bmeta">p. 73</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_08%20(Chapter%204)">report a problem</a></div>
+<div class="block-head" id="22_ch_08"><span class="bid">22_ch_08</span>  <span class="bmeta">p. 72</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_08%20(Chapter%204)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -169,7 +169,7 @@ graph export "$figures/ch04_chr_scatter.png", ///
 ### 4.5 Streaming files too large to download whole
 
 ```{=html}
-<div class="block-head" id="22_ch_08a"><span class="bid">22_ch_08a</span> <span class="kind">Python</span>  <span class="bmeta">p. 75</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_08a%20(Chapter%204)">report a problem</a></div>
+<div class="block-head" id="22_ch_08a"><span class="bid">22_ch_08a</span> <span class="kind">Python</span>  <span class="bmeta">p. 74</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_08a%20(Chapter%204)">report a problem</a></div>
 ```
 
 ``` {.python}
@@ -196,7 +196,7 @@ Data.store(["code", "ntype", "rate"], None, rows)
 ```
 
 ```{=html}
-<div class="block-head" id="22_ch_08b"><span class="bid">22_ch_08b</span>  <span class="bmeta">p. 75</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_08b%20(Chapter%204)">report a problem</a></div>
+<div class="block-head" id="22_ch_08b"><span class="bid">22_ch_08b</span>  <span class="bmeta">p. 74</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_08b%20(Chapter%204)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -211,7 +211,7 @@ list, sepby(code) noobs
 ### 4.6 Converting whatever arrives in the shared drive
 
 ```{=html}
-<div class="block-head" id="22_ch_09"><span class="bid">22_ch_09</span>  <span class="bmeta">p. 77</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_09%20(Chapter%204)">report a problem</a></div>
+<div class="block-head" id="22_ch_09"><span class="bid">22_ch_09</span>  <span class="bmeta">p. 76</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2022_ch_09%20(Chapter%204)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -258,9 +258,9 @@ save "$out/prams22_master.dta", replace
 :::
 
 ::: {.fig-card}
-![](../assets/figures/diagram-fig-ch04-viz-sieve.png){.lightbox group="ch04" description="Streaming sieve for a file larger than memory. A streaming parser walks the cloud file event by event and tests the records against the target procedure codes. Matching records are kept and the rest are discarded, which frees memory at every step. Only the matched records are written to a .dta. Because the document is never loaded whole, a laptop can process a file far larger than its memory." fig-alt="Streaming sieve for a file larger than memory. A streaming parser walks the cloud file event by event and tests the records against the target procedure codes. Matching records are kept and the rest are discarded, which frees memory at every step. Only the matched records are written to a .dta. Because the document is never loaded whole, a laptop can process a file far larger than its memory."}
+![](../assets/figures/diagram-fig-ch04-viz-sieve.png){.lightbox group="ch04" description="Streaming sieve for a file larger than memory. A streaming parser walks the cloud file event by event and tests the records against the target procedure codes. Matching records are kept and the rest are discarded, which frees memory at every step. Only the matched records are written to a .dta. The document is never loaded whole, so a laptop can process a file larger than its memory." fig-alt="Streaming sieve for a file larger than memory. A streaming parser walks the cloud file event by event and tests the records against the target procedure codes. Matching records are kept and the rest are discarded, which frees memory at every step. Only the matched records are written to a .dta. The document is never loaded whole, so a laptop can process a file larger than its memory."}
 
-**Figure 4.2.** Streaming sieve for a file larger than memory. A streaming parser walks the cloud file event by event and tests the records against the target procedure codes. Matching records are kept and the rest are discarded, which frees memory at every step. Only the matched records are written to a `.dta`. Because the document is never loaded whole, a laptop can process a file far larger than its memory.
+**Figure 4.2.** Streaming sieve for a file larger than memory. A streaming parser walks the cloud file event by event and tests the records against the target procedure codes. Matching records are kept and the rest are discarded, which frees memory at every step. Only the matched records are written to a `.dta`. The document is never loaded whole, so a laptop can process a file larger than its memory.
 :::
 
 ::::

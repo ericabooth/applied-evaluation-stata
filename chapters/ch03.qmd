@@ -131,7 +131,7 @@ graph export "$figures/ch03_ccd_enrollment.png", ///
 ### 3.5 Downloading BLS economic series (without an API key)
 
 ```{=html}
-<div class="block-head" id="21_ch_06"><span class="bid">21_ch_06</span>  <span class="bmeta">p. 50</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_06%20(Chapter%203)">report a problem</a></div>
+<div class="block-head" id="21_ch_06"><span class="bid">21_ch_06</span>  <span class="bmeta">p. 49</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2021_ch_06%20(Chapter%203)">report a problem</a></div>
 ```
 
 ``` {.stata}

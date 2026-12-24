@@ -139,7 +139,7 @@ The reconciliation matters for two reasons. It confirms that the download is com
 
 ## Exercise 4.4
 
-*Break the FIPS filter on purpose.* Before filtering to Texas, keep the national and per-state summary rows (county FIPS ending in `000`) in your file, recompute the mean of `yrslost` across all rows, and compare the result with the county-only mean. Explain why adding overlapping geographic totals changes the population that an average represents. The direction of the change depends on the values in the added rows.
+*Break the FIPS filter on purpose.* Before filtering to Texas, keep the national and per-state summary rows (county FIPS ending in `000`) in your file, recompute the mean of `yrslost` across all rows, and compare the result with the county-only mean. Explain why adding overlapping geographic totals changes the population that an average represents. The change can go in either direction.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -235,7 +235,7 @@ The three `assert` lines and `isid` turn the header comment into checks. The fix
 
 ## Exercise 4.6
 
-*Add a third vintage to the `combineall` sketch.* After running both blocks of Section 4.3.1, load the `auto` data again, rename `price` to `price_usd` and `mpg` to `mpg_city`, and export the result as `cars/cars_2021.csv`. Add the row `mpg_city,mpg,2021,` to the end of `map.csv`: open it with `file open map using map.csv, write append`, then write and close it as the first block does (`write replace` would erase the header row). The blank last year means the rename applies to every later vintage, so the `price_usd` row already covers 2021. Rerun the second block and confirm from the harmonization table that `price` and `mpg` each appear in all three years, and from `char list mpg[source]` that `mpg` records its 2021 origin.
+*Add a third vintage to the `combineall` sketch.* After running both blocks of Section 4.3.1, load the `auto` data again, rename `price` to `price_usd` and `mpg` to `mpg_city`, and export the result as `cars/cars_2021.csv`. Add the row `mpg_city,mpg,2021,` to the end of `map.csv`: open it with `file open map using map.csv, write append`, then write and close it as the first block does (`write replace` would erase the header row). The blank last year means the rename applies to every later vintage, so the `price_usd` row already covers 2021. Rerun the second block and confirm from the harmonization table that `price` and `mpg` appear in all three years, and from `char list mpg[source]` that `mpg` records its 2021 origin.
 
 ::: {.callout-tip collapse="true"}
 ## Hint

@@ -103,7 +103,7 @@ net install googlesheets, ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_05"><span class="bid">43_ch_05</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 242</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_05%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_05"><span class="bid">43_ch_05</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 243</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_05%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -152,7 +152,7 @@ googlesheets format using "$SS", ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_09"><span class="bid">43_ch_09</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 243</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_09%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_09"><span class="bid">43_ch_09</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 244</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_09%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -274,9 +274,9 @@ googlesheets import using "$SS", ///
 
 :::: {.figure-grid}
 ::: {.fig-card}
-![](../assets/figures/diagram-fig-ch11-viz-fanout.png){.lightbox group="ch11" description="Stata estimates the model once, and three writers read the stored results. The funder’s LaTeX appendix, the manager’s Excel tab, and the team’s live Google Sheet show the same numbers and can be checked against the same run. No number is typed between the estimate and any audience." fig-alt="Stata estimates the model once, and three writers read the stored results. The funder’s LaTeX appendix, the manager’s Excel tab, and the team’s live Google Sheet show the same numbers and can be checked against the same run. No number is typed between the estimate and any audience."}
+![](../assets/figures/diagram-fig-ch11-viz-fanout.png){.lightbox group="ch11" description="Stata estimates the model once, and three writers read the stored results. The funder’s LaTeX appendix, the manager’s Excel tab, and the team’s live Google Sheet show the same numbers and can be checked against the same run. No number is typed between the estimate and any recipient." fig-alt="Stata estimates the model once, and three writers read the stored results. The funder’s LaTeX appendix, the manager’s Excel tab, and the team’s live Google Sheet show the same numbers and can be checked against the same run. No number is typed between the estimate and any recipient."}
 
-**Figure 11.1.** Stata estimates the model *once*, and three writers read the stored results. The funder's LaTeX appendix, the manager's Excel tab, and the team's live Google Sheet show the same numbers and can be checked against the same run. No number is typed between the estimate and any audience.
+**Figure 11.1.** Stata estimates the model *once*, and three writers read the stored results. The funder's LaTeX appendix, the manager's Excel tab, and the team's live Google Sheet show the same numbers and can be checked against the same run. No number is typed between the estimate and any recipient.
 :::
 
 ::: {.fig-card}

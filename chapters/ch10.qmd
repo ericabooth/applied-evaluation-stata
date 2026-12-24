@@ -161,7 +161,7 @@ googlechart uninsured, name(geo_code) type(geo)  ///
 ```
 
 ```{=html}
-<div class="block-head" id="42_ch_07"><span class="bid">42_ch_07</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 222</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_07%20(Chapter%2010)">report a problem</a></div>
+<div class="block-head" id="42_ch_07"><span class="bid">42_ch_07</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 221</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_07%20(Chapter%2010)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -178,13 +178,13 @@ googlechart child_poverty premature_death,       ///
     title("Child poverty vs premature death (press Play: 2016 to 2025)") ///
     xlabel("Children in poverty (%)")             ///
     ylabel("Premature death (YPLL per 100,000)")  ///
-    width(920) height(560) noopen                 ///
+    width(920) height(720) noopen                 ///
     export("`OUT'/04_bubble.html")                ///
     note("2024-2025 actual CHR releases; 2016-2023 simulated to demo Play.")
 ```
 
 ```{=html}
-<div class="block-head" id="42_ch_08"><span class="bid">42_ch_08</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 223</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_08%20(Chapter%2010)">report a problem</a></div>
+<div class="block-head" id="42_ch_08"><span class="bid">42_ch_08</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 224</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_08%20(Chapter%2010)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -195,15 +195,15 @@ googlechart, type(table)                          ///
                 premature_death obesity           ///
                 child_poverty unemployment        ///
                 pct_rural)                         ///
-    tablesearch tableheadersticky                 ///
+    tablesearch                                   ///
     download datatable downloadpos(below) ///
     title("2025 County Health Rankings: state measures (searchable)")  ///
-    width(980) height(460) noopen                 ///
+    width(980) height(480) noopen                 ///
     export("`OUT'/05_table.html")
 ```
 
 ```{=html}
-<div class="block-head" id="42_ch_09"><span class="bid">42_ch_09</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 225</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_09%20(Chapter%2010)">report a problem</a></div>
+<div class="block-head" id="42_ch_09"><span class="bid">42_ch_09</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 224</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_09%20(Chapter%2010)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -216,7 +216,7 @@ googlechart share, name(q) level(response)        ///
     download datatable downloadpos(below) ///
     title("Texans on state policy (illustrative survey data)")        ///
     subtitle("Diverging stacked bar; disagree left of zero, agree right") ///
-    width(1040) height(420) noopen                ///
+    width(860) height(360) noopen                 ///
     export("`OUT'/06_divbar.html")
 ```
 
@@ -248,15 +248,15 @@ googlechart share, name(q) level(response)        ///
 :::
 
 ::: {.fig-card}
-![](../assets/figures/ch10_gc_bubble.png){.lightbox group="ch10" description="Child poverty against premature death by state, drawn as a type(bubble) chart with time(year) and shown at one frame. Circles are states, sized by rurality and colored by an uninsured rate of ten percent or more. In the browser, a Play button moves all fifty states and DC from 2016 to 2025, and the figure shows the opening frame. Only 2024 and 2025 use observed CHR releases, while earlier frames are simulated for the demonstration and do not document a historical trajectory. Built by ch10_googlechart.do." fig-alt="Child poverty against premature death by state, drawn as a type(bubble) chart with time(year) and shown at one frame. Circles are states, sized by rurality and colored by an uninsured rate of ten percent or more. In the browser, a Play button moves all fifty states and DC from 2016 to 2025, and the figure shows the opening frame. Only 2024 and 2025 use observed CHR releases, while earlier frames are simulated for the demonstration and do not document a historical trajectory. Built by ch10_googlechart.do."}
+![](../assets/figures/ch10_gc_bubble.png){.lightbox group="ch10" description="Child poverty against premature death by state, drawn as a type(bubble) chart with time(year). Circles are states, sized by rurality and colored by an uninsured rate of 10 percent or more. In the browser, a Play button moves all 50 states and DC from 2016 to 2025, and the figure shows the 2025 frame. The 2024 and 2025 frames use observed CHR releases, while the earlier frames are simulated and do not document a trend. The small unlabeled dot near 21 percent is the District of Columbia, which has no rural population. Built by ch10_googlechart.do." fig-alt="Child poverty against premature death by state, drawn as a type(bubble) chart with time(year). Circles are states, sized by rurality and colored by an uninsured rate of 10 percent or more. In the browser, a Play button moves all 50 states and DC from 2016 to 2025, and the figure shows the 2025 frame. The 2024 and 2025 frames use observed CHR releases, while the earlier frames are simulated and do not document a trend. The small unlabeled dot near 21 percent is the District of Columbia, which has no rural population. Built by ch10_googlechart.do."}
 
-**Figure 10.5.** Child poverty against premature death by state, drawn as a `type(bubble)` chart with `time(year)` and shown at one frame. Circles are states, sized by rurality and colored by an uninsured rate of ten percent or more. In the browser, a Play button moves all fifty states and DC from 2016 to 2025, and the figure shows the opening frame. Only 2024 and 2025 use observed CHR releases, while earlier frames are simulated for the demonstration and do not document a historical trajectory. Built by `ch10_googlechart.do`.
+**Figure 10.5.** Child poverty against premature death by state, drawn as a `type(bubble)` chart with `time(year)`. Circles are states, sized by rurality and colored by an uninsured rate of 10 percent or more. In the browser, a Play button moves all 50 states and DC from 2016 to 2025, and the figure shows the 2025 frame. The 2024 and 2025 frames use observed CHR releases, while the earlier frames are simulated and do not document a trend. The small unlabeled dot near 21 percent is the District of Columbia, which has no rural population. Built by `ch10_googlechart.do`.
 :::
 
 ::: {.fig-card}
-![](../assets/figures/ch10_gc_table.png){.lightbox group="ch10" description="State measures from the County Health Rankings, drawn as type(table) output with tablesearch and tableheadersticky. The table shows all 51 rows (fifty states plus DC) on three pages, with the state name and seven measures. The search box at the top filters as the reader types, and the sticky header keeps column names in view. A click on a column header sorts by that column. The columns come from tooltipvars() instead of a varlist, which is the one syntax quirk of the table type. Built by ch10_googlechart.do." fig-alt="State measures from the County Health Rankings, drawn as type(table) output with tablesearch and tableheadersticky. The table shows all 51 rows (fifty states plus DC) on three pages, with the state name and seven measures. The search box at the top filters as the reader types, and the sticky header keeps column names in view. A click on a column header sorts by that column. The columns come from tooltipvars() instead of a varlist, which is the one syntax quirk of the table type. Built by ch10_googlechart.do."}
+![](../assets/figures/ch10_gc_table.png){.lightbox group="ch10" description="State measures from the County Health Rankings, drawn as type(table) output with tablesearch. The table shows all 51 rows (50 states plus DC) on three pages, with the state name and seven measures. The search box at the top filters as the reader types, and the sticky header keeps column names in view as the rows scroll. A click on a column header sorts by that column. The columns come from tooltipvars() instead of a varlist, which is the one syntax quirk of the table type. For print, we narrowed the columns so that all eight fit on the page. Built by ch10_googlechart.do." fig-alt="State measures from the County Health Rankings, drawn as type(table) output with tablesearch. The table shows all 51 rows (50 states plus DC) on three pages, with the state name and seven measures. The search box at the top filters as the reader types, and the sticky header keeps column names in view as the rows scroll. A click on a column header sorts by that column. The columns come from tooltipvars() instead of a varlist, which is the one syntax quirk of the table type. For print, we narrowed the columns so that all eight fit on the page. Built by ch10_googlechart.do."}
 
-**Figure 10.6.** State measures from the County Health Rankings, drawn as `type(table)` output with `tablesearch` and `tableheadersticky`. The table shows all 51 rows (fifty states plus DC) on three pages, with the state name and seven measures. The search box at the top filters as the reader types, and the sticky header keeps column names in view. A click on a column header sorts by that column. The columns come from `tooltipvars()` instead of a varlist, which is the one syntax quirk of the table type. Built by `ch10_googlechart.do`.
+**Figure 10.6.** State measures from the County Health Rankings, drawn as `type(table)` output with `tablesearch`. The table shows all 51 rows (50 states plus DC) on three pages, with the state name and seven measures. The search box at the top filters as the reader types, and the sticky header keeps column names in view as the rows scroll. A click on a column header sorts by that column. The columns come from `tooltipvars()` instead of a varlist, which is the one syntax quirk of the table type. For print, we narrowed the columns so that all eight fit on the page. Built by `ch10_googlechart.do`.
 :::
 
 ::: {.fig-card}

@@ -12,7 +12,7 @@ Starts on book page 251 · 16 printed code blocks · 6 figures · [8 exercises](
 
 ## What this chapter does {.unnumbered}
 
-A client may be unable to use a dashboard that depends on an external server. A folder of static files can provide an alternative: readers open the report and its interactive elements in a browser, using the data bundled with the release. In this chapter, we build that folder and test which parts work with the network disconnected.
+An agency's IT office will not approve another hosted application, and the steering committee still wants to filter the site results in a browser before its spring meeting. A folder of static files satisfies the IT office and the committee, because readers double-click to open the report and its interactive elements, the data are bundled with the release, and nothing runs on a server. In this chapter, we build that folder and test which parts still work with the network disconnected.
 
 ::: {.callout-note collapse="false" icon="false"}
 ## What you need
@@ -51,7 +51,7 @@ Every printed block, section by section, with its output where the book prints i
 ### 12.2 From do-file to web page
 
 ```{=html}
-<div class="block-head" id="44_ch_01"><span class="bid">44_ch_01</span>  <span class="bmeta">p. 252</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2044_ch_01%20(Chapter%2012)">report a problem</a></div>
+<div class="block-head" id="44_ch_01"><span class="bid">44_ch_01</span>  <span class="bmeta">p. 253</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2044_ch_01%20(Chapter%2012)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -90,7 +90,7 @@ webdoc close
 ```
 
 ```{=html}
-<div class="block-head" id="44_ch_03"><span class="bid">44_ch_03</span>  <span class="bmeta">p. 254</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2044_ch_03%20(Chapter%2012)">report a problem</a></div>
+<div class="block-head" id="44_ch_03"><span class="bid">44_ch_03</span>  <span class="bmeta">p. 255</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2044_ch_03%20(Chapter%2012)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -102,7 +102,7 @@ wd
 sysuse auto, clear
 regress price mpg weight
 wdclose
-wputh2 Same regression, collapsed by default
+wputh2 A second regression, collapsed by default
 button
 sysuse auto, clear
 regress price mpg weight foreign
@@ -358,9 +358,9 @@ webdoc close
 :::
 
 ::: {.fig-card}
-![](../assets/figures/ch12_dashb_explorer.png){.lightbox group="ch12" description="The benchmark pattern: a unit selector with “United States” declared as the reference. Picking a state updates the KPI tiles and draws the state’s bars against the national reference markers, and the Rankings tab shows a static top ten. The dashboard is one self-contained file. Built by ch12_dashboardbuilder.do." fig-alt="The benchmark pattern: a unit selector with “United States” declared as the reference. Picking a state updates the KPI tiles and draws the state’s bars against the national reference markers, and the Rankings tab shows a static top ten. The dashboard is one self-contained file. Built by ch12_dashboardbuilder.do."}
+![](../assets/figures/ch12_dashb_explorer.png){.lightbox group="ch12" description="The benchmark pattern: a unit selector with “United States” declared as the reference, shown with Texas selected. Picking a state updates the KPI tiles and draws the state’s bars against the national reference markers, and the Rankings tab shows a static top 10. The dashboard is one self-contained file. Built by ch12_dashboardbuilder.do." fig-alt="The benchmark pattern: a unit selector with “United States” declared as the reference, shown with Texas selected. Picking a state updates the KPI tiles and draws the state’s bars against the national reference markers, and the Rankings tab shows a static top 10. The dashboard is one self-contained file. Built by ch12_dashboardbuilder.do."}
 
-**Figure 12.2.** The benchmark pattern: a unit selector with "United States" declared as the reference. Picking a state updates the KPI tiles and draws the state's bars against the national reference markers, and the Rankings tab shows a static top ten. The dashboard is one self-contained file. Built by `ch12_dashboardbuilder.do`.
+**Figure 12.2.** The benchmark pattern: a unit selector with "United States" declared as the reference, shown with Texas selected. Picking a state updates the KPI tiles and draws the state's bars against the national reference markers, and the Rankings tab shows a static top 10. The dashboard is one self-contained file. Built by `ch12_dashboardbuilder.do`.
 :::
 
 ::: {.fig-card}

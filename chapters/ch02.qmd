@@ -46,7 +46,7 @@ These boxes from the chapter say what its results depend on.
 
 6.  The files in `raw/` are never edited.
 
-Break any one of these and the rerun can stop replicating your results, yet only the first two break loudly. Table 2.1 (book p. 30) shows how the first four breaks appear and the order to check them in.
+Break any one of these and the rerun can stop replicating your results, yet only the first two break loudly. Table 2.1 (book p. 31) shows how the first four breaks appear and the order to check them in.
 :::
 
 ## Test yourself {.unnumbered}
@@ -96,7 +96,7 @@ adopath ++ "$root/ado"   // project ados win first
 ### 2.5 One control file for every path and preference
 
 ```{=html}
-<div class="block-head" id="12_ch_03"><span class="bid">12_ch_03</span> <span class="needs">Stata 18 or later</span> <span class="bmeta">p. 24</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_03%20(Chapter%202)">report a problem</a></div>
+<div class="block-head" id="12_ch_03"><span class="bid">12_ch_03</span> <span class="needs">Stata 18 or later</span> <span class="bmeta">p. 25</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_03%20(Chapter%202)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -215,7 +215,7 @@ CountyBudgets/
 ```
 
 ```{=html}
-<div class="block-head" id="12_ch_09"><span class="bid">12_ch_09</span>  <span class="bmeta">p. 29</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_09%20(Chapter%202)">report a problem</a></div>
+<div class="block-head" id="12_ch_09"><span class="bid">12_ch_09</span>  <span class="bmeta">p. 30</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_09%20(Chapter%202)">report a problem</a></div>
 ```
 
 ``` {.stata}

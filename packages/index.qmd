@@ -181,7 +181,7 @@ Chapters: [4](../chapters/ch04.qmd)
 
 ::::
 
-## The thirteen packages built for the book
+## The 13 packages built for the book
 
 Each has its own `-stata-public` repository with tests and help; four are on SSC as well.
 
@@ -361,7 +361,7 @@ Install with `net install` from the repository, as shown.
 ::: {.pkg-card #peerpick}
 ### `peerpick`
 
-Pick a comparison group for one unit by any of ten methods, with a balance table, a specification curve, placebo gaps, and a stability check.
+Pick a comparison group for one unit by any of 10 methods, with a balance table, a specification curve, placebo gaps, and a stability check.
 
 ```{.stata}
 net install peerpick, ///
@@ -486,7 +486,7 @@ Chapters: [15](../chapters/ch15.qmd) · [repository](https://github.com/ericaboo
 
 ## Commands in the companion code folder
 
-These are not packages: each has its own subfolder of `code/`, and the companion do-files add it to the ado-path. To add all ten for a session, run this loop from `code/`, as Appendix C shows:
+These are not packages: each has its own subfolder of `code/`, and the companion do-files add it to the ado-path. To add all 10 for a session, run this loop from `code/`, as Appendix C shows:
 
 ```{.stata}
 foreach t in reachcheck surveypull nonresponse loebias ///

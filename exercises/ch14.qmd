@@ -40,7 +40,7 @@ distinct cells: 115
   56
 ```
 
-Eleven of the 2,246 people are one of a kind on these four columns, and 56 are in cells of fewer than five. The two releases of Stata give the same counts. State the result the way Section 14.1.1 does: eleven records have unique combinations of these four fields within this file, and naming any of them would also take outside information and knowledge that the person is in the file.
+Eleven of the 2,246 people are one of a kind on these four columns, and 56 are in cells of fewer than five. The two releases of Stata give the same counts. State the result the way Section 14.1.1 does: 11 records have unique combinations of these four fields within this file, and naming any of them would also take outside information and knowledge that the person is in the file.
 
 A good answer to this exercise covers these points:
 
@@ -52,7 +52,7 @@ A good answer to this exercise covers these points:
 
 ## Exercise 14.2
 
-Rerun `ch14_kanon.do` on `nlsw88`, but replace industry with `occupation`, keeping race, married, and collgrad as the other three quasi-identifiers. Change industry in two lines, the `egen` line of part 1 and the `riskscan` line of part 3b, and delete the `assert` after `riskscan`, whose counts are for industry. Report the new count of unique records and say whether occupation is a finer or coarser mesh than industry.
+Rerun `ch14_kanon.do` with `occupation` in place of industry, keeping race, married, and collgrad as the other three quasi-identifiers. Change industry in two lines, the `egen` line of part 1 and the `riskscan` line of part 3b, and delete the `assert` after `riskscan`, whose counts are for industry. Report the new count of unique records and say whether occupation is a finer or coarser mesh than industry.
 
 ::: {.callout-tip collapse="true"}
 ## Hint

@@ -16,7 +16,7 @@ Catalog details for the book. The publisher of record is [Applied Evidence Press
 | ISBN (paperback) | 979-8-234-33243-1 |
 | LCCN | 2026973758 |
 | DOI | 10.5281/zenodo.25078576 |
-| Pages | 418 |
+| Pages | 420 |
 | Format | 8.5 x 11 in, color interior |
 | Text license | CC BY-NC-SA 4.0 |
 | Code license | MIT |

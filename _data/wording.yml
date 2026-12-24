@@ -11,9 +11,7 @@ orientation:          # the "What this chapter does" paragraph
   ch13:
     "we answer those questions inside a logged Stata workflow": "we use a logged Stata workflow to answer four questions a funder or a privacy officer will ask about an LLM's labels: whether the notes may leave your building, whether the labels will be the same if you run the job again next month, whether any of them were invented, and how often they are wrong"
 
-exercises:
-  "10.8":
-    "the applied example above": "Applied Example 10.1"
+exercises: {}         # e.g.  "10.8": {"text in the book": "text on the site"}; empty while none is needed
 
 applied_examples:
   ch07-floor:
@@ -47,11 +45,7 @@ bib:                  # so that the site's reference style prints what the book'
     "De-anonymization": "{De-anonymization}"
   greshake2023injection:
     "Signed Up For:": "{Signed Up For}:"
-  lee2009bounds:
-    "pages   = {1071--1102}": "pages   = {1071--1102},\n  doi     = {10.1111/j.1467-937X.2009.00536.x}"
-  tauchmann2014leebounds:
-    "pages   = {884--894}": "pages   = {884--894},\n  doi     = {10.1177/1536867X1401400411}"
   remington2015rankings:
-    "number = {11}": "pages = {11}"
+    "eid = {11}": "pages = {11}"
 
 files: {}             # site-side corrections to the served copies of the book's code files: {file: {book text: site text}}; empty while the two agree

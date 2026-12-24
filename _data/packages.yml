@@ -1,5 +1,5 @@
 # Packages the book teaches, from Appendix C ("The book's toolkit").
-# group: ours-ssc | ours-github | built (the thirteen built for the book) | companion (code/ folder) | other (other authors' packages Appendix C lists)
+# group: ours-ssc | ours-github | built (the 13 built for the book) | companion (code/ folder) | other (other authors' packages Appendix C lists)
 # install: "ssc" or a GitHub repository under github.com/ericabooth (net install from raw.githubusercontent.com)
 # chapters: a fallback only. The generator reads the chapters that use each package from the book text at each build,
 # and uses this list only if the book names the package nowhere.
@@ -30,7 +30,7 @@
 - {name: suppress, group: built, install: suppress-stata-public, chapters: [14], what: "Small-cell and complementary suppression."}
 - {name: riskscan, group: built, install: riskscan-stata-public, chapters: [14], what: "A k-anonymity scan."}
 - {name: synthgen, group: built, install: synthgen-stata-public, chapters: [14], what: "Synthetic stand-ins that approximate rank associations, with fidelity and match diagnostics."}
-- {name: peerpick, group: ours-github, install: peerpick-stata-public, chapters: [8], what: "Pick a comparison group for one unit by any of ten methods, with a balance table, a specification curve, placebo gaps, and a stability check.", note: "`net get peerpick`, with the same address, copies the example county data."}
+- {name: peerpick, group: ours-github, install: peerpick-stata-public, chapters: [8], what: "Pick a comparison group for one unit by any of 10 methods, with a balance table, a specification curve, placebo gaps, and a stability check.", note: "`net get peerpick`, with the same address, copies the example county data."}
 - {name: datadeposit, group: ours-github, install: datadeposit, chapters: [15], what: "Archive-style folders of data, codebook, and setup scripts that open the same way in Stata, R, Python, and Excel.", note: "The repository also contains the R and Python packages."}
 - {name: tripcheck, group: ours-github, install: tripcheck-stata-public, chapters: [13, 15], what: "Plant one defect at a time in a dataset, or one fault at a time in a do-file or an ado-file, rerun your checks, and report which ones they caught and which they missed."}
 - {name: driftcheck, group: ours-github, install: driftcheck-stata-public, chapters: [13], what: "Save checked answers with a data signature as a reference, and stop a later run whose answers depart from it.", note: "`net get driftcheck`, with the same address, copies the example files, including the two that Chapter 13 uses. Needs Python linked to Stata, with no extra Python packages."}

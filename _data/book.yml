@@ -8,7 +8,7 @@ edition: "First edition, version 1.0"
 pubdate: "19 January 2027"
 released: false               # set true on launch day, with each store url below, and rebuild
 year: 2027
-pages: 418
+pages: 420
 trim: "8.5 x 11 in, color interior"
 isbn_paperback: "979-8-234-33243-1"
 lccn: "2026973758"            # assigned by the Library of Congress, 19 Dec 2026

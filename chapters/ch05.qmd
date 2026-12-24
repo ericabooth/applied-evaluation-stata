@@ -7,7 +7,7 @@ bibliography: ../resources/book.bib
 ---
 
 ::: {.chapter-meta}
-Starts on book page 81 · 28 printed code blocks · 7 figures · [6 exercises](../exercises/ch05.qmd)
+Starts on book page 79 · 28 printed code blocks · 7 figures · [6 exercises](../exercises/ch05.qmd)
 :::
 
 ## What this chapter does {.unnumbered}
@@ -50,7 +50,7 @@ Every printed block, section by section, with its output where the book prints i
 ### 5.1 Pulling responses automatically
 
 ```{=html}
-<div class="block-head" id="23_ch_01"><span class="bid">23_ch_01</span>  <span class="bmeta">p. 82</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_01%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_01"><span class="bid">23_ch_01</span>  <span class="bmeta">p. 80</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_01%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -60,7 +60,7 @@ import delimited "`sheet'/export?format=csv&gid=0", ///
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_02"><span class="bid">23_ch_02</span>  <span class="bmeta">p. 83</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_02%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_02"><span class="bid">23_ch_02</span>  <span class="bmeta">p. 81</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_02%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -70,7 +70,7 @@ net install undummy, ///
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_03"><span class="bid">23_ch_03</span>  <span class="bmeta">p. 83</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_03%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_03"><span class="bid">23_ch_03</span>  <span class="bmeta">p. 81</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_03%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -83,7 +83,7 @@ tabulate origin
 ### 5.2 Watching response rates while the survey is open
 
 ```{=html}
-<div class="block-head" id="23_ch_04"><span class="bid">23_ch_04</span>  <span class="bmeta">p. 85</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_04%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_04"><span class="bid">23_ch_04</span>  <span class="bmeta">p. 83</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_04%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -98,7 +98,7 @@ replace rate = min(max(rate,0),100)
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_05"><span class="bid">23_ch_05</span>  <span class="bmeta">p. 85</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_05%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_05"><span class="bid">23_ch_05</span>  <span class="bmeta">p. 83</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_05%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -111,7 +111,7 @@ gen byte alarm = rate < `lcl'
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_06"><span class="bid">23_ch_06</span>  <span class="bmeta">p. 86</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_06%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_06"><span class="bid">23_ch_06</span>  <span class="bmeta">p. 84</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_06%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -130,7 +130,7 @@ LCL = 53.7
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_07"><span class="bid">23_ch_07</span>  <span class="bmeta">p. 87</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_07%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_07"><span class="bid">23_ch_07</span>  <span class="bmeta">p. 85</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_07%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -144,7 +144,7 @@ twoway (line rate week, sort)                        ///
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_08"><span class="bid">23_ch_08</span> <span class="kind">Text</span>  <span class="bmeta">p. 88</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_08%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_08"><span class="bid">23_ch_08</span> <span class="kind">Text</span>  <span class="bmeta">p. 86</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_08%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.text}
@@ -160,7 +160,7 @@ schtasks /create /tn "SurveyMonitor" /tr ^
 ### 5.4 Building scales from Likert batteries
 
 ```{=html}
-<div class="block-head" id="23_ch_09"><span class="bid">23_ch_09</span>  <span class="bmeta">p. 90</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_09%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_09"><span class="bid">23_ch_09</span>  <span class="bmeta">p. 88</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_09%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -183,7 +183,7 @@ alpha q1 q2 q3 q4 q5
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_10"><span class="bid">23_ch_10</span>  <span class="bmeta">p. 90</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_10%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_10"><span class="bid">23_ch_10</span>  <span class="bmeta">p. 88</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_10%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -197,7 +197,7 @@ likertscale: 5 items, N = 320, agree = {4 5}
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_11"><span class="bid">23_ch_11</span>  <span class="bmeta">p. 92</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_11%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_11"><span class="bid">23_ch_11</span>  <span class="bmeta">p. 90</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_11%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -209,7 +209,7 @@ count if flag
 ### 5.5 Checking who did not answer and whether it matters
 
 ```{=html}
-<div class="block-head" id="23_ch_12"><span class="bid">23_ch_12</span>  <span class="bmeta">p. 94</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_12%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_12"><span class="bid">23_ch_12</span>  <span class="bmeta">p. 92</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_12%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -233,7 +233,7 @@ report the gap beside the response rate.
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_13"><span class="bid">23_ch_13</span>  <span class="bmeta">p. 96</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_13%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_13"><span class="bid">23_ch_13</span>  <span class="bmeta">p. 94</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_13%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -254,7 +254,7 @@ rerun the headline weighted and unweighted, and report both.
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_14"><span class="bid">23_ch_14</span>  <span class="bmeta">p. 97</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_14%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_14"><span class="bid">23_ch_14</span>  <span class="bmeta">p. 95</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_14%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -277,7 +277,7 @@ for reluctance than unreachability.
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_15"><span class="bid">23_ch_15</span>  <span class="bmeta">p. 96</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_15%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_15"><span class="bid">23_ch_15</span>  <span class="bmeta">p. 94</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_15%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -295,7 +295,7 @@ for reluctance than unreachability.
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_16"><span class="bid">23_ch_16</span>  <span class="bmeta">p. 99</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_16%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_16"><span class="bid">23_ch_16</span>  <span class="bmeta">p. 97</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_16%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -303,7 +303,7 @@ ssc install surveymap
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_17"><span class="bid">23_ch_17</span>  <span class="bmeta">p. 99</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_17%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_17"><span class="bid">23_ch_17</span>  <span class="bmeta">p. 97</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_17%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -315,7 +315,7 @@ surveymap export, saving("tracker.xlsx") replace
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_18"><span class="bid">23_ch_18</span>  <span class="bmeta">p. 98</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_18%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_18"><span class="bid">23_ch_18</span>  <span class="bmeta">p. 96</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_18%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -346,7 +346,7 @@ everyone in a category happened to skip looks the same in the data.
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_19"><span class="bid">23_ch_19</span>  <span class="bmeta">p. 99</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_19%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_19"><span class="bid">23_ch_19</span>  <span class="bmeta">p. 97</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_19%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -365,7 +365,7 @@ local rt  = 100 * `n_answered' / `nlane'      //  wage: 100 * 457 / 514 = 88.9%
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_20"><span class="bid">23_ch_20</span>  <span class="bmeta">p. 101</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_20%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_20"><span class="bid">23_ch_20</span>  <span class="bmeta">p. 99</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_20%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -379,7 +379,7 @@ surveymap, branch(employed) nostrings ///
 ### 5.6 The cross-wave codebook
 
 ```{=html}
-<div class="block-head" id="23_ch_21"><span class="bid">23_ch_21</span>  <span class="bmeta">p. 103</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_21%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_21"><span class="bid">23_ch_21</span>  <span class="bmeta">p. 101</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_21%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -389,7 +389,7 @@ net install cxchangelog, ///
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_22"><span class="bid">23_ch_22</span>  <span class="bmeta">p. 103</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_22%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_22"><span class="bid">23_ch_22</span>  <span class="bmeta">p. 101</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_22%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -402,7 +402,7 @@ return list
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_23"><span class="bid">23_ch_23</span>  <span class="bmeta">p. 102</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_23%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_23"><span class="bid">23_ch_23</span>  <span class="bmeta">p. 100</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_23%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -411,7 +411,7 @@ datadictionary, excel(auto_codebook) replace
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_24"><span class="bid">23_ch_24</span>  <span class="bmeta">p. 103</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_24%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_24"><span class="bid">23_ch_24</span>  <span class="bmeta">p. 101</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_24%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -422,7 +422,7 @@ return list
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_25"><span class="bid">23_ch_25</span>  <span class="bmeta">p. 105</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_25%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_25"><span class="bid">23_ch_25</span>  <span class="bmeta">p. 103</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_25%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -433,7 +433,7 @@ export delimited using staff.csv, nolabel replace
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_26"><span class="bid">23_ch_26</span>  <span class="bmeta">p. 106</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_26%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_26"><span class="bid">23_ch_26</span>  <span class="bmeta">p. 104</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_26%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -452,7 +452,7 @@ datadictionary relabel receipt
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_27"><span class="bid">23_ch_27</span>  <span class="bmeta">p. 107</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_27%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_27"><span class="bid">23_ch_27</span>  <span class="bmeta">p. 105</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_27%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -460,7 +460,7 @@ ssc install datadictionary
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_28"><span class="bid">23_ch_28</span>  <span class="bmeta">p. 107</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_28%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_28"><span class="bid">23_ch_28</span>  <span class="bmeta">p. 105</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_28%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
@@ -487,21 +487,21 @@ surveypull (dry run): the call it would make:
 :::
 
 ::: {.fig-card}
-![](../assets/figures/diagram-fig-ch05-reachtree.png){.lightbox group="ch05" description="What to do with a reach check’s verdict. The first branch, when respondent shares match the frame, is the common one and takes a sentence in the report. The second is mechanical repair, raking to known margins, with the headline shown weighted and unweighted. The third is the branch weighting cannot reach, a gap on something nobody measured, where the only defensible deliverable is a caveat and a sensitivity bound rather than a corrected estimate." fig-alt="What to do with a reach check’s verdict. The first branch, when respondent shares match the frame, is the common one and takes a sentence in the report. The second is mechanical repair, raking to known margins, with the headline shown weighted and unweighted. The third is the branch weighting cannot reach, a gap on something nobody measured, where the only defensible deliverable is a caveat and a sensitivity bound rather than a corrected estimate."}
+![](../assets/figures/diagram-fig-ch05-reachtree.png){.lightbox group="ch05" description="What to do with a reach check’s verdict. The first branch, when respondent shares match the frame, is the common one, and you report the comparison table beside the response rate. The second is mechanical repair, raking to known margins, with the headline shown weighted and unweighted. The third is the branch weighting cannot reach, a gap on something nobody measured, where the only defensible deliverable is a caveat and a sensitivity bound rather than a corrected estimate." fig-alt="What to do with a reach check’s verdict. The first branch, when respondent shares match the frame, is the common one, and you report the comparison table beside the response rate. The second is mechanical repair, raking to known margins, with the headline shown weighted and unweighted. The third is the branch weighting cannot reach, a gap on something nobody measured, where the only defensible deliverable is a caveat and a sensitivity bound rather than a corrected estimate."}
 
-**Figure 5.3.** What to do with a reach check's verdict. The first branch, when respondent shares match the frame, is the common one and takes a sentence in the report. The second is mechanical repair, raking to known margins, with the headline shown weighted and unweighted. The third is the branch weighting cannot reach, a gap on something nobody measured, where the only defensible deliverable is a caveat and a sensitivity bound rather than a corrected estimate.
+**Figure 5.3.** What to do with a reach check's verdict. The first branch, when respondent shares match the frame, is the common one, and you report the comparison table beside the response rate. The second is mechanical repair, raking to known margins, with the headline shown weighted and unweighted. The third is the branch weighting cannot reach, a gap on something nobody measured, where the only defensible deliverable is a caveat and a sensitivity bound rather than a corrected estimate.
 :::
 
 ::: {.fig-card}
-![](../assets/figures/ch05_surveymap_band.png){.lightbox group="ch05" description="Items in the simulated follow-up survey, in questionnaire order, divided into answered, declined, and not shown. For wage, the dark block is people who were never asked. For hh_income, the mid-gray block is people who were asked and declined. A single overall missing percentage would blur these two reasons. The surveymap command scales the bands to the journal’s counts instead of an assumed 100 percent, and a column that fails the balance check comes out visibly short. For a longer instrument, check the legibility of the labels and divide the chart into sections if necessary. Built by ch05_surveymap.do." fig-alt="Items in the simulated follow-up survey, in questionnaire order, divided into answered, declined, and not shown. For wage, the dark block is people who were never asked. For hh_income, the mid-gray block is people who were asked and declined. A single overall missing percentage would blur these two reasons. The surveymap command scales the bands to the journal’s counts instead of an assumed 100 percent, and a column that fails the balance check comes out visibly short. For a longer instrument, check the legibility of the labels and divide the chart into sections if necessary. Built by ch05_surveymap.do."}
+![](../assets/figures/ch05_surveymap_flow.png){.lightbox group="ch05" description="The survey as a flow map, cut to three items. Questionnaire order runs left to right, and the gate on employed opens three lanes, one per answer plus a lane for the 31 who never reached the gate, all labeled with their sizes. Solid boxes mark items asked of the lane and dashed boxes mark items the gate routed the lane around, so wage appears three times and is dashed twice. The flag !! nonresp 290 under the hh_income box is the gray block of Figure 5.5. On a page the structure stops being legible at about six columns, and for the full instrument we use the page written by surveymap draw, a self-contained HTML file that opens offline in any browser, scrolls, and shows all numbers on hover. Built by ch05_surveymap.do." fig-alt="The survey as a flow map, cut to three items. Questionnaire order runs left to right, and the gate on employed opens three lanes, one per answer plus a lane for the 31 who never reached the gate, all labeled with their sizes. Solid boxes mark items asked of the lane and dashed boxes mark items the gate routed the lane around, so wage appears three times and is dashed twice. The flag !! nonresp 290 under the hh_income box is the gray block of Figure 5.5. On a page the structure stops being legible at about six columns, and for the full instrument we use the page written by surveymap draw, a self-contained HTML file that opens offline in any browser, scrolls, and shows all numbers on hover. Built by ch05_surveymap.do."}
 
-**Figure 5.4.** Items in the simulated follow-up survey, in questionnaire order, divided into answered, declined, and not shown. For `wage`, the dark block is people who were never asked. For `hh_income`, the mid-gray block is people who were asked and declined. A single overall missing percentage would blur these two reasons. The `surveymap` command scales the bands to the journal's counts instead of an assumed 100 percent, and a column that fails the balance check comes out visibly short. For a longer instrument, check the legibility of the labels and divide the chart into sections if necessary. Built by `ch05_surveymap.do`.
+**Figure 5.4.** The survey as a flow map, cut to three items. Questionnaire order runs left to right, and the gate on `employed` opens three lanes, one per answer plus a lane for the 31 who never reached the gate, all labeled with their sizes. Solid boxes mark items asked of the lane and dashed boxes mark items the gate routed the lane around, so `wage` appears three times and is dashed twice. The flag `!! nonresp 290` under the `hh_income` box is the gray block of Figure 5.5. On a page the structure stops being legible at about six columns, and for the full instrument we use the page written by `surveymap draw`, a self-contained HTML file that opens offline in any browser, scrolls, and shows all numbers on hover. Built by `ch05_surveymap.do`.
 :::
 
 ::: {.fig-card}
-![](../assets/figures/ch05_surveymap_flow.png){.lightbox group="ch05" description="The survey as a flow map, cut to four items. Questionnaire order runs left to right, and the gate on employed opens three lanes, one per answer plus a lane for the 31 who never reached the gate, all labeled with their sizes. Solid boxes mark items asked of the lane and dashed boxes mark items the gate routed the lane around, so wage appears three times and is dashed twice. The flag !! nonresp 290 under the hh_income box is the gray block of Figure 5.4. On a page the structure stops being legible at about six columns, and for the full instrument we use the page written by surveymap draw, a self-contained HTML file that opens offline in any browser, scrolls, and shows all numbers on hover. Built by ch05_surveymap.do." fig-alt="The survey as a flow map, cut to four items. Questionnaire order runs left to right, and the gate on employed opens three lanes, one per answer plus a lane for the 31 who never reached the gate, all labeled with their sizes. Solid boxes mark items asked of the lane and dashed boxes mark items the gate routed the lane around, so wage appears three times and is dashed twice. The flag !! nonresp 290 under the hh_income box is the gray block of Figure 5.4. On a page the structure stops being legible at about six columns, and for the full instrument we use the page written by surveymap draw, a self-contained HTML file that opens offline in any browser, scrolls, and shows all numbers on hover. Built by ch05_surveymap.do."}
+![](../assets/figures/ch05_surveymap_band.png){.lightbox group="ch05" description="Items in the simulated follow-up survey, in questionnaire order, with the 900 respondents divided into answered, declined, and not shown. For wage, the dark block is people who were never asked. For hh_income, the mid-gray block is people who were asked and declined. A single overall missing percentage would blur these two reasons. The surveymap command scales the bands to the journal’s counts instead of an assumed 100 percent, and a column that fails the balance check comes out visibly short. For a longer instrument, check the legibility of the labels and divide the chart into sections if necessary. Built by ch05_surveymap.do." fig-alt="Items in the simulated follow-up survey, in questionnaire order, with the 900 respondents divided into answered, declined, and not shown. For wage, the dark block is people who were never asked. For hh_income, the mid-gray block is people who were asked and declined. A single overall missing percentage would blur these two reasons. The surveymap command scales the bands to the journal’s counts instead of an assumed 100 percent, and a column that fails the balance check comes out visibly short. For a longer instrument, check the legibility of the labels and divide the chart into sections if necessary. Built by ch05_surveymap.do."}
 
-**Figure 5.5.** The survey as a flow map, cut to four items. Questionnaire order runs left to right, and the gate on `employed` opens three lanes, one per answer plus a lane for the 31 who never reached the gate, all labeled with their sizes. Solid boxes mark items asked of the lane and dashed boxes mark items the gate routed the lane around, so `wage` appears three times and is dashed twice. The flag `!! nonresp 290` under the `hh_income` box is the gray block of Figure 5.4. On a page the structure stops being legible at about six columns, and for the full instrument we use the page written by `surveymap draw`, a self-contained HTML file that opens offline in any browser, scrolls, and shows all numbers on hover. Built by `ch05_surveymap.do`.
+**Figure 5.5.** Items in the simulated follow-up survey, in questionnaire order, with the 900 respondents divided into answered, declined, and not shown. For `wage`, the dark block is people who were never asked. For `hh_income`, the mid-gray block is people who were asked and declined. A single overall missing percentage would blur these two reasons. The `surveymap` command scales the bands to the journal's counts instead of an assumed 100 percent, and a column that fails the balance check comes out visibly short. For a longer instrument, check the legibility of the labels and divide the chart into sections if necessary. Built by `ch05_surveymap.do`.
 :::
 
 ::: {.fig-card}

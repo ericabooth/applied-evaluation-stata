@@ -16,7 +16,7 @@ bibliography: ../resources/book.bib
 
 **The build.** Run `rateshrink` with `rel()` and `adams()` side by side: the Adams column gives small counties with no successes a value of 1.0. Agree on a floor with the program team, here 0.5, and let `minrel(0.5)` turn it into a caseload. Report counties under it with a note that their rates are pooled toward the average county rate, and leave them off the flag list. Flag a county only when `pbelow()` gives a probability of at least 0.9 that its true rate is below 5 percent.
 
-**The result.** In the simulation of Section 7.3.1, 28 counties have raw rates under 0.05, but only 3 meet the probability rule, each with at least 286 eligible women. Because the floor is a caseload, the office can also tell each small county how many eligible women it needs before its own rate is published.
+**The result.** In the simulation of Section 7.3.1, 28 counties have raw rates under 0.05, but only three meet the probability rule, each with at least 286 eligible women. Because the floor is a caseload, the office can also tell each small county how many eligible women it needs before its own rate is published.
 
 ## Run it yourself
 
@@ -24,6 +24,6 @@ The companion do-file [`ch07_trust.do`](https://github.com/ericabooth/Book-Manus
 
 ## Where the book teaches the method
 
-[Chapter 7, Making numbers trustworthy](../chapters/ch07.qmd), book page 155.
+[Chapter 7, Making numbers trustworthy](../chapters/ch07.qmd), book page 153.
 
 ::::
