@@ -903,7 +903,7 @@ window.Quarto = {
 distinct cells: 115
 . count if k &lt; 5
   56</code></pre>
-<p>Eleven of the 2,246 people are one of a kind on these four columns, and 56 are in cells of fewer than five. The two releases of Stata give the same counts. State the result the way Section 14.1.1 does: eleven records have unique combinations of these four fields within this file, and naming any of them would also take outside information and knowledge that the person is in the file.</p>
+<p>Eleven of the 2,246 people are one of a kind on these four columns, and 56 are in cells of fewer than five. The two releases of Stata give the same counts. State the result the way Section 14.1.1 does: 11 records have unique combinations of these four fields within this file, and naming any of them would also take outside information and knowledge that the person is in the file.</p>
 <p>A good answer to this exercise covers these points:</p>
 <ul>
 <li>The four columns are listed by name, with a sentence on why a partner could hold each one.</li>
@@ -917,7 +917,7 @@ distinct cells: 115
 </section>
 <section id="exercise-14.2" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-14.2">Exercise 14.2</h2>
-<p>Rerun <code>ch14_kanon.do</code> on <code>nlsw88</code>, but replace industry with <code>occupation</code>, keeping race, married, and collgrad as the other three quasi-identifiers. Change industry in two lines, the <code>egen</code> line of part&nbsp;1 and the <code>riskscan</code> line of part&nbsp;3b, and delete the <code>assert</code> after <code>riskscan</code>, whose counts are for industry. Report the new count of unique records and say whether occupation is a finer or coarser mesh than industry.</p>
+<p>Rerun <code>ch14_kanon.do</code> with <code>occupation</code> in place of industry, keeping race, married, and collgrad as the other three quasi-identifiers. Change industry in two lines, the <code>egen</code> line of part&nbsp;1 and the <code>riskscan</code> line of part&nbsp;3b, and delete the <code>assert</code> after <code>riskscan</code>, whose counts are for industry. Report the new count of unique records and say whether occupation is a finer or coarser mesh than industry.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">

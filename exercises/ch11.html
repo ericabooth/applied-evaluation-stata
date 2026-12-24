@@ -986,7 +986,7 @@ R-squared               0.089      0.394       0.092      0.361</code></pre>
 </section>
 <section id="exercise-11.3" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-11.3">Exercise 11.3</h2>
-<p>In <code>ch11_googlesheets.do</code>, add a <code>formula()</code> call beside the <code>value()</code> call in <code>N3</code> that computes the same mean from the uninsured column in the Sheet, for example <code>cell(O3) formula("=ROUND(AVERAGE(H2:H52),1)")</code>. Edit an uninsured rate in column&nbsp;H in the browser, and confirm that <code>O3</code> updates while <code>N3</code> stays as written.</p>
+<p>In <code>ch11_googlesheets.do</code>, find the <code>value()</code> call that writes <code>N3</code>, and add a <code>formula()</code> call beside it that computes the same mean from the uninsured column in the Sheet, for example <code>cell(O3) formula("=ROUND(AVERAGE(H2:H52),1)")</code>. Edit an uninsured rate in column&nbsp;H in the browser, and confirm that <code>O3</code> updates while <code>N3</code> stays as written.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1032,7 +1032,7 @@ R-squared               0.089      0.394       0.092      0.361</code></pre>
 </section>
 <section id="exercise-11.4" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-11.4">Exercise 11.4</h2>
-<p>Break the read-back check on purpose. Change the <code>assert _N&nbsp;==&nbsp;51</code> line to expect <code>52</code> rows, rerun the import step, and confirm the do-file stops with an assertion error rather than passing silently.</p>
+<p>Break the read-back check on purpose. In the line <code>assert _N&nbsp;==&nbsp;51</code>, change 51 to 52, rerun the import step, and confirm that the do-file stops with an assertion error.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1186,7 +1186,7 @@ r(9);</code></pre>
   |         Max uninsured (%)   14.3 |
   | Mean uninsured, typed (%)    8.8 |</code></pre>
 <p>The code-written cells moved (the mean to 8.6, the maximum to Oklahoma’s 14.3). The typed cell still shows 8.8, and nothing in the table marks it as stale, because it is formatted like the cells around it.</p>
-<p><strong>Comparison with Reinhart and Rogoff.</strong> Herndon, Ash, and Pollin (2014) found a formula whose range stopped five rows short, so an average covered fifteen of twenty countries. The mechanism differs (there a range that was too short, here a number that was never linked), but the result is the same class of error: a cell that looks like the others and no longer agrees with the data it is supposed to summarize, with no warning in the rendered table. In both cases the defense is the same: write every client-facing number from code, and read the output back and compare it with what the code computed (<a href="../chapters/ch11.html">Section 11.1.1</a>).</p>
+<p><strong>Comparison with Reinhart and Rogoff.</strong> Herndon, Ash, and Pollin (2014) found a formula whose range stopped five rows short, so an average covered 15 of 20 countries. The mechanism differs (there a range that was too short, here a number that was never linked), but the result is the same class of error: a cell that looks like the others and no longer agrees with the data it is supposed to summarize, with no warning in the rendered table. In both cases the defense is the same: write every client-facing number from code, and read the output back and compare it with what the code computed (<a href="../chapters/ch11.html">Section 11.1.1</a>).</p>
 </div>
 </div>
 </div>

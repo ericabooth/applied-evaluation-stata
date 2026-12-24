@@ -100,7 +100,7 @@ twoway line avg_wkly_wage tq, lcolor(navy) lwidth(medthin) ///
         legend(off) graphregion(margin(l=2 r=6)) rows(2)) ///
     ytitle("") xtitle("") ///
     ylabel(, nogrid labsize(medsmall) angle(0)) ///
-    xlabel(, nogrid labsize(medsmall)) ///
+    xlabel(, nogrid labsize(medsmall) format(%tqCCYY)) ///
     subtitle(, size(medsmall))
 graph export "$figures/ch10_sparkwall.png", replace width(2400)
 di "FIGURE_SAVED"

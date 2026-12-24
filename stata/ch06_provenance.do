@@ -132,7 +132,7 @@ confirm file "TWCwages/_documentation/TWCwages_codebook.xlsx"
 
 * ---- 7. HUMAN REVIEW: a reviewer corrects the metadata itself ---------------
 * Export the tags, one row per variable per tag ...
-srcfind , all noreport saving("TWCwages/_documentation/lineage.dta", replace)
+srcfind, all noreport saving("TWCwages/_documentation/lineage.dta", replace)
 * ... the reviewer fixes a wrong vintage in that file.  srctag keeps
 * the vintage twice (source_vintage and the structured src_vintage), so the
 * reviewer corrects both rows ...
@@ -160,7 +160,7 @@ assert r(n) == 2
 local vv : char wage[source_vintage]
 assert `"`vv'"' == "2019q1-2021q4"
 * the completeness contract: nothing untagged, nothing stale
-srcfind , untagged noreport
+srcfind, untagged noreport
 assert r(n) == 0
 srctag verify
 assert r(match) == 1

@@ -797,7 +797,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#the-authors-packages-on-ssc" id="toc-the-authors-packages-on-ssc" class="nav-link active" data-scroll-target="#the-authors-packages-on-ssc">The authors’ packages on SSC</a></li>
-  <li><a href="#the-thirteen-packages-built-for-the-book" id="toc-the-thirteen-packages-built-for-the-book" class="nav-link" data-scroll-target="#the-thirteen-packages-built-for-the-book">The thirteen packages built for the book</a></li>
+  <li><a href="#the-13-packages-built-for-the-book" id="toc-the-13-packages-built-for-the-book" class="nav-link" data-scroll-target="#the-13-packages-built-for-the-book">The 13 packages built for the book</a></li>
   <li><a href="#the-authors-packages-on-github" id="toc-the-authors-packages-on-github" class="nav-link" data-scroll-target="#the-authors-packages-on-github">The authors’ packages on GitHub</a></li>
   <li><a href="#commands-in-the-companion-code-folder" id="toc-commands-in-the-companion-code-folder" class="nav-link" data-scroll-target="#commands-in-the-companion-code-folder">Commands in the companion code folder</a></li>
   <li><a href="#other-packages-the-book-relies-on" id="toc-other-packages-the-book-relies-on" class="nav-link" data-scroll-target="#other-packages-the-book-relies-on">Other packages the book relies on</a></li>
@@ -918,8 +918,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 </div>
 </section>
-<section id="the-thirteen-packages-built-for-the-book" class="level2">
-<h2 class="anchored" data-anchor-id="the-thirteen-packages-built-for-the-book">The thirteen packages built for the book</h2>
+<section id="the-13-packages-built-for-the-book" class="level2">
+<h2 class="anchored" data-anchor-id="the-13-packages-built-for-the-book">The 13 packages built for the book</h2>
 <p>Each has its own <code>-stata-public</code> repository with tests and help; four are on SSC as well.</p>
 <div class="pkg-grid">
 <section id="projectbuilder" class="level3 pkg-card">
@@ -1017,7 +1017,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="pkg-grid">
 <section id="peerpick" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="peerpick"><code>peerpick</code></h3>
-<p>Pick a comparison group for one unit by any of ten methods, with a balance table, a specification curve, placebo gaps, and a stability check.</p>
+<p>Pick a comparison group for one unit by any of 10 methods, with a balance table, a specification curve, placebo gaps, and a stability check.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install peerpick, <span class="co">///</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/peerpick-stata-public/main/"</span>) <span class="kw">replace</span> force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch08.html">8</a>, <a href="../chapters/appe.html">Appendix E</a> · <a href="https://github.com/ericabooth/peerpick-stata-public">repository</a><br>
@@ -1089,7 +1089,7 @@ Needs Stata 17 or later. The first map call downloads the drawing code and bound
 </section>
 <section id="commands-in-the-companion-code-folder" class="level2">
 <h2 class="anchored" data-anchor-id="commands-in-the-companion-code-folder">Commands in the companion code folder</h2>
-<p>These are not packages: each has its own subfolder of <code>code/</code>, and the companion do-files add it to the ado-path. To add all ten for a session, run this loop from <code>code/</code>, as Appendix C shows:</p>
+<p>These are not packages: each has its own subfolder of <code>code/</code>, and the companion do-files add it to the ado-path. To add all 10 for a session, run this loop from <code>code/</code>, as Appendix C shows:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="cf">foreach</span> t <span class="cf">in</span> reachcheck surveypull nonresponse loebias <span class="co">///</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    surveytracker likertscale ai_privacy_gate llmsieve <span class="co">///</span></span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    faircheck rawsweep {</span>

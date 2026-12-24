@@ -844,7 +844,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="what-this-chapter-does" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-this-chapter-does">What this chapter does</h2>
-<p>A client may be unable to use a dashboard that depends on an external server. A folder of static files can provide an alternative: readers open the report and its interactive elements in a browser, using the data bundled with the release. In this chapter, we build that folder and test which parts work with the network disconnected.</p>
+<p>An agency’s IT office will not approve another hosted application, and the steering committee still wants to filter the site results in a browser before its spring meeting. A folder of static files satisfies the IT office and the committee, because readers double-click to open the report and its interactive elements, the data are bundled with the release, and nothing runs on a server. In this chapter, we build that folder and test which parts still work with the network disconnected.</p>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -882,7 +882,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Every printed block, section by section, with its output where the book prints it and its page in the book. Boxes can float to a nearby page in print, so a few page numbers run out of order. Section, table, and figure numbers are the book’s. Some blocks are excerpts or continue the block before them; the companion do-files run from start to finish.</p>
 <section id="from-do-file-to-web-page" class="level3">
 <h3 class="anchored" data-anchor-id="from-do-file-to-web-page">12.2 From do-file to web page</h3>
-<div class="block-head" id="44_ch_01"><span class="bid">44_ch_01</span>  <span class="bmeta">p. 252</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2044_ch_01%20(Chapter%2012)">report a problem</a></div>
+<div class="block-head" id="44_ch_01"><span class="bid">44_ch_01</span>  <span class="bmeta">p. 253</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2044_ch_01%20(Chapter%2012)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install webdoc, <span class="kw">replace</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> gh <span class="st">"https://raw.githubusercontent.com/ericabooth"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install webdoc2, <span class="co">///</span></span>
@@ -909,7 +909,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>webdoc put urban sites; see the bar above.&lt;/p&gt;</span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>webdoc close</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="44_ch_03"><span class="bid">44_ch_03</span>  <span class="bmeta">p. 254</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2044_ch_03%20(Chapter%2012)">report a problem</a></div>
+<div class="block-head" id="44_ch_03"><span class="bid">44_ch_03</span>  <span class="bmeta">p. 255</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2044_ch_03%20(Chapter%2012)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>wdinit quickstart, <span class="kw">replace</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>wputh1 Quickstart</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>wput   Generated from a <span class="dv">14</span>-<span class="kw">line</span> <span class="kw">do</span>-<span class="kw">file</span> <span class="cf">by</span> webdoc2.</span>
@@ -918,7 +918,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> auto, <span class="kw">clear</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">regress</span> price mpg weight</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>wdclose</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>wputh2 Same regression, collapsed <span class="cf">by</span> default</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>wputh2 A second regression, collapsed <span class="cf">by</span> default</span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>button</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> auto, <span class="kw">clear</span></span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="kw">regress</span> price mpg weight foreign</span>
@@ -1098,8 +1098,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Figure 12.1.</strong> The two-minute build: one <code>init</code>, two <code>panel</code> calls, and one <code>build</code> produce a single HTML file with the data inlined. The CSV button on each panel and the PNG button on the chart are defaults, so every chart comes with its own numbers. Built by <code>ch12_dashboardbuilder.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch12_dashb_explorer.png" class="lightbox" data-glightbox="description: .lightbox-desc-2;" data-gallery="ch12"><img src="../assets/figures/ch12_dashb_explorer.png" class="img-fluid" alt="The benchmark pattern: a unit selector with “United States” declared as the reference. Picking a state updates the KPI tiles and draws the state’s bars against the national reference markers, and the Rankings tab shows a static top ten. The dashboard is one self-contained file. Built by ch12_dashboardbuilder.do."></a></p>
-<p><strong>Figure 12.2.</strong> The benchmark pattern: a unit selector with “United States” declared as the reference. Picking a state updates the KPI tiles and draws the state’s bars against the national reference markers, and the Rankings tab shows a static top ten. The dashboard is one self-contained file. Built by <code>ch12_dashboardbuilder.do</code>.</p>
+<p><a href="../assets/figures/ch12_dashb_explorer.png" class="lightbox" data-glightbox="description: .lightbox-desc-2;" data-gallery="ch12"><img src="../assets/figures/ch12_dashb_explorer.png" class="img-fluid" alt="The benchmark pattern: a unit selector with “United States” declared as the reference, shown with Texas selected. Picking a state updates the KPI tiles and draws the state’s bars against the national reference markers, and the Rankings tab shows a static top 10. The dashboard is one self-contained file. Built by ch12_dashboardbuilder.do."></a></p>
+<p><strong>Figure 12.2.</strong> The benchmark pattern: a unit selector with “United States” declared as the reference, shown with Texas selected. Picking a state updates the KPI tiles and draws the state’s bars against the national reference markers, and the Rankings tab shows a static top 10. The dashboard is one self-contained file. Built by <code>ch12_dashboardbuilder.do</code>.</p>
 </div>
 <div class="fig-card">
 <p><a href="../assets/figures/diagram-fig-portal.png" class="lightbox" data-glightbox="description: .lightbox-desc-3;" data-gallery="ch12"><img src="../assets/figures/diagram-fig-portal.png" class="img-fluid" alt="The self-contained portal folder. A landing page links to the compiled report and the interactive charts, with data embedded in the pages or stored in bundled files. Open index.html with the network disconnected to check that the intended offline panels work. Preserve the folder structure when copying the release."></a></p>
@@ -1135,7 +1135,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The two-minute build: one init, two panel calls, and one build produce a single HTML file with the data inlined. The CSV button on each panel and the PNG button on the chart are defaults, so every chart comes with its own numbers. Built by ch12_dashboardbuilder.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-2">
-<p>The benchmark pattern: a unit selector with “United States” declared as the reference. Picking a state updates the KPI tiles and draws the state’s bars against the national reference markers, and the Rankings tab shows a static top ten. The dashboard is one self-contained file. Built by ch12_dashboardbuilder.do.</p>
+<p>The benchmark pattern: a unit selector with “United States” declared as the reference, shown with Texas selected. Picking a state updates the KPI tiles and draws the state’s bars against the national reference markers, and the Rankings tab shows a static top 10. The dashboard is one self-contained file. Built by ch12_dashboardbuilder.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-3">
 <p>The self-contained portal folder. A landing page links to the compiled report and the interactive charts, with data embedded in the pages or stored in bundled files. Open index.html with the network disconnected to check that the intended offline panels work. Preserve the folder structure when copying the release.</p>

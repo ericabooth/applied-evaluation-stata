@@ -149,7 +149,7 @@ if 0 {   // DISPLAY-ONLY: requires -webdoc2- (and -webdoc-)
     sysuse auto, clear
     regress price mpg weight
     wdclose
-    wputh2 Same regression, collapsed by default
+    wputh2 A second regression, collapsed by default
     button
     sysuse auto, clear
     regress price mpg weight foreign

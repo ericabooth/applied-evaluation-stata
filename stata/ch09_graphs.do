@@ -122,7 +122,7 @@ di "STATPLOT_TEMPLATE_OK"
 *     draws the ranked hbar in one call.
 *==============================================================================*
 sysuse nlsw88, clear
-statplot wage, over(occupation) ci sort descending wrap(14) ///
+statplot wage, over(occupation) ci sort descending ///
     xtitle("mean hourly wage (1988 dollars)") ///
     note("NLSW88 extract; bars are means, whiskers 95% CIs.", size(medium))
 graph export "$figures/ch09_statplot.png", replace width(2400)
@@ -158,7 +158,7 @@ input byte item byte level byte share
 end
 label define item 1 `""K-12 investment is" "on the right track""' ///
                   2 `""Higher education" "is affordable""'        ///
-                  3 `""Texas is prepared for" "its water needs""'
+                  3 `""Texas is prepared" "for its water needs""'
 label values item item
 
 * every item's shares must sum to 100 before any edge is computed
@@ -196,7 +196,9 @@ twoway (rbar lo hi item if level == 1, horizontal barwidth(.6) ///
     xtitle("percent of respondents: disagree to the left, agree to the right") ///
     legend(order(1 "Strongly disagree" 2 "Disagree" 3 "Neutral" ///
                  4 "Agree" 5 "Strongly agree")                  ///
-           rows(1) position(6) size(medium) symxsize(*.5))       ///
+           rows(1) position(6) size(medsmall) symxsize(*.5)      ///
+           colgap(*2))                                           ///
+    graphregion(margin(l=7 r=3))                                ///
     xsize(7.5) ysize(4.2) name(likert_div, replace)
 graph export "$figures/ch09_likert.png", replace width(2400)
 

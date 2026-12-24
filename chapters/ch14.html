@@ -918,11 +918,52 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>What a passing <code>suppress</code> check does not cover
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p>Margins outside the groups in <code>by()</code>. The command protects blanks only within the groups you name, here the industry columns. <em>Noticed by:</em> a row total that still leaves a single blank in its row.</p></li>
+<li><p>Other tables that share these margins. <em>Noticed by:</em> a second published table from the same records whose totals, set beside this one, recover a blank by subtraction.</p></li>
+<li><p>What a reader already knows. <em>Noticed by:</em> a coworker or neighbor who knows that one particular person is in a thin cell.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>What the <code>synthgen</code> diagnostics do not cover
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p>The disclosure risk itself. The three returned scalars describe fidelity and exact matches. They do not estimate membership or attribute-disclosure risk. <em>Noticed by:</em> a reviewer who asks how likely a match is to identify someone and finds no number that answers.</p></li>
+<li><p>How rare a match is in the source. A scan of the generated file alone cannot tell you, so compare the matches with source frequencies, as part&nbsp;7 of <code>ch14_kanon.do</code> does. <em>Noticed by:</em> a row that looks common in the synthetic file but matches a combination that occurs once in the confidential one.</p></li>
+<li><p>Whether the remaining matches are harmless. A low overall match rate does not answer this. <em>Noticed by:</em> near matches on an unusual combination, which an exact-match count misses.</p></li>
+<li><p>Any claim that no synthetic row corresponds to a real person. Make this claim in the sharing documentation only if your assessment supports it. <em>Noticed by:</em> documentation that claims more than the checks showed.</p></li>
+</ol>
+</div>
+</div>
+</div>
 </section>
 <section id="test-yourself" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="test-yourself">Test yourself</h2>
 <p>Three questions on the chapter’s main decisions. Choose an answer to see why it is right or wrong.</p>
-<div class="quiz" data-answer="0"><p class="quiz-q"><span class="quiz-n">Q1</span> Four quasi-identifiers (race, marital status, college graduation, and industry) leave 24 people unique in a file you plan to share. Which column does the chapter suggest you coarsen first?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">The column with the most categories, here industry</button></li><li><button type="button" data-i="1">The binary column, because each split halves every cell</button></li><li><button type="button" data-i="2">The column with the most missing values</button></li><li><button type="button" data-i="3">The sensitive outcome column, such as a diagnosis</button></li></ol><p class="quiz-why" hidden="">Singleton cells cluster in rare combinations, and those almost always involve the variable with the most categories. Collapsing industry from twelve groups to three cut the number of unique people from 24 to 3. <span class="quiz-sec">Section: Why removing names is not enough when quasi-identifiers remain</span></p></div>
+<div class="quiz" data-answer="0"><p class="quiz-q"><span class="quiz-n">Q1</span> Four quasi-identifiers (race, marital status, college graduation, and industry) leave 24 people unique in a file you plan to share. Which column does the chapter suggest you coarsen first?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">The column with the most categories, here industry</button></li><li><button type="button" data-i="1">The binary column, because each split halves every cell</button></li><li><button type="button" data-i="2">The column with the most missing values</button></li><li><button type="button" data-i="3">The sensitive outcome column, such as a diagnosis</button></li></ol><p class="quiz-why" hidden="">Singleton cells cluster in rare combinations, and those almost always involve the variable with the most categories. Collapsing industry from 12 groups to three cut the number of unique people from 24 to 3. <span class="quiz-sec">Section: Why removing names is not enough when quasi-identifiers remain</span></p></div>
 <div class="quiz" data-answer="1"><p class="quiz-q"><span class="quiz-n">Q2</span> A published table prints column totals. In one column, you blank the single cell below the threshold and leave the other cell visible. What is the problem?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">None, because the blanked cell is the only one below the threshold</button></li><li><button type="button" data-i="1">A reader can recover the blank by subtracting the visible cell from the total</button></li><li><button type="button" data-i="2">The column total no longer adds up, which makes the table false</button></li><li><button type="button" data-i="3">The blank should show a zero so that the column still adds up</button></li></ol><p class="quiz-why" hidden="">In the chapter's table, the agriculture column totals 17 and its other cell is 14, so the hidden cell is 17 - 14 = 3. Complementary suppression blanks the surviving cell too, so the total can no longer be differenced back to a single value. <span class="quiz-sec">Section: Suppressing small cells without lying</span></p></div>
 <div class="quiz" data-answer="2"><p class="quiz-q"><span class="quiz-n">Q3</span> Source records cannot leave the approved environment, so you generate a synthetic stand-in with <code>synthgen</code>. Can the synthetic file go to an outside partner without a disclosure review?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">Yes, because no source record leaves the approved environment</button></li><li><button type="button" data-i="1">Yes, if the worst standardized mean gap is small, such as 0.040</button></li><li><button type="button" data-i="2">No, because the generated file can reproduce source combinations</button></li><li><button type="button" data-i="3">No, because <code>synthgen</code> copies string and ID variables from the source</button></li></ol><p class="quiz-why" hidden="">In the chapter's run, 421 of the 2,246 synthetic rows exactly matched a source row, and 286 matched a combination that occurs only once in the source. The fidelity scalars that <code>synthgen</code> returns do not estimate disclosure risk, so the file still needs its own assessment. <span class="quiz-sec">Section: Sharing the structure of the data with synthetic stand-ins</span></p></div>
 </section>
@@ -990,14 +1031,14 @@ Not college grad |        14          4         26        334 |       378
 </section>
 <section id="sharing-the-structure-of-the-data-with-synthetic-stand-ins" class="level3">
 <h3 class="anchored" data-anchor-id="sharing-the-structure-of-the-data-with-synthetic-stand-ins">14.3 Sharing the structure of the data with synthetic stand-ins</h3>
-<div class="block-head" id="52_ch_11"><span class="bid">52_ch_11</span>  <span class="bmeta">p. 325</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_11%20(Chapter%2014)">report a problem</a></div>
+<div class="block-head" id="52_ch_11"><span class="bid">52_ch_11</span>  <span class="bmeta">p. 326</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_11%20(Chapter%2014)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>synthgen race married collgrad industry wage, <span class="co">///</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">frame</span>(synth) seed(<span class="dv">20260730</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="sanitizing-raw-files-with-a-human-in-the-loop" class="level3">
 <h3 class="anchored" data-anchor-id="sanitizing-raw-files-with-a-human-in-the-loop">14.4 Sanitizing raw files with a human in the loop</h3>
-<div class="block-head" id="52_ch_12"><span class="bid">52_ch_12</span>  <span class="bmeta">p. 327</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_12%20(Chapter%2014)">report a problem</a></div>
+<div class="block-head" id="52_ch_12"><span class="bid">52_ch_12</span>  <span class="bmeta">p. 328</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2052_ch_12%20(Chapter%2014)">report a problem</a></div>
 <pre class="stata-log"><code>. rawsweep, directory("raw/intake") pii clear
 
 rawsweep: 3 file(s) in raw/intake

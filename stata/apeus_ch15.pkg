@@ -1,7 +1,7 @@
 v 3
 d 'apeus_ch15': companion do-files for Chapter 15, Turning scripts into shared tools
 d Applied Program Evaluation Using Stata (Booth and Teas, 2027)
-d Distribution-Date: 20261222
+d Distribution-Date: 20261224
 d Support: https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues
 f ch15_bench.do
 f ch15_deposit.do

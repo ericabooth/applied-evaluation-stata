@@ -64,6 +64,7 @@ graph bar (asis) target observed, ///
     bar(1, color(gs10)) bar(2, color(navy)) ///
     blabel(bar, format(%3.0f)) ///
     ytitle("Percent of enrollees who are rural") ///
+    yscale(range(0 70)) ///
     legend(order(1 "Target" 2 "Observed")) ///
     title("Rural enrollment share by site (simulated)", ///
         size(medium)) ///

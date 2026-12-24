@@ -123,7 +123,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/figures/diagram-fig-ch06-viz-linkpipe.png">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
 <meta property="og:image:alt" content="The probabilistic-linkage pipeline. Two source files are name-cleaned, blocked on a reliable key to cut the number of candidate pairs, scored with a string comparator, and split by match weight into three bands. The middle band goes to human review instead of being accepted or rejected automatically. Only the scoring box changes when you swap comparators.">
-<meta property="og:image:height" content="346">
+<meta property="og:image:height" content="330">
 <meta property="og:image:width" content="1727">
 <!-- seo:start -->
 <meta name="description" content="Link files and build a panel dataset in Stata: check merges, trace lost rows, document sources, and compare a new extract with the last one.">
@@ -845,7 +845,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="chapter-meta">
-<p>Starts on book page 109 · 36 printed code blocks · 6 figures · <a href="../exercises/ch06.html">7 exercises</a></p>
+<p>Starts on book page 107 · 36 printed code blocks · 6 figures · <a href="../exercises/ch06.html">7 exercises</a></p>
 </div>
 <section id="what-this-chapter-does" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-this-chapter-does">What this chapter does</h2>
@@ -909,7 +909,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Every printed block, section by section, with its output where the book prints it and its page in the book. Boxes can float to a nearby page in print, so a few page numbers run out of order. Section, table, and figure numbers are the book’s. Some blocks are excerpts or continue the block before them; the companion do-files run from start to finish.</p>
 <section id="merging-the-unmergeable" class="level3">
 <h3 class="anchored" data-anchor-id="merging-the-unmergeable">6.1 Merging the unmergeable</h3>
-<div class="block-head" id="24_ch_01"><span class="bid">24_ch_01</span>  <span class="bmeta">p. 110</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_01%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_01"><span class="bid">24_ch_01</span>  <span class="bmeta">p. 108</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_01%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> rosterA, <span class="kw">clear</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> id_a  = _n</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> sdx_a = soundex(lname_a)</span>
@@ -921,7 +921,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>joinby byear <span class="cf">using</span> rosterA_sdx        <span class="co">// block on birth year</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> soundex_hit = (sdx_a == sdx_b)</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">sort</span> id_a id_b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_02"><span class="bid">24_ch_02</span>  <span class="bmeta">p. 110</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_02%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_02"><span class="bid">24_ch_02</span>  <span class="bmeta">p. 108</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_02%20(Chapter%206)">report a problem</a></div>
 <pre class="stata-log"><code>. list lname_a lname_b byear sdx_a sdx_b soundex_hit       ///
 &gt;     if inlist(lname_a, "SMITH", "JOHNSON", "NGUYEN") &amp;   ///
 &gt;        inlist(lname_b, "SMYTHE", "JONSON"), clean noobs abbreviate(11)
@@ -930,13 +930,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       SMITH    SMYTHE    1975    S530    S530             1  
     JOHNSON    JONSON    1980    J525    J525             1  
      NGUYEN    JONSON    1980    N250    J525             0</code></pre>
-<div class="block-head" id="24_ch_03"><span class="bid">24_ch_03</span>  <span class="bmeta">p. 113</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_03%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_03"><span class="bid">24_ch_03</span>  <span class="bmeta">p. 111</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_03%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>nearmrg id <span class="cf">using</span> spells, nearvar(paydate=startdate) <span class="co">///</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    lower genmatch(spellstart) <span class="kw">keep</span>(match)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">format</span> spellstart %td</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> days = paydate - spellstart</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">list</span> id paydate spellstart days, noobs abbreviate(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_04"><span class="bid">24_ch_04</span> <span class="kind">Output</span>  <span class="bmeta">p. 113</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_04%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_04"><span class="bid">24_ch_04</span> <span class="kind">Output</span>  <span class="bmeta">p. 111</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_04%20(Chapter%206)">report a problem</a></div>
 <pre class="text"><code>  +------------------------------------+
   | id     paydate   spellstart   days |
   |------------------------------------|
@@ -947,7 +947,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="where-did-this-number-come-from" class="level3">
 <h3 class="anchored" data-anchor-id="where-did-this-number-come-from">6.4 Where did this number come from?</h3>
-<div class="block-head" id="24_ch_05"><span class="bid">24_ch_05</span>  <span class="bmeta">p. 117</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_05%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_05"><span class="bid">24_ch_05</span>  <span class="bmeta">p. 115</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_05%20(Chapter%206)">report a problem</a></div>
 <pre class="stata-log"><code>. srctag q_wage q_hours, source(TWC wage file) vintage(2026q2)
 srctag: stamped 2 variable(s) with source TWC wage file
 . srcfind TWC
@@ -956,13 +956,13 @@ q_hours         TWC wage file (2026q2)</code></pre>
 </section>
 <section id="checking-changes-in-extract-structure-and-comparability" class="level3">
 <h3 class="anchored" data-anchor-id="checking-changes-in-extract-structure-and-comparability">6.5 Checking changes in extract structure and comparability</h3>
-<div class="block-head" id="24_ch_06"><span class="bid">24_ch_06</span>  <span class="bmeta">p. 118</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_06%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_06"><span class="bid">24_ch_06</span>  <span class="bmeta">p. 116</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_06%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">* --- the rulebook: stop with a message on bad data ---</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">confirm</span> numeric variable id year status wage</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">isid</span> id year</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> inlist(status, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> wage &gt; <span class="dv">0</span> &amp; wage &lt; <span class="dv">500000</span> <span class="cf">if</span> !missing(wage)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_07"><span class="bid">24_ch_07</span>  <span class="bmeta">p. 118</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_07%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_07"><span class="bid">24_ch_07</span>  <span class="bmeta">p. 116</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_07%20(Chapter%206)">report a problem</a></div>
 <pre class="stata-log"><code>. assert inlist(status, 1, 2, 3)
 1 contradiction in 200 observations
 assertion is false
@@ -970,15 +970,15 @@ r(9);</code></pre>
 </section>
 <section id="where-did-the-rows-go" class="level3">
 <h3 class="anchored" data-anchor-id="where-did-the-rows-go">6.6 Where did the rows go?</h3>
-<div class="block-head" id="24_ch_08"><span class="bid">24_ch_08</span>  <span class="bmeta">p. 121</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_08%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_08"><span class="bid">24_ch_08</span>  <span class="bmeta">p. 119</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_08%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install mergemap</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_09"><span class="bid">24_ch_09</span>  <span class="bmeta">p. 121</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_09%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_09"><span class="bid">24_ch_09</span>  <span class="bmeta">p. 119</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_09%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>mergemap build/                    <span class="co">// scan: executes nothing</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>mergemap build/<span class="dv">10</span>_stack.<span class="kw">do</span> build/<span class="dv">20</span>_link.<span class="kw">do</span> build/<span class="dv">30</span>_analyze.<span class="kw">do</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>mergemap <span class="kw">run</span> build/                <span class="co">// run: the same build, instrumented</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>mergemap draw, <span class="kw">export</span>(png) saving(<span class="st">"pipeline"</span>) <span class="kw">replace</span></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>mergemap detail <span class="dv">7</span>                  <span class="co">// one join, in full</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_10"><span class="bid">24_ch_10</span>  <span class="bmeta">p. 119</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_10%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_10"><span class="bid">24_ch_10</span>  <span class="bmeta">p. 118</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_10%20(Chapter%206)">report a problem</a></div>
 <pre class="stata-log"><code>. mergemap build/
 mergemap: build/ is a folder; scanning 3 do-file(s) in name order
 
@@ -1007,7 +1007,7 @@ All 2 joins clean.
 -------------------------------------------------------------------------------
 12 events. Severity: !! marks warn and stop.
 mergemap: 12 events written to journal.tsv</code></pre>
-<div class="block-head" id="24_ch_11"><span class="bid">24_ch_11</span>  <span class="bmeta">p. 121</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_11%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_11"><span class="bid">24_ch_11</span>  <span class="bmeta">p. 119</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_11%20(Chapter%206)">report a problem</a></div>
 <pre class="stata-log"><code>. mergemap run build/
 ...
 mergemap: merge 1:1 pid using build/annual_earnings.dta   (20_link.do line 3)
@@ -1030,23 +1030,23 @@ mergemap: drop if missing(earnings)   (30_analyze.do line 3)
 mergemap: keep if cohort &gt;= 2023   (30_analyze.do line 4)
     removed 612 rows (32.1%), 1,293 remaining
 ...</code></pre>
-<div class="block-head" id="24_ch_12"><span class="bid">24_ch_12</span>  <span class="bmeta">p. 123</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_12%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_12"><span class="bid">24_ch_12</span>  <span class="bmeta">p. 121</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_12%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>mergemap draw, joinsonly        <span class="co">// no filters, no transforms</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>mergemap draw, filesonly        <span class="co">// joins between named files only</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>mergemap draw <span class="cf">if</span> class == <span class="st">"join"</span> &amp; n_out &lt; n_in   <span class="co">// only joins that lost rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="document-the-panel-as-you-combine-the-yearly-files" class="level3">
 <h3 class="anchored" data-anchor-id="document-the-panel-as-you-combine-the-yearly-files">6.7 Document the panel as you combine the yearly files</h3>
-<div class="block-head" id="24_ch_13"><span class="bid">24_ch_13</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_13%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_13"><span class="bid">24_ch_13</span>  <span class="bmeta">p. 124</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_13%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>projectbuilder TWCwages, data(<span class="st">"drop"</span>)                        <span class="co">///</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    description(<span class="st">"TWC annual wage extracts, one row per worker per year"</span>) <span class="co">///</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    topic(<span class="st">"wages"</span>) publicfacing(no) timeline(<span class="st">"annual"</span>)       <span class="co">///</span></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    outcomes(wage hours) over(year)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_14"><span class="bid">24_ch_14</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_14%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_14"><span class="bid">24_ch_14</span>  <span class="bmeta">p. 124</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_14%20(Chapter%206)">report a problem</a></div>
 <pre class="stata-log"><code>. use "TWCwages/02_cleaned/TWCwages_analytic.dta", clear
 . count if missing(hours)
   40</code></pre>
-<div class="block-head" id="24_ch_15"><span class="bid">24_ch_15</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_15%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_15"><span class="bid">24_ch_15</span>  <span class="bmeta">p. 124</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_15%20(Chapter%206)">report a problem</a></div>
 <pre class="stata-log"><code>. type renames.csv
 oldname,newname,firstyear,lastyear
 hrs_weekly,hours,2021,2021
@@ -1066,18 +1066,18 @@ wage                         X     X     X
 hours                        X     X     X
 
 combineall: 3 file(s), 120 observations, 4 variables, years 2019 2020 2021</code></pre>
-<div class="block-head" id="24_ch_16"><span class="bid">24_ch_16</span>  <span class="bmeta">p. 127</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_16%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_16"><span class="bid">24_ch_16</span>  <span class="bmeta">p. 125</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_16%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> <span class="st">"TWCwages/02_cleaned/TWCwages_analytic.dta"</span>, <span class="kw">clear</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>srctag wage hours, agency(TWC) dataset(annual wage extract) vintage(<span class="dv">2019-2021</span>)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>srctag id, source(assigned at intake) <span class="kw">notes</span>(stable across years)</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>srctag year, source(derived <span class="cf">by</span> combineall from the filenames)</span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>srctag sign</span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="kw">save</span>, <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_17"><span class="bid">24_ch_17</span>  <span class="bmeta">p. 127</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_17%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_17"><span class="bid">24_ch_17</span>  <span class="bmeta">p. 125</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_17%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>datadictionary, excel(<span class="st">"TWCwages/_documentation/TWCwages_codebook.xlsx"</span>) <span class="kw">replace</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>datadictionary, dofile(<span class="st">"TWCwages/_code/310_relabel.do"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_18"><span class="bid">24_ch_18</span>  <span class="bmeta">p. 127</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_18%20(Chapter%206)">report a problem</a></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>srcfind , all noreport saving(<span class="st">"TWCwages/_documentation/lineage.dta"</span>, <span class="kw">replace</span>)</span>
+<div class="block-head" id="24_ch_18"><span class="bid">24_ch_18</span>  <span class="bmeta">p. 125</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_18%20(Chapter%206)">report a problem</a></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>srcfind, all noreport saving(<span class="st">"TWCwages/_documentation/lineage.dta"</span>, <span class="kw">replace</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">* the reviewer's fix: the four vintage rows name the quarters</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="cf">preserve</span></span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> <span class="st">"TWCwages/_documentation/lineage.dta"</span>, <span class="kw">clear</span></span>
@@ -1085,35 +1085,35 @@ combineall: 3 file(s), 120 observations, 4 variables, years 2019 2020 2021</code
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> inlist(charname, <span class="st">"source_vintage"</span>, <span class="st">"src_vintage"</span>)</span>
 <span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="kw">save</span> <span class="st">"TWCwages/_documentation/lineage.dta"</span>, <span class="kw">replace</span></span>
 <span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="cf">restore</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_19"><span class="bid">24_ch_19</span>  <span class="bmeta">p. 128</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_19%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_19"><span class="bid">24_ch_19</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_19%20(Chapter%206)">report a problem</a></div>
 <pre class="stata-log"><code>. srctag apply using "TWCwages/_documentation/lineage.dta", replace
 srctag apply: 2 tag(s) applied, 8 already current
               2 src_vintage row(s) skipped: src_vintage follows
               the source_vintage row
               the data are signed; rerun srctag sign to restamp
               the signing time over the edited tags</code></pre>
-<div class="block-head" id="24_ch_20"><span class="bid">24_ch_20</span>  <span class="bmeta">p. 128</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_20%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_20"><span class="bid">24_ch_20</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_20%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>srctag sign</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="kw">save</span>, <span class="kw">replace</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>datadictionary, excel(<span class="st">"TWCwages/_documentation/TWCwages_codebook.xlsx"</span>) <span class="kw">replace</span></span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>datadictionary, dofile(<span class="st">"TWCwages/_code/310_relabel.do"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_21"><span class="bid">24_ch_21</span>  <span class="bmeta">p. 128</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_21%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_21"><span class="bid">24_ch_21</span>  <span class="bmeta">p. 126</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_21%20(Chapter%206)">report a problem</a></div>
 <pre class="stata-log"><code>. srcfind TWC
 wage            TWC (2019q1-2021q4)
 hours           TWC (2019q1-2021q4)
 
-. srcfind , untagged noreport
+. srcfind, untagged noreport
 . assert r(n) == 0
 . srctag verify
 srctag verify: data unchanged since signing (26 Nov 2026 08:15:28)</code></pre>
 </section>
 <section id="declaring-the-panel-xtset-and-xtdescribe" class="level3">
 <h3 class="anchored" data-anchor-id="declaring-the-panel-xtset-and-xtdescribe">6.8 Declaring the panel: xtset and xtdescribe</h3>
-<div class="block-head" id="24_ch_22"><span class="bid">24_ch_22</span>  <span class="bmeta">p. 129</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_22%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_22"><span class="bid">24_ch_22</span>  <span class="bmeta">p. 127</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_22%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">webuse</span> nlswork, <span class="kw">clear</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="kw">xtset</span> idcode year</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>xtdescribe, patterns(<span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_23"><span class="bid">24_ch_23</span> <span class="kind">Output</span>  <span class="bmeta">p. 129</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_23%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_23"><span class="bid">24_ch_23</span> <span class="kind">Output</span>  <span class="bmeta">p. 127</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_23%20(Chapter%206)">report a problem</a></div>
 <pre class="text"><code>  idcode:  1, 2, ..., 5159                                   n =       4711
     year:  68, 69, ..., 88                                   T =         15
            Delta(year) = 1 unit
@@ -1122,7 +1122,7 @@ srctag verify: data unchanged since signing (26 Nov 2026 08:15:28)</code></pre>
 
 Distribution of T_i:   min      5%     25%       50%       75%     95%     max
                          1       1       3         5         9      13      15</code></pre>
-<div class="block-head" id="24_ch_24"><span class="bid">24_ch_24</span>  <span class="bmeta">p. 130</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_24%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_24"><span class="bid">24_ch_24</span>  <span class="bmeta">p. 128</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_24%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="cf">bysort</span> idcode (year): <span class="kw">gen</span> first  = (_n == <span class="dv">1</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="cf">bysort</span> idcode (year): <span class="kw">gen</span> leaver = (year[_N] &lt; <span class="dv">88</span>)</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>ttest ln_wage <span class="cf">if</span> first &amp; year == <span class="dv">68</span>, <span class="cf">by</span>(leaver)</span>
@@ -1130,7 +1130,7 @@ Distribution of T_i:   min      5%     25%       50%       75%     95%     max
 </section>
 <section id="reshaping-into-analysis-ready-panels" class="level3">
 <h3 class="anchored" data-anchor-id="reshaping-into-analysis-ready-panels">6.9 Reshaping into analysis-ready panels</h3>
-<div class="block-head" id="24_ch_25"><span class="bid">24_ch_25</span>  <span class="bmeta">p. 132</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_25%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_25"><span class="bid">24_ch_25</span>  <span class="bmeta">p. 130</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_25%20(Chapter%206)">report a problem</a></div>
 <pre class="stata-log"><code>. reshapehelper
 
 ----------------------------------------------------------------------
@@ -1163,9 +1163,9 @@ suggested command (dry-run PASSED on 3 sample obs):
   &gt;&gt; click to VIEW/copy the unwrapped syntax
   stored: r(cmd)  and  $reshapehelper_cmd
 ----------------------------------------------------------------------</code></pre>
-<div class="block-head" id="24_ch_26"><span class="bid">24_ch_26</span>  <span class="bmeta">p. 134</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_26%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_26"><span class="bid">24_ch_26</span>  <span class="bmeta">p. 132</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_26%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install reshapehelper</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_27"><span class="bid">24_ch_27</span>  <span class="bmeta">p. 133</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_27%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_27"><span class="bid">24_ch_27</span>  <span class="bmeta">p. 131</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_27%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>xtile wq = ln_wage, nq(<span class="dv">4</span>)      <span class="co">// quartile bin, 1-4</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co">* within person, sorted by year: next recorded bin</span></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="cf">bysort</span> idcode (year): <span class="kw">gen</span> wq_next = wq[_n+<span class="dv">1</span>]</span>
@@ -1173,11 +1173,11 @@ suggested command (dry-run PASSED on 3 sample obs):
 </section>
 <section id="where-should-all-these-files-be-stored" class="level3">
 <h3 class="anchored" data-anchor-id="where-should-all-these-files-be-stored">6.10 Where should all these files be stored?</h3>
-<div class="block-head" id="24_ch_28"><span class="bid">24_ch_28</span>  <span class="bmeta">p. 136</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_28%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_28"><span class="bid">24_ch_28</span>  <span class="bmeta">p. 134</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_28%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">isid</span> studentid                  <span class="co">// one row per student?</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="kw">isid</span> studentid schoolyear       <span class="co">// one row per student-year?</span></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="kw">duplicates</span> report studentid     <span class="co">// if not, how bad is it?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_29"><span class="bid">24_ch_29</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_29%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_29"><span class="bid">24_ch_29</span>  <span class="bmeta">p. 136</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_29%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="kw">keep</span> idcode industry wage union</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="kw">drop</span> <span class="cf">if</span> missing(industry)          <span class="co">// 14 dropped, 2,232 women left</span></span>
@@ -1188,7 +1188,7 @@ suggested command (dry-run PASSED on 3 sample obs):
 <span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">format</span> ind_wage %<span class="fl">6.2</span>f</span>
 <span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">list</span> <span class="cf">in</span> <span class="dv">1</span>/<span class="dv">4</span>, noobs abbrev(<span class="dv">12</span>)</span>
 <span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_30"><span class="bid">24_ch_30</span> <span class="kind">Output</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_30%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_30"><span class="bid">24_ch_30</span> <span class="kind">Output</span>  <span class="bmeta">p. 136</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_30%20(Chapter%206)">report a problem</a></div>
 <pre class="text"><code>  +--------------------------------------------+
   |              industry   ind_wage   n_women |
   |--------------------------------------------|
@@ -1197,15 +1197,15 @@ suggested command (dry-run PASSED on 3 sample obs):
   |          Construction       7.56        29 |
   |         Manufacturing       7.50       367 |
   +--------------------------------------------+</code></pre>
-<div class="block-head" id="24_ch_31"><span class="bid">24_ch_31</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_31%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_31"><span class="bid">24_ch_31</span>  <span class="bmeta">p. 136</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_31%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>frlink m:<span class="dv">1</span> industry, <span class="cf">frame</span>(indlevel)</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>frget ind_wage n_women, from(indlevel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_32"><span class="bid">24_ch_32</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_32%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_32"><span class="bid">24_ch_32</span>  <span class="bmeta">p. 136</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_32%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> above = wage &gt; ind_wage <span class="cf">if</span> !missing(wage, ind_wage)</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="kw">label</span> define ab <span class="dv">0</span> <span class="st">"at or below"</span> <span class="dv">1</span> <span class="st">"above"</span></span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="kw">label</span> values above ab</span>
 <span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="kw">tabulate</span> above</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_33"><span class="bid">24_ch_33</span> <span class="kind">Output</span>  <span class="bmeta">p. 139</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_33%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_33"><span class="bid">24_ch_33</span> <span class="kind">Output</span>  <span class="bmeta">p. 137</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_33%20(Chapter%206)">report a problem</a></div>
 <pre class="text"><code>      above |      Freq.     Percent        Cum.
 ------------+-----------------------------------
 at or below |      1,442       64.61       64.61
@@ -1215,14 +1215,14 @@ at or below |      1,442       64.61       64.61
 </section>
 <section id="diagnosing-and-reporting-missing-data" class="level3">
 <h3 class="anchored" data-anchor-id="diagnosing-and-reporting-missing-data">6.11 Diagnosing and reporting missing data</h3>
-<div class="block-head" id="24_ch_34"><span class="bid">24_ch_34</span>  <span class="bmeta">p. 140</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_34%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_34"><span class="bid">24_ch_34</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_34%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">webuse</span> nlswork, <span class="kw">clear</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> seed <span class="dv">20260704</span></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="kw">keep</span> idcode year ln_wage hours tenure union wks_ue msp</span>
 <span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>sample <span class="dv">200</span>, <span class="kw">count</span></span>
 <span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>misstable patterns ln_wage hours <span class="co">///</span></span>
 <span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>    tenure union wks_ue msp, frequency</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="block-head" id="24_ch_35"><span class="bid">24_ch_35</span> <span class="kind">Output</span>  <span class="bmeta">p. 140</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_35%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_35"><span class="bid">24_ch_35</span> <span class="kind">Output</span>  <span class="bmeta">p. 138</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_35%20(Chapter%206)">report a problem</a></div>
 <pre class="text"><code>   Missing-value patterns
      (1 means complete)
 
@@ -1241,7 +1241,7 @@ at or below |      1,442       64.61       64.61
           200 |
 
   Variables are  (1) hours  (2) tenure  (3) wks_ue  (4) union</code></pre>
-<div class="block-head" id="24_ch_36"><span class="bid">24_ch_36</span>  <span class="bmeta">p. 141</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_36%20(Chapter%206)">report a problem</a></div>
+<div class="block-head" id="24_ch_36"><span class="bid">24_ch_36</span>  <span class="bmeta">p. 139</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_36%20(Chapter%206)">report a problem</a></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> vars ln_wage hours tenure union wks_ue msp</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="cf">tempname</span> M</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="cf">tempfile</span> mm</span>
@@ -1264,27 +1264,27 @@ at or below |      1,442       64.61       64.61
 <h2 class="unnumbered anchored" data-anchor-id="figures">Figures</h2>
 <div class="figure-grid">
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch06-viz-linkpipe.png" class="lightbox" data-glightbox="description: .lightbox-desc-1;" data-gallery="ch06"><img src="../assets/figures/diagram-fig-ch06-viz-linkpipe.png" class="img-fluid" alt="The probabilistic-linkage pipeline. Two source files are name-cleaned, blocked on a reliable key to cut the number of candidate pairs, scored with a string comparator, and split by match weight into three bands. The middle band goes to human review instead of being accepted or rejected automatically. Only the scoring box changes when you swap comparators."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch06-viz-linkpipe.png" class="lightbox" data-gallery="ch06" data-glightbox="description: .lightbox-desc-1;"><img src="../assets/figures/diagram-fig-ch06-viz-linkpipe.png" class="img-fluid" alt="The probabilistic-linkage pipeline. Two source files are name-cleaned, blocked on a reliable key to cut the number of candidate pairs, scored with a string comparator, and split by match weight into three bands. The middle band goes to human review instead of being accepted or rejected automatically. Only the scoring box changes when you swap comparators."></a></p>
 <p><strong>Figure 6.1.</strong> The probabilistic-linkage pipeline. Two source files are name-cleaned, blocked on a reliable key to cut the number of candidate pairs, scored with a string comparator, and split by match weight into three bands. The middle band goes to human review instead of being accepted or rejected automatically. Only the scoring box changes when you swap comparators.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch06_mergemap_flow.png" class="lightbox" data-glightbox="description: .lightbox-desc-2;" data-gallery="ch06"><img src="../assets/figures/ch06_mergemap_flow.png" class="img-fluid" alt="The linking do-file after mergemap run, drawn horizontally with the run’s observed counts inside the boxes. The roster’s 2,400 rows meet the earnings file at a 1:1 merge covering 97 percent of the master and every row of the using file, and 73 unmatched participants stay in the data because the call said keep(1 3). The county merge to its right narrows the file to 1,967, with coverage of 82 percent of the master and the flagged line !! 433 master-only dropped by keep(match). The figure draws one do-file of the three, and mergemap reported this choice as “hidden: 8 by the if; 4 of 12 events drawn”. The receipt in the chapter’s code lists all twelve events. The do-file runs the build twice, and the second run, drawn here, replaced the analysis.dta that the first run saved, so the box reads “[overwritten]”. Built by ch06_mergemap.do."></a></p>
-<p><strong>Figure 6.2.</strong> The linking do-file after <code>mergemap run</code>, drawn horizontally with the run’s observed counts inside the boxes. The roster’s 2,400 rows meet the earnings file at a 1:1 merge covering 97 percent of the master and every row of the using file, and 73 unmatched participants stay in the data because the call said <code>keep(1 3)</code>. The county merge to its right narrows the file to 1,967, with coverage of 82 percent of the master and the flagged line <code>!! 433 master-only dropped by keep(match)</code>. The figure draws one do-file of the three, and <code>mergemap</code> reported this choice as “hidden: 8 by the if; 4 of 12 events drawn”. The receipt in the chapter’s code lists all twelve events. The do-file runs the build twice, and the second run, drawn here, replaced the <code>analysis.dta</code> that the first run saved, so the box reads “[overwritten]”. Built by <code>ch06_mergemap.do</code>.</p>
+<p><a href="../assets/figures/ch06_mergemap_flow.png" class="lightbox" data-gallery="ch06" data-glightbox="description: .lightbox-desc-2;"><img src="../assets/figures/ch06_mergemap_flow.png" class="img-fluid" alt="The linking do-file after mergemap run, drawn horizontally with the run’s observed counts inside the boxes. The roster’s 2,400 rows meet the earnings file at a 1:1 merge covering 97 percent of the master and every row of the using file, and 73 unmatched participants stay in the data because the call said keep(1 3). The county merge to its right narrows the file to 1,967, with coverage of 82 percent of the master and the flagged line !! 433 master-only dropped by keep(match). The figure draws one do-file of the three, and mergemap reported this choice as “hidden: 8 by the if; 4 of 12 events drawn”. The receipt in the chapter’s code lists all 12 events, and the small gray number above a box is that event’s number in the receipt. The do-file runs the build twice, and the second run, drawn here, replaced the analysis.dta that the first run saved, so the box reads “[overwritten]”. Built by ch06_mergemap.do."></a></p>
+<p><strong>Figure 6.2.</strong> The linking do-file after <code>mergemap run</code>, drawn horizontally with the run’s observed counts inside the boxes. The roster’s 2,400 rows meet the earnings file at a 1:1 merge covering 97 percent of the master and every row of the using file, and 73 unmatched participants stay in the data because the call said <code>keep(1 3)</code>. The county merge to its right narrows the file to 1,967, with coverage of 82 percent of the master and the flagged line <code>!! 433 master-only dropped by keep(match)</code>. The figure draws one do-file of the three, and <code>mergemap</code> reported this choice as “hidden: 8 by the if; 4 of 12 events drawn”. The receipt in the chapter’s code lists all 12 events, and the small gray number above a box is that event’s number in the receipt. The do-file runs the build twice, and the second run, drawn here, replaced the <code>analysis.dta</code> that the first run saved, so the box reads “[overwritten]”. Built by <code>ch06_mergemap.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch06-ecosystem.png" class="lightbox" data-glightbox="description: .lightbox-desc-3;" data-gallery="ch06"><img src="../assets/figures/diagram-fig-ch06-ecosystem.png" class="img-fluid" alt="The provenance workflow on one page. Down the spine, yearly files in mixed formats become one organized, harmonized, tagged, documented, and verified panel. Each stage is one command from a package this book teaches, except the rulebook stage, which uses only Stata built-ins. The two dashed side paths are loops that real projects go through. On the right, a reviewer corrects the metadata, and srctag apply folds the corrections back under the overwrite guard used to write the tags. On the left, the data go to a collaborator as a bare CSV and return with all variable labels and lineage tags restored by the generated relabel.do. Small labels beside the stages name the chapter that treats each stage in depth."></a></p>
+<p><a href="../assets/figures/diagram-fig-ch06-ecosystem.png" class="lightbox" data-gallery="ch06" data-glightbox="description: .lightbox-desc-3;"><img src="../assets/figures/diagram-fig-ch06-ecosystem.png" class="img-fluid" alt="The provenance workflow on one page. Down the spine, yearly files in mixed formats become one organized, harmonized, tagged, documented, and verified panel. Each stage is one command from a package this book teaches, except the rulebook stage, which uses only Stata built-ins. The two dashed side paths are loops that real projects go through. On the right, a reviewer corrects the metadata, and srctag apply folds the corrections back under the overwrite guard used to write the tags. On the left, the data go to a collaborator as a bare CSV and return with all variable labels and lineage tags restored by the generated relabel.do. Small labels beside the stages name the chapter that treats each stage in depth."></a></p>
 <p><strong>Figure 6.3.</strong> The provenance workflow on one page. Down the spine, yearly files in mixed formats become one organized, harmonized, tagged, documented, and verified panel. Each stage is one command from a package this book teaches, except the rulebook stage, which uses only Stata built-ins. The two dashed side paths are loops that real projects go through. On the right, a reviewer corrects the metadata, and <code>srctag apply</code> folds the corrections back under the overwrite guard used to write the tags. On the left, the data go to a collaborator as a bare CSV and return with all variable labels and lineage tags restored by the generated <code>relabel.do</code>. Small labels beside the stages name the chapter that treats each stage in depth.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-reshapehelper.png" class="lightbox" data-glightbox="description: .lightbox-desc-4;" data-gallery="ch06"><img src="../assets/figures/diagram-fig-reshapehelper.png" class="img-fluid" alt="The reshapehelper output on a grant file with one outcome column per year. The tool reads served2021 to served2023 as the stub served, picks site as the row identifier and year as the new time variable, and shows the before-and-after shape from a dry run of the suggested command. The suggestion is also stored in r(cmd) and the global $reshapehelper_cmd and offered as click-to-run and click-to-view links. Built by ch06_reshapehelper.do."></a></p>
+<p><a href="../assets/figures/diagram-fig-reshapehelper.png" class="lightbox" data-gallery="ch06" data-glightbox="description: .lightbox-desc-4;"><img src="../assets/figures/diagram-fig-reshapehelper.png" class="img-fluid" alt="The reshapehelper output on a grant file with one outcome column per year. The tool reads served2021 to served2023 as the stub served, picks site as the row identifier and year as the new time variable, and shows the before-and-after shape from a dry run of the suggested command. The suggestion is also stored in r(cmd) and the global $reshapehelper_cmd and offered as click-to-run and click-to-view links. Built by ch06_reshapehelper.do."></a></p>
 <p><strong>Figure 6.4.</strong> The <code>reshapehelper</code> output on a grant file with one outcome column per year. The tool reads <code>served2021</code> to <code>served2023</code> as the stub <code>served</code>, picks <code>site</code> as the row identifier and <code>year</code> as the new time variable, and shows the before-and-after shape from a dry run of the suggested command. The suggestion is also stored in <code>r(cmd)</code> and the global <code>$reshapehelper_cmd</code> and offered as click-to-run and click-to-view links. Built by <code>ch06_reshapehelper.do</code>.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/diagram-fig-ch06-combine.png" class="lightbox" data-glightbox="description: .lightbox-desc-5;" data-gallery="ch06"><img src="../assets/figures/diagram-fig-ch06-combine.png" class="img-fluid" alt="The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p. 139) lists the questions for that conversation."></a></p>
-<p><strong>Figure 6.5.</strong> The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p.&nbsp;139) lists the questions for that conversation.</p>
+<p><a href="../assets/figures/diagram-fig-ch06-combine.png" class="lightbox" data-gallery="ch06" data-glightbox="description: .lightbox-desc-5;"><img src="../assets/figures/diagram-fig-ch06-combine.png" class="img-fluid" alt="The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p. 137) lists the questions for that conversation."></a></p>
+<p><strong>Figure 6.5.</strong> The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p.&nbsp;137) lists the questions for that conversation.</p>
 </div>
 <div class="fig-card">
-<p><a href="../assets/figures/ch06_missmap.png" class="lightbox" data-glightbox="description: .lightbox-desc-6;" data-gallery="ch06"><img src="../assets/figures/ch06_missmap.png" class="img-fluid" alt="Percent of the 200 sampled rows (seed 20260704, from Stata’s nlswork panel) on which each variable is missing, sorted. The gaps concentrate in union (30 percent) and wks_ue (23 percent). The hours and tenure variables lose two rows apiece (1 percent), ln_wage and msp lose none, and casewise deletion would drop over half the sample, mostly because of gaps in union and wks_ue. The pattern alone does not identify the missingness mechanism. The bar chart shows magnitude on a common scale, and the misstable patterns table shows co-occurrence. The command is in the chapter’s code. Built by ch06_longitudinal.do."></a></p>
+<p><a href="../assets/figures/ch06_missmap.png" class="lightbox" data-gallery="ch06" data-glightbox="description: .lightbox-desc-6;"><img src="../assets/figures/ch06_missmap.png" class="img-fluid" alt="Percent of the 200 sampled rows (seed 20260704, from Stata’s nlswork panel) on which each variable is missing, sorted. The gaps concentrate in union (30 percent) and wks_ue (23 percent). The hours and tenure variables lose two rows apiece (1 percent), ln_wage and msp lose none, and casewise deletion would drop over half the sample, mostly because of gaps in union and wks_ue. The pattern alone does not identify the missingness mechanism. The bar chart shows magnitude on a common scale, and the misstable patterns table shows co-occurrence. The command is in the chapter’s code. Built by ch06_longitudinal.do."></a></p>
 <p><strong>Figure 6.6.</strong> Percent of the 200 sampled rows (seed 20260704, from Stata’s <code>nlswork</code> panel) on which each variable is missing, sorted. The gaps concentrate in <code>union</code> (30 percent) and <code>wks_ue</code> (23 percent). The <code>hours</code> and <code>tenure</code> variables lose two rows apiece (1 percent), <code>ln_wage</code> and <code>msp</code> lose none, and casewise deletion would drop over half the sample, mostly because of gaps in <code>union</code> and <code>wks_ue</code>. The pattern alone does not identify the missingness mechanism. The bar chart shows magnitude on a common scale, and the <code>misstable patterns</code> table shows co-occurrence. The command is in the chapter’s code. Built by <code>ch06_longitudinal.do</code>.</p>
 </div>
 </div>
@@ -1305,7 +1305,7 @@ at or below |      1,442       64.61       64.61
 <p>The probabilistic-linkage pipeline. Two source files are name-cleaned, blocked on a reliable key to cut the number of candidate pairs, scored with a string comparator, and split by match weight into three bands. The middle band goes to human review instead of being accepted or rejected automatically. Only the scoring box changes when you swap comparators.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-2">
-<p>The linking do-file after mergemap run, drawn horizontally with the run’s observed counts inside the boxes. The roster’s 2,400 rows meet the earnings file at a 1:1 merge covering 97 percent of the master and every row of the using file, and 73 unmatched participants stay in the data because the call said keep(1 3). The county merge to its right narrows the file to 1,967, with coverage of 82 percent of the master and the flagged line !! 433 master-only dropped by keep(match). The figure draws one do-file of the three, and mergemap reported this choice as “hidden: 8 by the if; 4 of 12 events drawn”. The receipt in the chapter’s code lists all twelve events. The do-file runs the build twice, and the second run, drawn here, replaced the analysis.dta that the first run saved, so the box reads “[overwritten]”. Built by ch06_mergemap.do.</p>
+<p>The linking do-file after mergemap run, drawn horizontally with the run’s observed counts inside the boxes. The roster’s 2,400 rows meet the earnings file at a 1:1 merge covering 97 percent of the master and every row of the using file, and 73 unmatched participants stay in the data because the call said keep(1 3). The county merge to its right narrows the file to 1,967, with coverage of 82 percent of the master and the flagged line !! 433 master-only dropped by keep(match). The figure draws one do-file of the three, and mergemap reported this choice as “hidden: 8 by the if; 4 of 12 events drawn”. The receipt in the chapter’s code lists all 12 events, and the small gray number above a box is that event’s number in the receipt. The do-file runs the build twice, and the second run, drawn here, replaced the analysis.dta that the first run saved, so the box reads “[overwritten]”. Built by ch06_mergemap.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-3">
 <p>The provenance workflow on one page. Down the spine, yearly files in mixed formats become one organized, harmonized, tagged, documented, and verified panel. Each stage is one command from a package this book teaches, except the rulebook stage, which uses only Stata built-ins. The two dashed side paths are loops that real projects go through. On the right, a reviewer corrects the metadata, and srctag apply folds the corrections back under the overwrite guard used to write the tags. On the left, the data go to a collaborator as a bare CSV and return with all variable labels and lineage tags restored by the generated relabel.do. Small labels beside the stages name the chapter that treats each stage in depth.</p>
@@ -1314,7 +1314,7 @@ at or below |      1,442       64.61       64.61
 <p>The reshapehelper output on a grant file with one outcome column per year. The tool reads served2021 to served2023 as the stub served, picks site as the row identifier and year as the new time variable, and shows the before-and-after shape from a dry run of the suggested command. The suggestion is also stored in r(cmd) and the global $reshapehelper_cmd and offered as click-to-run and click-to-view links. Built by ch06_reshapehelper.do.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-5">
-<p>The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p.&nbsp;139) lists the questions for that conversation.</p>
+<p>The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p.&nbsp;137) lists the questions for that conversation.</p>
 </div>
 <div class="glightbox-desc lightbox-desc-6">
 <p>Percent of the 200 sampled rows (seed 20260704, from Stata’s nlswork panel) on which each variable is missing, sorted. The gaps concentrate in union (30 percent) and wks_ue (23 percent). The hours and tenure variables lose two rows apiece (1 percent), ln_wage and msp lose none, and casewise deletion would drop over half the sample, mostly because of gaps in union and wks_ue. The pattern alone does not identify the missingness mechanism. The bar chart shows magnitude on a common scale, and the misstable patterns table shows co-occurrence. The command is in the chapter’s code. Built by ch06_longitudinal.do.</p>

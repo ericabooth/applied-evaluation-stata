@@ -610,7 +610,7 @@ graph hbar (asis) swing, over(input, sort(1) descending               ///
     title("Tornado: what moves the ROI", size(medium))               ///
     note("Hypothetical inputs: each input alone swept low to high, others at" ///
         "center. Longer bar = input the debate should focus on.",   ///
-        size(small))                                                 ///
+        size(small) linegap(1.5))                                    ///
     graphregion(margin(l=2 r=6)) ysize(3.6) xsize(7.2)
 graph export "$figures/ch08_tornado.png", replace width(2400)
 di "FIGURE_TORNADO_SAVED"

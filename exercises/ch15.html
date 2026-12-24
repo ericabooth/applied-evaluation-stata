@@ -1111,15 +1111,15 @@ installation complete.
    1:      0.14 /        1 =       0.1360
    2:      0.07 /        1 =       0.0730
    3:      6.42 /        1 =       6.4220</code></pre>
-<p>The loop took about 47 times as long as <code>gen</code> in both releases (5.716 / 0.121 and 6.422 / 0.136). At one million rows, the same machine gave ratios of 58 (Stata 16.1) and 60 (StataNow 19.5), so the ratio fell somewhat at five million rows. The loop’s time grew about in proportion to the rows (from 1.1 to 5.7 seconds in Stata 16.1), while <code>gen</code> grew a little faster than that (from 0.019 to 0.121 seconds). At times this small, <code>gen</code>’s figure is sensitive to memory allocation and to whatever else the machine is doing, so a single run gives the order of magnitude (about fifty) and should not be read as a precise multiplier.</p>
-<p>Your times will differ with your machine and your Stata edition. The point to take from the comparison is that the loop stays tens of times slower at any size, and that a five-second step at five million rows becomes a minute at fifty million, which is when the choice of method starts to matter.</p>
+<p>The loop took about 47 times as long as <code>gen</code> in both releases (5.716 / 0.121 and 6.422 / 0.136). At one million rows, the same machine gave ratios of 58 (Stata 16.1) and 60 (StataNow 19.5), so the ratio fell somewhat at five million rows. The loop’s time grew about in proportion to the rows (from 1.1 to 5.7 seconds in Stata 16.1), while <code>gen</code> grew a little faster than that (from 0.019 to 0.121 seconds). At times this small, <code>gen</code>’s figure is sensitive to memory allocation and to whatever else the machine is doing, so a single run gives the order of magnitude (about 50) and should not be read as a precise multiplier.</p>
+<p>Your times will differ with your machine and your Stata edition. The point to take from the comparison is that the loop stays tens of times slower at any size, and that a five-second step at 5 million rows becomes a minute at 50 million, which is when the choice of method starts to matter.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="exercise-15.5" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-15.5">Exercise 15.5</h2>
-<p>Break the benchmark on purpose. Change the loop body in <code>ch15_bench.do</code> so it computes <code>x^3</code> instead of <code>x^2</code>, rerun the do-file, and confirm that the <code>assert</code> comparing the three columns stops the run instead of letting the mismatched column pass silently.</p>
+<p>Break the benchmark on purpose. In <code>ch15_bench.do</code>, change the loop body to compute <code>x^3</code> instead of <code>x^2</code>, rerun the do-file, and confirm that the <code>assert</code> comparing the three columns stops the run instead of letting the mismatched column pass silently.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1356,7 +1356,7 @@ values replaced.{p_end}</code></pre>
 </section>
 <section id="exercise-15.8" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-15.8">Exercise 15.8</h2>
-<p>Run <code>ch15_deposit.do</code>. It writes the deposit to a <code>ch15_deposit</code> folder inside Stata’s temporary folder and prints that folder’s path at the end. In the deposit’s <code>metadata</code> folder, open <code>nlsw88_variables.csv</code> in a spreadsheet, improve the label of one variable, and rerun the Stata setup script from the deposit folder (<code>cd</code> to the printed path, then <code>cd nlsw88_deposit</code> and <code>do setup/nlsw88_setup.do</code>). Confirm with <code>describe</code> that your label arrived, and say in one sentence why <code>datadeposit verify</code> now reports a problem with the folder and what you would do about it before sharing the change.</p>
+<p>Run <code>ch15_deposit.do</code>. It writes the deposit to a <code>ch15_deposit</code> folder inside Stata’s temporary folder and prints that folder’s path at the end. In the deposit’s <code>metadata</code> folder, open the file <code>nlsw88_variables.csv</code> in a spreadsheet, improve the label of one variable, and rerun the Stata setup script from the deposit folder (<code>cd</code> to the printed path, then <code>cd nlsw88_deposit</code> and <code>do setup/nlsw88_setup.do</code>). Confirm with <code>describe</code> that your label arrived, and say in one sentence why <code>datadeposit verify</code> now reports a problem with the folder and what you would do about it before sharing the change.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">

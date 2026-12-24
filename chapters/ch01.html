@@ -894,14 +894,15 @@ wage       2246    967  7.766949  1.004952  40.74659  Hourly wage
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    bar(<span class="dv">1</span>, color(gs10)) bar(<span class="dv">2</span>, color(navy)) <span class="co">///</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    blabel(bar, <span class="kw">format</span>(%<span class="fl">3.0</span>f)) <span class="co">///</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    ytitle(<span class="st">"Percent of enrollees who are rural"</span>) <span class="co">///</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    legend(<span class="kw">order</span>(<span class="dv">1</span> <span class="st">"Target"</span> <span class="dv">2</span> <span class="st">"Observed"</span>)) <span class="co">///</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    title(<span class="st">"Rural enrollment share by site (simulated)"</span>, <span class="co">///</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        size(medium)) <span class="co">///</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    note(<span class="st">"Simulated data, seed 20260704."</span>, <span class="co">///</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        size(small)) <span class="co">///</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    graphregion(margin(l=<span class="dv">2</span> r=<span class="dv">6</span>)) ysize(<span class="dv">4</span>) xsize(<span class="fl">7.2</span>)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="kw">graph</span> <span class="kw">export</span> <span class="st">"$figures/ch01_reach.png"</span>, <span class="co">///</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">replace</span> width(<span class="dv">2400</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    yscale(range(<span class="dv">0</span> <span class="dv">70</span>)) <span class="co">///</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    legend(<span class="kw">order</span>(<span class="dv">1</span> <span class="st">"Target"</span> <span class="dv">2</span> <span class="st">"Observed"</span>)) <span class="co">///</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    title(<span class="st">"Rural enrollment share by site (simulated)"</span>, <span class="co">///</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        size(medium)) <span class="co">///</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    note(<span class="st">"Simulated data, seed 20260704."</span>, <span class="co">///</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        size(small)) <span class="co">///</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    graphregion(margin(l=<span class="dv">2</span> r=<span class="dv">6</span>)) ysize(<span class="dv">4</span>) xsize(<span class="fl">7.2</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="kw">graph</span> <span class="kw">export</span> <span class="st">"$figures/ch01_reach.png"</span>, <span class="co">///</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">replace</span> width(<span class="dv">2400</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="the-running-examples-and-how-to-get-them" class="level3">
 <h3 class="anchored" data-anchor-id="the-running-examples-and-how-to-get-them">1.5 The running examples and how to get them</h3>

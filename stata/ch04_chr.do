@@ -111,13 +111,21 @@ save "$clean/chr`yr'_tx.dta", replace
 
 *--- 6. Summary figure: premature death vs child poverty --------------------*
 gen mlab = cname if _n <= 5   // five highest-need
-* label positions (clock): left by default; two moved so the labels do not overlap
+* label positions (clock): left by default, two moved into clear space. Cochran
+* has other counties on every side, so its label goes below and to the right,
+* on a short line.
 gen byte mpos = 9
-replace mpos = 3 if mlab == "Zavala"
-replace mpos = 7 if mlab == "Cochran"
-scatter yrslost childpov, ///
-    msymbol(Oh) mcolor(navy%60) ///
-    mlabel(mlab) mlabsize(medium) mlabcolor(maroon) mlabvposition(mpos) ///
+replace mpos = 3  if mlab == "Zavala"
+replace mpos = 12 if mlab == "Duval"
+gen ylab = yrslost - 2600 if mlab == "Cochran"
+gen xlab = childpov + 2.4 if mlab == "Cochran"
+gen near = mlab if mlab != "Cochran"
+twoway (pcspike yrslost childpov ylab xlab, lcolor(maroon) lwidth(vthin)) ///
+       (scatter ylab xlab, msymbol(none) mlabel(mlab) mlabsize(medium) ///
+            mlabcolor(maroon) mlabposition(3) mlabgap(0)) ///
+       (scatter yrslost childpov, msymbol(Oh) mcolor(navy%60) ///
+            mlabel(near) mlabsize(medium) mlabcolor(maroon) mlabvposition(mpos)), ///
+    legend(off) ///
     xline(`tx_childpov', lpattern(dash) lcolor(gs8)) ///
     yline(`tx_yrslost',  lpattern(dash) lcolor(gs8)) ///
     xlabel(0(10)50, format(%2.0f) labsize(medium)) ///
