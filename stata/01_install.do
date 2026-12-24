@@ -34,7 +34,8 @@ capture findfile libjson.mlib                  // libjson is a Mata library, not
 if _rc ssc install libjson, replace            // educationdata dependency
 
 *--- The book's own packages on SSC -------------------------------------------*
-* Twenty of the authors' packages are on SSC (Appendix C lists them all).
+* Twenty of the authors' packages were on SSC in December 2026 (Appendix C
+* lists them).
 * These are the ones the companion do-files call:
 *   webapi        ch03_webapi.do (and the guarded ch12 portal build)
 *   googlechart   ch10_googlechart.do, ch12_portal.do
@@ -58,7 +59,7 @@ foreach pkg in statashiny convertanything ///
     if _rc ssc install `pkg', replace
 }
 
-* Appendix C prints one loop for all eighteen of the authors' SSC packages
+* Appendix C prints one loop for 18 of the authors' SSC packages
 * that install with ssc install, validemail included, which no companion
 * do-file calls. Set all_ssc to 1 to run that loop as printed.
 local all_ssc 0

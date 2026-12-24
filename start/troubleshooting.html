@@ -873,14 +873,14 @@ ul.task-list li input[type="checkbox"] {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>A command behaves differently from the book, or an option is “not allowed”
+<span class="screen-reader-only">Note</span><code>01_install.do</code> stops partway with r(679) or r(631)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Cause.</strong> An older copy of the package is installed, for example from an earlier SSC release.</p>
-<p><strong>Fix.</strong> Rerun the package’s own install line with the <code>replace</code> option: <code>ssc install &lt;name&gt;, replace</code> for a package from SSC, or the <code>net install</code> line on the <a href="../packages/index.html">Packages</a> page for a package from GitHub. Run <code>which &lt;name&gt;</code> to see the version you have. Chapter 12 needs <code>dashboardbuilder</code> 1.3.5 or later, and <code>ssc install dashboardbuilder, replace</code> installs it. <code>ado update, update</code> updates every installed package, from SSC or GitHub, so run it only when you mean to update them all (Chapter 2 shows how to keep versions fixed).</p>
+<p><strong>Cause.</strong> SSC did not send one of the files, or your connection dropped for a moment. We saw both several times while testing the book’s code.</p>
+<p><strong>Fix.</strong> Run <code>do 01_install.do</code> again. It skips the packages you already have and installs the rest. If the same package fails every time, wait a few minutes, then run that package’s own install line from the <a href="../packages/index.html">Packages</a> page.</p>
 </div>
 </div>
 </div>
@@ -890,14 +890,14 @@ ul.task-list li input[type="checkbox"] {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Output matches the book except for capitalization or the layout of a header
+<span class="screen-reader-only">Note</span>A command behaves differently from the book, or an option is “not allowed”
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Cause.</strong> Example datasets and some output headers differ between releases. Stata 16.1’s <code>nlsw88</code> labels are lowercase, and its <code>describe</code> lays out the column titles on two lines.</p>
-<p><strong>Fix.</strong> Nothing to fix: the rows below the header match.</p>
+<p><strong>Cause.</strong> An older copy of the package is installed, for example from an earlier SSC release.</p>
+<p><strong>Fix.</strong> Rerun the package’s own install line with the <code>replace</code> option: <code>ssc install &lt;name&gt;, replace</code> for a package from SSC, or the <code>net install</code> line on the <a href="../packages/index.html">Packages</a> page for a package from GitHub. Run <code>which &lt;name&gt;</code> to see the version you have. Chapter 12 needs <code>dashboardbuilder</code> 1.3.5 or later, and <code>ssc install dashboardbuilder, replace</code> installs it. <code>ado update, update</code> updates every installed package, from SSC or GitHub, so run it only when you mean to update them all (Chapter 2 shows how to keep versions fixed).</p>
 </div>
 </div>
 </div>
@@ -907,11 +907,28 @@ ul.task-list li input[type="checkbox"] {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><code>variable not found</code>, r(111), for a name that is clearly there in short form
+<span class="screen-reader-only">Note</span>Output matches the book except for capitalization or the layout of a header
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Cause.</strong> Example datasets and some output headers differ between releases. Stata 16.1’s <code>nlsw88</code> labels are lowercase, and its <code>describe</code> lays out the column titles on two lines.</p>
+<p><strong>Fix.</strong> Nothing to fix: the rows below the header match.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span><code>variable not found</code>, r(111), for a name that is clearly there in short form
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Cause.</strong> The book’s control file, <code>00_control.do</code> (<a href="../chapters/ch02.html">Chapter 2</a>), sets <code>varabbrev off</code>, and your profile may too, so an abbreviated variable name in your own code no longer matches.</p>
 <p><strong>Fix.</strong> Write variable names in full, as the book’s code does, or turn abbreviation back on for interactive work. Full names are safer in a do-file that others will rerun.</p>
@@ -922,7 +939,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="data-sources" class="level2">
 <h2 class="anchored" data-anchor-id="data-sources">Data sources</h2>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -931,27 +948,10 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Cause.</strong> The key is not set in this session, or it was pasted with a stray space.</p>
 <p><strong>Fix.</strong> Run <code>display "$censuskey"</code>. If it is blank, add <code>global censuskey "YOUR_KEY"</code> to your <code>profile.do</code> and restart Stata. See <a href="../start/install.html">Install and set up</a>.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>A Socrata download stops at exactly 1,000 rows
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><strong>Cause.</strong> With no row limit in the request, Socrata returns only the first 1,000 rows, and the file looks complete.</p>
-<p><strong>Fix.</strong> Narrow the request with field filters. For a larger table, add Socrata’s row limit with the dollar sign escaped, as in <code>params("year=2017|\$limit=5000")</code>, so that Stata does not read it as a global macro. Then check the downloaded row count against the number of matching records. Section 3.8.2 of <a href="../chapters/ch03.html">Chapter 3</a> shows the pattern.</p>
 </div>
 </div>
 </div>
@@ -961,11 +961,28 @@ ul.task-list li input[type="checkbox"] {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>A source changed its columns, and a chapter’s code no longer runs
+<span class="screen-reader-only">Note</span>A Socrata download stops at exactly 1,000 rows
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Cause.</strong> With no row limit in the request, Socrata returns only the first 1,000 rows, and the file looks complete.</p>
+<p><strong>Fix.</strong> Narrow the request with field filters. For a larger table, add Socrata’s row limit with the dollar sign escaped, as in <code>params("year=2017|\$limit=5000")</code>, so that Stata does not read it as a global macro. Then check the downloaded row count against the number of matching records. Section 3.8.2 of <a href="../chapters/ch03.html">Chapter 3</a> shows the pattern.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A source changed its columns, and a chapter’s code no longer runs
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Cause.</strong> Public sources revise their files and APIs.</p>
 <p><strong>Fix.</strong> Check <a href="../updates/index.html">Updates</a> for the chapter. When a source changes, we post the change and, where the terms allow, a dated extract of the data the chapter used, so you can finish the chapter while the code is revised.</p>
@@ -976,7 +993,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="logs-and-reruns" class="level2">
 <h2 class="anchored" data-anchor-id="logs-and-reruns">Logs and reruns</h2>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -985,7 +1002,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Cause.</strong> The earlier run stopped before its <code>log close</code>.</p>
 <p><strong>Fix.</strong> Open logs by name and close them first: <code>capture log close mylog</code> before <code>log using ..., name(mylog)</code>. Chapter 2 explains the pattern.</p>
@@ -996,7 +1013,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="questions-readers-ask" class="level2">
 <h2 class="anchored" data-anchor-id="questions-readers-ask">Questions readers ask</h2>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1005,14 +1022,14 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>No.&nbsp;The book’s code runs on Stata 16 or later, and each chapter page marks the few blocks that need a newer release.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1021,7 +1038,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Yes. The code is under the MIT license, and the book’s text is under CC BY-NC-SA 4.0. See <a href="../about/book.html">About the book</a>.</p>
 </div>
