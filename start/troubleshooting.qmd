@@ -44,6 +44,14 @@ Each entry starts from what you see. Most came up when we ran the book's code on
 ## Packages and versions
 
 ::: {.callout-note collapse="true" icon="false"}
+## `01_install.do` stops partway with r(679) or r(631)
+
+**Cause.** SSC did not send one of the files, or your connection dropped for a moment. We saw both several times while testing the book's code.
+
+**Fix.** Run `do 01_install.do` again. It skips the packages you already have and installs the rest. If the same package fails every time, wait a few minutes, then run that package's own install line from the [Packages](../packages/index.qmd) page.
+:::
+
+::: {.callout-note collapse="true" icon="false"}
 ## A command behaves differently from the book, or an option is "not allowed"
 
 **Cause.** An older copy of the package is installed, for example from an earlier SSC release.

@@ -253,8 +253,9 @@ di "FIGURE_EVENT_SAVED"
 *     starting folder at the end.
 *     The chapter's numbers come from peerpick 0.2.1 (21 December 2026) and
 *     its example file, and roisim 0.1.1. The repositories have no release
-*     tags, so the installs read the main branch; the first freeze check
-*     stops the file if a version changes.
+*     tags, so the installs read the main branch, and you may have a newer
+*     release. The first check stops the file only if a copy is older. The
+*     checks after it stop the file if one of the chapter's numbers changes.
 *==============================================================================*
 local home "`c(pwd)'"
 local tmp "`c(tmpdir)'"
@@ -262,14 +263,28 @@ if inlist(substr("`tmp'", -1, 1), "/", "\") local tmp = substr("`tmp'", 1, strle
 capture mkdir "`tmp'/ch08_peerpick"
 cd "`tmp'/ch08_peerpick"
 
-* freeze: the versions the chapter's numbers come from
+* freeze: the releases the chapter's numbers come from, or newer ones
 if "`freeze'" != "0" {
     foreach pv in "peerpick 0.2.1" "roisim 0.1.1" {
         gettoken pkg ver : pv
         local ver = strtrim("`ver'")
         quietly findfile `pkg'.ado
         mata: st_local("line1", cat(st_global("r(fn)"))[1])
-        assert strpos(`"`line1'"', "version `ver' ") > 0
+        local have 0
+        local want 0
+        if regexm(`"`line1'"', "version ([0-9]+)\.([0-9]+)\.([0-9]+)") {
+            local have = 10000*real(regexs(1)) + 100*real(regexs(2)) ///
+                + real(regexs(3))
+        }
+        if regexm("`ver'", "([0-9]+)\.([0-9]+)\.([0-9]+)") {
+            local want = 10000*real(regexs(1)) + 100*real(regexs(2)) ///
+                + real(regexs(3))
+        }
+        assert `want' > 0 & `have' >= `want'
+        if `have' > `want' {
+            display as text "Note: the chapter used `pkg' `ver', and your copy is newer."
+            display as text "If a check below stops this file, the newer release changed a result."
+        }
     }
 }
 
