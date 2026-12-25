@@ -25,7 +25,7 @@ Chapter 2 shows.
    later, so `01_install.do` replaces any older copy. The Chapter 12 box and the
    header of `ch12_dashboardbuilder.do` give the same lines.
 
-## The thirteen book packages
+## The 13 book packages
 
 Thirteen tools the book teaches were built alongside it, each in its own
 `<name>-stata-public/` folder one level up from this one: `projectbuilder`
@@ -33,7 +33,7 @@ Thirteen tools the book teaches were built alongside it, each in its own
 `combineall` (append/merge/convert a whole folder, with vintage-aware
 harmonization), `cxchangelog` (cross-wave survey codebooks), `datadictionary`
 (over-time codebook: per-wave stats, missingness, value-label diffs,
-five-sheet Excel export), `undummy`
+four-sheet Excel export), `undummy`
 (recombine one-hot columns into one categorical), `reshapehelper`
 (diagnose the data and suggest the likely `reshape` command, never running
 it), `rateshrink`
@@ -45,7 +45,7 @@ Each folder contains the ado, a SMCL help file, a `test_<name>.do` battery that
 runs on synthetic data or Stata's example data, and installation files.
 `projectbuilder`, `combineall`, `datadictionary`, and `reshapehelper` are on
 SSC; the other nine install from the authors' GitHub (`<name>-stata-public`
-repositories). `01_install.do` installs all thirteen.
+repositories). `01_install.do` installs all 13.
 
 `projectbuilder` composes the others: it calls `convertanything` to turn a
 raw drop into `.dta`, then `combineall` to append those into the analytic
@@ -54,9 +54,9 @@ Each is optional and degrades gracefully if it is not installed.
 
 The folders inside `code/` (`reachcheck`, `surveypull`, `nonresponse`,
 `loebias`, `surveytracker`, `likertscale`, `ai_privacy_gate`, `llmsieve`,
-`faircheck`, `rawsweep`) contain ten smaller commands, each with a help file and
+`faircheck`, `rawsweep`) contain 10 smaller commands, each with a help file and
 a test battery; the do-files that use them add their folder to the ado-path.
-To add all ten for a session, run the `adopath` loop printed in Appendix C
+To add all 10 for a session, run the `adopath` loop printed in Appendix C
 from this `code/` folder; `00_control.do` runs the same loop.
 `code/srctag` contains a copy of `srctag`/`srcfind`, which is also on SSC
 (`ssc install srctag`). `code/dsload` contains the finished `dsload` package that
@@ -112,8 +112,8 @@ The Appendix D examples run from their own folders: `cd` to
 | `ch08_oaxaca.do` | 8 | Blinder-Oaxaca decomposition of the White-Black wage gap in `nlsw88`; `oaxaca` + `coefplot`; explained vs unexplained with tripwires. |
 | `ch09_graphs.do` | 9 | Before/after data-ink pair; three statplot summaries (needs statplot 1.3.3 or later); Likert chart; coefficient plot, plus the same plot rendered for a slide, the report, and an appendix (`coef_slide.png`, `coef_report.png`, `coef_appendix.png`); annotated run chart. Saves the Likert input data as `clean/ch09_likert_input.dta`, which the chapter's Likert block reads. |
 | `ch10_smallmult.do` | 10 | QCEW quarterly wage small-multiples ("spark wall") for six Texas counties. |
-| `ch10_googlechart.do` | 10 | Six `googlechart` interactive HTML charts: geo, bar, scatter, an animated bubble, and a searchable table on CHR&R state data (the bubble's 2016-2023 years are simulated to show the Play button), and a diverging Likert bar (`divbar`) on typed-in survey shares. Builds offline without an API key; needs Stata 17 or later. |
-| `ch10_sparkta2.do` | 10 | Two `sparkta2` offline maps of the 254 Texas counties (uninsured-rate choropleth, child poverty by uninsured bivariate) from the CHR 2024 file that `ch04_chr.do` saves; needs `sparkta2` installed and Stata 17 or later. |
+| `ch10_googlechart.do` | 10 | Six `googlechart` interactive HTML charts, written to `googlechart_charts/`: geo, bar, scatter, an animated bubble, and a searchable table on CHR&R state data (the bubble's 2016-2023 years are simulated to show the Play button), and a diverging Likert bar (`divbar`) on typed-in survey shares. Builds offline without an API key; needs Stata 17 or later. |
+| `ch10_sparkta2.do` | 10 | Two `sparkta2` offline maps of the 254 Texas counties, written to `sparkta2_charts/` (uninsured-rate choropleth, child poverty by uninsured bivariate) from the CHR 2024 file that `ch04_chr.do` saves; needs `sparkta2` installed and Stata 17 or later. |
 | `ch11_tables.do` | 11 | Simulated participant earnings; builds the LaTeX earnings table the manuscript reads with `\input`, and the same table through `putexcel`. |
 | `ch11_googlesheets.do` | 11 | `googlesheets` workflow on CHR data (export, format, put matrix, native live charts). Runs only after the Appendix A sign-in and once you set `global SS` to your own Sheet; otherwise it prints a message and stops. |
 | `ch12_dashboardbuilder.do` | 12 | Two `dashboardbuilder` KPI dashboards (two-minute build; benchmark explorer with selector/refvalue) into `dashboards/`; self-contained HTML, no CDN; tripwires guard the (rawsum) reference row. Needs `dashboardbuilder` 1.3.5 or later, from SSC or the authors' GitHub; with an older copy it stops and prints the GitHub install lines. |
@@ -123,7 +123,7 @@ The Appendix D examples run from their own folders: `cd` to
 | `ch13_claims.do` | 13 | Evidence ledger: saved results checked against the numbers the prose states, a numbers file the report reads, and DOI-record checks of reference titles (needs internet for that part). |
 | `ch13_validation.do` | 13 | Simulated AI validation, in the chapter's order: `ai_privacy_gate`, kappa, `llmsieve`, the agreement figure, multi-model consensus, the convergence delta in Mata, the four-fifths fairness check, and `faircheck`. The three commands load from their subfolders, so run it from `code/`. |
 | `ch13_injection_gate.do` | 13 | Tests the output allowlist: rejected labels stop the checked program, resolved labels pass, and an incorrect allowed label demonstrates the gate's limit. |
-| `ch13_tripwires.do` | 13 | Checks that test themselves: (a) a `datasignature` guard on the raw data, saved once and confirmed before each run; (b) `tripcheck` plants eight defects in the data, one at a time, and the raw-data checks miss two until the wage check gets a range; (c) `driftcheck` compares a later batch of LLM codes for twenty notes with the checked codes and stops the run at 16 of 20. Works in a `ch13_tripwires` folder under Stata's temporary folder. |
+| `ch13_tripwires.do` | 13 | Checks that test themselves: (a) a `datasignature` guard on the raw data, saved once and confirmed before each run; (b) `tripcheck` plants eight defects in the data, one at a time, and the raw-data checks miss two until the wage check gets a range; (c) `driftcheck` compares a later batch of LLM codes for 20 notes with the checked codes and stops the run at 16 of 20. Works in a `ch13_tripwires` folder under Stata's temporary folder. |
 | `ch14_kanon.do` | 14 | k-anonymity on `nlsw88` as an admin stand-in; a `riskscan` count checked against the hand count; the cell-size figure; coarsening; small-cell suppression with `suppress` and the coarsened table; a `synthgen` synthetic stand-in; a `rawsweep` intake manifest (run it from `code/`). |
 | `ch15_bench.do` | 15 | Mata vs loop vs vectorized timing benchmark (one processor core, as in Stata/SE). |
 | `ch15_deposit.do` | 15 | `datadeposit` on an `nlsw88` extract: a deposit for Stata, R, Python, and Excel users, `verify`, the R and Python readers' lines, and a version 2 that names its parent. Works in a `ch15_deposit` folder under Stata's temporary folder and prints its path at the end. Needs `datadeposit` (01_install.do); R is optional. |
@@ -132,8 +132,8 @@ The Appendix D examples run from their own folders: `cd` to
 | `appendix_d/prams/prams_2022_analysis.do` | App. D | Example D.1: the CDC PRAMS 2022 workbook (included), ingest to an ecological regression, forest plot, and coefficient plot. |
 | `appendix_d/staar/staar_redesign.do` | App. D | Example D.2: Texas STAAR proficiency before and after the 2023 redesign, from the included 1.6 MB extract `staar_slice.zip`; panel, trend figures, and fixed-effects contrasts. Set `local rebuild 1` to rebuild the extract from the full download. |
 | `appendix_d/staar/staar_build_slice.do` | App. D | Rebuilds `staar_slice.csv` from the Education Data Center's full Texas files (one 470 MB zip, 7.0 GB unzipped), reading one year at a time. |
-| `capstone_chr.do` | App. E | The capstone, one complete project: County Health Rankings 2024, from download to finished report, with an optional `peerpick` peer benchmark. Works in a `capstone_chr` folder under Stata's temporary folder (the download, cleaned extract, figure, and log) and prints its path at the end. |
-| `app_driftcheck.do` | App. F | The three figures of the appendix on checking LLM answers against a frozen reference: replicate runs of two LLM versions (flip map), reference size and the change rate a clean rerun cannot rule out, and the tolerance rule for numbers. Simulated data; needs no packages. |
+| `capstone_chr.do` | App. E | One complete project: County Health Rankings 2024, from download to finished report, with an optional `peerpick` peer benchmark. Works in a `capstone_chr` folder under Stata's temporary folder (the download, cleaned extract, figure, and log) and prints its path at the end. |
+| `app_driftcheck.do` | App. F | The three charts of the appendix on checking LLM answers against a frozen reference: replicate runs of two LLM versions (flip map), reference size and the change rate a clean rerun cannot rule out, and the tolerance rule for numbers. Simulated data; needs no packages. |
 
 Numbering leaves gaps so new steps slot in without renaming the rest. Every
 chapter figure built from data is produced by one of these files.

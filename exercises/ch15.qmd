@@ -280,7 +280,7 @@ Install with the house idiom, read the header and package description, and run t
 ```stata
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install rateshrink, ///
-    from("`gh'/rateshrink-stata-public/main/") replace force
+    from("`gh'/rateshrink-stata-public/main/") replace
 which rateshrink
 net describe rateshrink, from("`gh'/rateshrink-stata-public/main/")
 help rateshrink

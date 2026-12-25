@@ -331,7 +331,7 @@ twoway (connected days month, mcolor(navy) lcolor(navy)), ///
 graph export "$figures/ch09_runchart.png", replace width(2400)
 di "RUNCHART_OK"
 
-* Table 9.1: before/after means behind the run chart
+* Table 9.2: before/after means behind the run chart
 quietly summarize days if _n < 19
 local pre = r(mean)
 quietly summarize days if _n >= 19

@@ -68,7 +68,7 @@ These are the terms and commands in the index at the back of the book. Each page
 ## E
 
 - **`editanything`**, [334](../chapters/ch15.qmd)
-- **`educationdata`**, [46](../chapters/ch03.qmd)
+- **`educationdata`**, [47](../chapters/ch03.qmd)
 - **`egen`**, [34](../chapters/ch02.qmd)
 - **embedded evaluation**, [4](../chapters/ch01.qmd)
 - **empirical Bayes shrinkage**, [149](../chapters/ch07.qmd), [338](../chapters/ch15.qmd)
@@ -211,7 +211,7 @@ These are the terms and commands in the index at the back of the book. Each page
 ## R
 
 - **raking**, [148](../chapters/ch07.qmd)
-- **`rateshrink`**, [150](../chapters/ch07.qmd), [336](../chapters/ch15.qmd), [339](../chapters/ch15.qmd)
+- **`rateshrink`**, [150](../chapters/ch07.qmd), [337](../chapters/ch15.qmd), [339](../chapters/ch15.qmd)
 - **`rawsweep`**, [328](../chapters/ch14.qmd)
 - **`rdrobust`**, [175](../chapters/ch08.qmd)
 - **re-identification**, [317](../chapters/ch14.qmd)
@@ -280,6 +280,7 @@ These are the terms and commands in the index at the back of the book. Each page
 
 ## V
 
+- **`validemail`**, [87](../chapters/ch05.qmd)
 - **`varabbrev`**, [25](../chapters/ch02.qmd)
 - **`version`**, [25](../chapters/ch02.qmd), [333](../chapters/ch15.qmd)
 

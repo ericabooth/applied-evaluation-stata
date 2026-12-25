@@ -27,7 +27,7 @@ net get apeus
 net get apeus_ch04
 ```
 
-`net get` copies the files into your current working folder. The data files and the subfolders of `code/` (the Appendix D worked examples and the 10 companion commands) come with the full download below.
+`net get` copies the files into your current working folder. The data files, the Python and R scripts, and the subfolders of `code/` (the Appendix D worked examples and the 10 companion commands) come with the full download below.
 
 **The whole folder.** Download the [book repository](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata) as a zip from GitHub, or clone it:
 
@@ -62,8 +62,8 @@ Never paste a key into a do-file you will commit to a repository. Git keeps ever
 
 Two kinds of tools in the book use Python, with different requirements.
 
-- **Stata's built-in Python integration** (the LLM examples, `dashboardbuilder`, `driftcheck`, and the streaming example in Chapter 4). Type `python query` to see which interpreter Stata uses. The interpreter must be a shared-library build; if it fails to load, point Stata at a working one with `python set exec`. Chapter 4's sieve also needs `pip install ijson` in that Python.
-- **A `python3` on the system path** (`webapi` and `googlesheets`). The only requirement is that `shell python3 --version` prints a version. `webapi` needs nothing beyond Python's standard library; `googlesheets` builds its own private environment on first run.
+- **Stata's built-in Python integration** (`dashboardbuilder`, `driftcheck`, and the streaming example in Chapter 4). Type `python query` to see which interpreter Stata uses. The interpreter must be a shared-library build; if it fails to load, point Stata at a working one with `python set exec`. Chapter 4's sieve also needs `pip install ijson` in that Python.
+- **A `python3` on the system path, or `python` on Windows** (`webapi` and `googlesheets`). The only requirement is that `shell python3 --version` prints a version. On Windows, type `shell python --version`. `webapi` needs nothing beyond Python's standard library; `googlesheets` builds its own private environment on first run.
 
 ## Google Sheets
 
@@ -79,6 +79,7 @@ which webapi
 which combineall
 which datadictionary
 python query
+* on Windows, type: shell python --version
 shell python3 --version
 display "Census key set: " cond("$censuskey" != "", "yes", "no")
 ```

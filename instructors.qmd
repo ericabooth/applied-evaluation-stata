@@ -17,7 +17,7 @@ Teach one chapter a week, and use the appendices as reference. Weeks 7 and 8 can
 | 2 | [2. Setting up a project](chapters/ch02.qmd) | 10 | [10. Interactive charts](chapters/ch10.qmd) |
 | 3 | [3. APIs](chapters/ch03.qmd) | 11 | [11. Spreadsheets](chapters/ch11.qmd) |
 | 4 | [4. Data with no API](chapters/ch04.qmd) | 12 | [12. Reports and portals](chapters/ch12.qmd) |
-| 5 | [5. Survey platforms](chapters/ch05.qmd) | 13 | [13. AI in a reproducible workflow](chapters/ch13.qmd) |
+| 5 | [5. Survey platforms](chapters/ch05.qmd) | 13 | [13. AI in a replicable workflow](chapters/ch13.qmd) |
 | 6 | [6. Longitudinal data](chapters/ch06.qmd) | 14 | [14. Sharing data safely](chapters/ch14.qmd) |
 | 7 | [7. Making numbers trustworthy](chapters/ch07.qmd) | 15 | [15. Scripts into shared tools](chapters/ch15.qmd), and the complete project in [Appendix E](chapters/appe.qmd) |
 | 8 | [8. Defensible claims](chapters/ch08.qmd) | | |

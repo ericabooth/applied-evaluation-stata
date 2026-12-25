@@ -13,9 +13,10 @@
 *      in $clean; code/clean/chr2024_tx.dta is in the repository).
 *   2. Install sparkta2 once (public repo, install verified 2026-11-10):
 *        net install sparkta2, ///
-*          from("https://raw.githubusercontent.com/ericabooth/sparkta2-stata-public/main/") replace force
-*      The first map call downloads the package's JavaScript and boundary
-*      files into your PLUS folder; later calls reuse them.
+*          from("https://raw.githubusercontent.com/ericabooth/sparkta2-stata-public/main/") replace
+*      The first call of each kind (county map, district map, chart)
+*      downloads the JavaScript and boundary files it needs into your PLUS
+*      folder; later calls reuse them.
 *==============================================================================*
 
 version 17.0

@@ -4,7 +4,7 @@ title: "Packages"
 subtitle: "The commands the book teaches, where to get them, and which chapters use them"
 ---
 
-Every package below is free. The companion `01_install.do` installs all of the packages the companion code calls. The chapters line on each card lists the chapters and worked appendices (D to F) that name or use the package. Appendix C describes all of the authors' packages.
+Every package below is free. The companion `01_install.do` installs all of the packages the companion code calls. The chapters line on each card lists the chapters and worked appendices (D to F) that use the package. Appendix C describes all of the authors' packages.
 
 ## The authors' packages on SSC
 
@@ -20,7 +20,7 @@ Fetch an authenticated JSON web API into Stata as a dataset, using only Python's
 ssc install webapi
 ```
 
-Chapters: [1](../chapters/ch01.qmd), [3](../chapters/ch03.qmd), [5](../chapters/ch05.qmd), [10](../chapters/ch10.qmd), [12](../chapters/ch12.qmd)
+Chapters: [3](../chapters/ch03.qmd), [5](../chapters/ch05.qmd), [12](../chapters/ch12.qmd)
 :::
 
 ::: {.pkg-card #googlechart}
@@ -32,7 +32,7 @@ Fourteen interactive chart types from one command.
 ssc install googlechart
 ```
 
-Chapters: [3](../chapters/ch03.qmd), [10](../chapters/ch10.qmd), [11](../chapters/ch11.qmd), [12](../chapters/ch12.qmd)
+Chapters: [10](../chapters/ch10.qmd), [12](../chapters/ch12.qmd)
 :::
 
 ::: {.pkg-card #statashiny}
@@ -44,7 +44,7 @@ Serverless interactive HTML dashboards.
 ssc install statashiny
 ```
 
-Chapters: [6](../chapters/ch06.qmd), [10](../chapters/ch10.qmd), [12](../chapters/ch12.qmd)
+Chapters: [12](../chapters/ch12.qmd)
 :::
 
 ::: {.pkg-card #statplot}
@@ -68,7 +68,7 @@ Stamp each variable with its source lineage, then search, audit, and export the 
 ssc install srctag
 ```
 
-Chapters: [2](../chapters/ch02.qmd), [5](../chapters/ch05.qmd), [6](../chapters/ch06.qmd), [13](../chapters/ch13.qmd)
+Chapters: [6](../chapters/ch06.qmd)
 :::
 
 ::: {.pkg-card #surveymap}
@@ -80,7 +80,7 @@ For each survey item, who answered, who declined, and who was never shown it, wi
 ssc install surveymap
 ```
 
-Chapters: [5](../chapters/ch05.qmd), [12](../chapters/ch12.qmd)
+Chapters: [5](../chapters/ch05.qmd)
 :::
 
 ::: {.pkg-card #mergemap}
@@ -92,7 +92,7 @@ Reads a build's do-files and reports every join and row-changing step, with obse
 ssc install mergemap
 ```
 
-Chapters: [6](../chapters/ch06.qmd), [12](../chapters/ch12.qmd)
+Chapters: [6](../chapters/ch06.qmd)
 :::
 
 ::: {.pkg-card #convertanything}
@@ -104,7 +104,7 @@ Folder trees of mixed formats to clean datasets.
 ssc install convertanything
 ```
 
-Chapters: [1](../chapters/ch01.qmd), [2](../chapters/ch02.qmd), [4](../chapters/ch04.qmd), [6](../chapters/ch06.qmd), [Appendix D](../chapters/appd.qmd)
+Chapters: [4](../chapters/ch04.qmd)
 :::
 
 ::: {.pkg-card #nearmrg}
@@ -170,7 +170,7 @@ Chapters: [2](../chapters/ch02.qmd)
 ::: {.pkg-card #importr}
 ### `importr`
 
-Read R data files into Stata (needs R with haven, or Python with pyreadr).
+Read R data files into Stata (needs R with haven, or Python with pyreadr, pyreadstat, and pandas).
 
 ```{.stata}
 ssc install importr
@@ -195,7 +195,7 @@ Scaffold the project layout of Chapter 2.
 ssc install projectbuilder
 ```
 
-Chapters: [2](../chapters/ch02.qmd), [6](../chapters/ch06.qmd), [12](../chapters/ch12.qmd), [13](../chapters/ch13.qmd)
+Chapters: [2](../chapters/ch02.qmd), [6](../chapters/ch06.qmd)
 :::
 
 ::: {.pkg-card #combineall}
@@ -207,7 +207,7 @@ Append, merge, or convert a whole folder, with vintage-aware harmonization.
 ssc install combineall
 ```
 
-Chapters: [2](../chapters/ch02.qmd), [3](../chapters/ch03.qmd), [4](../chapters/ch04.qmd), [6](../chapters/ch06.qmd)
+Chapters: [3](../chapters/ch03.qmd), [4](../chapters/ch04.qmd), [6](../chapters/ch06.qmd)
 :::
 
 ::: {.pkg-card #datadictionary}
@@ -219,7 +219,7 @@ The over-time data codebook: per-wave statistics, missingness, value-label chang
 ssc install datadictionary
 ```
 
-Chapters: [1](../chapters/ch01.qmd), [5](../chapters/ch05.qmd), [6](../chapters/ch06.qmd), [11](../chapters/ch11.qmd), [13](../chapters/ch13.qmd), [15](../chapters/ch15.qmd)
+Chapters: [5](../chapters/ch05.qmd), [6](../chapters/ch06.qmd), [13](../chapters/ch13.qmd)
 :::
 
 ::: {.pkg-card #reshapehelper}
@@ -241,7 +241,7 @@ Cross-wave survey codebooks.
 
 ```{.stata}
 net install cxchangelog, ///
-    from("https://raw.githubusercontent.com/ericabooth/cxchangelog-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/cxchangelog-stata-public/main/") replace
 ```
 
 Chapters: [5](../chapters/ch05.qmd) · [repository](https://github.com/ericabooth/cxchangelog-stata-public)
@@ -254,7 +254,7 @@ Recombine one-hot columns into one categorical variable.
 
 ```{.stata}
 net install undummy, ///
-    from("https://raw.githubusercontent.com/ericabooth/undummy-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/undummy-stata-public/main/") replace
 ```
 
 Chapters: [5](../chapters/ch05.qmd) · [repository](https://github.com/ericabooth/undummy-stata-public)
@@ -267,10 +267,10 @@ Empirical-Bayes rate stabilization with reliability and reporting floors.
 
 ```{.stata}
 net install rateshrink, ///
-    from("https://raw.githubusercontent.com/ericabooth/rateshrink-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/rateshrink-stata-public/main/") replace
 ```
 
-Chapters: [7](../chapters/ch07.qmd), [8](../chapters/ch08.qmd), [15](../chapters/ch15.qmd) · [repository](https://github.com/ericabooth/rateshrink-stata-public)
+Chapters: [7](../chapters/ch07.qmd), [15](../chapters/ch15.qmd) · [repository](https://github.com/ericabooth/rateshrink-stata-public)
 :::
 
 ::: {.pkg-card #conformalpred}
@@ -280,7 +280,7 @@ Distribution-free prediction intervals.
 
 ```{.stata}
 net install conformalpred, ///
-    from("https://raw.githubusercontent.com/ericabooth/conformalpred-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/conformalpred-stata-public/main/") replace
 ```
 
 Chapters: [7](../chapters/ch07.qmd) · [repository](https://github.com/ericabooth/conformalpred-stata-public)
@@ -293,7 +293,7 @@ Nakagawa multilevel R-squared.
 
 ```{.stata}
 net install hlmr2, ///
-    from("https://raw.githubusercontent.com/ericabooth/hlmr2-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/hlmr2-stata-public/main/") replace
 ```
 
 Chapters: [7](../chapters/ch07.qmd) · [repository](https://github.com/ericabooth/hlmr2-stata-public)
@@ -306,7 +306,7 @@ Monte Carlo return on investment.
 
 ```{.stata}
 net install roisim, ///
-    from("https://raw.githubusercontent.com/ericabooth/roisim-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/roisim-stata-public/main/") replace
 ```
 
 Chapters: [8](../chapters/ch08.qmd) · [repository](https://github.com/ericabooth/roisim-stata-public)
@@ -319,7 +319,7 @@ Small-cell and complementary suppression.
 
 ```{.stata}
 net install suppress, ///
-    from("https://raw.githubusercontent.com/ericabooth/suppress-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/suppress-stata-public/main/") replace
 ```
 
 Chapters: [14](../chapters/ch14.qmd) · [repository](https://github.com/ericabooth/suppress-stata-public)
@@ -332,7 +332,7 @@ A k-anonymity scan.
 
 ```{.stata}
 net install riskscan, ///
-    from("https://raw.githubusercontent.com/ericabooth/riskscan-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/riskscan-stata-public/main/") replace
 ```
 
 Chapters: [14](../chapters/ch14.qmd) · [repository](https://github.com/ericabooth/riskscan-stata-public)
@@ -345,10 +345,10 @@ Synthetic stand-ins that approximate rank associations, with fidelity and match 
 
 ```{.stata}
 net install synthgen, ///
-    from("https://raw.githubusercontent.com/ericabooth/synthgen-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/synthgen-stata-public/main/") replace
 ```
 
-Chapters: [13](../chapters/ch13.qmd), [14](../chapters/ch14.qmd) · [repository](https://github.com/ericabooth/synthgen-stata-public)
+Chapters: [14](../chapters/ch14.qmd) · [repository](https://github.com/ericabooth/synthgen-stata-public)
 :::
 
 ::::
@@ -361,11 +361,11 @@ Install with `net install` from the repository, as shown.
 ::: {.pkg-card #peerpick}
 ### `peerpick`
 
-Pick a comparison group for one unit by any of 10 methods, with a balance table, a specification curve, placebo gaps, and a stability check.
+Pick a comparison group for one unit by any of 10 methods, compare the methods in one table, and check the choice with a balance table, a specification curve, placebo gaps, and a stability check.
 
 ```{.stata}
 net install peerpick, ///
-    from("https://raw.githubusercontent.com/ericabooth/peerpick-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/peerpick-stata-public/main/") replace
 ```
 
 Chapters: [8](../chapters/ch08.qmd), [Appendix E](../chapters/appe.qmd) · [repository](https://github.com/ericabooth/peerpick-stata-public)  
@@ -379,7 +379,7 @@ Archive-style folders of data, codebook, and setup scripts that open the same wa
 
 ```{.stata}
 net install datadeposit, ///
-    from("https://raw.githubusercontent.com/ericabooth/datadeposit/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/datadeposit/main/") replace
 ```
 
 Chapters: [15](../chapters/ch15.qmd) · [repository](https://github.com/ericabooth/datadeposit)  
@@ -393,7 +393,7 @@ Plant one defect at a time in a dataset, or one fault at a time in a do-file or 
 
 ```{.stata}
 net install tripcheck, ///
-    from("https://raw.githubusercontent.com/ericabooth/tripcheck-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/tripcheck-stata-public/main/") replace
 ```
 
 Chapters: [13](../chapters/ch13.qmd), [15](../chapters/ch15.qmd) · [repository](https://github.com/ericabooth/tripcheck-stata-public)
@@ -406,7 +406,7 @@ Save checked answers with a data signature as a reference, and stop a later run 
 
 ```{.stata}
 net install driftcheck, ///
-    from("https://raw.githubusercontent.com/ericabooth/driftcheck-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/driftcheck-stata-public/main/") replace
 ```
 
 Chapters: [13](../chapters/ch13.qmd), [Appendix F](../chapters/appf.qmd) · [repository](https://github.com/ericabooth/driftcheck-stata-public)  
@@ -420,10 +420,10 @@ Read, write, format, and chart Google Sheets from Stata.
 
 ```{.stata}
 net install googlesheets, ///
-    from("https://raw.githubusercontent.com/ericabooth/googlesheets-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/googlesheets-stata-public/main/") replace
 ```
 
-Chapters: [3](../chapters/ch03.qmd), [10](../chapters/ch10.qmd), [11](../chapters/ch11.qmd), [12](../chapters/ch12.qmd) · [repository](https://github.com/ericabooth/googlesheets-stata-public)  
+Chapters: [11](../chapters/ch11.qmd) · [repository](https://github.com/ericabooth/googlesheets-stata-public)  
 Also on SSC: `ssc install googlesheets`. Needs Stata 17 or later and a one-time Google sign-in.
 :::
 
@@ -434,10 +434,10 @@ Self-contained KPI dashboards with tiles, tabs, a benchmark selector, and per-pa
 
 ```{.stata}
 net install dashboardbuilder, ///
-    from("https://raw.githubusercontent.com/ericabooth/dashboardbuilder-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/dashboardbuilder-stata-public/main/") replace
 ```
 
-Chapters: [10](../chapters/ch10.qmd), [12](../chapters/ch12.qmd) · [repository](https://github.com/ericabooth/dashboardbuilder-stata-public)  
+Chapters: [12](../chapters/ch12.qmd) · [repository](https://github.com/ericabooth/dashboardbuilder-stata-public)  
 Also on SSC: `ssc install dashboardbuilder`. Chapter 12 needs version 1.3.5 or later, which SSC has had since 10 December 2026.
 :::
 
@@ -448,10 +448,10 @@ Bootstrap 5 dynamic HTML reports over webdoc.
 
 ```{.stata}
 net install webdoc2, ///
-    from("https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/webdoc2-stata-public/main/") replace
 ```
 
-Chapters: [2](../chapters/ch02.qmd), [10](../chapters/ch10.qmd), [12](../chapters/ch12.qmd), [13](../chapters/ch13.qmd) · [repository](https://github.com/ericabooth/webdoc2-stata-public)  
+Chapters: [2](../chapters/ch02.qmd), [12](../chapters/ch12.qmd) · [repository](https://github.com/ericabooth/webdoc2-stata-public)  
 Needs `webdoc` first (`ssc install webdoc`). Optional: `net get webdoc2`, with the same address, copies the page header file so that you can edit it.
 :::
 
@@ -462,11 +462,11 @@ Interactive maps and charts, each saved as one HTML file. With the `offline` opt
 
 ```{.stata}
 net install sparkta2, ///
-    from("https://raw.githubusercontent.com/ericabooth/sparkta2-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/sparkta2-stata-public/main/") replace
 ```
 
-Chapters: [10](../chapters/ch10.qmd), [11](../chapters/ch11.qmd), [12](../chapters/ch12.qmd) · [repository](https://github.com/ericabooth/sparkta2-stata-public)  
-Needs Stata 17 or later. The first map call downloads the drawing code and boundary files.
+Chapters: [10](../chapters/ch10.qmd), [12](../chapters/ch12.qmd) · [repository](https://github.com/ericabooth/sparkta2-stata-public)  
+Needs Stata 17 or later. The first call of each kind (county map, district map, chart) downloads the drawing code and any boundary file it needs.
 :::
 
 ::: {.pkg-card #scrapessc}
@@ -476,7 +476,7 @@ Build a local catalog of SSC package metadata on a connected machine, so an anal
 
 ```{.stata}
 net install scrapessc, ///
-    from("https://raw.githubusercontent.com/ericabooth/scrapessc-stata-public/main/") replace force
+    from("https://raw.githubusercontent.com/ericabooth/scrapessc-stata-public/main/") replace
 ```
 
 Chapters: [15](../chapters/ch15.qmd) · [repository](https://github.com/ericabooth/scrapessc-stata-public)
@@ -585,7 +585,7 @@ Scan text fields for likely personal identifiers before they go to a hosted LLM.
 adopath ++ "`c(pwd)'/ai_privacy_gate"
 ```
 
-Chapters: [13](../chapters/ch13.qmd), [14](../chapters/ch14.qmd)
+Chapters: [13](../chapters/ch13.qmd)
 :::
 
 ::: {.pkg-card #llmsieve}
@@ -667,7 +667,7 @@ Plots of regression estimates with their confidence intervals. By Ben Jann.
 ssc install coefplot
 ```
 
-Chapters: [8](../chapters/ch08.qmd), [9](../chapters/ch09.qmd), [Appendix D](../chapters/appd.qmd)
+Chapters: [2](../chapters/ch02.qmd), [8](../chapters/ch08.qmd), [9](../chapters/ch09.qmd), [Appendix D](../chapters/appd.qmd)
 :::
 
 ::: {.pkg-card #webdoc}
@@ -727,7 +727,7 @@ Fast versions of common group commands. By Mauricio Caceres Bravo.
 ssc install gtools
 ```
 
-Chapters: [2](../chapters/ch02.qmd), [15](../chapters/ch15.qmd)
+Chapters: [2](../chapters/ch02.qmd)
 :::
 
 ::: {.pkg-card #csdid}
@@ -775,7 +775,7 @@ American Community Survey tables from the Census Bureau's API. Needs `jsonio` an
 ssc install getcensus
 ```
 
-Chapters: [1](../chapters/ch01.qmd), [2](../chapters/ch02.qmd), [3](../chapters/ch03.qmd)
+Chapters: [2](../chapters/ch02.qmd), [3](../chapters/ch03.qmd)
 :::
 
 ::: {.pkg-card #jsonio}

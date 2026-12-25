@@ -27,6 +27,8 @@ drawings:             # alt text for a drawing inside an Applied Example box
   ch11-tracker: "The entry tab of the Google Sheets workbook, with columns site, week_of, enrolled, and status, three example rows, and tabs named Entry, Summary (auto), Charts (auto), and Dictionary (auto). The enrolled cell that contains the word twelve is outlined in red."
 
 bib:                  # so that the site's reference style prints what the book's bibliography prints
+  ahrens2024ddml:
+    "{ddml: Double": "{{ddml}: Double"
   tabassi2023airmf:
     "{National Institute of Standards and Technology}": "{{National Institute of Standards and Technology}}"
   wwc2022handbook:

@@ -12,7 +12,7 @@ Starts on book page 363
 
 ## What this appendix does {.unnumbered}
 
-The chapters present the workflow a piece at a time. This appendix runs it from start to finish on real files in two examples: a small, messy CDC workbook of maternal health indicators, and a large set of Texas test-score files that will not fit in memory at once. The full walk-throughs, with their code and output, are [D.1, maternal health](../worked-examples/appd-1.qmd) and [D.2, education policy](../worked-examples/appd-2.qmd). The two blocks the book prints are below.
+The chapters present the workflow a piece at a time. This appendix runs it from start to finish on real files in two examples: a small, messy CDC workbook of maternal health indicators, and a large set of Texas test-score files that will not fit in memory at once. The full walk-throughs, which name the data, the do-file to run, and the outputs to expect, are [D.1, maternal health](../worked-examples/appd-1.qmd) and [D.2, education policy](../worked-examples/appd-2.qmd). The two blocks the book prints are below.
 
 ## The code, block by block {.unnumbered}
 

@@ -20,7 +20,7 @@ In this chapter, we build formatted Excel workbooks in Stata code, use Google Sh
 Stata 16 or later, and
 
 - an internet connection for the blocks that download data or install packages
-- a `python3` on the system path and a one-time Google sign-in for `googlesheets` ([Install and set up](../start/install.qmd))
+- a `python3` on the system path (`python` on Windows) and a one-time Google sign-in for `googlesheets` ([Install and set up](../start/install.qmd))
 - a newer Stata release for the blocks marked with one below
 - the packages its blocks call: [`googlesheets`](../packages/index.qmd#googlesheets), [`estout`](../packages/index.qmd#estout)
 
@@ -99,7 +99,7 @@ putexcel save
 ``` {.stata}
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install googlesheets, ///
-    from("`gh'/googlesheets-stata-public/main/") replace force
+    from("`gh'/googlesheets-stata-public/main/") replace
 ```
 
 ```{=html}
@@ -261,7 +261,7 @@ googlesheets import using "$SS", ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_17"><span class="bid">43_ch_17</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 246</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_17%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_17"><span class="bid">43_ch_17</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 247</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_17%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}

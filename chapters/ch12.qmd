@@ -21,7 +21,7 @@ Stata 16 or later, and
 
 - an internet connection for the blocks that download data or install packages
 - Python 3 linked to Stata for `dashboardbuilder`
-- a `python3` on the system path for `webapi`, if you rebuild the portal
+- a `python3` on the system path (`python` on Windows) for `webapi`, if you rebuild the portal
 - a newer Stata release for the blocks marked with one below
 - the packages its blocks call: [`webapi`](../packages/index.qmd#webapi), [`googlechart`](../packages/index.qmd#googlechart), [`statashiny`](../packages/index.qmd#statashiny), [`dashboardbuilder`](../packages/index.qmd#dashboardbuilder), [`webdoc2`](../packages/index.qmd#webdoc2), [`sparkta2`](../packages/index.qmd#sparkta2), [`webdoc`](../packages/index.qmd#webdoc)
 
@@ -58,7 +58,7 @@ Every printed block, section by section, with its output where the book prints i
 ssc install webdoc, replace
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install webdoc2, ///
-    from("`gh'/webdoc2-stata-public/main/") replace force
+    from("`gh'/webdoc2-stata-public/main/") replace
 net get webdoc2, ///
     from("`gh'/webdoc2-stata-public/main/")
 ```
@@ -195,8 +195,7 @@ statashiny, build ///
 ``` {.stata}
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install dashboardbuilder, ///
-    from("`gh'/dashboardbuilder-stata-public/main/") ///
-    replace force
+    from("`gh'/dashboardbuilder-stata-public/main/") replace
 ```
 
 ```{=html}
@@ -318,13 +317,18 @@ sparkta2 completed, id(fips) name(county) ///
 ``` {.stata}
 * 3. INTERACTIVE: statashiny drill-down dashboard
 use "$clean/sites.dta", clear
+summarize completed, meanonly
+local rate = round(100*r(mean), .1)
+collapse (mean) completed, by(site)
+replace completed = 100*completed
+label variable completed "Completed (%)"
 statashiny, title("Site Outcomes") replace
 statashiny cards, output(val) ///
     label("Completion") suffix("%")
 statashiny tbl, output(table) label("By site") ///
     vars(site completed)
-statashiny cut, input(num) label("Cutoff (%)") ///
-    val(50) min(0) max(100) step(5)
+statashiny, calc( ///
+    "document.getElementById('cards').innerHTML = `rate';")
 statashiny, build export("$charts/dashboard.html")
 ```
 

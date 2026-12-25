@@ -8,7 +8,7 @@ Do not rank the raw rates. At a site with eight people, one person changes the r
 ## Example
 
 ```{.stata}
-net install rateshrink, from("https://raw.githubusercontent.com/ericabooth/rateshrink-stata-public/main/") replace force
+net install rateshrink, from("https://raw.githubusercontent.com/ericabooth/rateshrink-stata-public/main/") replace
 clear
 input str8 site enrolled completed
 "North"    8   8

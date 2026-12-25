@@ -59,28 +59,31 @@ assert r(nchanges) == 6
 *------------------------------------------------------------------------------*
 * C1. The printed block: document the file AND write the relabel do-file (the
 *     descsave idea), then export the NUMERIC CODES (nolabel) so value labels
-*     can reattach. Share staff.csv + staff_extract_codebook.xlsx with a
+*     can reattach, and quote every text value so a line break stays in its
+*     cell. Share staff.csv + staff_extract_codebook.xlsx with a
 *     collaborator. staff.dta is the labeled extract ch05_demo_inputs.do wrote.
 *------------------------------------------------------------------------------*
 use staff, clear
 datadictionary, excel(staff_extract_codebook) ///
     dofile(staff_relabel) replace
-export delimited using staff.csv, nolabel replace
+export delimited using staff.csv, nolabel quote replace
 
 *------------------------------------------------------------------------------*
 * C2. ...a collaborator edits staff.csv in R / Python / Excel. Here we SIMULATE
 *    two realistic edits: they rename a column and add a derived one.
 *------------------------------------------------------------------------------*
-import delimited using staff.csv, varnames(1) case(preserve) clear
+import delimited using staff.csv, varnames(1) case(preserve) ///
+    bindquote(strict) clear
 rename q4 q4_manage          // renamed header
 gen byte overworked = q4_manage <= 2   // a derived column they added
-export delimited using staff_edited.csv, nolabel replace
+export delimited using staff_edited.csv, nolabel quote replace
 
 *------------------------------------------------------------------------------*
 * C3. Get the edited file back and re-dress it in one -do-. Read the receipt:
 *    it names q4 (renamed) and q4_manage/overworked (added).
 *------------------------------------------------------------------------------*
-import delimited using staff_edited.csv, varnames(1) case(preserve) clear
+import delimited using staff_edited.csv, varnames(1) ///
+    case(preserve) bindquote(strict) clear
 do staff_relabel
 
 * confirm the round-trip restored the labels on the columns that kept their names

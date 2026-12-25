@@ -1,9 +1,8 @@
 # Companion site: Applied Program Evaluation Using Stata
 
-This folder contains the source and build scripts for the companion website for *Applied Program Evaluation Using Stata: A Practical
-Workflow from Data to Deliverables* (Booth and Teas). The source is in the GitHub repository
-[`ericabooth/applied-evaluation-stata`](https://github.com/ericabooth/applied-evaluation-stata),
-and the built site is served by GitHub Pages at
+This repository contains the source and build scripts of the companion website for *Applied Program Evaluation Using Stata: A Practical
+Workflow from Data to Deliverables* (Eric A. Booth and Elizabeth Teas; Applied Evidence Press, January 2027).
+GitHub Pages serves the built site at
 <https://ericabooth.github.io/applied-evaluation-stata/> from the `gh-pages` branch. The book's
 manuscript, do-files and data are in
 [`ericabooth/Book-Manuscript-Applied-Evaluation-Stata`](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata).
@@ -26,8 +25,7 @@ book's Palatino) for text, DejaVu Sans Mono (close to the book's Bera Mono) for 
 and the colors of the book's own boxes and figures: teal `#14776A` for links and notes, navy `#1A476F`
 for the "rests on" warnings, and gold `#8A6D1F` for fill-in marks. The fonts are subset into
 `assets/fonts/` with their licenses. The palette and type are in `styles/theme.scss`; the page
-components are in `styles/site.css`. The version before this redesign is in
-`../applied-evaluation-stata_snapshot_20261215_v1/`.
+components are in `styles/site.css`.
 
 ## Build and view it
 
@@ -98,8 +96,7 @@ modules, updates, reviews, instructors, authors, templates, and the 404 page.
 
 The generator merges every `bookval_runall_<release>.txt` file listed in
 `tools/paths.yml`, oldest first, so a rerun of a few scripts updates the results on top of the last full run.
-Rerun `bash build.sh` after a validation run so the release tags match it. Pages retired in the
-redesign (the Tested code page and two pre-publication updates) are in `_retired/`, which Quarto skips.
+Rerun `bash build.sh` after a validation run so the release tags match it.
 
 ## Adding content
 
@@ -127,8 +124,8 @@ Each of these shows a fill-in mark until it is supplied (`check_site.py` lists t
 - **Store links** in `_data/book.yml`. Until a store's `url` is set, Amazon, Barnes & Noble, and
   Google Play link to a search by the ISBN, and Leanpub shows a fill-in mark.
 
-Two pages show what exists now and take more text when it arrives: Elizabeth Teas's biography in
-`about/authors.qmd` (to match the book's About the Authors page) and further blurbs or reviews in `reviews.qmd`.
+Further blurbs or reviews go in `reviews.qmd`. The biographies in `about/authors.qmd` match the book's
+About the Authors page, so change both together.
 
 ## Publishing
 

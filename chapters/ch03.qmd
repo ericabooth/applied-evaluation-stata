@@ -21,7 +21,7 @@ Stata 16 or later, and
 
 - an internet connection for the blocks that download data or install packages
 - a free Census API key for the `getcensus` block, stored as [Install and set up](../start/install.qmd) shows (the other sources need no key)
-- a `python3` on the system path, which `webapi` uses
+- a `python3` on the system path (`python` on Windows), which `webapi` uses
 - the packages its blocks call: [`webapi`](../packages/index.qmd#webapi), [`getcensus`](../packages/index.qmd#getcensus), [`educationdata`](../packages/index.qmd#educationdata)
 
 Get this chapter's files with `net from https://ericabooth.github.io/applied-evaluation-stata/stata/` and then `net get apeus_ch03`. [Install and set up](../start/install.qmd) has the details.

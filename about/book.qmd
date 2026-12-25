@@ -2,7 +2,7 @@
 title: "About the book"
 ---
 
-*Applied Program Evaluation Using Stata: A Practical Workflow from Data to Deliverables* teaches the whole job of an analyst who works with a nonprofit, foundation, school district, or public agency. Most statistics texts start after the data are clean. This book starts before the data arrive and continues after the estimates are in. It is written for evaluators, applied researchers, and analysts who already know some Stata and work in nonprofits, agencies, and foundations, where the data are messy and the team is small. The last part covers using an AI assistant safely, sharing data without identifying anyone, and turning a one-off do-file into a tool others can use.
+*Applied Program Evaluation Using Stata: A Practical Workflow from Data to Deliverables* provides an applied Stata-centric workflow for an analyst who works with a nonprofit, foundation, school district, or public agency. Most statistics texts start after the data are clean. This book starts before the data arrive and continues after the estimates are in. It is written for evaluators, applied researchers, and analysts who already know some Stata and work in nonprofits, agencies, and foundations, where the data are messy and the team is small. The last part covers using an AI assistant safely, sharing data without identifying anyone, and turning a one-off do-file into a tool others can use.
 
 The book is published by [Applied Evidence Press](https://appliedevidencepress.org), the publisher of record. This companion site belongs to the authors.
 

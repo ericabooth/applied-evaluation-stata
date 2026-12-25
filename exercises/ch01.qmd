@@ -136,7 +136,7 @@ Two cautions apply to how you describe the numbers. The QCEW counts jobs covered
 
 ## Exercise 1.4
 
-Attach a value label to a variable but leave its highest code unlabeled, then run `codebook, problems`. Confirm that the report lists the variable as incompletely labeled, so you learn to catch a miscoded category before it appears in a chart. Then run `labelbook, problems` and notice that it reports no potential problems: it audits the labels themselves and never looks at the codes your data use.
+In the `auto` data, label codes 1 to 4 of `rep78` but not 5, then run `codebook, problems`. Confirm that the report lists the variable as incompletely labeled, so you learn to catch a miscoded category before it appears in a chart. Then run `labelbook, problems` and notice that it reports no potential problems: it audits the labels themselves and never looks at the codes your data use.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -147,7 +147,7 @@ In Stata's `auto` data, `rep78` takes the values 1 through 5. Define a value lab
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Use `rep78` in Stata's `auto` data, which takes the codes 1 to 5. Label the codes 1 to 4 and leave 5 unlabeled:
+`rep78` takes the codes 1 to 5. Define a label for the first four, attach it, and run the two reports:
 
 ```stata
 sysuse auto, clear

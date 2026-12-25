@@ -10,7 +10,7 @@ Blank every count below your threshold, then blank at least one more cell in any
 This table counts workers by industry and college degree. The threshold is 5, so counts from 1 to 4 are hidden.
 
 ```{.stata}
-net install suppress, from("https://raw.githubusercontent.com/ericabooth/suppress-stata-public/main/") replace force
+net install suppress, from("https://raw.githubusercontent.com/ericabooth/suppress-stata-public/main/") replace
 sysuse nlsw88, clear
 contract industry collgrad, freq(n)
 drop if missing(industry)

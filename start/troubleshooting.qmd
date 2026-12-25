@@ -38,7 +38,7 @@ Each entry starts from what you see. Most came up when we ran the book's code on
 
 **Fix.** Point `TEMP` at a folder such as `C:\statatemp` before you start Stata. Spaces in the book's own folder are fine.
 
-**Chapters:** 3, 4, 9, 12, 15.
+**Chapters:** 3, 4, 9, 12, 13, 15.
 :::
 
 ## Packages and versions

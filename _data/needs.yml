@@ -5,19 +5,19 @@ ch02:
   - "`convertanything` and `combineall`, which `projectbuilder` calls to convert and append files (without them it skips that step)"
 ch03:
   - "a free Census API key for the `getcensus` block, stored as [Install and set up](../start/install.qmd) shows (the other sources need no key)"
-  - "a `python3` on the system path, which `webapi` uses"
+  - "a `python3` on the system path (`python` on Windows), which `webapi` uses"
 ch04:
   - "Python 3 linked to Stata, with the `ijson` package (`pip install ijson`), for the streaming example only"
-  - "R with its `haven` package, or Python with `pyreadr`, for the `importr` block only"
+  - "R with its `haven` package, or Python with `pyreadr`, `pyreadstat`, and `pandas`, for the `importr` block only"
 ch05:
-  - "a `python3` on the system path if you use `surveypull` to download responses"
+  - "a `python3` on the system path (`python` on Windows) if you use `surveypull` to download responses"
 ch06:
   - "`convertanything`, which `projectbuilder` calls to convert the files it takes in"
 ch11:
-  - "a `python3` on the system path and a one-time Google sign-in for `googlesheets` ([Install and set up](../start/install.qmd))"
+  - "a `python3` on the system path (`python` on Windows) and a one-time Google sign-in for `googlesheets` ([Install and set up](../start/install.qmd))"
 ch12:
   - "Python 3 linked to Stata for `dashboardbuilder`"
-  - "a `python3` on the system path for `webapi`, if you rebuild the portal"
+  - "a `python3` on the system path (`python` on Windows) for `webapi`, if you rebuild the portal"
 ch13:
   - "Python 3 linked to Stata for `driftcheck`"
 ch15:

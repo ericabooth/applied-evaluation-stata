@@ -24,7 +24,7 @@ Catalog details for the book. The publisher of record is [Applied Evidence Press
 
 ## Description
 
-Applied Program Evaluation Using Stata teaches the whole job of an analyst who works with a nonprofit, foundation, school district, or public agency. Most statistics texts start after the data are clean. This book starts before the data arrive and continues after the estimates are in.
+Applied Program Evaluation Using Stata provides an applied Stata-centric workflow for an analyst who works with a nonprofit, foundation, school district, or public agency. Most statistics texts start after the data are clean. This book starts before the data arrive and continues after the estimates are in.
 
 ## Cover image
 

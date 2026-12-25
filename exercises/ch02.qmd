@@ -258,7 +258,7 @@ capture set processors `c(processors_max)'
 **Points a good answer covers:**
 
 - The guess is written before the run, so the comparison tests your intuition.
-- The answer names the Stata release, because the size of the `collapse` speedup depends on it: 7 to 12 times on 16.1, and 1.5 times or less on 19.5.
+- The answer names the Stata release, because the size of the `collapse` speedup depends on it. Table 2.2 reports 1.2 and 1.6 times on 19.5. On 16.1, native `collapse` took one to two seconds against under two-tenths of a second for `gcollapse`.
 - It judges the speedup in seconds a person would wait. A 1.2x speedup on a quarter-second step is not worth a new dependency, while a 3x speedup on a model you refit often may be ([Section 2.11](../chapters/ch02.qmd)).
 :::
 

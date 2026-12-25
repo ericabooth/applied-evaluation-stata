@@ -6,8 +6,8 @@
 * $raw/partner_model_frame.Rdata.
 * SIMULATED inputs: the drop has a CSV whose dollar amounts are stored as
 * text, a workbook with two worksheets, and a .dta file.
-* Requires: convertanything and importr (ssc install; see 01_install.do). The
-* R data file is written with Rscript, so the importr step runs only when R is
+* Requires: convertanything and importr, which the file installs from SSC if
+* they are missing. The R data file is written with Rscript, so the importr step runs only when R is
 * installed; without R it is skipped with a message.
 *==============================================================================*
 
@@ -59,6 +59,8 @@ save "$raw/partner_drop/legacy.dta", replace
 clear
 
 *--- 2. The printed call: convert the whole drop ------------------------------*
+capture which convertanything
+if _rc ssc install convertanything, replace
 convertanything using "$raw/partner_drop", recursive ///
     saving("$raw/_converted") replace clear         ///
     cleannames compress
@@ -89,6 +91,8 @@ if _rc {
         " to try the importr call."
 }
 else {
+    capture which importr
+    if _rc ssc install importr, replace
     * the printed call
     importr using "$raw/partner_model_frame.Rdata", clear
     describe

@@ -41,7 +41,7 @@ chapters/appd: "Two full worked examples in Stata, on maternal health and on edu
 chapters/appe: "One complete evaluation project in Stata, from downloading public data to the finished report."
 chapters/appf: "Save a checked set of LLM answers, then compare later answers with it in Stata to find out when the LLM's output has changed."
 chapters/appg: "Every dataset used in the book, with its source and how to get it."
-worked-examples/index: "Worked program evaluation examples in Stata, each solved from the data to the deliverable, with code and output."
+worked-examples/index: "Worked program evaluation examples in Stata, from the problem to the deliverable: the book's Applied Examples and two walk-throughs with data and do-files."
 worked-examples/ae-ch01-funder: "Worked example: answer a funder's question about whether a program reaches rural students, from an enrollment spreadsheet, with Stata."
 worked-examples/ae-ch03-countypanel: "Worked example: build a Texas county panel of income, child poverty, wages, and unemployment for 2015 to 2023 from three APIs in Stata."
 worked-examples/ae-ch06-lineage: "Worked example: show a skeptical agency where each wage number came from by documenting data sources in Stata."

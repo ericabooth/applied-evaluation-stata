@@ -293,7 +293,7 @@ graph hbar (asis) swing, over(input, sort(1) descending) ///
 ``` {.stata}
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install roisim, ///
-    from("`gh'/roisim-stata-public/main/") replace force
+    from("`gh'/roisim-stata-public/main/") replace
 ```
 
 ```{=html}

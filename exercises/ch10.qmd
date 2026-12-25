@@ -416,7 +416,7 @@ local lastyr   2024     // next-quarter refresh: change this one line
   forvalues yr = `firstyr'/`lastyr' {
 ```
 
-The styled figure's title needs no edit: the do-file builds the quarter span and the county count from the data. Adding 2025 data means setting `lastyr` to 2025 and nothing else; the `capture` clause skips quarters that have not posted. As shipped, `ch10_smallmult.do` writes only the figure. The archive step below is for a build that also writes the portal page `portal/county_wages.html`, and it goes just before the line that writes the page:
+The styled figure's title needs no edit: the do-file builds the quarter span and the county count from the data. Adding 2025 data means setting `lastyr` to 2025 and nothing else; the `capture` clause skips quarters that have not posted. As shipped, `ch10_smallmult.do` writes the panel dataset and the figure, and no HTML page. The archive step below is for a build that also writes the portal page `portal/county_wages.html`, and it goes just before the line that writes the page:
 
 ```stata
 local stamp : display %tdCCYY-NN-DD date(c(current_date), "DMY")

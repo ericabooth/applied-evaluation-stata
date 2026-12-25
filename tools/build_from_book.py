@@ -556,6 +556,22 @@ def net_packages():
     return {p.stem for p in (SITE / "stata").glob("apeus_*.pkg")}
 
 
+def named_files(c):
+    """The files at the top of code/ that belong to a chapter: its own chNN_ files and the ones its text names."""
+    plain = c.tex.replace("\\_", "_")
+    return [p.name for ext in ("do", "py", "R") for p in sorted((BOOK / "code").glob(f"*.{ext}"))
+            if p.name.startswith(c.key + "_") or re.search(r"(?<![\w.])" + re.escape(p.name) + r"(?![\w])", plain)]
+
+
+def copy_scripts(c):
+    """net get skips .py files and renames .R files to .r, so the chapter page gives a copy line for each script."""
+    files = [f for f in named_files(c) if not f.endswith(".do")]
+    if not files:
+        return ""
+    lines = " and ".join(f"`copy {CFG['netfrom']}{f} {f}`" for f in files)
+    return f"`net get` copies the do-files only, so also run {lines}. "
+
+
 def appendix_open(c):
     """The opening of an appendix page: what it covers, and for B and G the entries themselves."""
     out = ["::: {.chapter-meta}", f"Starts on book page {c.page}", ":::", "", "## What this appendix does {.unnumbered}", "",
@@ -625,6 +641,7 @@ def chapter_page(c, chs, blocks, results, pages, figs, qz, aes, nex):
                 "Stata 16 or later, and", ""] + [f"- {n}" for n in needs] + \
                ["", (f"Get this {'chapter' if isinstance(c.n, int) else 'appendix'}'s files with `net from {CFG['netfrom']}` "
                      f"and then `net get apeus_{c.key}`. "
+                     + copy_scripts(c)
                      + ("Some of its do-files also read data files or companion commands that come only with the full download. "
                         if c.key in FULL_DOWNLOAD else "") if f"apeus_{c.key}" in net_packages() else "") +
                 "[Install and set up](../start/install.qmd) has the details.", ":::", ""]
@@ -719,15 +736,19 @@ def main():
     figdir.mkdir(parents=True, exist_ok=True)
     write_bib()
 
-    # package -> chapters, from \texttt{name} or a command line in the chapter
+    # package -> chapters, from _data/packages.yml, checked against the printed blocks and box titles
     for p in PACKAGES:
-        p["_chs"] = []
+        p["_chs"] = [f"ch{n:02d}" if isinstance(n, int) else f"app{n.lower()}" for n in p["chapters"]]
+        name = re.compile(r"(?<!\w)" + re.escape(p["name"]).replace("_", r"\\?_") + r"(?!\w)")
         for c in chs[:15] + [c for c in chs[15:] if c.n in "DEF"]:
-            if re.search(r"\\texttt\{%s\}|^\.? ?%s[ ,]" % (re.escape(p["name"]).replace("_", r"\\?_"), re.escape(p["name"])),
-                         c.tex, re.M):
-                p["_chs"].append(c.key)
-        if not p["_chs"]:
-            p["_chs"] = [f"ch{n:02d}" for n in p.get("chapters", [])]
+            mine = [b for b in allblocks if b["file"] == c.file and c.line0 <= b["line"] < c.line1]
+            src = {w if stata_commands.COMMANDS[w] == "companion folder" else stata_commands.COMMANDS[w]
+                   for b in mine for w in stata_commands.commands_in(b["id"], b["text"])}
+            boxed = any(name.search(b["title"]) for env in ("kaobox", "appliedexample") for b in boxes(c, env))
+            if (p["name"] in src or boxed) and c.key not in p["_chs"]:
+                sys.exit(f"_data/packages.yml: {p['name']} is used in {c.key}, which its chapters list leaves out")
+            if c.key in p["_chs"] and not name.search(c.tex) and not (p.get("via") and p["via"] in c.tex):
+                sys.exit(f"_data/packages.yml: {p['name']} is not named in {c.key}")
 
     # quizzes, answers
     quizzes = {}
@@ -1066,7 +1087,7 @@ def write_packages():
     out = ["---", 'title: "Packages"', 'subtitle: "The commands the book teaches, where to get them, and which chapters use them"',
            "---", GEN, "",
            "Every package below is free. The companion `01_install.do` installs all of the packages the companion "
-           "code calls. The chapters line on each card lists the chapters and worked appendices (D to F) that name or use the package. Appendix C describes all of the authors' packages.", ""]
+           "code calls. The chapters line on each card lists the chapters and worked appendices (D to F) that use the package. Appendix C describes all of the authors' packages.", ""]
     for g, title, note in groups:
         out += [f"## {title}", "", note, "", ":::: {.pkg-grid}"]
         for p in [p for p in PACKAGES if p["group"] == g]:
@@ -1075,7 +1096,7 @@ def write_packages():
             elif p["install"] == "code":
                 inst = f'* run from the code/ folder\nadopath ++ "`c(pwd)\'/{p["name"]}"'
             else:
-                inst = (f'net install {p["name"]}, ///\n    from("https://raw.githubusercontent.com/ericabooth/{p["install"]}/main/") replace force')
+                inst = (f'net install {p["name"]}, ///\n    from("https://raw.githubusercontent.com/ericabooth/{p["install"]}/main/") replace')
             chl = ", ".join(f"[{int(k[2:]) if k.startswith('ch') else 'Appendix ' + k[3:].upper()}](../chapters/{k}.qmd)"
                             for k in p["_chs"]) or "[Appendix C](../chapters/appc.qmd)"
             repo = "" if p["install"] in ("ssc", "code") else f" · [repository](https://github.com/ericabooth/{p['install']})"
@@ -1233,8 +1254,8 @@ def write_net(chs):
                 pk.setdefault(m.group(1), []).append(p.name)
             elif p.name.startswith("capstone"):
                 pk.setdefault("appe", []).append(p.name)
-    # a chapter's package also carries every companion file its text names (for example sieve.py in
-    # Chapter 4 or 20_ch03_apis.do in Chapter 3), so net get apeus_chNN gives what that chapter runs
+    # a chapter's package also lists every companion do-file its text names (for example 20_ch03_apis.do in
+    # Chapter 3), so net get apeus_chNN gives what that chapter runs
     for c in chs:
         plain = c.tex.replace("\\_", "_")
         for name in allfiles:
@@ -1247,9 +1268,10 @@ def write_net(chs):
     def pkg(name, desc, files):
         lines = ["v 3", f"d '{name}': {desc}", f"d {title} (Booth and Teas, {CFG['year']})",
                  f"d Distribution-Date: {date}", f"d Support: {REPO}/issues"]
-        lines += [f"f {f}" for f in files]
+        # the .py and .R scripts are left out: net get skips a .py file and saves an .R file as .r
+        lines += [f"f {f}" for f in files if not f.endswith((".py", ".R"))]
         (net / f"{name}.pkg").write_text("\n".join(lines) + "\n")
-    pkg("apeus", "every companion do-file of the book (data and subfolders are in the zip of the GitHub repository)", allfiles)
+    pkg("apeus", "every companion do-file of the book (data, subfolders, and Python and R scripts are in the zip of the GitHub repository)", allfiles)
     toc = ["v 3", f"d Companion files for {title}", f"d Eric A. Booth and Elizabeth Teas. Files: {REPO}", "d",
            "p apeus every companion do-file"]
     for c in chs:

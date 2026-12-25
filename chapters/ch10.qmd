@@ -104,11 +104,11 @@ graph export "$figures/ch10_sparkwall.png", ///
 ``` {.stata}
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install sparkta2, ///
-    from("`gh'/sparkta2-stata-public/main/") replace force
+    from("`gh'/sparkta2-stata-public/main/") replace
 ```
 
 ```{=html}
-<div class="block-head" id="42_ch_04"><span class="bid">42_ch_04</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 216</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_04%20(Chapter%2010)">report a problem</a></div>
+<div class="block-head" id="42_ch_04"><span class="bid">42_ch_04</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 217</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_04%20(Chapter%2010)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -141,7 +141,7 @@ ssc install googlechart
 ```
 
 ```{=html}
-<div class="block-head" id="42_ch_06"><span class="bid">42_ch_06</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 220</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_06%20(Chapter%2010)">report a problem</a></div>
+<div class="block-head" id="42_ch_06"><span class="bid">42_ch_06</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 221</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_06%20(Chapter%2010)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -161,7 +161,7 @@ googlechart uninsured, name(geo_code) type(geo)  ///
 ```
 
 ```{=html}
-<div class="block-head" id="42_ch_07"><span class="bid">42_ch_07</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 221</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_07%20(Chapter%2010)">report a problem</a></div>
+<div class="block-head" id="42_ch_07"><span class="bid">42_ch_07</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 222</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_07%20(Chapter%2010)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -203,7 +203,7 @@ googlechart, type(table)                          ///
 ```
 
 ```{=html}
-<div class="block-head" id="42_ch_09"><span class="bid">42_ch_09</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 224</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_09%20(Chapter%2010)">report a problem</a></div>
+<div class="block-head" id="42_ch_09"><span class="bid">42_ch_09</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 225</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2042_ch_09%20(Chapter%2010)">report a problem</a></div>
 ```
 
 ``` {.stata}

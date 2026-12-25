@@ -32,8 +32,8 @@ listing:
     <div class="home-title" role="heading" aria-level="1">Applied Program Evaluation Using Stata</div>
     <div class="home-sub">A Practical Workflow from Data to Deliverables</div>
     <div class="home-authors">Eric A. Booth and Elizabeth Teas</div>
-    <p>The book teaches the whole job of an analyst who works with a nonprofit, foundation, school district,
-    or public agency. It starts with an empty project folder and ends with a result the client can open and trust:
+    <p>The book provides an applied Stata-centric workflow for an analyst who works with a nonprofit, foundation,
+    school district, or public agency. It starts with an empty project folder and ends with a result the client can open and trust:
     you pull public data from APIs and from agencies that offer only a download button, link records that share no
     identifier, make a claim at the level of rigor the data support, and deliver it as a workbook, a live Google
     Sheet, or a dashboard that opens without a server. The last part covers using an AI assistant safely, sharing
@@ -59,7 +59,7 @@ The code of every chapter in book order, with the output the book prints, its fi
 ::: {}
 [Worked examples](worked-examples/index.qmd)
 
-The book's Applied Examples and the Appendix D walk-throughs, with their code and output.
+The book's Applied Examples, and the two Appendix D walk-throughs, which name the data, the do-file to run, and the output to expect.
 :::
 ::: {}
 [Exercises and answers](exercises/index.qmd)

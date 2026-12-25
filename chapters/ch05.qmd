@@ -20,7 +20,7 @@ In this chapter, we connect Stata directly to the survey platforms evaluators us
 Stata 16 or later, and
 
 - an internet connection for the blocks that download data or install packages
-- a `python3` on the system path if you use `surveypull` to download responses
+- a `python3` on the system path (`python` on Windows) if you use `surveypull` to download responses
 - the packages its blocks call: [`surveymap`](../packages/index.qmd#surveymap), [`datadictionary`](../packages/index.qmd#datadictionary), [`cxchangelog`](../packages/index.qmd#cxchangelog), [`undummy`](../packages/index.qmd#undummy)
 - the companion commands its blocks call, from the `code/` folder of the full download: [`reachcheck`](../packages/index.qmd#reachcheck), [`surveypull`](../packages/index.qmd#surveypull), [`nonresponse`](../packages/index.qmd#nonresponse), [`loebias`](../packages/index.qmd#loebias), [`likertscale`](../packages/index.qmd#likertscale)
 
@@ -66,7 +66,7 @@ import delimited "`sheet'/export?format=csv&gid=0", ///
 ``` {.stata}
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install undummy, ///
-    from("`gh'/undummy-stata-public/main/") replace force
+    from("`gh'/undummy-stata-public/main/") replace
 ```
 
 ```{=html}
@@ -385,7 +385,7 @@ surveymap, branch(employed) nostrings ///
 ``` {.stata}
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install cxchangelog, ///
-    from("`gh'/cxchangelog-stata-public/main/") replace force
+    from("`gh'/cxchangelog-stata-public/main/") replace
 ```
 
 ```{=html}
@@ -429,7 +429,7 @@ return list
 use staff, clear
 datadictionary, excel(staff_extract_codebook) ///
     dofile(staff_relabel) replace
-export delimited using staff.csv, nolabel replace
+export delimited using staff.csv, nolabel quote replace
 ```
 
 ```{=html}
@@ -437,7 +437,8 @@ export delimited using staff.csv, nolabel replace
 ```
 
 ``` {.stata-log}
-. import delimited using staff_edited.csv, varnames(1) case(preserve) clear
+. import delimited using staff_edited.csv, varnames(1) ///
+      case(preserve) bindquote(strict) clear
 (7 vars, 180 obs)
 
 . do staff_relabel
@@ -468,7 +469,8 @@ ssc install datadictionary
       token(YOURTOKEN) dryrun
 surveypull (dry run): the call it would make:
   webapi post using "https://redcap.youruni.edu/api/", ///
-      body("token=YOURTOKEN&content=record&format=csv")
+      headers("Content-Type:application/x-www-form-urlencoded") ///
+      body("token=YOURTOKEN&content=record&format=json")
 ```
 
 ## Figures {.unnumbered}
@@ -499,9 +501,9 @@ surveypull (dry run): the call it would make:
 :::
 
 ::: {.fig-card}
-![](../assets/figures/ch05_surveymap_band.png){.lightbox group="ch05" description="Items in the simulated follow-up survey, in questionnaire order, with the 900 respondents divided into answered, declined, and not shown. For wage, the dark block is people who were never asked. For hh_income, the mid-gray block is people who were asked and declined. A single overall missing percentage would blur these two reasons. The surveymap command scales the bands to the journal’s counts instead of an assumed 100 percent, and a column that fails the balance check comes out visibly short. For a longer instrument, check the legibility of the labels and divide the chart into sections if necessary. Built by ch05_surveymap.do." fig-alt="Items in the simulated follow-up survey, in questionnaire order, with the 900 respondents divided into answered, declined, and not shown. For wage, the dark block is people who were never asked. For hh_income, the mid-gray block is people who were asked and declined. A single overall missing percentage would blur these two reasons. The surveymap command scales the bands to the journal’s counts instead of an assumed 100 percent, and a column that fails the balance check comes out visibly short. For a longer instrument, check the legibility of the labels and divide the chart into sections if necessary. Built by ch05_surveymap.do."}
+![](../assets/figures/ch05_surveymap_band.png){.lightbox group="ch05" description="Items in the simulated follow-up survey, in questionnaire order, with the 900 respondents divided into answered, declined, and not shown. For wage, the dark block is people who were never asked. For hh_income, the mid-gray block is people who were asked and declined. A single overall missing percentage would blur these two reasons. The bands come from the journal’s three counts. If the counts of any item do not add up to the sample, surveymap band prints a warning, because the column is still drawn at full height. For a longer instrument, check the legibility of the labels and divide the chart into sections if necessary. Built by ch05_surveymap.do." fig-alt="Items in the simulated follow-up survey, in questionnaire order, with the 900 respondents divided into answered, declined, and not shown. For wage, the dark block is people who were never asked. For hh_income, the mid-gray block is people who were asked and declined. A single overall missing percentage would blur these two reasons. The bands come from the journal’s three counts. If the counts of any item do not add up to the sample, surveymap band prints a warning, because the column is still drawn at full height. For a longer instrument, check the legibility of the labels and divide the chart into sections if necessary. Built by ch05_surveymap.do."}
 
-**Figure 5.5.** Items in the simulated follow-up survey, in questionnaire order, with the 900 respondents divided into answered, declined, and not shown. For `wage`, the dark block is people who were never asked. For `hh_income`, the mid-gray block is people who were asked and declined. A single overall missing percentage would blur these two reasons. The `surveymap` command scales the bands to the journal's counts instead of an assumed 100 percent, and a column that fails the balance check comes out visibly short. For a longer instrument, check the legibility of the labels and divide the chart into sections if necessary. Built by `ch05_surveymap.do`.
+**Figure 5.5.** Items in the simulated follow-up survey, in questionnaire order, with the 900 respondents divided into answered, declined, and not shown. For `wage`, the dark block is people who were never asked. For `hh_income`, the mid-gray block is people who were asked and declined. A single overall missing percentage would blur these two reasons. The bands come from the journal's three counts. If the counts of any item do not add up to the sample, `surveymap band` prints a warning, because the column is still drawn at full height. For a longer instrument, check the legibility of the labels and divide the chart into sections if necessary. Built by `ch05_surveymap.do`.
 :::
 
 ::: {.fig-card}
@@ -511,9 +513,9 @@ surveypull (dry run): the call it would make:
 :::
 
 ::: {.fig-card}
-![](../assets/figures/diagram-fig-datadictionary-roundtrip.png){.lightbox group="ch05" description="The label round trip across programming languages. Data leave Stata as bare values and return with their labels restored. The datadictionary command writes the codebook and a capture-guarded relabel do-file, and export delimited, nolabel sends numeric codes a collaborator edits in R, Python, or Excel. On return, do staff_relabel.do restores every label, format, note, and characteristic and prints a receipt naming any column that was renamed, dropped, or added. Export with nolabel so value labels have codes to reattach to." fig-alt="The label round trip across programming languages. Data leave Stata as bare values and return with their labels restored. The datadictionary command writes the codebook and a capture-guarded relabel do-file, and export delimited, nolabel sends numeric codes a collaborator edits in R, Python, or Excel. On return, do staff_relabel.do restores every label, format, note, and characteristic and prints a receipt naming any column that was renamed, dropped, or added. Export with nolabel so value labels have codes to reattach to."}
+![](../assets/figures/diagram-fig-datadictionary-roundtrip.png){.lightbox group="ch05" description="The label round trip across programming languages. Data leave Stata as bare values and return with their labels restored. The datadictionary command writes the codebook and a capture-guarded relabel do-file, and export delimited, nolabel sends numeric codes a collaborator edits in R, Python, or Excel. On return, do staff_relabel.do restores each variable’s labels, format, notes, and characteristics and prints a receipt naming any column that was renamed, dropped, or added. Export with nolabel so value labels have codes to reattach to." fig-alt="The label round trip across programming languages. Data leave Stata as bare values and return with their labels restored. The datadictionary command writes the codebook and a capture-guarded relabel do-file, and export delimited, nolabel sends numeric codes a collaborator edits in R, Python, or Excel. On return, do staff_relabel.do restores each variable’s labels, format, notes, and characteristics and prints a receipt naming any column that was renamed, dropped, or added. Export with nolabel so value labels have codes to reattach to."}
 
-**Figure 5.7.** The label round trip across programming languages. Data leave Stata as bare values and return with their labels restored. The `datadictionary` command writes the codebook and a `capture`-guarded relabel do-file, and `export delimited, nolabel` sends numeric codes a collaborator edits in R, Python, or Excel. On return, `do staff_relabel.do` restores every label, format, note, and characteristic and prints a receipt naming any column that was renamed, dropped, or added. Export with `nolabel` so value labels have codes to reattach to.
+**Figure 5.7.** The label round trip across programming languages. Data leave Stata as bare values and return with their labels restored. The `datadictionary` command writes the codebook and a `capture`-guarded relabel do-file, and `export delimited, nolabel` sends numeric codes a collaborator edits in R, Python, or Excel. On return, `do staff_relabel.do` restores each variable's labels, format, notes, and characteristics and prints a receipt naming any column that was renamed, dropped, or added. Export with `nolabel` so value labels have codes to reattach to.
 :::
 
 ::::

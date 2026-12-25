@@ -135,7 +135,7 @@ r(9);
 ``` {.stata}
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install tripcheck, ///
-    from("`gh'/tripcheck-stata-public/main/") replace force
+    from("`gh'/tripcheck-stata-public/main/") replace
 ```
 
 ```{=html}
@@ -485,7 +485,7 @@ date       llm            prompt   output   check
 ``` {.stata}
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install driftcheck, ///
-    from("`gh'/driftcheck-stata-public/main/") replace force
+    from("`gh'/driftcheck-stata-public/main/") replace
 net get driftcheck, ///
     from("`gh'/driftcheck-stata-public/main/") replace
 ```
@@ -689,9 +689,9 @@ OWNER: [name and role]
 :::
 
 ::: {.fig-card}
-![](../assets/figures/diagram-fig-ch13-driftconcept.png){.lightbox group="ch13" description="In Stata, driftcheck compares each new batch of LLM answers with the same reference dataset: 20 notes whose codes a person checked, saved once and left unchanged. A batch inside the range seen when the same LLM version is run again passes. For a batch below that range, driftcheck stops the do-file before the analysis uses the answers." fig-alt="In Stata, driftcheck compares each new batch of LLM answers with the same reference dataset: 20 notes whose codes a person checked, saved once and left unchanged. A batch inside the range seen when the same LLM version is run again passes. For a batch below that range, driftcheck stops the do-file before the analysis uses the answers."}
+![](../assets/figures/diagram-fig-ch13-driftconcept.png){.lightbox group="ch13" description="In Stata, driftcheck compares each new batch of LLM answers with the same reference dataset: 20 notes whose codes a person checked, saved once and left unchanged. A batch that agrees about as often as reruns of the same LLM version passes. When its agreement is lower than those reruns make plausible, driftcheck stops the do-file before the analysis uses the answers." fig-alt="In Stata, driftcheck compares each new batch of LLM answers with the same reference dataset: 20 notes whose codes a person checked, saved once and left unchanged. A batch that agrees about as often as reruns of the same LLM version passes. When its agreement is lower than those reruns make plausible, driftcheck stops the do-file before the analysis uses the answers."}
 
-**Figure 13.4.** In Stata, `driftcheck` compares each new batch of LLM answers with the same reference dataset: 20 notes whose codes a person checked, saved once and left unchanged. A batch inside the range seen when the same LLM version is run again passes. For a batch below that range, `driftcheck` stops the do-file before the analysis uses the answers.
+**Figure 13.4.** In Stata, `driftcheck` compares each new batch of LLM answers with the same reference dataset: 20 notes whose codes a person checked, saved once and left unchanged. A batch that agrees about as often as reruns of the same LLM version passes. When its agreement is lower than those reruns make plausible, `driftcheck` stops the do-file before the analysis uses the answers.
 :::
 
 ::: {.fig-card}

@@ -208,7 +208,7 @@ twoway (function y = x, range(0 `pmax')                   ///
 ``` {.stata}
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install rateshrink, ///
-    from("`gh'/rateshrink-stata-public/main/") replace force
+    from("`gh'/rateshrink-stata-public/main/") replace
 ```
 
 ```{=html}
@@ -322,7 +322,7 @@ display "Q = " %5.2f absres[`k']
 ``` {.stata}
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install conformalpred, ///
-    from("`gh'/conformalpred-stata-public/main/") replace force
+    from("`gh'/conformalpred-stata-public/main/") replace
 ```
 
 ```{=html}
@@ -378,7 +378,7 @@ estat icc
 ``` {.stata}
 local gh "https://raw.githubusercontent.com/ericabooth"
 net install hlmr2, ///
-    from("`gh'/hlmr2-stata-public/main/") replace force
+    from("`gh'/hlmr2-stata-public/main/") replace
 ```
 
 ```{=html}

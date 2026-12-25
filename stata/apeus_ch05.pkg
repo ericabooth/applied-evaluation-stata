@@ -1,7 +1,7 @@
 v 3
 d 'apeus_ch05': companion do-files for Chapter 5, Working with survey platforms
 d Applied Program Evaluation Using Stata (Booth and Teas, 2027)
-d Distribution-Date: 20261224
+d Distribution-Date: 20261225
 d Support: https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues
 f ch05_datadictionary.do
 f ch05_demo_inputs.do

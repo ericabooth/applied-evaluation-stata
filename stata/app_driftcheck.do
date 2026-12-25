@@ -1,6 +1,6 @@
 *==============================================================================*
 * app_driftcheck.do  --  Appendix: checking LLM answers against a frozen
-* reference.  Builds the appendix's three figures from simulated data.
+* reference.  Builds the appendix's three charts from simulated data.
 * (a) flip map: 20 checked records, 10 replicate runs of one LLM version and
 *     10 runs of a later version; tiles mark answers that differ from the
 *     reference
