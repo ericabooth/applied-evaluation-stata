@@ -2,7 +2,7 @@
 * ch10_googlechart.do  --  Chapter 10: building interactive charts & infographics
 *------------------------------------------------------------------------------*
 * Six worked googlechart examples on County Health Rankings & Roadmaps (CHR&R)
-* 2025 state data. Each command writes ONE self-contained interactive HTML file
+* 2025 state data. Each command writes ONE interactive HTML file
 * into `OUT'. The four figures printed in the chapter (geo, bubble, table,
 * divbar) are pre-rendered PNGs of these exact commands.
 *
@@ -221,7 +221,7 @@ di "DONE"
 * WHERE THESE GO NEXT (the suite pipeline):
 *   - Ch.11 (googlesheets): pull the CHR feed live from a shared Google Sheet
 *     instead of the included CSV, or push the ranked table back to a sheet.
-*   - Ch.12 (statashiny / webdoc2): wrap these six HTML files into ONE offline
+*   - Ch.12 (statashiny / webdoc2): wrap these six HTML files into ONE
 *     report or GitHub-Pages portal with wdiframe / an iframe, so a reader
 *     clicks between the geo map, the bubble, and the searchable table in a
 *     single branded page.

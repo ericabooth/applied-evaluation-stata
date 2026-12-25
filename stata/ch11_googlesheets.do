@@ -18,7 +18,7 @@
 * Install once (from GitHub, as the Chapter 11 box shows):
 *   local gh "https://raw.githubusercontent.com/ericabooth"
 *   net install googlesheets, ///
-*       from("`gh'/googlesheets-stata-public/main/") replace force
+*       from("`gh'/googlesheets-stata-public/main/") replace
 *
 * Data: County Health Rankings & Roadmaps (CHR&R) 2025 state extract,
 *   51 rows (50 states + DC). Columns A-K:
@@ -153,7 +153,8 @@ assert _N == 51
 *------------------------------------------------------------------------------*
 * A Google Form writes each submission as a row on a "Form Responses 1" tab
 * (Timestamp is the first column). -import- reads that tab like any other.
-* Two server-cheap incremental filters keep the pull small on a schedule:
+* Two filters keep the import small on a schedule (googlesheets still reads
+* the whole tab from Google and drops the other rows before Stata loads it):
 *   tail(N)          -- keep only the last N rows
 *   since(col=value) -- keep rows where header column >= value (dates & numbers
 *                       parsed as such, robust to unpadded Google hours)
@@ -168,7 +169,7 @@ if strpos("|" + `"`r(sheets)'"' + "|", "|Form Responses 1|") == 0 {
     display as text "  Google Form to it to run the two imports."
 }
 else {
-    * Last 50 responses only (a cron-friendly, quota-cheap pull):
+    * Last 50 responses only (a small import for a scheduled run):
     googlesheets import using "$SS", ///
         sheet("Form Responses 1") firstrow clear tail(50)
 

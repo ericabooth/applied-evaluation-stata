@@ -4,8 +4,7 @@
 * percent.  -mergemap- reads the build and says which step actually did it.
 * Requires: mergemap 0.5.6 or later, from SSC:
 *   ssc install mergemap, replace
-* Version 0.5.8 (on GitHub) draws Figure 6.2 at the 2400 px print width;
-* earlier versions draw it at 1600 px.
+* Version 0.5.8 or later draws Figure 6.2 at the 2400 px print width.
 * Globals normally live in code/00_control.do; they are defined here only if
 * missing, so this file also runs on its own from the code/ folder.
 if "$figures" == "" global figures "`c(pwd)'/figures"
@@ -121,8 +120,8 @@ mergemap run build/, warn(.05) stop(.35)
 assert r(N_stop) == 0 & r(N_warn) == 3
 
 * ---- 3. the map ------------------------------------------------------------
-* Each option of -draw- leaves out one kind of event; the line it prints
-* names what it hid.
+* Several options of -draw- leave out one or more kinds of event; the line
+* it prints names what it hid.
 mergemap draw, joinsonly        // no filters, no transforms
 mergemap draw, filesonly        // joins between named files only
 mergemap draw if class == "join" & n_out < n_in   // only joins that lost rows

@@ -14,7 +14,7 @@
 * Prerequisites (once), from the authors' GitHub as 01_install.do does:
 *   local gh "https://raw.githubusercontent.com/ericabooth"
 *   foreach p in riskscan suppress synthgen {
-*       net install `p', from("`gh'/`p'-stata-public/main/") replace force
+*       net install `p', from("`gh'/`p'-stata-public/main/") replace
 *   }
 *   rawsweep is in code/rawsweep (part 8 puts that folder on the ado-path).
 *
@@ -74,7 +74,7 @@ assert r(cells) == 103 & r(k1) == 24 & r(below) == 87
 * The release gate of Exercise 6:
 if r(below) > 0 display "release held: " r(below) " records in thin cells"
 
-*--- 4. Figure: distribution of cell sizes (one dot per cell) ------------------*
+*--- 4. Figure: distribution of cell sizes (histogram) ------------------------*
 * Plot how many CELLS have each size k. Truncate the long right tail at 30 so
 * the dangerous small-k region is readable; the note states the truncation.
 * First the command as the chapter prints it:
@@ -127,8 +127,9 @@ di "DISTINCT_CELLS_COARSE = " r(r)
 
 *--- 6. Two-way table for the suppression example -----------------------------*
 * Restrict to the goods-producing sub-industries, where small cells appear:
-* college graduates in Mining and Construction are the thin cells a public
-* release must suppress. This is the table shown before/after in the text.
+* college graduates in agriculture and construction, and nongraduates in
+* mining, are the thin cells a public release must suppress. This is the
+* table shown before/after in the text.
 di "--- SUPPRESSION SOURCE TABLE (collgrad x goods industry) ---"
 tabulate collgrad industry if industry<=4
 

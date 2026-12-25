@@ -1,7 +1,7 @@
 v 3
 d 'apeus_ch08': companion do-files for Chapter 8, From differences to defensible claims
 d Applied Program Evaluation Using Stata (Booth and Teas, 2027)
-d Distribution-Date: 20261224
+d Distribution-Date: 20261225
 d Support: https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues
 f ch08_did.do
 f ch08_oaxaca.do

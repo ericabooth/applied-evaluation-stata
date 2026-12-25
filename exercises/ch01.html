@@ -993,7 +993,7 @@ wage       2246    967  7.766949  1.004952  40.74659  Hourly wage
 </section>
 <section id="exercise-1.4" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-1.4">Exercise 1.4</h2>
-<p>Attach a value label to a variable but leave its highest code unlabeled, then run <code>codebook, problems</code>. Confirm that the report lists the variable as incompletely labeled, so you learn to catch a miscoded category before it appears in a chart. Then run <code>labelbook, problems</code> and notice that it reports no potential problems: it audits the labels themselves and never looks at the codes your data use.</p>
+<p>In the <code>auto</code> data, label codes 1 to 4 of <code>rep78</code> but not 5, then run <code>codebook, problems</code>. Confirm that the report lists the variable as incompletely labeled, so you learn to catch a miscoded category before it appears in a chart. Then run <code>labelbook, problems</code> and notice that it reports no potential problems: it audits the labels themselves and never looks at the codes your data use.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1022,7 +1022,7 @@ wage       2246    967  7.766949  1.004952  40.74659  Hourly wage
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Use <code>rep78</code> in Stata’s <code>auto</code> data, which takes the codes 1 to 5. Label the codes 1 to 4 and leave 5 unlabeled:</p>
+<p><code>rep78</code> takes the codes 1 to 5. Define a label for the first four, attach it, and run the two reports:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> auto, <span class="kw">clear</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">label</span> define replab <span class="dv">1</span> <span class="st">"Poor"</span> <span class="dv">2</span> <span class="st">"Fair"</span> <span class="dv">3</span> <span class="st">"Average"</span> <span class="dv">4</span> <span class="st">"Good"</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">label</span> values rep78 replab</span>

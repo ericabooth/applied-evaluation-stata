@@ -1198,7 +1198,7 @@ r(9);</code></pre>
 <p>Install with the house idiom, read the header and package description, and run the worked passage:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> gh <span class="st">"https://raw.githubusercontent.com/ericabooth"</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install rateshrink, <span class="co">///</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/rateshrink-stata-public/main/"</span>) <span class="kw">replace</span> force</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/rateshrink-stata-public/main/"</span>) <span class="kw">replace</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="kw">which</span> rateshrink</span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> <span class="kw">describe</span> rateshrink, from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/rateshrink-stata-public/main/"</span>)</span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">help</span> rateshrink</span>

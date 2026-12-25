@@ -1103,7 +1103,7 @@ regression, 200k FE: areg  2.79  xtreg fe  4.43  reghdfe  1.13</code></pre>
 <p><strong>Points a good answer covers:</strong></p>
 <ul>
 <li>The guess is written before the run, so the comparison tests your intuition.</li>
-<li>The answer names the Stata release, because the size of the <code>collapse</code> speedup depends on it: 7 to 12 times on 16.1, and 1.5 times or less on 19.5.</li>
+<li>The answer names the Stata release, because the size of the <code>collapse</code> speedup depends on it. Table 2.2 reports 1.2 and 1.6 times on 19.5. On 16.1, native <code>collapse</code> took one to two seconds against under two-tenths of a second for <code>gcollapse</code>.</li>
 <li>It judges the speedup in seconds a person would wait. A 1.2x speedup on a quarter-second step is not worth a new dependency, while a 3x speedup on a model you refit often may be (<a href="../chapters/ch02.html">Section 2.11</a>).</li>
 </ul>
 </div>

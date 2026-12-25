@@ -849,7 +849,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> get apeus</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">* or copy one chapter's files</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> get apeus_ch04</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>net get</code> copies the files into your current working folder. The data files and the subfolders of <code>code/</code> (the Appendix D worked examples and the 10 companion commands) come with the full download below.</p>
+<p><code>net get</code> copies the files into your current working folder. The data files, the Python and R scripts, and the subfolders of <code>code/</code> (the Appendix D worked examples and the 10 companion commands) come with the full download below.</p>
 <p><strong>The whole folder.</strong> Download the <a href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata">book repository</a> as a zip from GitHub, or clone it:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Then start Stata in the <code>code/</code> folder, so the do-files find their data and helpers by relative path.</p>
@@ -871,8 +871,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="python">Python</h2>
 <p>Two kinds of tools in the book use Python, with different requirements.</p>
 <ul>
-<li><strong>Stata’s built-in Python integration</strong> (the LLM examples, <code>dashboardbuilder</code>, <code>driftcheck</code>, and the streaming example in Chapter 4). Type <code>python query</code> to see which interpreter Stata uses. The interpreter must be a shared-library build; if it fails to load, point Stata at a working one with <code>python set exec</code>. Chapter 4’s sieve also needs <code>pip install ijson</code> in that Python.</li>
-<li><strong>A <code>python3</code> on the system path</strong> (<code>webapi</code> and <code>googlesheets</code>). The only requirement is that <code>shell python3 --version</code> prints a version. <code>webapi</code> needs nothing beyond Python’s standard library; <code>googlesheets</code> builds its own private environment on first run.</li>
+<li><strong>Stata’s built-in Python integration</strong> (<code>dashboardbuilder</code>, <code>driftcheck</code>, and the streaming example in Chapter 4). Type <code>python query</code> to see which interpreter Stata uses. The interpreter must be a shared-library build; if it fails to load, point Stata at a working one with <code>python set exec</code>. Chapter 4’s sieve also needs <code>pip install ijson</code> in that Python.</li>
+<li><strong>A <code>python3</code> on the system path, or <code>python</code> on Windows</strong> (<code>webapi</code> and <code>googlesheets</code>). The only requirement is that <code>shell python3 --version</code> prints a version. On Windows, type <code>shell python --version</code>. <code>webapi</code> needs nothing beyond Python’s standard library; <code>googlesheets</code> builds its own private environment on first run.</li>
 </ul>
 </section>
 <section id="google-sheets" class="level2">
@@ -887,8 +887,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">which</span> combineall</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">which</span> datadictionary</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">python</span> query</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">shell</span> python3 --<span class="cf">version</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"Census key set: "</span> cond(<span class="st">"$censuskey"</span> != <span class="st">""</span>, <span class="st">"yes"</span>, <span class="st">"no"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">* on Windows, type: shell python --version</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">shell</span> python3 --<span class="cf">version</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"Census key set: "</span> cond(<span class="st">"$censuskey"</span> != <span class="st">""</span>, <span class="st">"yes"</span>, <span class="st">"no"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If a line fails, see <a href="../start/troubleshooting.html">Troubleshooting</a>.</p>
 
 

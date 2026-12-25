@@ -1184,7 +1184,7 @@ there).
 <p>Install the command once, then run the worked ROI in one line:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> gh <span class="st">"https://raw.githubusercontent.com/ericabooth"</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install roisim, <span class="co">///</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/roisim-stata-public/main/"</span>) <span class="kw">replace</span> force</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/roisim-stata-public/main/"</span>) <span class="kw">replace</span></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>roisim, effect(<span class="dv">3000</span>) se(<span class="dv">900</span>) costlow(<span class="dv">3800</span>) costhigh(<span class="dv">4600</span>) <span class="co">///</span></span>
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    discountrange(<span class="fl">0.02</span> <span class="fl">0.07</span>) horizonrange(<span class="dv">3</span> <span class="dv">5</span>) seed(<span class="dv">20260706</span>)</span>
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"median ROI = "</span> %<span class="fl">5.3</span>f r(p50)</span>

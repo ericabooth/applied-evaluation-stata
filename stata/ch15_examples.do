@@ -35,10 +35,10 @@ if _rc ssc install writeinput, replace
 local gh "https://raw.githubusercontent.com/ericabooth"
 capture which rateshrink
 if _rc net install rateshrink, ///
-    from("`gh'/rateshrink-stata-public/main/") replace force
+    from("`gh'/rateshrink-stata-public/main/") replace
 capture which tripcheck
 if _rc net install tripcheck, ///
-    from("`gh'/tripcheck-stata-public/main/") replace force
+    from("`gh'/tripcheck-stata-public/main/") replace
 
 * c(tmpdir) ends with a separator on macOS, so trim it before joining a name.
 local tmp "`c(tmpdir)'"

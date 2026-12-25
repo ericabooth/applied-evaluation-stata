@@ -19,7 +19,7 @@ set more off
 local gh "https://raw.githubusercontent.com/ericabooth"
 foreach pkg in tripcheck driftcheck {
     capture which `pkg'
-    if _rc net install `pkg', from("`gh'/`pkg'-stata-public/main/") replace force
+    if _rc net install `pkg', from("`gh'/`pkg'-stata-public/main/") replace
 }
 
 * c(tmpdir) ends with a separator on macOS, so trim it before joining a name.

@@ -247,11 +247,11 @@ di "FIGURE_EVENT_SAVED"
 *     This part works in a scratch folder, ch08_peerpick, in Stata's
 *     temporary directory (type -display c(tmpdir)- to see where that is).
 *     net get copies peerpick's example files there (tx_counties.dta, two
-*     more datasets, an example do-file, six test do-files with a runner,
+*     more datasets, an example do-file, nine test do-files with a runner,
 *     and an HTML simulator), and the ledger() call writes ledger/twins.csv
 *     there, so none of them is written to code/. The part returns to the
 *     starting folder at the end.
-*     The chapter's numbers come from peerpick 0.2.1 (21 December 2026) and
+*     The chapter's numbers come from peerpick 0.3.0 (24 December 2026) and
 *     its example file, and roisim 0.1.1. The repositories have no release
 *     tags, so the installs read the main branch, and you may have a newer
 *     release. The first check stops the file only if a copy is older. The
@@ -265,7 +265,7 @@ cd "`tmp'/ch08_peerpick"
 
 * freeze: the releases the chapter's numbers come from, or newer ones
 if "`freeze'" != "0" {
-    foreach pv in "peerpick 0.2.1" "roisim 0.1.1" {
+    foreach pv in "peerpick 0.3.0" "roisim 0.1.1" {
         gettoken pkg ver : pv
         local ver = strtrim("`ver'")
         quietly findfile `pkg'.ado
@@ -293,7 +293,7 @@ net get peerpick, from("`gh'/peerpick-stata-public/main/") replace
 
 * Webb County among ten metro peers (Mahalanobis distance)
 use tx_counties, clear
-* freeze: the example file as of 9 November 2026 (unchanged in 0.2.0): all
+* freeze: the example file as of 9 November 2026 (unchanged in 0.3.0): all
 * 254 Texas counties; Webb's percent Hispanic is 95; the four metro counties
 * nearest it on that factor are the border counties Cameron, El Paso,
 * Hidalgo, and Maverick

@@ -8,9 +8,9 @@
 *==============================================================================*
 
 *--- Community packages from SSC ----------------------------------------------*
-* usepackage (Booth, SSC) is itself a package-loader: -usepackage- installs
-* and loads a named list of packages in one call, which teams use to pin a
-* project's toolchain. Installed here the ordinary way; see help usepackage.
+* usepackage (Booth, SSC) finds, verifies, and installs a named list of
+* packages in one call. It does not check versions. Installed here the
+* ordinary way; see help usepackage.
 * reghdfe needs ftools and require, so the list includes both; csdid is used by
 * ch08_did.do (drdid is kept for readers on csdid 1.x).
 version 16                     // written for Stata 16 or newer
@@ -50,7 +50,7 @@ foreach pkg in webapi googlechart statplot nearmrg srctag ///
 }
 * The rest of the authors' SSC packages the chapters teach:
 *   statashiny (Ch 12), convertanything and importr (Ch 4; importr needs R
-*   with haven or Python with pyreadr to run), surveymap (Ch 5), and
+*   with haven, or Python with pyreadr, pyreadstat, and pandas, to run), surveymap (Ch 5), and
 *   editanything and writeinput (Ch 15). dashboardbuilder (Ch 12) installs
 *   from GitHub below.
 foreach pkg in statashiny convertanything ///
@@ -82,7 +82,7 @@ local gh "https://raw.githubusercontent.com/ericabooth"
 foreach pkg in cxchangelog rateshrink conformalpred hlmr2 roisim ///
     suppress riskscan undummy synthgen peerpick tripcheck driftcheck {
     capture which `pkg'
-    if _rc net install `pkg', from("`gh'/`pkg'-stata-public/main/") replace force
+    if _rc net install `pkg', from("`gh'/`pkg'-stata-public/main/") replace
 }
 * googlesheets (Chapter 11) also installs from GitHub, as its box shows. It
 * needs Stata 17 or later and the one-time sign-in of Appendix A. The check
@@ -90,7 +90,7 @@ foreach pkg in cxchangelog rateshrink conformalpred hlmr2 roisim ///
 if c(stata_version) >= 17 {
     capture which _gs_expandtilde
     if _rc net install googlesheets, ///
-        from("`gh'/googlesheets-stata-public/main/") replace force
+        from("`gh'/googlesheets-stata-public/main/") replace
 }
 * dashboardbuilder (Chapter 12) also installs from GitHub here. SSC has the
 * same version, 1.3.5, and Chapter 12 needs 1.3.5 or later. The check reads
@@ -108,16 +108,17 @@ if !_rc {
     }
 }
 if `dbver' < 10305 net install dashboardbuilder, ///
-    from("`gh'/dashboardbuilder-stata-public/main/") replace force
+    from("`gh'/dashboardbuilder-stata-public/main/") replace
 * The R and Python versions of datadeposit are in the same repository, so its
 * name has no -stata-public suffix. R is optional (it writes the .rds copy).
 capture which datadeposit
-if _rc net install datadeposit, from("`gh'/datadeposit/main/") replace force
+if _rc net install datadeposit, from("`gh'/datadeposit/main/") replace
 
-* webdoc2 (Chapter 12) needs Ben Jann's webdoc first. These are the lines of
-* the projectbuilder box in Chapter 2. The net get line is optional: it copies
-* the editable header.html into the current folder, and without it webdoc2
-* uses an identical built-in header.
+* webdoc2 (Chapters 2, 12) needs Ben Jann's webdoc first. These are the lines of
+* the projectbuilder box in Chapter 2. The net get line copies the editable
+* header.html into the current folder. Move that copy to a folder on your
+* adopath, such as PERSONAL, if you want projectbuilder's builddocs page to
+* use it; webdoc2 on its own has the same header built in.
 capture which webdoc2
 if _rc {
     capture which webdoc
@@ -128,11 +129,12 @@ if _rc {
 * mergemap (Chapter 6):
 capture which mergemap
 if _rc ssc install mergemap, replace
-* sparkta2 (Chapter 10) needs Stata 17 or later; its first map call downloads
-* its JavaScript and boundary files into PLUS.
+* sparkta2 (Chapter 10) needs Stata 17 or later. The first call of each kind
+* (county map, district map, chart) downloads the JavaScript and boundary
+* files it needs into PLUS.
 if c(stata_version) >= 17 {
     capture which sparkta2
-    if _rc net install sparkta2, from("`gh'/sparkta2-stata-public/main/") replace force
+    if _rc net install sparkta2, from("`gh'/sparkta2-stata-public/main/") replace
 }
 
 *--- Record what the GitHub installs gave you ---------------------------------*

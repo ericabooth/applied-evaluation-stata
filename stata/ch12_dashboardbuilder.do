@@ -24,7 +24,7 @@
 * box in Chapter 12 shows:
 *   local gh "https://raw.githubusercontent.com/ericabooth"
 *   net install dashboardbuilder, ///
-*       from("`gh'/dashboardbuilder-stata-public/main/") replace force
+*       from("`gh'/dashboardbuilder-stata-public/main/") replace
 *   SSC has had the same release since 10 December 2026. Releases
 *   before 1.3.5 draw an empty box above the first panel, and releases
 *   before 1.3.3 store r(bytes) as text, which makes the asserts below stop
@@ -61,9 +61,9 @@ else {
 }
 if `dbv' < 10305 {
     display as error "ch12_dashboardbuilder.do needs dashboardbuilder 1.3.5 or later."
-    display as error "The SSC copy is older; install it from GitHub:"
+    display as error "Install the current release from GitHub:"
     display as error `"  local gh "https://raw.githubusercontent.com/ericabooth""'
-    display as error `"  net install dashboardbuilder, from("\`gh'/dashboardbuilder-stata-public/main/") replace force"'
+    display as error `"  net install dashboardbuilder, from("\`gh'/dashboardbuilder-stata-public/main/") replace"'
     exit 499
 }
 

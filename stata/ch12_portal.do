@@ -182,7 +182,7 @@ if 0 {   // DISPLAY-ONLY: requires -webdoc2- (and -webdoc-)
 * PART C -- statashiny: an interactive dashboard with no server (DISPLAY-ONLY)
 *   Workflow is always three moves: init -> add elements -> build.
 *   Each element is keyed by an ID; `output()' places a widget, `input()'
-*   places a control. `build export()' writes one self-contained .html.
+*   places a control. `build export()' writes one .html file.
 *   Needs the statashiny package (Ch12); kept in -if 0- because -open-
 *   opens a browser tab.
 *   Live example: https://ericabooth.github.io/StataShiny_Example_Site/
@@ -254,9 +254,9 @@ if 0 {   // DISPLAY-ONLY: belongs inside a webdoc or webdoc2 document
 
 ********************************************************************************
 * PART E -- THE FULL PROJECT: one evaluation, one folder (DISPLAY-ONLY sketch)
-*   The whole suite in sequence. Each step names the chapter that teaches it.
+*   The whole suite in sequence.
 *   Guarded because it needs the whole suite installed and (for the live
-*   ones) network + OAuth. webapi/googlesheets/googlechart/statashiny/webdoc2
+*   ones) network + OAuth. webapi/googlesheets/googlechart/statashiny/webdoc2/
 *   sparkta2 install as 01_install.do shows.
 ********************************************************************************
 if 0 {   // DISPLAY-ONLY: full-suite orchestration
@@ -290,13 +290,18 @@ if 0 {   // DISPLAY-ONLY: full-suite orchestration
 
     * 3. INTERACTIVE: statashiny drill-down dashboard
     use "$clean/sites.dta", clear
+    summarize completed, meanonly
+    local rate = round(100*r(mean), .1)
+    collapse (mean) completed, by(site)
+    replace completed = 100*completed
+    label variable completed "Completed (%)"
     statashiny, title("Site Outcomes") replace
     statashiny cards, output(val) ///
         label("Completion") suffix("%")
     statashiny tbl, output(table) label("By site") ///
         vars(site completed)
-    statashiny cut, input(num) label("Cutoff (%)") ///
-        val(50) min(0) max(100) step(5)
+    statashiny, calc( ///
+        "document.getElementById('cards').innerHTML = `rate';")
     statashiny, build export("$charts/dashboard.html")
 
     * 4. WRAP: webdoc2 assembles the one page
@@ -329,8 +334,8 @@ if 0 {   // DISPLAY-ONLY: full-suite orchestration
 ********************************************************************************
 * PART F -- SCAFFOLD (TESTABLE: no packages, no network)
 *   Builds the empty portal skeleton and a stamped README + landing page, so
-*   the folder's shape exists before the tools above fill it. This is the only
-*   part that actually runs.
+*   the folder's shape exists before the tools above fill it. Parts A and F are
+*   the two parts that run.
 ********************************************************************************
 
 * stamp the folder name with the delivery version (Sec. versioning):
