@@ -87,23 +87,21 @@ preserve
         directlabels                           ///
         download datatable downloadpos(below)              ///
         title("Fifteen states with the highest uninsured rate (CHR 2025 release)") ///
-        xlabel("Uninsured (%)")                            ///
+        ylabel("Uninsured (%)")                            ///
         width(900) height(560) noopen                      ///
         export("`OUT'/02_bar_uninsured.html")
 restore
 
 
 *==============================================================================*
-* 3. SCATTER -- median income vs premature death, extra columns in the tooltip
+* 3. SCATTER -- median income vs premature death
 *------------------------------------------------------------------------------*
-* scatter/bubble take TWO numeric vars (x then y). tooltipvars() adds columns to
-* the hover card and the downloadable data table without plotting them. animate
-* is fine here (no directlabels). FIGURE: not printed; built for the portal.
+* scatter/bubble take TWO numeric vars (x then y). animate is fine here
+* (no directlabels). FIGURE: not printed; built for the portal.
 *==============================================================================*
 import delimited using "`DATA'/chr_states_2025.csv", varnames(1) clear
 
 googlechart median_income premature_death, name(state) type(scatter) ///
-    tooltipvars(uninsured child_poverty)                   ///
     download datatable downloadpos(below) animate ///
     title("Median income vs years of life lost (states, CHR 2025 release)") ///
     xlabel("Median household income (USD)")                ///
@@ -130,7 +128,6 @@ label values highunins hu
 googlechart child_poverty premature_death,       ///
     name(usps) over(highunins)                    ///
     sizevar(pct_rural) time(year) type(bubble)    ///
-    tooltipvars(uninsured)                         ///
     download datatable downloadpos(below) ///
     title("Child poverty vs premature death (press Play: 2016 to 2025)") ///
     xlabel("Children in poverty (%)")             ///

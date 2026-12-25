@@ -16,7 +16,7 @@ bibliography: ../resources/book.bib
 
 **The approach.**
 
-1.  **Ingest** the shared-drive folder of enrollment exports into one clean dataset (`convertanything`, Chapter [4](../chapters/ch04.qmd), and `combineall`, Chapter [6](../chapters/ch06.qmd)).
+1.  **Ingest** the shared-drive folder of enrollment exports into one clean dataset (`convertanything` and `combineall`, Chapter [4](../chapters/ch04.qmd)).
 
 2.  **Classify** students using the program's agreed rural definition and a matching geographic identifier. A county crosswalk (a two-column lookup file mapping counties to a rural flag) requires county codes, while ZIP codes need a documented ZIP-to-county conversion first (Chapter [6](../chapters/ch06.qmd)).
 
