@@ -42,7 +42,7 @@ These boxes from the chapter say what its results depend on. Where the text says
 
 ## Test yourself {.unnumbered}
 
-Three questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
+Questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
 
 ```{=html}
 <div class="quiz" data-answer="2"><p class="quiz-q"><span class="quiz-n">Q1</span> You block a name linkage on birth year to cut the number of candidate pairs. What does that choice cost you?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">Common surnames get too much weight in the match score</button></li><li><button type="button" data-i="1">The string comparator stops rewarding agreement in the first few letters</button></li><li><button type="button" data-i="2">A true match whose birth year was mistyped is never compared at all</button></li><li><button type="button" data-i="3">Every pair inside a block is accepted without human review</button></li></ol><p class="quiz-why" hidden>Blocking compares only pairs that agree on the blocking key, so a true pair with a typo in that key is never placed in the same pool. For high-stakes links the chapter suggests blocking on your most reliable field or widening the block to birth year plus or minus one. <span class=quiz-sec>Section: Merging the unmergeable</span></p></div>
@@ -429,7 +429,7 @@ ttest grade   if first & year == 68, by(leaver)
 . reshapehelper
 
 ----------------------------------------------------------------------
-reshapehelper 1.0.0 | 3 obs, 4 vars
+reshapehelper 1.0.5 | 3 obs, 4 vars
 ----------------------------------------------------------------------
 
   NOW (wide): 3 sample obs
@@ -635,9 +635,9 @@ graph export "ch06_missmap.png", replace width(2400)
 :::
 
 ::: {.fig-card}
-![](../assets/figures/diagram-fig-ch06-ecosystem.png){.lightbox group="ch06" description="The provenance workflow on one page. Down the spine, yearly files in mixed formats become one organized, harmonized, tagged, documented, and verified panel. Each stage is one command from a package this book teaches, except the rulebook stage, which uses only Stata built-ins. The two dashed side paths are loops that real projects go through. On the right, a reviewer corrects the metadata, and srctag apply folds the corrections back under the overwrite guard used to write the tags. On the left, the data go to a collaborator as a bare CSV and return with all variable labels and lineage tags restored by the generated relabel.do. Small labels beside the stages name the chapter that treats each stage in depth." fig-alt="The provenance workflow on one page. Down the spine, yearly files in mixed formats become one organized, harmonized, tagged, documented, and verified panel. Each stage is one command from a package this book teaches, except the rulebook stage, which uses only Stata built-ins. The two dashed side paths are loops that real projects go through. On the right, a reviewer corrects the metadata, and srctag apply folds the corrections back under the overwrite guard used to write the tags. On the left, the data go to a collaborator as a bare CSV and return with all variable labels and lineage tags restored by the generated relabel.do. Small labels beside the stages name the chapter that treats each stage in depth."}
+![](../assets/figures/diagram-fig-ch06-ecosystem.png){.lightbox group="ch06" description="The provenance workflow on one page. Down the spine, yearly files in mixed formats become one organized, harmonized, tagged, documented, and verified panel. Each stage uses a package this book teaches, except the rulebook stage, which uses only Stata built-ins. The dashed side paths are loops that real projects go through. On the right, a reviewer corrects the metadata, and srctag apply folds the corrections back under the overwrite guard used to write the tags. On the left, the data go to a collaborator as a bare CSV and return with all variable labels and lineage tags restored by the generated relabel.do. Small labels beside the stages name the chapter that treats each stage in depth." fig-alt="The provenance workflow on one page. Down the spine, yearly files in mixed formats become one organized, harmonized, tagged, documented, and verified panel. Each stage uses a package this book teaches, except the rulebook stage, which uses only Stata built-ins. The dashed side paths are loops that real projects go through. On the right, a reviewer corrects the metadata, and srctag apply folds the corrections back under the overwrite guard used to write the tags. On the left, the data go to a collaborator as a bare CSV and return with all variable labels and lineage tags restored by the generated relabel.do. Small labels beside the stages name the chapter that treats each stage in depth."}
 
-**Figure 6.3.** The provenance workflow on one page. Down the spine, yearly files in mixed formats become one organized, harmonized, tagged, documented, and verified panel. Each stage is one command from a package this book teaches, except the rulebook stage, which uses only Stata built-ins. The two dashed side paths are loops that real projects go through. On the right, a reviewer corrects the metadata, and `srctag apply` folds the corrections back under the overwrite guard used to write the tags. On the left, the data go to a collaborator as a bare CSV and return with all variable labels and lineage tags restored by the generated `relabel.do`. Small labels beside the stages name the chapter that treats each stage in depth.
+**Figure 6.3.** The provenance workflow on one page. Down the spine, yearly files in mixed formats become one organized, harmonized, tagged, documented, and verified panel. Each stage uses a package this book teaches, except the rulebook stage, which uses only Stata built-ins. The dashed side paths are loops that real projects go through. On the right, a reviewer corrects the metadata, and `srctag apply` folds the corrections back under the overwrite guard used to write the tags. On the left, the data go to a collaborator as a bare CSV and return with all variable labels and lineage tags restored by the generated `relabel.do`. Small labels beside the stages name the chapter that treats each stage in depth.
 :::
 
 ::: {.fig-card}
@@ -647,9 +647,9 @@ graph export "ch06_missmap.png", replace width(2400)
 :::
 
 ::: {.fig-card}
-![](../assets/figures/diagram-fig-ch06-combine.png){.lightbox group="ch06" description="The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p. 137) lists the questions for that conversation." fig-alt="The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p. 137) lists the questions for that conversation."}
+![](../assets/figures/diagram-fig-ch06-combine.png){.lightbox group="ch06" description="The combining decision, read left to right. A database becomes the question only after the in-Stata moves fail, and Table 6.4 (book p. 137) lists the questions for that conversation." fig-alt="The combining decision, read left to right. A database becomes the question only after the in-Stata moves fail, and Table 6.4 (book p. 137) lists the questions for that conversation."}
 
-**Figure 6.5.** The combining decision, read left to right. A database becomes the question only after all three in-Stata moves fail, and Table 6.4 (book p. 137) lists the questions for that conversation.
+**Figure 6.5.** The combining decision, read left to right. A database becomes the question only after the in-Stata moves fail, and Table 6.4 (book p. 137) lists the questions for that conversation.
 :::
 
 ::: {.fig-card}

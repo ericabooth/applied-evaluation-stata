@@ -26,7 +26,7 @@ Get this chapter's files with `net from https://ericabooth.github.io/applied-eva
 
 ## Test yourself {.unnumbered}
 
-Three questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
+Questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
 
 ```{=html}
 <div class="quiz" data-answer="1"><p class="quiz-q"><span class="quiz-n">Q1</span> To test whether a workflow is replicable, the chapter suggests cloning the project into a fresh, empty folder on a machine where you have never run it, and then rebuilding. Why use that setting?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">A fresh machine runs Stata faster, so the rebuild finishes before the deadline</button></li><li><button type="button" data-i="1">Code that works only because a stray file remains in your working directory fails there</button></li><li><button type="button" data-i="2">It checks that a funder without a Stata license can open and read the results</button></li><li><button type="button" data-i="3">It confirms that next year&#x27;s data fit by changing a parameter</button></li></ol><p class="quiz-why" hidden>A fresh folder exposes code that runs only because a leftover file remains in your own working directory, and you want that failure to show up before a colleague finds it. Opening results without a license is the test for the accessible principle, and fitting next year&#x27;s data is the test for the extensible principle. <span class=quiz-sec>Section: Four principles: replicable, extensible, accessible, actionable</span></p></div>

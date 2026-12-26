@@ -48,7 +48,7 @@ Build it with `webdoc2 union_report.do`. The page shows the logged table and the
 Among Black women, the union share is 0.301.
 ```
 
-The 0.301 in the sentence matches the Black row of the log, because both come from the same data in the same run. (Stata 16.1 prints the race labels in lowercase; the numbers are the same in both releases.) Notice the formats: the table and the sentence both use `%5.3f`. If the prose rounded to 30 percent while the log printed 0.301, a reader comparing the two would have to do the conversion, so pick one unit and use it in both places.
+The 0.301 in the sentence matches the Black row of the log, because both come from the same data in the same run. (Stata 16.1 prints the race labels in lowercase; the numbers are the same in StataNow 19.5.) Notice the formats: the table and the sentence both use `%5.3f`. If the prose rounded to 30 percent while the log printed 0.301, a reader comparing the two would have to do the conversion, so pick one unit and use it in both places.
 
 On your own quarterly file, a good answer covers:
 
@@ -99,7 +99,7 @@ uninsured in the CDC pull? rc = 111
 
 The pull returns 52 rows (the states, DC, and the United States) with deaths and age-adjusted death rates, and no uninsured variable (`rc = 111` means "variable not found").
 
-Changing the CDC query cannot update the uninsured chart, for two reasons. First, the data do not connect: the CDC file contains mortality data, and the chart draws `uninsured`, which is not in it. Second, the code does not connect: stage 2a begins with `import delimited ..., clear`, which discards the CDC data before `googlechart` runs. The uninsured map depends only on `chr_states_2025.csv`, so updating it means replacing that file with a newer CHR release. As the chapter says, the do-file in Section 12.7 is a sketch of the order of the stages; each stage needs its own analytic file. In a real build, give each chart a line in a short table like the one above, so whoever refreshes the portal knows which input file each panel uses. (We ran the CDC pull in both Stata releases on 19 December 2026.)
+Changing the CDC query cannot update the uninsured chart. The data do not connect: the CDC file contains mortality data, and the chart draws `uninsured`, which is not in it. The code does not connect either: stage 2a begins with `import delimited ..., clear`, which discards the CDC data before `googlechart` runs. The uninsured map depends only on `chr_states_2025.csv`, so updating it means replacing that file with a newer CHR release. As the chapter says, the do-file in Section 12.7 is a sketch of the order of the stages; each stage needs its own analytic file. In a real build, give each chart a line in a short table like the one above, so whoever refreshes the portal knows which input file each panel uses. (We ran the CDC pull in both Stata releases on 19 December 2026.)
 :::
 
 ## Exercise 12.3
@@ -141,7 +141,7 @@ The build reports the pieces it wrote:
 StataShiny built: 1 control(s), 2 panel(s).
 ```
 
-The `calc()` line connects the two halves by their ids: it reads the number box `mpgcut` and writes its value into the card `cutcard`. In the generated HTML the number box has `oninput="updateDashboard()"`, and the `calc()` code is inside `updateDashboard()`, so the card shows 20 when the page opens and changes as soon as you type a new number or click the arrows (to 25, say). We built the file in both Stata releases and confirmed this wiring in the HTML; click through the page in your own browser to see the card change. The page loads its libraries from public servers, so test it with the network on.
+The `calc()` line connects the input and the card by their ids: it reads the number box `mpgcut` and writes its value into the card `cutcard`. In the generated HTML the number box has `oninput="updateDashboard()"`, and the `calc()` code is inside `updateDashboard()`, so the card shows 20 when the page opens and changes as soon as you type a new number or click the arrows (to 25, say). We built the file in both Stata releases and confirmed this wiring in the HTML; click through the page in your own browser to see the card change. The page loads its libraries from public servers, so test it with the network on.
 
 The card now shows the cutoff and nothing more. To make the control useful for a decision (Section 12.3.2 asks what decision a control lets a reader make), extend the same `calc()` pattern, for example to count the rows of the data at or above the cutoff and write that count into the card.
 :::

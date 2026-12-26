@@ -12,7 +12,7 @@ Starts on book page 351
 
 ## What this appendix does {.unnumbered}
 
-This appendix covers the setup behind the chapter examples: which Stata release each part needs, installing the packages, storing API keys in `profile.do`, the two ways the book's tools use Python, the one-time Google sign-in for `googlesheets`, and connecting a hosted or local LLM. It prints no code blocks. The steps most readers need are on [Install and set up](../start/install.qmd), and fixes for common errors are on [Troubleshooting](../start/troubleshooting.qmd).
+This appendix covers the setup behind the chapter examples: which Stata release each part needs, installing the packages, storing API keys in `profile.do`, how the book's tools use Python, the one-time Google sign-in for `googlesheets`, and connecting a hosted or local LLM. It prints no code blocks. The steps most readers need are on [Install and set up](../start/install.qmd), and fixes for common errors are on [Troubleshooting](../start/troubleshooting.qmd).
 
 ## Updates and errata {.unnumbered}
 

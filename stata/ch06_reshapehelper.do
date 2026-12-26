@@ -10,7 +10,7 @@
 * preserve/restore before handing it back in r(cmd) and $reshapehelper_cmd.
 *
 * PREREQUISITE (once):  ssc install reshapehelper
-*   The chapter figure is from the SSC release, version 1.0.0.
+*   The chapter figure is from the SSC release, version 1.0.5.
 *==============================================================================*
 version 16
 clear all

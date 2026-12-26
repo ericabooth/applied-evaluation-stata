@@ -12,7 +12,7 @@ Starts on book page 79 · 28 printed code blocks · 7 figures · [6 exercises](.
 
 ## What this chapter does {.unnumbered}
 
-In this chapter, we connect Stata directly to the survey platforms evaluators use, so you can pull response data by script, watch response rates while the survey is live, and keep the meaning of each item with its data across waves. A scripted pull lets you repeat the same checks on a schedule and keep dated snapshots of the responses in `$raw/`, which extends the replicable workflow of Chapter [2](ch02.qmd). By the end you will be able to script the response pull from REDCap or a shared Google Form, lay out the Qualtrics export calls, and store each question's wording with the variable it produced. Along the way we run a scheduled control chart that names lagging sites while fieldwork is still open, build a Likert index with its reliability and percent-agree columns in one call, check whether the people who answered resemble the people you sampled, and keep a cross-wave codebook of both the questions asked and the data they returned. Each of those helps you answer a question someone will ask of you: the program director who wants a mid-course correction in week four, the funder who asks whether results from a survey with a low response rate can be trusted, and the new analyst who asks in year three whether a question changed over time.
+In this chapter, we connect Stata directly to the survey platforms evaluators use, so you can pull response data by script, watch response rates while the survey is live, and keep the meaning of each item with its data across waves. A scripted pull lets you repeat the same checks on a schedule and keep dated snapshots of the responses in `$raw/`, which extends the replicable workflow of Chapter [2](ch02.qmd). By the end you will be able to script the response pull from REDCap or a shared Google Form, lay out the Qualtrics export calls, and store each question's wording with the variable it produced. Along the way we run a scheduled control chart that names lagging sites while fieldwork is still open, build a Likert index with its reliability and percent-agree columns, check whether the people who answered resemble the people you sampled, and keep a cross-wave codebook of both the questions asked and the data they returned. Each of those helps you answer a question someone will ask of you: the program director who wants a mid-course correction in week four, the funder who asks whether results from a survey with a low response rate can be trusted, and the new analyst who asks in year three whether a question changed over time.
 
 ::: {.callout-note collapse="false" icon="false"}
 ## What you need
@@ -29,7 +29,7 @@ Get this chapter's files with `net from https://ericabooth.github.io/applied-eva
 
 ## Test yourself {.unnumbered}
 
-Three questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
+Questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
 
 ```{=html}
 <div class="quiz" data-answer="2"><p class="quiz-q"><span class="quiz-n">Q1</span> Before a survey opens, the chapter asks the program team to fix in writing the target response rate, the control-limit multiplier k, the pull cadence, and the response plan. Why settle these in advance?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">So the limits can be recomputed each week as new responses arrive</button></li><li><button type="button" data-i="1">So the pull can run daily, whatever the team&#x27;s meeting schedule</button></li><li><button type="button" data-i="2">So no one can loosen a limit in a site&#x27;s favor after that site trips it</button></li><li><button type="button" data-i="3">So the platform can send alarms without a separate notification step</button></li></ol><p class="quiz-why" hidden>When the team agrees on the threshold before launch, an alarm is a trigger they have already agreed to act on. A limit negotiated after site 3 has tripped it will be negotiated in site 3&#x27;s favor, and the alarm turns into a debate. <span class=quiz-sec>Section: Watching response rates while the survey is open</span></p></div>
@@ -128,7 +128,7 @@ LCL = 53.7
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_07"><span class="bid">23_ch_07</span>  <span class="bmeta">p. 85</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_07%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_07"><span class="bid">23_ch_07</span>  <span class="bmeta">p. 84</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_07%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -293,7 +293,7 @@ for reluctance than unreachability.
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_16"><span class="bid">23_ch_16</span>  <span class="bmeta">p. 97</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_16%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_16"><span class="bid">23_ch_16</span>  <span class="bmeta">p. 96</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_16%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -301,7 +301,7 @@ ssc install surveymap
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_17"><span class="bid">23_ch_17</span>  <span class="bmeta">p. 97</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_17%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_17"><span class="bid">23_ch_17</span>  <span class="bmeta">p. 96</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_17%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -407,7 +407,7 @@ datadictionary, excel(auto_codebook) replace
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_24"><span class="bid">23_ch_24</span>  <span class="bmeta">p. 101</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_24%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_24"><span class="bid">23_ch_24</span>  <span class="bmeta">p. 100</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_24%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -429,12 +429,12 @@ export delimited using staff.csv, nolabel quote replace
 ```
 
 ```{=html}
-<div class="block-head" id="23_ch_26"><span class="bid">23_ch_26</span>  <span class="bmeta">p. 104</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_26%20(Chapter%205)">report a problem</a></div>
+<div class="block-head" id="23_ch_26"><span class="bid">23_ch_26</span>  <span class="bmeta">p. 103</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2023_ch_26%20(Chapter%205)">report a problem</a></div>
 ```
 
 ``` {.stata-log}
 . import delimited using staff_edited.csv, varnames(1) ///
-      case(preserve) bindquote(strict) clear
+      case(preserve) bindquote(strict) asdouble clear
 (7 vars, 180 obs)
 
 . do staff_relabel

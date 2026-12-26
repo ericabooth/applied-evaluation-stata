@@ -104,7 +104,7 @@ A help file with the four required parts follows the spine in Section 15.2. The 
 
 Save the file as `dsload.sthlp` in the same folder as `dsload.ado`, on the ado-path, and type `help dsload`. The Viewer shows the title, the syntax line with the underlined abbreviations `c` and `v`, the description, and three example lines in command font, which you can select and paste into the Command window. Run them in that order and the last line loads the 74 cars.
 
-Two checks are worth making before you share the file. First, `type dsload.sthlp, smcl` renders the help file in the Results window, which catches broken SMCL tags without opening the Viewer:
+Check the file before you share it. `type dsload.sthlp, smcl` renders the help file in the Results window, which catches broken SMCL tags without opening the Viewer:
 
 ```text
 Syntax
@@ -118,7 +118,7 @@ Example
 . dsload using data.dta, verify
 ```
 
-Second, run the example lines as a do-file in batch and confirm that they finish without an error. Both checks pass in Stata 16.1 and StataNow 19.5. In batch mode, `help` itself prints `request ignored because of batch mode`, so the Viewer check has to be done interactively.
+Then run the example lines as a do-file in batch and confirm that they finish without an error. Both checks pass in Stata 16.1 and StataNow 19.5. In batch mode, `help` itself prints `request ignored because of batch mode`, so the Viewer check has to be done interactively.
 
 If you want the example to run with one click, the SMCL directive `{stata dsload using data.dta, verify}` displays the command as a link that executes it. The `{cmd:}` form above is the one the book uses.
 :::
@@ -136,7 +136,7 @@ Copy the two files printed in [Section 15.3](../chapters/ch15.qmd). To test the 
 ::: {.callout-note collapse="true"}
 ## Answer
 
-The two distribution files are short. `stata.toc` lists the package, and `dsload.pkg` lists the files to copy:
+The distribution files are short. `stata.toc` lists the package, and `dsload.pkg` lists the files to copy:
 
 ```text
 * --- stata.toc ---
@@ -182,7 +182,7 @@ The two `sysdir set` lines last until you close Stata, so restart it to get your
 
 `which` shows that Stata found the copy in the clean PLUS folder, so the command that ran is the one the install just copied. Your four files should match the copies in `code/dsload` byte for byte if you typed them from the chapter. The local install was tested in Stata 16.1 and StataNow 19.5; the push to GitHub and the install from a raw URL depend on your repository and were not run for this answer.
 
-Two failures are common. If the folder has no `stata.toc`, `net install` stops with `r(601)`, which `ch15_examples.do` demonstrates. If you rerun the test without the last line, the second run finds the installed copy and `assert _rc == 111` fails, which is why the test uninstalls the package at the end.
+If the folder has no `stata.toc`, `net install` stops with `r(601)`, which `ch15_examples.do` demonstrates. If you rerun the test without the last line, the second run finds the installed copy and `assert _rc == 111` fails, which is why the test uninstalls the package at the end.
 :::
 
 ## Exercise 15.4
@@ -222,7 +222,7 @@ The timer report on our machine (Apple silicon, one core, as in the chapter):
 
 The loop took about 47 times as long as `gen` in both releases (5.716 / 0.121 and 6.422 / 0.136). At one million rows, the same machine gave ratios of 58 (Stata 16.1) and 60 (StataNow 19.5), so the ratio fell somewhat at five million rows. The loop's time grew about in proportion to the rows (from 1.1 to 5.7 seconds in Stata 16.1), while `gen` grew a little faster than that (from 0.019 to 0.121 seconds). At times this small, `gen`'s figure is sensitive to memory allocation and to whatever else the machine is doing, so a single run gives the order of magnitude (about 50) and should not be read as a precise multiplier.
 
-Your times will differ with your machine and your Stata edition. The point to take from the comparison is that the loop stays tens of times slower at any size, and that a five-second step at 5 million rows becomes a minute at 50 million, which is when the choice of method starts to matter.
+Your times will differ with your machine and your Stata edition. The loop stays tens of times slower at any size, and a five-second step at 5 million rows becomes a minute at 50 million, which is when the choice of method starts to matter.
 :::
 
 ## Exercise 15.5
@@ -314,7 +314,7 @@ The seven rows of Table 15.1, and where each one is found:
 | `.pkg` and `stata.toc` | both in the repository; `ssc describe` reads the `.pkg` file on SSC and lists `rateshrink.ado` and `rateshrink.sthlp` |
 | README | `README.md` in the repository, with the method, its limits, and the install line |
 | Install line | `ssc install rateshrink` |
-| Semantic version | `0.3.0`, in the header, the `.pkg` title, and the README |
+| Semantic version | `0.3.0`, in the header and the README |
 
 All seven rows are present.
 

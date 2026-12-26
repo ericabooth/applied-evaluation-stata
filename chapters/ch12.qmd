@@ -30,7 +30,7 @@ Get this chapter's files with `net from https://ericabooth.github.io/applied-eva
 
 ## Test yourself {.unnumbered}
 
-Three questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
+Questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
 
 ```{=html}
 <div class="quiz" data-answer="3"><p class="quiz-q"><span class="quiz-n">Q1</span> A <code>webdoc</code> report regenerates its table and graph from the data each quarter. The report&#x27;s <code>webdoc put</code> lines say that the completion rate is highest at the two urban sites. Next quarter, a rural site leads. What happens when you rebuild the report?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0"><code>webdoc</code> stops with an error because the prose no longer matches the table</button></li><li><button type="button" data-i="1"><code>webdoc</code> rewrites the sentence to match the refreshed table</button></li><li><button type="button" data-i="2">The graph keeps last quarter&#x27;s data so that it agrees with the sentence</button></li><li><button type="button" data-i="3">The report builds without error, and the fixed sentence is now wrong</button></li></ol><p class="quiz-why" hidden>The commands in the report rerun, but text in a <code>webdoc put</code> line is fixed. The chapter suggests inserting computed values from stored results and comparing each interpretive sentence with the refreshed output, because building the report and approving its interpretation are separate tasks. <span class=quiz-sec>Section: From do-file to web page</span></p></div>
@@ -218,7 +218,7 @@ di "built: " r(file) " (" r(bytes) " bytes)"
 ```
 
 ```{=html}
-<div class="block-head" id="44_ch_10"><span class="bid">44_ch_10</span>  <span class="bmeta">p. 263</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2044_ch_10%20(Chapter%2012)">report a problem</a></div>
+<div class="block-head" id="44_ch_10"><span class="bid">44_ch_10</span>  <span class="bmeta">p. 262</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2044_ch_10%20(Chapter%2012)">report a problem</a></div>
 ```
 
 ``` {.stata}
@@ -270,7 +270,7 @@ global version "v1.3"
 webdoc put <hr>
 webdoc put Version $version, built $S_DATE.
 webdoc put Rebuild: git checkout $version, then
-webdoc put run 600_report.do.
+webdoc put webdoc2 600_report.do.
 ```
 
 ### 12.7 The whole suite in one folder
@@ -309,7 +309,7 @@ sparkta2 completed, id(fips) name(county) ///
 ```
 
 ```{=html}
-<div class="block-head" id="44_ch_15"><span class="bid">44_ch_15</span>  <span class="bmeta">p. 272</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2044_ch_15%20(Chapter%2012)">report a problem</a></div>
+<div class="block-head" id="44_ch_15"><span class="bid">44_ch_15</span>  <span class="bmeta">p. 271</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2044_ch_15%20(Chapter%2012)">report a problem</a></div>
 ```
 
 ``` {.stata}

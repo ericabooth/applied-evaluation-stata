@@ -186,7 +186,7 @@ On the second run the loop prints nothing at all. Every `capture which` finds th
 
 If the second run installs the package again, the name in the list is probably a package name with no command of the same name, so `which` keeps failing. Check with `ado describe` which commands the package installed, and either guard on one of them or use the `capture findfile` form that `01_install.do` uses for `libjson`.
 
-Two follow-ups make the change useful to your team. Record the version line that `which` prints in the project's version note, and copy the package's files into `$root/ado` when you freeze the toolchain at the next milestone ([Section 2.3](../chapters/ch02.qmd)). The guard checks only that a package is present. It does not check which version is present.
+To make the change useful to your team, record the version line that `which` prints in the project's version note, and copy the package's files into `$root/ado` when you freeze the toolchain at the next milestone ([Section 2.3](../chapters/ch02.qmd)). The guard checks only that a package is present. It does not check which version is present.
 :::
 
 ## Exercise 2.4

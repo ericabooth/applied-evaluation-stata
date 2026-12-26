@@ -24,7 +24,7 @@ Chapter 7 shows how empirical-Bayes shrinkage steadies the rates of small sites,
 ::: {.callout-important}
 ## About the data
 
-This chapter uses two data sets, and both are simulated. The first is the 99 counties of Applied Example 7.1, which `d01.do` regenerates with the book's seed so that the chapter starts from the book's numbers. The second is a **synthetic program scorecard**: a made-up training program with 60 sites, generated in `d01.do` with a fixed seed. No real program, site, or person is described. Because we simulated the data, we know each site's true rates, the probabilities from which its counts were drawn. We use the true rates only in checks marked *simulation only*, and you cannot run those checks on real data.
+All of the data in this chapter are simulated. The first data set is the 99 counties of Applied Example 7.1, which `d01.do` regenerates with the book's seed so that the chapter starts from the book's numbers. The second is a **synthetic program scorecard**: a made-up training program with 60 sites, generated in `d01.do` with a fixed seed. No real program, site, or person is described. Because we simulated the data, we know each site's true rates, the probabilities from which its counts were drawn. We use the true rates only in checks marked *simulation only*, and you cannot run those checks on real data.
 :::
 
 ## 1. When a raw rate is misleading
@@ -126,7 +126,7 @@ The rates of the two large sites barely move. Site 20's rate goes from 0.278 to 
 
 Field et al. (2026) show that $n_i/(n_i + \alpha + \beta)$ is also a reliability in the sense of classical test theory, the framework behind Cronbach's alpha in Section 7.1. It is the share of the variance in observed rates that comes from true differences between sites. They present it as a more coherent alternative to the Adams statistic of Section 3 below.
 
-The reliability is only as good as the prior behind it, and three conditions apply. First, one prior describes all sites, so nothing known in advance should lead you to expect one site's true rate to be higher than another's. If urban and rural sites differ for known reasons, shrink within each group with `rateshrink ... if` or fit a multilevel model, as Chapter 7 describes. Second, the prior is estimated from the sites themselves, so with few sites the estimate of $M$ is noisy; the `rateshrink` help file warns about using fewer than about 20 units, and version 0.3.0 prints a note when there are fewer than 20. Third, the estimate depends on the estimator. The R code in the paper's replication materials fits the beta-binomial prior by maximum likelihood, the method that picks the $\alpha$ and $\beta$ under which the observed counts are most probable. Stata has no built-in beta-binomial command, but `mlexp` fits the same model from its log likelihood:
+The reliability is only as good as the prior behind it. One prior describes all sites, so nothing known in advance should lead you to expect one site's true rate to be higher than another's. If urban and rural sites differ for known reasons, shrink within each group with `rateshrink ... if` or fit a multilevel model, as Chapter 7 describes. The prior is estimated from the sites themselves, so with few sites the estimate of $M$ is noisy; the `rateshrink` help file warns about using fewer than about 20 units, and version 0.3.0 prints a note when there are fewer than 20. The estimate also depends on the estimator. The R code in the paper's replication materials fits the beta-binomial prior by maximum likelihood, the method that picks the $\alpha$ and $\beta$ under which the observed counts are most probable. `rateshrink` does this with `method(ml)`. To see the calculation, fit the same model from its log likelihood with `mlexp`:
 
 ``` {.stata}
 mlexp (lngamma(y_comp + exp({la})) + lngamma(n - y_comp + exp({lb}))     ///
@@ -154,7 +154,7 @@ $$
 \operatorname{Adams}_i \;=\; \frac{\sigma^2}{\sigma^2 + \hat p_i (1 - \hat p_i) / n_i},
 \qquad \hat p_i = y_i / n_i .
 $$
-Two consequences follow from the formulas. A site with a raw rate of 0 or 1 has a noise term of zero, so its Adams reliability is 1 at any caseload. For rates near the middle of the range, $\hat p_i(1-\hat p_i)$ changes slowly, so the two statistics agree.
+A site with a raw rate of 0 or 1 has a noise term of zero, so its Adams reliability is 1 at any caseload. For rates near the middle of the range, $\hat p_i(1-\hat p_i)$ changes slowly, so the two statistics agree.
 
 On the completion measure, where rates are near the middle, the two statistics agree for most sites:
 
@@ -227,7 +227,7 @@ A floor of 0.5 corresponds to a caseload of $M$, and a floor of 0.7 corresponds 
 
 The floor should be fixed before anyone sees the rankings. The caseload depends on $M$, which depends on how much the rates vary, and it does not depend on which sites are at the bottom. If the floor is computed after the ranking is out, readers can still ask whether it was chosen to keep a site in or out of the list. To give them no reason to ask, write the target reliabilities into the evaluation plan, and compute the caseloads from last year's data, or several years pooled, before anyone looks at this year's rates.
 
-The target values are a decision for the program team, and the method does not supply them. The plan in this chapter uses two targets. A reliability of 0.5, Chapter 7's floor, means a site's shrunken rate gives at least half the weight to the site's own raw rate; under it, the scorecard shows only the shrunken rate, with a caution. A reliability of 0.7 is required for a site to be ranked. The team chose a higher bar for ranking because ranking compares sites with each other, and small errors in the rates change the order.
+The target values are a decision for the program team, and the method does not supply them. The plan in this chapter uses 0.5 and 0.7. A reliability of 0.5, Chapter 7's floor, means a site's shrunken rate gives at least half the weight to the site's own raw rate; under it, the scorecard shows only the shrunken rate, with a caution. A reliability of 0.7 is required for a site to be ranked. The team chose a higher bar for ranking because ranking compares sites with each other, and small errors in the rates change the order.
 
 The block below converts both targets into caseloads for both measures, first from last year's prior and then, for comparison, from this year's:
 
@@ -424,7 +424,7 @@ Forty sites are ranked, 8 are shown with a caution, and 12 are shown pooled. The
 
 Two of the raw bottom five, sites 20 and 3, are also in the ranked bottom five. The other three are small sites. Site 24 had one completer among 10 enrollees. The scorecard shows its shrunken rate of 0.415 with an interval from 0.284 to 0.551, and the note says the site has too few enrollees to rank.
 
-The floor keeps site 24 out of the ranking, but the site's problem may still be real. In the simulation we know that site 24 has the second-lowest true completion rate in the program, 0.321. This is a *simulation-only* fact, and no real scorecard could show it. The scorecard's own numbers are consistent with it: a probability of 0.670 that the true rate is below 0.45. A site of this size cannot reach the ranking floor soon. At about 10 enrollees a year, even five years of pooled data would leave site 24 short of 51. For sites this small, a file review or a site visit is a better way than a rate to answer the board's question.
+The floor keeps site 24 out of the ranking, but the site's problem may still be real. In the simulation we know that site 24 has the second-lowest true completion rate in the program, 0.321. This is a *simulation-only* fact, and no real scorecard could show it. The evaluator's working numbers are consistent with it: a probability of 0.670 that the true rate is below 0.45. A site of this size cannot reach the ranking floor soon. At about 10 enrollees a year, even five years of pooled data would leave site 24 short of 51. For sites this small, a file review or a site visit is a better way than a rate to answer the board's question.
 
 A methods note for this scorecard could read:
 

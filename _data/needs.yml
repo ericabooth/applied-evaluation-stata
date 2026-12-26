@@ -30,5 +30,5 @@ releases:      # blocks whose validation script gives a different reason for not
   44_ch_14: "Stata 17 or later"
 appf:
   - "Python 3 linked to Stata for `driftcheck`"
-  - "the package's example files, which `net get driftcheck` copies to your folder (its line is on the [Packages](../packages/index.qmd#driftcheck) page)"
+  - "the package's example files, which `ssc install driftcheck, all` copies to your folder (the line is on the [Packages](../packages/index.qmd#driftcheck) page)"
   - "`notes_ref.dta`, the saved reference, which you make by running block [51_ch_24b](ch13.qmd#51_ch_24b) of Chapter 13 first"

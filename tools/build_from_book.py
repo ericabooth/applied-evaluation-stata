@@ -658,7 +658,7 @@ def chapter_page(c, chs, blocks, results, pages, figs, qz, aes, nex):
     # quiz
     if qz:
         out += ["## Test yourself {.unnumbered}", "",
-                "Three questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.", ""]
+                "Questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.", ""]
         for k, q in enumerate(qz, 1):
             opts = "".join(f'<li><button type="button" data-i="{i}">{md_inline(o)}</button></li>'
                            for i, o in enumerate(q["options"]))
@@ -1074,11 +1074,11 @@ def write_commands(idx):
 
 def write_packages():
     groups = [("ours-ssc", "The authors' packages on SSC", "Install with `ssc install <name>`."),
-              ("built", "The 13 packages built for the book", "All 13 are on SSC. Install with `ssc install <name>`."),
+              ("built", "Packages built for the book", "All are on SSC. Install with `ssc install <name>`."),
               ("ours-github", "The authors' packages on GitHub", "Install with `net install` from the repository, as shown."),
               ("companion", "Commands in the companion code folder",
                "These are not packages: each has its own subfolder of `code/`, and the companion do-files add it to the ado-path. "
-               "To add all 10 for a session, run this loop from `code/`, as Appendix C shows:\n\n```{.stata}\n"
+               "To add them all for a session, run this loop from `code/`, as Appendix C shows:\n\n```{.stata}\n"
                "foreach t in reachcheck surveypull nonresponse loebias ///\n    surveytracker likertscale ai_privacy_gate llmsieve ///\n"
                "    faircheck rawsweep {\n    adopath ++ \"`c(pwd)'/`t'\"\n}\n```"),
               ("other", "Other packages the book relies on",

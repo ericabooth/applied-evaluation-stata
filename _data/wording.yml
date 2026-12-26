@@ -9,7 +9,7 @@ orientation_start:    # the paragraph that says what the chapter does, where the
 
 orientation:          # the "What this chapter does" paragraph
   ch13:
-    "we answer those questions inside a logged Stata workflow": "we use a logged Stata workflow to answer four questions a funder or a privacy officer will ask about an LLM's labels: whether the notes may leave your building, whether the labels will be the same if you run the job again next month, whether any of them were invented, and how often they are wrong"
+    "we answer those questions inside a logged Stata workflow": "we use a logged Stata workflow to answer the questions a funder or a privacy officer will ask about an LLM's labels: whether the notes may leave your building, whether the labels will be the same if you run the job again next month, whether any of them were invented, and how often they are wrong"
 
 exercises: {}         # e.g.  "10.8": {"text in the book": "text on the site"}; empty while none is needed
 

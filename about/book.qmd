@@ -8,7 +8,7 @@ The book is published by [Applied Evidence Press](https://appliedevidencepress.o
 
 ## The code
 
-Each companion do-file names the Stata release it was written for, from Stata 16 to Stata 18, and runs on that release or a newer one. The control file, `00_control.do`, declares Stata 18, and Chapter 2 shows the two lines to change to run it on Stata 16 or 17. Three of the packages, `googlechart`, `googlesheets`, and `sparkta2`, need Stata 17 or later (Appendix A). On the chapter pages here, each block that needs a release newer than Stata 16 names it. The printed code was run on Stata 16.1 and StataNow 19.5. The companion files, with a do-file for each chapter, are in the [book repository](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata).
+Each companion do-file names the Stata release it was written for, from Stata 16 to Stata 18, and runs on that release or a newer one. The control file, `00_control.do`, declares Stata 18, and Chapter 2 shows the two lines to change to run it on Stata 16 or 17. The packages `googlechart`, `googlesheets`, and `sparkta2` need Stata 17 or later (Appendix A). On the chapter pages here, each block that needs a release newer than Stata 16 names it. The printed code was run on Stata 16.1 and StataNow 19.5. The companion files, with a do-file for each chapter, are in the [book repository](https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata).
 
 Chris Cheng of StataCorp gave the manuscript and the companion code a desk review, as the book's Acknowledgments describe. The Acknowledgments also name the people whose bug reports improved the tools the book teaches.
 

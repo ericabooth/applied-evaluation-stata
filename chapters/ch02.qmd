@@ -51,7 +51,7 @@ Break any one of these and the rerun can stop replicating your results, yet only
 
 ## Test yourself {.unnumbered}
 
-Three questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
+Questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
 
 ```{=html}
 <div class="quiz" data-answer="3"><p class="quiz-q"><span class="quiz-n">Q1</span> Your project evaluates fiscal year 2026 and will evaluate 2027 next. Where does the chapter suggest you set the year?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">As a literal 2026 in each do-file that filters by year</button></li><li><button type="button" data-i="1">In a copy of the project folder made for each new year</button></li><li><button type="button" data-i="2">In a local macro defined separately inside each do-file</button></li><li><button type="button" data-i="3">In a global such as <code>global fy 2026</code>, beside <code>root</code> in the control file</button></li></ol><p class="quiz-why" hidden>Any parameter that changes on a schedule belongs at the top of the control file, and every downstream do-file reads <code>$fy</code>. Next year&#x27;s update is then a one-line edit, and no buried 2026 is left in a filter to return last year&#x27;s rows. <span class=quiz-sec>Section: One control file for every path and preference</span></p></div>
@@ -141,7 +141,7 @@ if `run_all' {
 }
 ```
 
-### 2.7 Scaffolding a project in one command
+### 2.7 Scaffolding a new project
 
 ```{=html}
 <div class="block-head" id="12_ch_05"><span class="bid">12_ch_05</span>  <span class="bmeta">p. 27</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2012_ch_05%20(Chapter%202)">report a problem</a></div>
@@ -174,7 +174,7 @@ projectbuilder: converting 01_raw/ -> 01_raw/_converted/ ...
 projectbuilder: appending converted files -> 02_cleaned/CountyBudgets_analytic.
 > dta ...
 ------------------------------------------------------------------
-projectbuilder OK  (v2.1.4)
+projectbuilder OK  (v2.1.7)
   Project       : CountyBudgets
   Location      : .../CountyBudgets
   Description   : County budget CSVs, one per FY
@@ -302,9 +302,9 @@ graph export "$figures/ch02_benchmark.png", ///
 :::
 
 ::: {.fig-card}
-![](../assets/figures/diagram-fig-foldertree.png){.lightbox group="ch02" description="The project folder tree. One root folder contains five folders, each with one job. The central split is between raw/ and clean/. Raw files are write-once, and one rerun repairs a botched cleaning step without losing the original." fig-alt="The project folder tree. One root folder contains five folders, each with one job. The central split is between raw/ and clean/. Raw files are write-once, and one rerun repairs a botched cleaning step without losing the original."}
+![](../assets/figures/diagram-fig-foldertree.png){.lightbox group="ch02" description="The project folder tree. Each folder under the root has one job. The central split is between raw/ and clean/. Raw files are write-once, and one rerun repairs a botched cleaning step without losing the original." fig-alt="The project folder tree. Each folder under the root has one job. The central split is between raw/ and clean/. Raw files are write-once, and one rerun repairs a botched cleaning step without losing the original."}
 
-**Figure 2.2.** The project folder tree. One root folder contains five folders, each with one job. The central split is between `raw/` and `clean/`. Raw files are write-once, and one rerun repairs a botched cleaning step without losing the original.
+**Figure 2.2.** The project folder tree. Each folder under the root has one job. The central split is between `raw/` and `clean/`. Raw files are write-once, and one rerun repairs a botched cleaning step without losing the original.
 :::
 
 ::: {.fig-card}

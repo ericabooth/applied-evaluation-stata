@@ -105,7 +105,7 @@ the numbers inside it are not.
 \end{document}
 ```
 
-Both versions compiled with `pdflatex` without errors. The table changed between the two seeds (key rows from the two generated files, side by side):
+Both versions compiled with `pdflatex` without errors. The table changed between the seeds (key rows from the generated files, side by side):
 
 ```text
                         seed 20260704        seed 20261219
@@ -119,12 +119,12 @@ R-squared               0.089      0.394       0.092      0.361
 
 The participant count stays at 900, because the simulation always draws 900 rows. Every coefficient moved, and the prose around the table compiled unchanged, so no number in the table came from the keyboard. The Excel tab changed with it: `B3` now contains the new `_b[hours]`.
 
-Two cautions follow from this. First, the coefficient on hours stayed near the true value of 22 in the simulation under both seeds, while the coefficient on `female` moved from about -309 to -129, so sampling noise is large for some terms even with 900 rows. Second, the typed sentence in your report is the part that does not update. If your prose says "about $20 per training hour," check it after every rerun, or write the number into the text from the stored result, as [Section 11.2.1](../chapters/ch11.qmd) does for the table. Stata 16.1 and StataNow 19.5 produced identical tables (16.1 skips the optional `etable` step).
+Read the change with care. The coefficient on hours stayed near the true value of 22 in the simulation under both seeds, while the coefficient on `female` moved from about -309 to -129, so sampling noise is large for some terms even with 900 rows. Also, the typed sentence in your report is the part that does not update. If your prose says "about $20 per training hour," check it after every rerun, or write the number into the text from the stored result, as [Section 11.2.1](../chapters/ch11.qmd) does for the table. Stata 16.1 and StataNow 19.5 produced identical tables (16.1 skips the optional `etable` step).
 :::
 
 ## Exercise 11.3
 
-In `ch11_googlesheets.do`, find the `value()` call that writes `N3`, and add a `formula()` call beside it that computes the same mean from the uninsured column in the Sheet, for example `cell(O3) formula("=ROUND(AVERAGE(H2:H52),1)")`. Edit an uninsured rate in column H in the browser, and confirm that `O3` updates while `N3` stays as written.
+In `ch11_googlesheets.do`, find the `value()` call that writes `N3`, and add a `formula()` call beside it that computes the same mean from the uninsured column in the Sheet, for example `cell(O3) formula("=ROUND(AVERAGE(H2:H52),1)")`. Raise an uninsured rate in column H by 10 points in the browser, and confirm that `O3` updates while `N3` stays as written.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -151,7 +151,7 @@ Right after the run, `N3` and `O3` should show the same number. From the same CS
 
 Now edit one rate in column H in the browser. For example, change Texas from 18.8 to 12.0. `O3` recomputes at once; with Texas at 12.0 the rounded mean is 8.6, the value Stata computes for the same change in Exercise 11.6. `N3` stays at 8.8, because `value()` wrote a number and the Sheet has no link from that cell to column H.
 
-The two cells mean different things. `N3` is a snapshot of what the do-file computed on its own data at build time, and it changes only when the do-file runs again. `O3` tracks whatever is in column H now, including a hand edit nobody reviewed. That is the trade-off in [Section 11.3.3](../chapters/ch11.qmd): use `formula()` for a cell that should follow the team's edits, and `value()` for a figure that must match the analysis. Placing them side by side also gives the team a quick check: if `N3` and `O3` disagree, someone has changed column H since the last build.
+The cells mean different things. `N3` is a snapshot of what the do-file computed on its own data at build time, and it changes only when the do-file runs again. `O3` tracks whatever is in column H now, including a hand edit nobody reviewed. That is the trade-off in [Section 11.3.3](../chapters/ch11.qmd): use `formula()` for a cell that should follow the team's edits, and `value()` for a figure that must match the analysis. Placing them side by side also gives the team a quick check: if `N3` and `O3` disagree, someone has changed column H since the last build.
 :::
 
 ## Exercise 11.4

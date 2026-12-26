@@ -29,7 +29,7 @@ Get this chapter's files with `net from https://ericabooth.github.io/applied-eva
 
 ## Test yourself {.unnumbered}
 
-Three questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
+Questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
 
 ```{=html}
 <div class="quiz" data-answer="1"><p class="quiz-q"><span class="quiz-n">Q1</span> A chapter calculation assumes each of 200 formula cells in a workbook has a 2 percent chance of being wrong, independently of the others, and finds a probability of about 98 percent. What does that 98 percent describe?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">The probability that the workbook&#x27;s final reported result is wrong</button></li><li><button type="button" data-i="1">The probability that at least one formula cell is wrong, under those assumptions</button></li><li><button type="button" data-i="2">The share of the workbook&#x27;s formula cells that contain an error</button></li><li><button type="button" data-i="3">The share of audited real-world spreadsheets that contained at least one error</button></li></ol><p class="quiz-why" hidden>The formula 1 - (1 - e)^n gives the chance of at least one wrong cell. The chapter adds that this figure does not estimate the chance that a final result is wrong, because errors may be related and some do not affect reported numbers, so you check the reported numbers as well as the formulas. <span class=quiz-sec>Section: Meeting practitioners where they work</span></p></div>

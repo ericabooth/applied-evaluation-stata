@@ -40,7 +40,7 @@ distinct cells: 115
   56
 ```
 
-Eleven of the 2,246 people are one of a kind on these four columns, and 56 are in cells of fewer than five. The two releases of Stata give the same counts. State the result the way Section 14.1.1 does: 11 records have unique combinations of these four fields within this file, and naming any of them would also take outside information and knowledge that the person is in the file.
+Eleven of the 2,246 people are one of a kind on these four columns, and 56 are in cells of fewer than five. Stata 16.1 and StataNow 19.5 give the same counts. State the result the way Section 14.1.1 does: 11 records have unique combinations of these four fields within this file, and naming any of them would also take outside information and knowledge that the person is in the file.
 
 A good answer to this exercise covers these points:
 
@@ -169,7 +169,7 @@ graduates 4  ->  nongraduates 13
 
 Now blank the nongraduate cell as well. The column shows two blanks and a total of 17. A reader who knows the rule knows the graduate cell is a primary blank (1 to 4) and that the two cells sum to 17, so four splits remain possible, from 1 and 16 to 4 and 13. The reader can bound the graduate cell but cannot recover it, and the leak through the column total is closed.
 
-Check the other direction before you call the table safe. The graduate row also prints a total (39), with mining 0 and manufacturing 33 visible, so the two graduate blanks in agriculture and construction sum to 6. Each is between 1 and 4, which leaves three possible splits (2 and 4, 3 and 3, 4 and 2), so the row does not recover either cell. This row check is the reason the chapter says `suppress` protects one grouping dimension per run and a two-way table with both sets of totals needs a run in each direction.
+Check the other direction before you call the table safe. The graduate row also prints a total (39), with mining 0 and manufacturing 33 visible, so the two graduate blanks in agriculture and construction sum to 6. Each is between 1 and 4, which leaves three possible splits (2 and 4, 3 and 3, 4 and 2), so the row does not recover either cell. This row check is the reason the chapter says `suppress` protects one grouping dimension per run and a two-way table with both sets of totals needs a run in each direction. Two runs together still do not make a two-way table safe, because a reader can combine row and column totals; use software built for two-way suppression before you publish both sets.
 :::
 
 ## Exercise 14.5
@@ -302,7 +302,7 @@ Take the six fields from the checklist in [Section 14.4.1](../chapters/ch14.qmd)
 ::: {.callout-note collapse="true"}
 ## Answer
 
-The worked examples build two products from `nlsw88`: a record-level file scanned on four quasi-identifiers and coarsened, and the goods-producing cross-tabulation. The row below covers both. Two numbers in it come from runs made for this answer: the file's `datasignature`, which identifies the file version, and the scan after coarsening industry to three groups.
+The worked examples build two products from `nlsw88`: a record-level file scanned on four quasi-identifiers and coarsened, and the goods-producing cross-tabulation. The row below covers both. The file's `datasignature`, which identifies the file version, and the scan after coarsening industry to three groups come from runs made for this answer.
 
 ```stata
 sysuse nlsw88, clear

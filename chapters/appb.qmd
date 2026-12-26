@@ -12,7 +12,7 @@ Starts on book page 355
 
 ## What this appendix does {.unnumbered}
 
-[Chapter 8](ch08.qmd) develops difference-in-differences. This appendix is a short guide to eight related situations. For each one it names the Stata commands to look at and a caution about the assumption you would have to defend. It prints no code blocks. The entries are:
+[Chapter 8](ch08.qmd) develops difference-in-differences. This appendix is a short guide to related situations. For each one it names the Stata commands to look at and a caution about the assumption you would have to defend. It prints no code blocks. The entries are:
 
 - Staggered treatment timing
 - Sharp eligibility cutoff

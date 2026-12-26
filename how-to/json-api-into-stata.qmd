@@ -1,6 +1,6 @@
 ---
 title: "How do I read a JSON API into Stata?"
-subtitle: "Turn a web request into a dataset with one command"
+subtitle: "Turn a web request into a dataset with `webapi`"
 ---
 
 Use `webapi get` with the address and the filters you want. It sends the request, flattens the JSON reply, and loads it as a dataset with one row per record. It needs Python 3 on your computer but no Python packages.

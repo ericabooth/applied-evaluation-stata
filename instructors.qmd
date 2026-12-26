@@ -28,7 +28,7 @@ The [five-day workshop](learn/workshops/five-day.qmd) and the [three-session sho
 
 ## Setup for a class
 
-Students need Stata 16 or later. The control file declares Stata 18, and Chapter 2 shows how to run it on Stata 16 or 17. Three packages, `googlechart`, `googlesheets`, and `sparkta2`, need Stata 17 or later, and each chapter page marks the blocks that need a newer release. Ask students to complete [Install and set up](start/install.qmd) before the first session, including a free Census API key, and to run the check at the end of that page. Python is needed only for Chapters 4, 12, and 13 and for `webapi` and `googlesheets`.
+Students need Stata 16 or later. The control file declares Stata 18, and Chapter 2 shows how to run it on Stata 16 or 17. The packages `googlechart`, `googlesheets`, and `sparkta2` need Stata 17 or later, and each chapter page marks the blocks that need a newer release. Ask students to complete [Install and set up](start/install.qmd) before the first session, including a free Census API key, and to run the check at the end of that page. Python is needed only for Chapters 4, 12, and 13, Appendix F, `webapi`, and `googlesheets`.
 
 ## Copies for a course
 

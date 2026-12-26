@@ -42,7 +42,7 @@ These boxes from the chapter say what its results depend on. Where the text says
 
 ## Test yourself {.unnumbered}
 
-Three questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
+Questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
 
 ```{=html}
 <div class="quiz" data-answer="3"><p class="quiz-q"><span class="quiz-n">Q1</span> Your state reports each student as proficient or not proficient, and you are estimating a program&#x27;s effect on test performance. What does the chapter suggest you analyze?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">The proficiency label, since that is the measure the state publishes</button></li><li><button type="button" data-i="1">Both measures, reporting whichever shows the larger effect</button></li><li><button type="button" data-i="2">The label, after dropping students whose scores fall near the cut</button></li><li><button type="button" data-i="3">The continuous score, converting to proficiency rates only when you report</button></li></ol><p class="quiz-why" hidden>A proficiency label discards most of the score&#x27;s information, and near the cut, measurement error often decides the label. Estimating on the score counts movement by any student, and you can still convert to the rates accountability audiences plan in. When the two disagree, the chapter says to trust the scores. <span class=quiz-sec>Section: Comparisons first</span></p></div>

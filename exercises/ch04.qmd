@@ -61,7 +61,7 @@ A good answer to this exercise covers these points:
 
 ## Exercise 4.2
 
-Rerun `ch04_chr.do` against the final annual County Health Rankings file by changing `2024` to `2025` in the `yr` macro, and report whether the five highest-need Texas counties are the same five as in Table 4.2 (book p. 72). The annual series ended with that file, and the scripted pull still runs after the schedule it was written for has stopped.
+Rerun `ch04_chr.do` against the final annual County Health Rankings file by changing `2024` to `2025` in the `yr` macro, and report whether the five highest-need Texas counties are the same five as in Table 4.2 (book p. 71). The annual series ended with that file, and the scripted pull still runs after the schedule it was written for has stopped.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
@@ -95,7 +95,7 @@ Four of the five counties in Table 4.2 are still on the list (Brooks, Zavala, Du
 
 Before you report the change, read Stonewall's inputs. Its premature-death rate of 21,829 years of life lost per 100,000 is based on 27 deaths, its 95 percent interval runs from about 11,280 to 38,132, and the file's premature-death flag marks it as unreliable. Stonewall's rise is therefore weak evidence that need grew there. [Section 4.4.1](../chapters/ch04.qmd) gives the same caution for Cochran in 2024. An index recomputed each year also measures a changing relative position, because the *z*-scores are standardized within each release.
 
-The rerun also shows the point of the exercise: the program that published the series has ended its annual release, and the scripted pull still rebuilds the final vintage with a one-character edit.
+The program that published the series has ended its annual release, and the scripted pull still rebuilds the final vintage with a one-character edit.
 :::
 
 ## Exercise 4.3
@@ -134,7 +134,7 @@ count if _n > 1 & countyfipscode != "000"          // county rows
 
 The parts add up: 1 + 1 + 51 + 3,143 = 3,196. The first three observations show the structure directly. Row 1 contains `statecode`, `countycode`, and `fipscode` (the label row), row 2 is `United States` with codes `00` and `000`, and row 3 is `Alabama` with county code `000`.
 
-The reconciliation matters for two reasons. It confirms that the download is complete, because a truncated file would fail to reach 3,196. It also shows that 53 of the rows are not counties, which is the reason the chapter keeps only the county rows before computing any statistic (Exercise 4.4 shows what goes wrong otherwise).
+The reconciliation confirms that the download is complete, because a truncated file would fail to reach 3,196. It also shows that 53 of the rows are not counties, which is the reason the chapter keeps only the county rows before computing any statistic (Exercise 4.4 shows what goes wrong otherwise).
 :::
 
 ## Exercise 4.4
@@ -170,7 +170,7 @@ premature~ue |         52     8337.24    1798.736    5856.41   12697.46
 
 With the 52 summary rows included (the nation, 50 states, and the District of Columbia), the mean is 9,826 years of life lost per 100,000. The county-only mean is 9,851. In this file the summary rows lower the mean by about 25 years, because their own mean (8,337) is below the county mean.
 
-The two means describe different populations. The county-only mean gives each county one vote, so a small rural county counts as much as Harris County. Each state row and the national row is already a population-weighted rate for people who are also counted in that state's county rows. Mixing them counts the same deaths twice and blends two kinds of average: county units and population totals. In this file the state and national rates fall below the typical county (8,337 against 9,851), which is consistent with lower premature-death rates in the populous counties that dominate a population-weighted rate, so adding them pulls the mean down. In a measure where large places are worse off (for example, some air-quality or housing-cost measures), the same mistake would push the mean up. The size of the shift is small here because 52 rows are mixed into 3,088, but the mixed mean no longer describes any defined population. Filter to county rows before computing anything, as the chapter does.
+The two means describe different populations. The county-only mean gives each county one vote, so a small rural county counts as much as Harris County. Each state row and the national row is already a population-weighted rate for people who are also counted in that state's county rows. Mixing them counts the same deaths more than once and blends two kinds of average: county units and population totals. In this file the state and national rates fall below the typical county (8,337 against 9,851), which is consistent with lower premature-death rates in the populous counties that dominate a population-weighted rate, so adding them pulls the mean down. In a measure where large places are worse off (for example, some air-quality or housing-cost measures), the same mistake would push the mean up. The size of the shift is small here because 52 rows are mixed into 3,088, but the mixed mean no longer describes any defined population. Filter to county rows before computing anything, as the chapter does.
 :::
 
 ## Exercise 4.5

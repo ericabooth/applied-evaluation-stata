@@ -20,7 +20,7 @@ Build the cohort with `bysort unit: egen cohort = min(cond(treated, period, .))`
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Your own panel is the real test. The worked version uses `akc`, Stata's fictional panel of 141 dog breeds over 2031 to 2040, in which some breeds appear as a movie protagonist in different years (staggered adoption) and the outcome is the number of kennel-club registrations. In Stata 18 and later, `webuse akc` loads it; the `use` line below works in Stata 16.1 as well.
+Do the exercise with your own panel. The worked version uses `akc`, Stata's fictional panel of 141 dog breeds over 2031 to 2040, in which some breeds appear as a movie protagonist in different years (staggered adoption) and the outcome is the number of kennel-club registrations. In Stata 18 and later, `webuse akc` loads it; the `use` line below works in Stata 16.1 as well.
 
 ```stata
 use https://www.stata-press.com/data/r18/akc.dta, clear
@@ -61,7 +61,7 @@ P-value for pre-test of parallel trends assumption:  0.00000
       Tp6 |  3087.811   587.8304   ...
 ```
 
-Both releases print the same estimates. In Stata 18 or later, the official route gives the same number:
+Stata 16.1 and StataNow 19.5 print the same estimates. In Stata 18 or later, the official route gives the same number:
 
 ```stata
 xtset breed year
@@ -74,7 +74,7 @@ estat aggregation
    (1 vs 0)  |   2095.908   120.8228    17.35   0.000       1859.1    2332.717
 ```
 
-Now the sense check. A program director (here, a kennel-club analyst) would expect a movie to raise registrations, so the positive sign is right. The size is large: about 2,100 extra registrations per breed-year against an untreated mean of about 1,019, roughly a tripling. Before you trust a number that large, rule out the mundane causes from [Section 8.1](../chapters/ch08.qmd): `registered` is a count of registrations and not thousands, the `isid` and `assert` lines confirm one row per breed-year and a treatment that never switches off, and the cohort table shows that `cohort` was built once per breed. Two warnings remain. The 2034 and 2036 cohorts have four and three breeds, and the joint pretest rejects parallel trends (p < 0.001) even though the aggregated pre-period estimates (`Tm5` to `Tm1`) are all within one standard error of zero. The group-time table shows the source: between 2034 and 2035, the year before its movie, the 2036 cohort's registrations rose by 585 (s.e. 122) more than those of the never-treated breeds. That is a reason to report the result with the event-study plot and to test the cohort's influence in the ledger of exercise 7. The data are fictional, so you cannot check the size against outside figures; on real data you would.
+Now the sense check. A program director (here, a kennel-club analyst) would expect a movie to raise registrations, so the positive sign is right. The size is large: about 2,100 extra registrations per breed-year against an untreated mean of about 1,019, roughly a tripling. Before you trust a number that large, rule out the mundane causes from [Section 8.1](../chapters/ch08.qmd): `registered` is a count of registrations and not thousands, the `isid` and `assert` lines confirm one row per breed-year and a treatment that never switches off, and the cohort table shows that `cohort` was built once per breed. Some doubt remains. The 2034 and 2036 cohorts have four and three breeds, and the joint pretest rejects parallel trends (p < 0.001) even though the aggregated pre-period estimates (`Tm5` to `Tm1`) are all within one standard error of zero. The group-time table shows the source: between 2034 and 2035, the year before its movie, the 2036 cohort's registrations rose by 585 (s.e. 122) more than those of the never-treated breeds. That is a reason to report the result with the event-study plot and to test the cohort's influence in the ledger of exercise 7. The data are fictional, so you cannot check the size against outside figures; on real data you would.
 
 A good answer on your own panel covers these points:
 
@@ -123,7 +123,7 @@ csdid     = 4.663  (se 0.302)
 
 The true ATT does not change, because the effect is built from the cohort timing and the exposure ramp and does not depend on the random draws. The naive two-way fixed-effects estimate misses by 1.31 (3.52 against 4.83), about the same shortfall as the chapter's 1.43. The `csdid` aggregate misses by 0.17, well within one standard error (0.30), and its 95 percent interval, 4.07 to 5.25, covers the truth. Both releases give the same numbers.
 
-The point of the exercise is that the gap between the two estimators does not come from the seed. A new draw changes the regression estimate by 0.12 and the `csdid` estimate by 0.05, but the naive regression stays more than a unit below the truth because its bias is structural: it uses the early cohort, whose effect is still growing, as a control for the late cohort. With freeze set to 0, StataNow 19.5 also reruns the `estat bdecomp` weights (2/3, 1/6, 1/6), and those checks still pass, because the weights depend only on the design.
+The gap between the two estimators does not come from the seed. A new draw changes the regression estimate by 0.12 and the `csdid` estimate by 0.05, but the naive regression stays more than a unit below the truth because its bias is structural: it uses the early cohort, whose effect is still growing, as a control for the late cohort. With freeze set to 0, StataNow 19.5 also reruns the `estat bdecomp` weights (2/3, 1/6, 1/6), and those checks still pass, because the weights depend only on the design.
 :::
 
 ## Exercise 8.3
@@ -238,7 +238,7 @@ and the restored run returns the chapter's number:
 
 Both releases print the same warning and estimates. The aggregate falls from 4.62 to 2.72, and its distance from 4.83 grows from 0.21 to 2.11.
 
-The group-time table shows why. With no units coded 0, `csdid` takes the latest cohort (period 9) as the comparison group and drops periods 9 to 12. Two things go wrong at once. First, the early cohort's effects are estimated only through period 8, so its largest effects (exposure 4 to 7) drop out of the average. Second, the 20 recoded units are treated as if they adopted at period 7, although they never received the policy, so their "effects" (0.78 and 0.88) are noise that is averaged in as if it were treatment. The estimator ran as specified, and the warning is the only sign that the comparison group is no longer clean.
+The group-time table shows why. With no units coded 0, `csdid` takes the latest cohort (period 9) as the comparison group and drops periods 9 to 12. As a result, the early cohort's effects are estimated only through period 8, so its largest effects (exposure 4 to 7) drop out of the average. Also, the 20 recoded units are treated as if they adopted at period 7, although they never received the policy, so their "effects" (0.78 and 0.88) are noise that is averaged in as if it were treatment. The estimator ran as specified, and the warning is the only sign that the comparison group is no longer clean.
 
 The variant with `replace cohort = 13 if cohort == 0` returns 4.62 (0.28) exactly. A unit whose adoption period is after the last period in the panel is never treated within the data, and `csdid` treats it like a 0. The lesson for your own data: decide how never-treated units are coded before you run anything, `tabulate` the cohort variable, and read the first line `csdid` prints after the call.
 :::
@@ -308,7 +308,7 @@ Install `roisim` with `ssc install roisim`, run the call without `reps()` (the d
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Install the command once, then run the worked ROI in one line:
+Install the command once, then run the worked ROI:
 
 ```stata
 ssc install roisim

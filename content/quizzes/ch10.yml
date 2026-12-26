@@ -6,7 +6,7 @@
     - "The client opened the page in a different browser from the one you tested"
   answer: 1
   why: "`googlechart` embeds your data and code in the file, but Google's terms do not allow bundling its chart library, so the page links to Google's copy when it opens. If the network blocks that request, the page goes blank; `sparkta2` with its `offline` option avoids this by writing its drawing code into the file."
-  section: "Fourteen chart types from one command"
+  section: "Web charts with googlechart"
   source: "42_ch10.tex:212"
 
 - q: "You are planning an interactive portal. When you list the drill-downs users will perform, you cannot name anyone on the distribution list who will do the clicking. What does the chapter suggest?"

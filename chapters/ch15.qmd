@@ -28,7 +28,7 @@ Get this chapter's files with `net from https://ericabooth.github.io/applied-eva
 
 ## Test yourself {.unnumbered}
 
-Three questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
+Questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
 
 ```{=html}
 <div class="quiz" data-answer="2"><p class="quiz-q"><span class="quiz-n">Q1</span> Colleagues&#x27; projects have pinned version 1.2 of your shared command. You fix a bug, and the fix changes the command&#x27;s output. How does the chapter suggest you release the fix?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">Republish it as 1.2, because a fix restores the intended behavior</button></li><li><button type="button" data-i="1">Overwrite 1.2 and email colleagues asking them to rerun their analyses</button></li><li><button type="button" data-i="2">Release it under a new version number and keep 1.2 retrievable as a tagged commit</button></li><li><button type="button" data-i="3">Wait to release it until enough changes accumulate for version 2.0</button></li></ol><p class="quiz-why" hidden>Once a project pins v1.2, that version string names a specific behavior. Every change a user can see, including a fix that alters output, goes out under a new number, and the old release stays retrievable so any project can reinstall it. <span class=quiz-sec>Section: Distributing through GitHub and net install</span></p></div>

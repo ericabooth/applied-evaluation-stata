@@ -12,7 +12,7 @@ Starts on book page 41 · 19 printed code blocks · 3 figures · [6 exercises](.
 
 ## What this chapter does {.unnumbered}
 
-In this chapter, we teach the grammar of API requests once and then the vocabulary of four public data domains (Census, education, economic, and health), which Stata accesses through a package, a native command, or a `webapi` call. In Section 3.6, we download real BLS QCEW county wage data without an API key and build that section's figure from start to finish. Along the way, you sort an unfamiliar endpoint into one of three routes, pull an ACS table with `getcensus`, assemble a multi-year district enrollment panel with `educationdata`, loop the QCEW download over five counties, and flatten a JSON reply into a Stata dataset with one `webapi` line. A scripted download is replicable: next year you rebuild the number in the report by rerunning these lines, and a colleague who inherits the project can refresh the number without asking you where it came from.
+In this chapter, we teach the grammar of API requests once and then the vocabulary of public data domains (Census, education, economic, and health), which Stata accesses through a package, a native command, or a `webapi` call. In Section 3.6, we download real BLS QCEW county wage data without an API key and build that section's figure from start to finish. Along the way, you sort an unfamiliar endpoint into one of three routes, pull an ACS table with `getcensus`, assemble a multi-year district enrollment panel with `educationdata`, loop the QCEW download over five counties, and flatten a JSON reply into a Stata dataset with `webapi`. A scripted download is replicable: next year you rebuild the number in the report by rerunning these lines, and a colleague who inherits the project can refresh the number without asking you where it came from.
 
 ::: {.callout-note collapse="false" icon="false"}
 ## What you need
@@ -29,7 +29,7 @@ Get this chapter's files with `net from https://ericabooth.github.io/applied-eva
 
 ## Test yourself {.unnumbered}
 
-Three questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
+Questions on the chapter's main decisions. Choose an answer to see why it is right or wrong.
 
 ```{=html}
 <div class="quiz" data-answer="1"><p class="quiz-q"><span class="quiz-n">Q1</span> The chapter&#x27;s two-benchmark habit runs two checks on a fresh <code>getcensus</code> pull. What does comparing the full pull with your cached file of the prior vintage reveal?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">A wrong table code</button></li><li><button type="button" data-i="1">A changed geography or a revised series</button></li><li><button type="button" data-i="2">A table that cannot supply the program&#x27;s eligible-population count</button></li><li><button type="button" data-i="3">An estimate whose margin of error is too wide for a small area</button></li></ol><p class="quiz-why" hidden>The comparison with last vintage&#x27;s cached file shows whether the geography changed or the series was revised. The other check, matching one county against the published cell on data.census.gov, is the one that catches a wrong table code. <span class=quiz-sec>Section: Census data with getcensus</span></p></div>

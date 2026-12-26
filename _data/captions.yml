@@ -11,7 +11,7 @@ fig:tornado: {book: "command printed in the text draws", site: "command in the c
 fig:ink: {book: "commands are printed above and joined", site: "commands are in the chapter's code and joined"}
 fig:coefplot: {book: "The commands are printed above,", site: "The commands are in the chapter's code,"}
 fig:runchart: {book: "The commands are printed above,", site: "The commands are in the chapter's code,"}
-fig:suite-pipeline: {book: "This chapter covers the two chart tools", site: "Chapter 10 covers the two chart tools"}
+fig:suite-pipeline: {book: "This chapter covers the chart tools", site: "Chapter 10 covers the chart tools"}
 fig:sparkwall: {book: "command printed above draws", site: "command in the chapter draws"}
 fig:sp2-county: {book: "map with the command printed above.", site: "map with the command in the chapter."}
 fig:gc-geo: {book: "choropleth with the command printed above.", site: "choropleth with the command in the chapter."}

@@ -20,7 +20,7 @@ An LLM's answers can change when the vendor updates it, and they vary a little f
 Stata 16 or later, and
 
 - Python 3 linked to Stata for `driftcheck`
-- the package's example files, which `net get driftcheck` copies to your folder (its line is on the [Packages](../packages/index.qmd#driftcheck) page)
+- the package's example files, which `ssc install driftcheck, all` copies to your folder (the line is on the [Packages](../packages/index.qmd#driftcheck) page)
 - `notes_ref.dta`, the saved reference, which you make by running block [51_ch_24b](ch13.qmd#51_ch_24b) of Chapter 13 first
 - the packages its blocks call: [`driftcheck`](../packages/index.qmd#driftcheck)
 

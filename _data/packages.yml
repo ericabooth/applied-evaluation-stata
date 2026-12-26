@@ -1,15 +1,15 @@
 # Packages the book teaches, from Appendix C ("The book's toolkit").
 # group: ours-ssc | ours-github | built (the 13 built for the book) | companion (code/ folder) | other (other authors' packages Appendix C lists)
 - {name: webapi, group: ours-ssc, install: ssc, chapters: [3, 5, 12], what: "Fetch an authenticated JSON web API into Stata as a dataset, using only Python's standard library."}
-- {name: googlechart, group: ours-ssc, install: ssc, chapters: [10, 12], what: "Fourteen interactive chart types from one command.", note: "Needs Stata 17 or later. The pages load Google's chart library, so a reader needs an internet connection to open them."}
-- {name: statashiny, group: ours-ssc, install: ssc, chapters: [12], what: "Serverless interactive HTML dashboards."}
-- {name: statplot, group: ours-ssc, install: ssc, chapters: [9], what: "One-call summary-statistic charts of a cleaned dataset, ranked, ordered, and labeled from its variable labels (with N. J. Cox)."}
+- {name: googlechart, group: ours-ssc, install: ssc, chapters: [10, 12], what: "Fourteen types of interactive Google chart.", note: "Needs Stata 17 or later. The pages load Google's chart library, so a reader needs an internet connection to open them."}
+- {name: statashiny, group: ours-ssc, install: ssc, chapters: [12], what: "Interactive HTML dashboards that need no server.", note: "The pages load Bootstrap, DataTables, and Chart.js from public addresses, so a reader needs an internet connection to open them."}
+- {name: statplot, group: ours-ssc, install: ssc, chapters: [9], what: "Summary-statistic charts of a cleaned dataset, ranked, ordered, and labeled from its variable labels (with N. J. Cox)."}
 - {name: srctag, group: ours-ssc, install: ssc, chapters: [6], what: "Stamp each variable with its source lineage, then search, audit, and export the tags (installs srcfind too)."}
 - {name: surveymap, group: ours-ssc, install: ssc, chapters: [5], what: "For each survey item, who answered, who declined, and who was never shown it, with flow and band maps of the questionnaire."}
 - {name: mergemap, group: ours-ssc, install: ssc, chapters: [6], what: "Reads a build's do-files and reports every join and row-changing step, with observed counts in run mode."}
 - {name: convertanything, group: ours-ssc, install: ssc, chapters: [4], what: "Folder trees of mixed formats to clean datasets."}
 - {name: nearmrg, group: ours-ssc, install: ssc, chapters: [6], what: "Nearest-value merges on dates and amounts, optionally within exact-match groups and with a match direction and a distance limit. First written by Michael Blasnik and Katherine Smith."}
-- {name: validemail, group: ours-ssc, install: ssc, chapters: [5], what: "Three-tier email validation."}
+- {name: validemail, group: ours-ssc, install: ssc, chapters: [5], what: "Checks each email address for a valid format, a disposable provider, and a domain that exists."}
 - {name: writeinput, group: ours-ssc, install: ssc, chapters: [2, 15], what: "Write a dataset back out as input commands for replication."}
 - {name: editanything, group: ours-ssc, install: ssc, chapters: [15], what: "Open any text file for editing from the Stata command line; it finds the file on the ado-path and refuses to overwrite base files."}
 - {name: usepackage, group: ours-ssc, install: ssc, chapters: [2], what: "Give it the list of packages a do-file needs, and it finds, verifies, and installs them, searching SSC first and other archives when needed."}
@@ -45,7 +45,7 @@
 - {name: nonresponse, group: companion, install: code, chapters: [5], what: "Frame-versus-respondent diagnosis, a response model, and raking weights."}
 - {name: loebias, group: companion, install: code, chapters: [5], what: "Level-of-effort sensitivity: does the estimate stabilize as responses from later contact attempts are added?"}
 - {name: surveytracker, group: companion, install: code, chapters: [5], what: "A launch-day metadata snapshot, appended to a running instrument tracker."}
-- {name: likertscale, group: companion, install: code, chapters: [5], what: "Scale construction in one auditable step: index, alpha, and percent agree."}
+- {name: likertscale, group: companion, install: code, chapters: [5], what: "Auditable scale construction: index, alpha, and percent agree."}
 - {name: ai_privacy_gate, group: companion, install: code, chapters: [13], what: "Scan text fields for likely personal identifiers before they go to a hosted LLM."}
 - {name: llmsieve, group: companion, install: code, chapters: [13], what: "The convergence delta between two LLM passes; routes unstable rows to human review."}
 - {name: faircheck, group: companion, install: code, chapters: [13], what: "A group-wise error audit of a binary prediction."}

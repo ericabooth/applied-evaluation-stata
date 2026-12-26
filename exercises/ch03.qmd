@@ -20,7 +20,7 @@ Use the `stringcols()` option of `import delimited` (or `allstring` for `import 
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Import the identifier column as text, measure its length, and assert the width you expect. Your own file is the real test. The worked version below uses a public file with a leading zero: the QCEW file for Autauga County, Alabama (FIPS `01001`), the county named in the margin note of [Section 3.6](../chapters/ch03.qmd).
+Import the identifier column as text, measure its length, and assert the width you expect. Do the exercise with your own file. The worked version below uses a public file with a leading zero: the QCEW file for Autauga County, Alabama (FIPS `01001`), the county named in the margin note of [Section 3.6](../chapters/ch03.qmd).
 
 First, see what happens when Stata guesses the type:
 
@@ -72,7 +72,7 @@ Put the FIPS codes of two more Texas counties in the `counties` local of `20_ch0
 ::: {.callout-tip collapse="true"}
 ## Hint
 
-Edit two places in the file: the `local counties` line and the block of `replace county = ...` lines. A county without a label is left out of the figure, because `graph hbar` drops observations whose `over()` variable is empty. The Census county list gives the codes (for example, El Paso is 48141 and Collin is 48085).
+In the file, edit the `local counties` line and the block of `replace county = ...` lines. A county without a label is left out of the figure, because `graph hbar` drops observations whose `over()` variable is empty. The Census county list gives the codes (for example, El Paso is 48141 and Collin is 48085).
 :::
 
 ::: {.callout-note collapse="true"}
@@ -146,7 +146,7 @@ count if state == "United States"
 
 The call returns 52 rows, the count the chapter reports: the 50 states, the District of Columbia, and one national total. Stata 16.1 and StataNow 19.5 returned the same 52 rows.
 
-If your guess was 50 or 51, the two extra kinds of row are the lesson. The District of Columbia is not a state but appears in most state-level federal files. The `United States` row is a roll-up of the others, and after `gsort -deaths` it heads the list with 2,813,503 deaths. Drop it before any state-level summary (`drop if state == "United States"`), or it will inflate every mean and total you compute.
+If your guess was 50 or 51, look at the extra rows. The District of Columbia is not a state but appears in most state-level federal files. The `United States` row is a roll-up of the others, and after `gsort -deaths` it heads the list with 2,813,503 deaths. Drop it before any state-level summary (`drop if state == "United States"`), or it will inflate every mean and total you compute.
 
 A count is also the first check against the Socrata truncation trap of [Section 3.7.1](../chapters/ch03.qmd). This reply is far below the 1,000-row default, so the filters returned the whole slice. When a filtered request returns exactly 1,000 rows, assume it was cut off and page or raise the limit as the chapter shows.
 
@@ -204,7 +204,7 @@ assertion is false
 r(9);
 ```
 
-Without the assertion, `collapse` would have summed ninth-grade enrollment and labeled it a state total. An `assert` placed before an aggregation is one line of code, and it stops the run before a wrong total can go into a report.
+Without the assertion, `collapse` would have summed ninth-grade enrollment and labeled it a state total. An `assert` placed before an aggregation stops the run before a wrong total can go into a report.
 :::
 
 ## Exercise 3.5

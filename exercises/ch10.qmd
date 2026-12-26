@@ -20,7 +20,7 @@ Reuse the `twoway line ..., by()` listing from [Section 10.2.1](../chapters/ch10
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Your own reporting file is the real test. The worked version below uses `laus_state_unemployment.dta`, which is stored in the `clean` folder of the companion code: the BLS monthly unemployment rate (`urate`) for three states (`statefips`), 2016m1 onward. Run it with `code` as the working folder.
+Do the exercise with your own reporting file. The worked version below uses `laus_state_unemployment.dta`, which is stored in the `clean` folder of the companion code: the BLS monthly unemployment rate (`urate`) for three states (`statefips`), 2016m1 onward. Run it with `code` as the working folder.
 
 ```stata
 use "clean/laus_state_unemployment.dta", clear
@@ -110,7 +110,7 @@ Tarrant (Ft. Worth) |         2          3 |         5
     Travis (Austin) |         2          3 |         5
 ```
 
-The added counties do not repeat the spike. In Hidalgo and Lubbock the first quarter falls in every year (an average fall of about 6.0 and 6.7 percent from the fourth quarter), and their high point each year is the fourth quarter. Among the original six, Harris and Dallas spike in all five years, with first-quarter gains of about 11 and 7 percent; Bexar, Tarrant, and Travis spike in three of five; and El Paso, the faintest in the book's figure, spikes in two. The new panels look like El Paso. The bonus spike appears to be a feature of the large corporate labor markets, and a reader of an eight-panel wall should not assume it describes every county. Both Stata releases gave the same counts and percentages.
+The added counties do not repeat the spike. In Hidalgo and Lubbock the first quarter falls in every year (an average fall of about 6.0 and 6.7 percent from the fourth quarter), and their high point each year is the fourth quarter. Among the original six, Harris and Dallas spike in all five years, with first-quarter gains of about 11 and 7 percent; Bexar, Tarrant, and Travis spike in three of five; and El Paso, the faintest in the book's figure, spikes in two. The new panels look like El Paso. The bonus spike appears to be a feature of the large corporate labor markets, and a reader of an eight-panel wall should not assume it describes every county. Stata 16.1 and StataNow 19.5 gave the same counts and percentages.
 :::
 
 ## Exercise 10.3
@@ -181,7 +181,7 @@ Break the FIPS loop on purpose. Drop the `capture` prefix and the `if _rc contin
 ::: {.callout-tip collapse="true"}
 ## Hint
 
-Remove two things from the loop: the word `capture` and the line `if _rc continue`. Then set the year range so it reaches a quarter that has not posted (on our test date that was 2026q3), and read the last lines of the log.
+Remove the word `capture` and the line `if _rc continue` from the loop. Then set the year range so it reaches a quarter that has not posted (on our test date that was 2026q3), and read the last lines of the log.
 :::
 
 ::: {.callout-note collapse="true"}
@@ -277,7 +277,7 @@ With `googlechart` 0.1.9 or later, the geo map uses the whole `rdbu` ramp, from 
 - The white center falls at the middle of the range, about 10.9 percent, not at the mean of the state rates, 8.8. States near 11 percent, such as South Carolina and Tennessee, are close to white, and a reader may take white to mean "typical" when it means "halfway between the lowest and highest state".
 - Under `blues`, only the high end stood out. Under `rdbu`, the low end gets equal visual weight, which suits a question about both tails but not one about where uninsured rates are highest.
 
-(Versions 0.1.8 and earlier passed only the first five colors of the ramp to the map, so the map ran from dark red to white and Texas came out near white. Check your version with `which googlechart`.)
+(If Texas comes out near white, your copy is older than 0.1.9. Check it with `which googlechart`, then update.)
 
 In general, a diverging scheme suits data with a meaningful middle, such as a change score centered on zero, and the center of the ramp should mark that middle. For uninsured rates, where darker should mean more of the problem, `blues` is the better choice. Open the page and compare the legend with two states whose values you know before you send it.
 :::
@@ -390,7 +390,7 @@ A good answer covers:
 ::: {.callout-tip collapse="true"}
 ## Hint
 
-Reread the three decisions in [Section 10.7](../chapters/ch10.qmd): who reruns, on what trigger, and what gets archived. To find the one line, ask what you would have to edit to add next quarter, and check the figure title as well as the loop.
+Reread the decisions in [Section 10.7](../chapters/ch10.qmd): who reruns, on what trigger, and what gets archived. To find the one line, ask what you would have to edit to add next quarter, and check the figure title as well as the loop.
 :::
 
 ::: {.callout-note collapse="true"}

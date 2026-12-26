@@ -26,7 +26,7 @@ Chapters: [3](../chapters/ch03.qmd), [5](../chapters/ch05.qmd), [12](../chapters
 ::: {.pkg-card #googlechart}
 ### `googlechart`
 
-Fourteen interactive chart types from one command.
+Fourteen types of interactive Google chart.
 
 ```{.stata}
 ssc install googlechart
@@ -39,19 +39,20 @@ Needs Stata 17 or later. The pages load Google's chart library, so a reader need
 ::: {.pkg-card #statashiny}
 ### `statashiny`
 
-Serverless interactive HTML dashboards.
+Interactive HTML dashboards that need no server.
 
 ```{.stata}
 ssc install statashiny
 ```
 
-Chapters: [12](../chapters/ch12.qmd)
+Chapters: [12](../chapters/ch12.qmd)  
+The pages load Bootstrap, DataTables, and Chart.js from public addresses, so a reader needs an internet connection to open them.
 :::
 
 ::: {.pkg-card #statplot}
 ### `statplot`
 
-One-call summary-statistic charts of a cleaned dataset, ranked, ordered, and labeled from its variable labels (with N. J. Cox).
+Summary-statistic charts of a cleaned dataset, ranked, ordered, and labeled from its variable labels (with N. J. Cox).
 
 ```{.stata}
 ssc install statplot
@@ -123,7 +124,7 @@ Chapters: [6](../chapters/ch06.qmd)
 ::: {.pkg-card #validemail}
 ### `validemail`
 
-Three-tier email validation.
+Checks each email address for a valid format, a disposable provider, and a domain that exists.
 
 ```{.stata}
 ssc install validemail
@@ -259,9 +260,9 @@ Chapter 12 needs version 1.3.5 or later.
 
 ::::
 
-## The 13 packages built for the book
+## Packages built for the book
 
-All 13 are on SSC. Install with `ssc install <name>`.
+All are on SSC. Install with `ssc install <name>`.
 
 :::: {.pkg-grid}
 ::: {.pkg-card #projectbuilder}
@@ -472,7 +473,7 @@ Chapters: [15](../chapters/ch15.qmd) · [repository](https://github.com/ericaboo
 
 ## Commands in the companion code folder
 
-These are not packages: each has its own subfolder of `code/`, and the companion do-files add it to the ado-path. To add all 10 for a session, run this loop from `code/`, as Appendix C shows:
+These are not packages: each has its own subfolder of `code/`, and the companion do-files add it to the ado-path. To add them all for a session, run this loop from `code/`, as Appendix C shows:
 
 ```{.stata}
 foreach t in reachcheck surveypull nonresponse loebias ///
@@ -551,7 +552,7 @@ Chapters: [5](../chapters/ch05.qmd)
 ::: {.pkg-card #likertscale}
 ### `likertscale`
 
-Scale construction in one auditable step: index, alpha, and percent agree.
+Auditable scale construction: index, alpha, and percent agree.
 
 ```{.stata}
 * run from the code/ folder

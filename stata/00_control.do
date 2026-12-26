@@ -48,6 +48,7 @@ set scheme stcolor                 // one graphics style project-wide (Stata's d
 * searches $root/ado before the machine's own installs. The folder may stay
 * empty until you freeze the toolchain at a milestone.
 adopath ++ "$root/ado"   // project ados win first
+quietly mata: mata mlib index  // find Mata libraries stashed there
 * The ten commands kept in subfolders of code/ (Appendix C). Run this file
 * from code/, as code/README.md says, so c(pwd) is code/.
 foreach t in reachcheck surveypull nonresponse loebias ///

@@ -68,7 +68,7 @@ These are the terms and commands in the index at the back of the book. Each page
 ## E
 
 - **`editanything`**, [334](../chapters/ch15.qmd)
-- **`educationdata`**, [47](../chapters/ch03.qmd)
+- **`educationdata`**, [46](../chapters/ch03.qmd)
 - **`egen`**, [34](../chapters/ch02.qmd)
 - **embedded evaluation**, [4](../chapters/ch01.qmd)
 - **empirical Bayes shrinkage**, [149](../chapters/ch07.qmd), [338](../chapters/ch15.qmd)
@@ -113,7 +113,7 @@ These are the terms and commands in the index at the back of the book. Each page
 
 - **ICPSR**, [343](../chapters/ch15.qmd)
 - **`import delimited`**, [69](../chapters/ch04.qmd)
-- **`import excel`**, [77](../chapters/ch04.qmd)
+- **`import excel`**, [76](../chapters/ch04.qmd)
 - **`importr`**, [75](../chapters/ch04.qmd)
 - **improvement science**, [12](../chapters/ch01.qmd)
 - **instrumental use**, [10](../chapters/ch01.qmd)
@@ -147,7 +147,7 @@ These are the terms and commands in the index at the back of the book. Each page
 - **level of a dataset**, [134](../chapters/ch06.qmd)
 - **level-of-effort**, [91](../chapters/ch05.qmd)
 - **Likert scale**, [197](../chapters/ch09.qmd), [224](../chapters/ch10.qmd)
-- **`likertscale`**, [88](../chapters/ch05.qmd)
+- **`likertscale`**, [87](../chapters/ch05.qmd)
 - **linkage error**, [111](../chapters/ch06.qmd)
 - **literate programming**, [252](../chapters/ch12.qmd)
 - **`llmsieve`**, [299](../chapters/ch13.qmd)
@@ -250,7 +250,7 @@ These are the terms and commands in the index at the back of the book. Each page
 - **`statplot`**, [197](../chapters/ch09.qmd)
 - **streaming large files**, [73](../chapters/ch04.qmd)
 - **`suppress`**, [322](../chapters/ch14.qmd)
-- **`surveymap`**, [97](../chapters/ch05.qmd)
+- **`surveymap`**, [96](../chapters/ch05.qmd)
 - **`surveypull`**, [105](../chapters/ch05.qmd)
 - **`surveytracker`**, [87](../chapters/ch05.qmd)
 - **`svyset`**, [148](../chapters/ch07.qmd)

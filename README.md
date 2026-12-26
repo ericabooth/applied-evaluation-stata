@@ -70,7 +70,7 @@ The Google and Bing verification codes go in `_data/book.yml`.
 pages listed below. Each generated page starts with a `GENERATED` comment; edit the generator, the
 book, or `_data/`, never the page.
 
-Six files in `_data/` hold what the book's source cannot supply. The build stops when one of them no
+These files in `_data/` hold what the book's source cannot supply. The build stops when one of them no
 longer matches the book:
 
 | File | What it holds |
