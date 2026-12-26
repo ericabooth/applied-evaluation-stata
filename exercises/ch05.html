@@ -916,7 +916,7 @@ window.Quarto = {
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">`"`: char union[question]'"'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>  hours[question]:            How many hours do you usually work per week at..
 Are you a member of a union or employee association?</code></pre>
-<p>The <code>save</code> and <code>use</code> pair is the real test: the wording survived the round trip through the file. <code>char list</code> truncates long text on screen, so use the <code>`: char varname[slot]'</code> macro function with <code>display</code> when you need the full wording. The <code>confirm variable</code> line stops the loop if the codebook names a variable the export does not contain, which is how you catch a renamed field. The compound quotes (<code>`" "'</code>) keep a question that contains a quotation mark from breaking the command.</p>
+<p>The <code>save</code> and <code>use</code> pair shows that the wording is stored in the file. <code>char list</code> truncates long text on screen, so use the <code>`: char varname[slot]'</code> macro function with <code>display</code> when you need the full wording. The <code>confirm variable</code> line stops the loop if the codebook names a variable the export does not contain, which is how you catch a renamed field. The compound quotes (<code>`" "'</code>) keep a question that contains a quotation mark from breaking the command.</p>
 <p>A good answer covers these points:</p>
 <ul>
 <li>Every question variable has its wording in the same slot name, so a loop can read them all back.</li>

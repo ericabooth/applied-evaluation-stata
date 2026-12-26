@@ -982,7 +982,7 @@ window.Quarto = {
 {p}{cmd:. save data.dta, replace}{p_end}
 {p}{cmd:. dsload using data.dta, verify}{p_end}</code></pre>
 <p>Save the file as <code>dsload.sthlp</code> in the same folder as <code>dsload.ado</code>, on the ado-path, and type <code>help dsload</code>. The Viewer shows the title, the syntax line with the underlined abbreviations <code>c</code> and <code>v</code>, the description, and three example lines in command font, which you can select and paste into the Command window. Run them in that order and the last line loads the 74 cars.</p>
-<p>Two checks are worth making before you share the file. First, <code>type dsload.sthlp, smcl</code> renders the help file in the Results window, which catches broken SMCL tags without opening the Viewer:</p>
+<p>Check the file before you share it. <code>type dsload.sthlp, smcl</code> renders the help file in the Results window, which catches broken SMCL tags without opening the Viewer:</p>
 <pre class="text"><code>Syntax
 ------
 dsload using datafile, [controls(file) verify]
@@ -992,7 +992,7 @@ Example
 . sysuse auto, clear
 . save data.dta, replace
 . dsload using data.dta, verify</code></pre>
-<p>Second, run the example lines as a do-file in batch and confirm that they finish without an error. Both checks pass in Stata 16.1 and StataNow 19.5. In batch mode, <code>help</code> itself prints <code>request ignored because of batch mode</code>, so the Viewer check has to be done interactively.</p>
+<p>Then run the example lines as a do-file in batch and confirm that they finish without an error. Both checks pass in Stata 16.1 and StataNow 19.5. In batch mode, <code>help</code> itself prints <code>request ignored because of batch mode</code>, so the Viewer check has to be done interactively.</p>
 <p>If you want the example to run with one click, the SMCL directive <code>{stata dsload using data.dta, verify}</code> displays the command as a link that executes it. The <code>{cmd:}</code> form above is the one the book uses.</p>
 </div>
 </div>
@@ -1029,7 +1029,7 @@ Example
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The two distribution files are short. <code>stata.toc</code> lists the package, and <code>dsload.pkg</code> lists the files to copy:</p>
+<p>The distribution files are short. <code>stata.toc</code> lists the package, and <code>dsload.pkg</code> lists the files to copy:</p>
 <pre class="text"><code>* --- stata.toc ---
 v 3
 d Applied Evaluation tools (Booth &amp; Teas)
@@ -1062,7 +1062,7 @@ installation complete.
 *! dsload 1.0.0  load project controls + verify paths</code></pre>
 <p>The two <code>sysdir set</code> lines last until you close Stata, so restart it to get your own PLUS and PERSONAL folders back.</p>
 <p><code>which</code> shows that Stata found the copy in the clean PLUS folder, so the command that ran is the one the install just copied. Your four files should match the copies in <code>code/dsload</code> byte for byte if you typed them from the chapter. The local install was tested in Stata 16.1 and StataNow 19.5; the push to GitHub and the install from a raw URL depend on your repository and were not run for this answer.</p>
-<p>Two failures are common. If the folder has no <code>stata.toc</code>, <code>net install</code> stops with <code>r(601)</code>, which <code>ch15_examples.do</code> demonstrates. If you rerun the test without the last line, the second run finds the installed copy and <code>assert _rc == 111</code> fails, which is why the test uninstalls the package at the end.</p>
+<p>If the folder has no <code>stata.toc</code>, <code>net install</code> stops with <code>r(601)</code>, which <code>ch15_examples.do</code> demonstrates. If you rerun the test without the last line, the second run finds the installed copy and <code>assert _rc == 111</code> fails, which is why the test uninstalls the package at the end.</p>
 </div>
 </div>
 </div>
@@ -1112,7 +1112,7 @@ installation complete.
    2:      0.07 /        1 =       0.0730
    3:      6.42 /        1 =       6.4220</code></pre>
 <p>The loop took about 47 times as long as <code>gen</code> in both releases (5.716 / 0.121 and 6.422 / 0.136). At one million rows, the same machine gave ratios of 58 (Stata 16.1) and 60 (StataNow 19.5), so the ratio fell somewhat at five million rows. The loop’s time grew about in proportion to the rows (from 1.1 to 5.7 seconds in Stata 16.1), while <code>gen</code> grew a little faster than that (from 0.019 to 0.121 seconds). At times this small, <code>gen</code>’s figure is sensitive to memory allocation and to whatever else the machine is doing, so a single run gives the order of magnitude (about 50) and should not be read as a precise multiplier.</p>
-<p>Your times will differ with your machine and your Stata edition. The point to take from the comparison is that the loop stays tens of times slower at any size, and that a five-second step at 5 million rows becomes a minute at 50 million, which is when the choice of method starts to matter.</p>
+<p>Your times will differ with your machine and your Stata edition. The loop stays tens of times slower at any size, and a five-second step at 5 million rows becomes a minute at 50 million, which is when the choice of method starts to matter.</p>
 </div>
 </div>
 </div>
@@ -1255,7 +1255,7 @@ r(9);</code></pre>
 </tr>
 <tr class="odd">
 <td>Semantic version</td>
-<td><code>0.3.0</code>, in the header, the <code>.pkg</code> title, and the README</td>
+<td><code>0.3.0</code>, in the header and the README</td>
 </tr>
 </tbody>
 </table>

@@ -246,7 +246,7 @@ if 0 {   // DISPLAY-ONLY: belongs inside a webdoc or webdoc2 document
     webdoc put <hr>
     webdoc put Version $version, built $S_DATE.
     webdoc put Rebuild: git checkout $version, then
-    webdoc put run 600_report.do.
+    webdoc put webdoc2 600_report.do.
     webdoc close
 
 }   // end DISPLAY-ONLY footer stamp

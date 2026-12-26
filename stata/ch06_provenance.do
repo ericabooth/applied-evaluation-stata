@@ -79,8 +79,7 @@ file close `mh'
 * The first run makes the call the chapter prints.  A plain call on a folder
 * that already exists stops with error 602, so a rerun uses the rebuild
 * option, as the chapter says to do; rebuild also converts the raw files
-* again, which the combineall step below needs (replace refreshes the
-* numbered do-files as well).
+* again (replace refreshes the numbered do-files as well).
 mata: st_local("have_project", strofreal(direxists("TWCwages/01_raw")))
 if !`have_project' {
     projectbuilder TWCwages, data("drop")                        ///

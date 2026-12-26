@@ -891,7 +891,7 @@ window.Quarto = {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Your own scale is the real test. The worked version below uses <code>bg2</code>, a six-item survey of physicians’ attitudes toward the cost of care that Stata’s documentation uses for <code>factor</code>:</p>
+<p>Do the exercise with your own scale. The worked version below uses <code>bg2</code>, a six-item survey of physicians’ attitudes toward the cost of care that Stata’s documentation uses for <code>factor</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">webuse</span> bg2, <span class="kw">clear</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>alpha bg2cost1-bg2cost6, item</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>alpha bg2cost2-bg2cost6</span>
@@ -909,7 +909,7 @@ bg2cost6     |  568    +       0.6005        0.3357       0.3865
 -------------+--------------------------------------------------
 Test scale   |                                            0.4831</code></pre>
 <p>Four of the six items (<code>bg2cost1</code> to <code>bg2cost4</code>) have item-rest correlations below 0.30. The worst is <code>bg2cost1</code> at 0.13, and dropping it raises alpha only from 0.4831 to 0.4968, which <code>alpha bg2cost2-bg2cost6</code> confirms. The answer to the exercise is yes, alpha rises, but by so little that the drop does not repair the scale.</p>
-<p>Two other parts of the output show why. The <code>Sign</code> column shows that <code>alpha</code> reversed items 2 to 4 on its own. Their labels (“Cost is a major consideration”, “Determine cost of tests first”) point the opposite way from items 1, 5, and 6 (“Use all means regardless of cost”), so the reversal matches the wording. In the <code>factor</code> output, two factors stand out (eigenvalues 0.85 and 0.54, with the next at 0.02), and on the first factor items 1, 5, and 6 load positively while items 2 to 4 load negatively. The six items do not measure one thing well. This is the case in <a href="../chapters/ch07.html">Section 7.1.1</a> where every item is weak, so the fix is to rewrite the items, or to decide with the program team whether the questions measure more than one attitude. Pruning one item does not help. Both releases print the same numbers.</p>
+<p>The rest of the output shows why. The <code>Sign</code> column shows that <code>alpha</code> reversed items 2 to 4 on its own. Their labels (“Cost is a major consideration”, “Determine cost of tests first”) point the opposite way from items 1, 5, and 6 (“Use all means regardless of cost”), so the reversal matches the wording. In the <code>factor</code> output, two factors stand out (eigenvalues 0.85 and 0.54, with the next at 0.02), and on the first factor items 1, 5, and 6 load positively while items 2 to 4 load negatively. The six items do not measure one thing well. This is the case in <a href="../chapters/ch07.html">Section 7.1.1</a> where every item is weak, so the fix is to rewrite the items, or to decide with the program team whether the questions measure more than one attitude. Pruning one item does not help. Stata 16.1 and StataNow 19.5 print the same numbers.</p>
 <p>A good answer on your own scale covers these points:</p>
 <ul>
 <li>It lists each item with an item-rest correlation under 0.30, and compares the whole-scale alpha with the alpha after the worst item is dropped.</li>
@@ -959,7 +959,7 @@ Test scale   |                                            0.4831</code></pre>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">svy</span>: mean highbp</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>mean age</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">svy</span>: mean age</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The estimate lines from the run, in the order of the four commands (StataNow 19.5 layout):</p>
+<p>The estimate lines from the run, in the order of the commands (StataNow 19.5 layout):</p>
 <pre class="text"><code>Mean estimation                         Number of obs = 10,337
       highbp |   .4229467   .0048593      .4134215    .4324719
 Survey: Mean estimation
@@ -1095,7 +1095,7 @@ Estimated sample sizes:
             N =       352
   N per group =       176</code></pre>
 <p>The smallest total sample with 80 percent power for a three-point gain is 352, or 176 per arm. That is 52 people above the budgeted N = 300, about 17 percent more. The two releases agree. You can check the other direction with <code>power twomeans 50 53, sd(10) n(300)</code>, which returns the 0.7356 the chapter’s table shows.</p>
-<p>For the program director, the gap gives two options. The budget can grow by 52 participants, or the team can commit in the proposal to detecting a gain of about 3.2 points, the minimum detectable effect at N = 300 that <a href="../chapters/ch07.html">Section 7.4</a> reports. Both are defensible. Planning on 300 and describing the three-point effect as one the study “should detect” is not, because the study would miss a true three-point gain about one time in four.</p>
+<p>For the program director, the gap leaves a choice. The budget can grow by 52 participants, or the team can commit in the proposal to detecting a gain of about 3.2 points, the minimum detectable effect at N = 300 that <a href="../chapters/ch07.html">Section 7.4</a> reports. Both are defensible. Planning on 300 and describing the three-point effect as one the study “should detect” is not, because the study would miss a true three-point gain about one time in four.</p>
 </div>
 </div>
 </div>

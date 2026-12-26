@@ -252,9 +252,8 @@ di "FIGURE_EVENT_SAVED"
 *     there, so none of them is written to code/. The part returns to the
 *     starting folder at the end.
 *     The chapter's numbers come from peerpick 0.3.0 (24 December 2026) and
-*     its example file, and roisim 0.1.1. The repositories have no release
-*     tags, so the installs read the main branch, and you may have a newer
-*     release. The first check stops the file only if a copy is older. The
+*     its example file, and roisim 0.1.3. You may have a newer release of
+*     either. The first check stops the file only if a copy is older. The
 *     checks after it stop the file if one of the chapter's numbers changes.
 *==============================================================================*
 local home "`c(pwd)'"
@@ -265,7 +264,7 @@ cd "`tmp'/ch08_peerpick"
 
 * freeze: the releases the chapter's numbers come from, or newer ones
 if "`freeze'" != "0" {
-    foreach pv in "peerpick 0.3.0" "roisim 0.1.1" {
+    foreach pv in "peerpick 0.3.0" "roisim 0.1.3" {
         gettoken pkg ver : pv
         local ver = strtrim("`ver'")
         quietly findfile `pkg'.ado
@@ -343,7 +342,7 @@ if "`freeze'" != "0" {
     assert r(N) == 1
 }
 
-* the same comparison with one thing varied at a time
+* the same comparison under other settings
 peerpick spec, k(5 10 15) distance(all) dropone
 * freeze: thirty specifications, gap from 0.3 to 16.7, and the 16.7 only in
 * the one specification that drops percent Hispanic

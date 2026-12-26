@@ -861,7 +861,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Your own outcome is the real test. The worked version uses the industry of each woman in <code>nlsw88</code>, a categorical variable with 12 values, drawn first in the cluttered style of the left panel of Figure 9.1 and then stripped and sorted:</p>
+<p>Do the exercise with your own outcome. The worked version uses the industry of each woman in <code>nlsw88</code>, a categorical variable with 12 values, drawn first in the cluttered style of the left panel of Figure 9.1 and then stripped and sorted:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">* cluttered: the chapter's left-panel style</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">graph</span> hbar (percent), over(industry) <span class="co">///</span></span>
@@ -889,8 +889,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   |  Professional services   36.9 |
   |          Manufacturing   16.4 |
   | Wholesale/Retail trade   14.9 |</code></pre>
-<p>On the left, the bars come in code order, the reader has to compare bar ends against gridlines, and the legend has a single entry (“percent”) that repeats the axis title. On the right, the bars fall from professional services (36.9 percent) through manufacturing (16.4) and wholesale and retail trade (14.9) down to mining (0.2), and each bar shows its value, so the ranking reads from top to bottom with no legend and no axis. The listing confirms the order the chart shows. Both releases draw the same chart; Stata 16.1 capitalizes some value labels differently (“Professional Services” against “Professional services”).</p>
-<p>Two details matter. <code>graph hbar</code> leaves out the 14 women with a missing industry, so the check drops them before <code>contract</code> to compute the same denominator. And with a 0/1 or count outcome, <code>(percent)</code> and <code>(mean)</code> give different bars, so state in the axis title or caption what each bar measures.</p>
+<p>On the left, the bars come in code order, the reader has to compare bar ends against gridlines, and the legend has a single entry (“percent”) that repeats the axis title. On the right, the bars fall from professional services (36.9 percent) through manufacturing (16.4) and wholesale and retail trade (14.9) down to mining (0.2), and each bar shows its value, so the ranking reads from top to bottom with no legend and no axis. The listing confirms the order the chart shows. Stata 16.1 and StataNow 19.5 draw the same chart, though Stata 16.1 capitalizes some value labels differently (“Professional Services” against “Professional services”).</p>
+<p><code>graph hbar</code> leaves out the 14 women with a missing industry, so the check drops them before <code>contract</code> to compute the same denominator. And with a 0/1 or count outcome, <code>(percent)</code> and <code>(mean)</code> give different bars, so state in the axis title or caption what each bar measures.</p>
 <p>A good answer on your own data covers these points:</p>
 <ul>
 <li>The before and after charts use the same numbers, and only the non-data marks differ.</li>
@@ -1082,7 +1082,7 @@ ttl_exp: b =  0.461  95% CI -0.020 to  0.941  N = 1878</code></pre>
 <pre class="text"><code>before July 2024: 22.5
 from July 2024:   22.2</code></pre>
 <p>The chart still shows the dashed maroon line at July 2024 with the label “new intake process”, but the series now wanders around 22 days on both sides of it. The 0.3-day difference is noise, against the 4.3-day drop in Table 9.2. Both releases draw the same chart and print the same means.</p>
-<p>The point is that the annotation and the data are separate. The <code>xline()</code> and <code>text()</code> options draw wherever you tell them to, whatever the data show, so a chart can mark an intervention that changed nothing, and the reader’s eye will still look for a shift at the line. Check the claim the line invites with numbers, as Table 9.2 does, before the chart goes out, and check the date you typed in <code>xline()</code> against the program’s records.</p>
+<p>The annotation and the data are separate. The <code>xline()</code> and <code>text()</code> options draw wherever you tell them to, whatever the data show, so a chart can mark an intervention that changed nothing, and the reader’s eye will still look for a shift at the line. Check the claim the line invites with numbers, as Table 9.2 does, before the chart goes out, and check the date you typed in <code>xline()</code> against the program’s records.</p>
 </div>
 </div>
 </div>
@@ -1171,7 +1171,7 @@ from July 2024:   22.2</code></pre>
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Your own delivered figure is the real test. The worked version takes a common report exhibit, a pie chart of union members by industry, drawn from <code>nlsw88</code>, and redraws it as a sorted bar chart:</p>
+<p>Do the exercise with your own delivered figure. The worked version takes a common report exhibit, a pie chart of union members by industry, drawn from <code>nlsw88</code>, and redraws it as a sorted bar chart:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">* before: a pie of union members by industry</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">graph</span> pie <span class="cf">if</span> union == <span class="dv">1</span>, over(industry) name(pie, <span class="kw">replace</span>)</span>
@@ -1238,7 +1238,7 @@ from July 2024:   22.2</code></pre>
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Your own delivered report is the real test. The worked version below is an inventory of the seven figures in Chapter 9 (a full inventory would add its two tables), as if the chapter were a report delivered to a program team. Each message is a full sentence, and the last column records whether it passes the so-what test of <a href="../chapters/ch09.html">Section 9.6</a>: does the sentence tell the reader what to conclude or what to do?</p>
+<p>Do the exercise with your own delivered report. The worked version below is an inventory of the seven figures in Chapter 9 (a full inventory would add its two tables), as if the chapter were a report delivered to a program team. Each message is a full sentence, and the last column records whether it passes the so-what test of <a href="../chapters/ch09.html">Section 9.6</a>: does the sentence tell the reader what to conclude or what to do?</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 16%">

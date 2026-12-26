@@ -97,7 +97,7 @@ pre.stata-log code { color:#2B2F34; }
 .quiz-n { color:var(--teal); margin-right:.4rem; font-variant:small-caps; }
 .quiz-opts { padding-left:1.4rem; margin-bottom:.4rem; }
 .quiz-opts li { margin:.25rem 0; }
-.quiz-opts button { all:unset; cursor:pointer; padding:.1rem .4rem; border:1px solid transparent; }
+.quiz-opts button { all:unset; vertical-align:top; cursor:pointer; padding:.1rem .4rem; border:1px solid transparent; }
 .quiz-opts button:hover { border-color:var(--hair); background:var(--wash); }
 .quiz-opts button.right { background:var(--teal-pale); border-color:#9CC9BD; }
 .quiz-opts button.wrong { background:#F4ECEC; border-color:#D9B8B8; text-decoration:line-through; text-decoration-color:#9B2C2C80; }

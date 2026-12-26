@@ -1023,7 +1023,7 @@ installation complete.</code></pre>
 <pre class="text"><code>.../plus/f/fre.ado
 *! version 1.2.5  Ben Jann  01jun2015</code></pre>
 <p>If the second run installs the package again, the name in the list is probably a package name with no command of the same name, so <code>which</code> keeps failing. Check with <code>ado describe</code> which commands the package installed, and either guard on one of them or use the <code>capture findfile</code> form that <code>01_install.do</code> uses for <code>libjson</code>.</p>
-<p>Two follow-ups make the change useful to your team. Record the version line that <code>which</code> prints in the project’s version note, and copy the package’s files into <code>$root/ado</code> when you freeze the toolchain at the next milestone (<a href="../chapters/ch02.html">Section 2.3</a>). The guard checks only that a package is present. It does not check which version is present.</p>
+<p>To make the change useful to your team, record the version line that <code>which</code> prints in the project’s version note, and copy the package’s files into <code>$root/ado</code> when you freeze the toolchain at the next milestone (<a href="../chapters/ch02.html">Section 2.3</a>). The guard checks only that a package is present. It does not check which version is present.</p>
 </div>
 </div>
 </div>

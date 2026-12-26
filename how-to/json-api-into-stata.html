@@ -116,18 +116,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="../styles/site.css">
 <meta property="og:title" content="How do I read a JSON API into Stata? · Applied Program Evaluation Using Stata">
-<meta property="og:description" content="Load JSON from a web API into Stata as a dataset with one command, with a CDC county example that needs no key.">
+<meta property="og:description" content="Load JSON from a web API into Stata as a dataset, with a CDC county example that needs no key.">
 <meta property="og:image" content="https://ericabooth.github.io/applied-evaluation-stata/assets/img/social-card.jpg">
 <meta property="og:site_name" content="Applied Program Evaluation Using Stata">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <!-- seo:start -->
-<meta name="description" content="Load JSON from a web API into Stata as a dataset with one command, with a CDC county example that needs no key.">
+<meta name="description" content="Load JSON from a web API into Stata as a dataset, with a CDC county example that needs no key.">
 <link rel="canonical" href="https://ericabooth.github.io/applied-evaluation-stata/how-to/json-api-into-stata.html">
 <meta property="og:url" content="https://ericabooth.github.io/applied-evaluation-stata/how-to/json-api-into-stata.html">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ericabooth.github.io/applied-evaluation-stata/how-to/json-api-into-stata.html", "url": "https://ericabooth.github.io/applied-evaluation-stata/how-to/json-api-into-stata.html", "headline": "How do I read a JSON API into Stata?", "description": "Load JSON from a web API into Stata as a dataset with one command, with a CDC county example that needs no key.", "author": [{"@type": "Person", "@id": "https://ericabooth.github.io/applied-evaluation-stata/about/authors.html#eric-a.-booth", "name": "Eric A. Booth"}, {"@type": "Person", "@id": "https://ericabooth.github.io/applied-evaluation-stata/about/authors.html#elizabeth-teas", "name": "Elizabeth Teas"}], "isPartOf": {"@id": "https://ericabooth.github.io/applied-evaluation-stata/#website"}, "about": "Stata", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ericabooth.github.io/applied-evaluation-stata/"}, {"@type": "ListItem", "position": 2, "name": "Common questions", "item": "https://ericabooth.github.io/applied-evaluation-stata/how-to/index.html"}, {"@type": "ListItem", "position": 3, "name": "How do I read a JSON API into Stata?", "item": "https://ericabooth.github.io/applied-evaluation-stata/how-to/json-api-into-stata.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://ericabooth.github.io/applied-evaluation-stata/how-to/json-api-into-stata.html", "url": "https://ericabooth.github.io/applied-evaluation-stata/how-to/json-api-into-stata.html", "headline": "How do I read a JSON API into Stata?", "description": "Load JSON from a web API into Stata as a dataset, with a CDC county example that needs no key.", "author": [{"@type": "Person", "@id": "https://ericabooth.github.io/applied-evaluation-stata/about/authors.html#eric-a.-booth", "name": "Eric A. Booth"}, {"@type": "Person", "@id": "https://ericabooth.github.io/applied-evaluation-stata/about/authors.html#elizabeth-teas", "name": "Elizabeth Teas"}], "isPartOf": {"@id": "https://ericabooth.github.io/applied-evaluation-stata/#website"}, "about": "Stata", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ericabooth.github.io/applied-evaluation-stata/"}, {"@type": "ListItem", "position": 2, "name": "Common questions", "item": "https://ericabooth.github.io/applied-evaluation-stata/how-to/index.html"}, {"@type": "ListItem", "position": 3, "name": "How do I read a JSON API into Stata?", "item": "https://ericabooth.github.io/applied-evaluation-stata/how-to/json-api-into-stata.html"}]}]}</script>
 <!-- seo:end -->
 </head>
 
@@ -809,7 +809,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../how-to/index.html">Common questions</a></li><li class="breadcrumb-item"><a href="../how-to/json-api-into-stata.html">How do I read a JSON API into Stata?</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">How do I read a JSON API into Stata?</h1>
-<p class="subtitle lead">Turn a web request into a dataset with one command</p>
+<p class="subtitle lead">Turn a web request into a dataset with <code>webapi</code></p>
 </div>
 
 

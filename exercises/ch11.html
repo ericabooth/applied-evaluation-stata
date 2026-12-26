@@ -970,7 +970,7 @@ workbook matches the stored estimates</code></pre>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">\input</span>{output/ch11_wage_table.tex}</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">table</span>}</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">document</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Both versions compiled with <code>pdflatex</code> without errors. The table changed between the two seeds (key rows from the two generated files, side by side):</p>
+<p>Both versions compiled with <code>pdflatex</code> without errors. The table changed between the seeds (key rows from the generated files, side by side):</p>
 <pre class="text"><code>                        seed 20260704        seed 20261219
                      Dose only  + controls  Dose only  + controls
 Training hours          19.3       20.0        20.0       20.5
@@ -979,14 +979,14 @@ Female                           -308.6                 -129.2
 2024 cohort                       428.0                  732.9
 R-squared               0.089      0.394       0.092      0.361</code></pre>
 <p>The participant count stays at 900, because the simulation always draws 900 rows. Every coefficient moved, and the prose around the table compiled unchanged, so no number in the table came from the keyboard. The Excel tab changed with it: <code>B3</code> now contains the new <code>_b[hours]</code>.</p>
-<p>Two cautions follow from this. First, the coefficient on hours stayed near the true value of 22 in the simulation under both seeds, while the coefficient on <code>female</code> moved from about -309 to -129, so sampling noise is large for some terms even with 900 rows. Second, the typed sentence in your report is the part that does not update. If your prose says “about $20 per training hour,” check it after every rerun, or write the number into the text from the stored result, as <a href="../chapters/ch11.html">Section 11.2.1</a> does for the table. Stata 16.1 and StataNow 19.5 produced identical tables (16.1 skips the optional <code>etable</code> step).</p>
+<p>Read the change with care. The coefficient on hours stayed near the true value of 22 in the simulation under both seeds, while the coefficient on <code>female</code> moved from about -309 to -129, so sampling noise is large for some terms even with 900 rows. Also, the typed sentence in your report is the part that does not update. If your prose says “about $20 per training hour,” check it after every rerun, or write the number into the text from the stored result, as <a href="../chapters/ch11.html">Section 11.2.1</a> does for the table. Stata 16.1 and StataNow 19.5 produced identical tables (16.1 skips the optional <code>etable</code> step).</p>
 </div>
 </div>
 </div>
 </section>
 <section id="exercise-11.3" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-11.3">Exercise 11.3</h2>
-<p>In <code>ch11_googlesheets.do</code>, find the <code>value()</code> call that writes <code>N3</code>, and add a <code>formula()</code> call beside it that computes the same mean from the uninsured column in the Sheet, for example <code>cell(O3) formula("=ROUND(AVERAGE(H2:H52),1)")</code>. Edit an uninsured rate in column&nbsp;H in the browser, and confirm that <code>O3</code> updates while <code>N3</code> stays as written.</p>
+<p>In <code>ch11_googlesheets.do</code>, find the <code>value()</code> call that writes <code>N3</code>, and add a <code>formula()</code> call beside it that computes the same mean from the uninsured column in the Sheet, for example <code>cell(O3) formula("=ROUND(AVERAGE(H2:H52),1)")</code>. Raise an uninsured rate in column&nbsp;H by 10 points in the browser, and confirm that <code>O3</code> updates while <code>N3</code> stays as written.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1025,7 +1025,7 @@ R-squared               0.089      0.394       0.092      0.361</code></pre>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    formula(<span class="st">"=ROUND(AVERAGE(H2:H52),1)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Right after the run, <code>N3</code> and <code>O3</code> should show the same number. From the same CSV, Stata computes a mean of 8.7666666, which rounds to 8.8 (Exercise 11.5), and the Sheet’s <code>AVERAGE</code> of <code>H2:H52</code> averages the same 51 exported rows.</p>
 <p>Now edit one rate in column H in the browser. For example, change Texas from 18.8 to 12.0. <code>O3</code> recomputes at once; with Texas at 12.0 the rounded mean is 8.6, the value Stata computes for the same change in Exercise 11.6. <code>N3</code> stays at 8.8, because <code>value()</code> wrote a number and the Sheet has no link from that cell to column H.</p>
-<p>The two cells mean different things. <code>N3</code> is a snapshot of what the do-file computed on its own data at build time, and it changes only when the do-file runs again. <code>O3</code> tracks whatever is in column H now, including a hand edit nobody reviewed. That is the trade-off in <a href="../chapters/ch11.html">Section 11.3.3</a>: use <code>formula()</code> for a cell that should follow the team’s edits, and <code>value()</code> for a figure that must match the analysis. Placing them side by side also gives the team a quick check: if <code>N3</code> and <code>O3</code> disagree, someone has changed column H since the last build.</p>
+<p>The cells mean different things. <code>N3</code> is a snapshot of what the do-file computed on its own data at build time, and it changes only when the do-file runs again. <code>O3</code> tracks whatever is in column H now, including a hand edit nobody reviewed. That is the trade-off in <a href="../chapters/ch11.html">Section 11.3.3</a>: use <code>formula()</code> for a cell that should follow the team’s edits, and <code>value()</code> for a figure that must match the analysis. Placing them side by side also gives the team a quick check: if <code>N3</code> and <code>O3</code> disagree, someone has changed column H since the last build.</p>
 </div>
 </div>
 </div>

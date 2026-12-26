@@ -881,7 +881,7 @@ div.csl-indent {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Your own reporting file is the real test. The worked version below uses <code>laus_state_unemployment.dta</code>, which is stored in the <code>clean</code> folder of the companion code: the BLS monthly unemployment rate (<code>urate</code>) for three states (<code>statefips</code>), 2016m1 onward. Run it with <code>code</code> as the working folder.</p>
+<p>Do the exercise with your own reporting file. The worked version below uses <code>laus_state_unemployment.dta</code>, which is stored in the <code>clean</code> folder of the companion code: the BLS monthly unemployment rate (<code>urate</code>) for three states (<code>statefips</code>), 2016m1 onward. Run it with <code>code</code> as the working folder.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> <span class="st">"clean/laus_state_unemployment.dta"</span>, <span class="kw">clear</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">* how many panels should draw: sites with at least one outcome value</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">egen</span> byte site_tag = tag(statefips) <span class="cf">if</span> !missing(urate)</span>
@@ -969,7 +969,7 @@ Bexar (San Antonio) |         2          3 |         5
             Lubbock |         5          0 |         5
 Tarrant (Ft. Worth) |         2          3 |         5
     Travis (Austin) |         2          3 |         5</code></pre>
-<p>The added counties do not repeat the spike. In Hidalgo and Lubbock the first quarter falls in every year (an average fall of about 6.0 and 6.7 percent from the fourth quarter), and their high point each year is the fourth quarter. Among the original six, Harris and Dallas spike in all five years, with first-quarter gains of about 11 and 7 percent; Bexar, Tarrant, and Travis spike in three of five; and El Paso, the faintest in the book’s figure, spikes in two. The new panels look like El Paso. The bonus spike appears to be a feature of the large corporate labor markets, and a reader of an eight-panel wall should not assume it describes every county. Both Stata releases gave the same counts and percentages.</p>
+<p>The added counties do not repeat the spike. In Hidalgo and Lubbock the first quarter falls in every year (an average fall of about 6.0 and 6.7 percent from the fourth quarter), and their high point each year is the fourth quarter. Among the original six, Harris and Dallas spike in all five years, with first-quarter gains of about 11 and 7 percent; Bexar, Tarrant, and Travis spike in three of five; and El Paso, the faintest in the book’s figure, spikes in two. The new panels look like El Paso. The bonus spike appears to be a feature of the large corporate labor markets, and a reader of an eight-panel wall should not assume it describes every county. Stata 16.1 and StataNow 19.5 gave the same counts and percentages.</p>
 </div>
 </div>
 </div>
@@ -1063,7 +1063,7 @@ skipped: 48453:2026q3 48453:2026q4 48201:2026q3 48201:2026q4 ...
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Remove two things from the loop: the word <code>capture</code> and the line <code>if _rc continue</code>. Then set the year range so it reaches a quarter that has not posted (on our test date that was 2026q3), and read the last lines of the log.</p>
+<p>Remove the word <code>capture</code> and the line <code>if _rc continue</code> from the loop. Then set the year range so it reaches a quarter that has not posted (on our test date that was 2026q3), and read the last lines of the log.</p>
 </div>
 </div>
 </div>
@@ -1171,7 +1171,7 @@ r(603);</code></pre>
 <li>The white center falls at the middle of the range, about 10.9 percent, not at the mean of the state rates, 8.8. States near 11 percent, such as South Carolina and Tennessee, are close to white, and a reader may take white to mean “typical” when it means “halfway between the lowest and highest state”.</li>
 <li>Under <code>blues</code>, only the high end stood out. Under <code>rdbu</code>, the low end gets equal visual weight, which suits a question about both tails but not one about where uninsured rates are highest.</li>
 </ul>
-<p>(Versions 0.1.8 and earlier passed only the first five colors of the ramp to the map, so the map ran from dark red to white and Texas came out near white. Check your version with <code>which googlechart</code>.)</p>
+<p>(If Texas comes out near white, your copy is older than 0.1.9. Check it with <code>which googlechart</code>, then update.)</p>
 <p>In general, a diverging scheme suits data with a meaningful middle, such as a change score centered on zero, and the center of the ramp should mark that middle. For uninsured rates, where darker should mean more of the problem, <code>blues</code> is the better choice. Open the page and compare the legend with two states whose values you know before you send it.</p>
 </div>
 </div>
@@ -1323,7 +1323,7 @@ blues #08306b vs white: 12.76</code></pre>
 </div>
 <div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Reread the three decisions in <a href="../chapters/ch10.html">Section 10.7</a>: who reruns, on what trigger, and what gets archived. To find the one line, ask what you would have to edit to add next quarter, and check the figure title as well as the loop.</p>
+<p>Reread the decisions in <a href="../chapters/ch10.html">Section 10.7</a>: who reruns, on what trigger, and what gets archived. To find the one line, ask what you would have to edit to add next quarter, and check the figure title as well as the loop.</p>
 </div>
 </div>
 </div>

@@ -834,7 +834,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="what-you-need">What you need</h2>
 <ul>
 <li><strong>Stata 16 or later.</strong> The few blocks that need a newer release are marked on the chapter pages. Each companion do-file sets a <code>version</code> near its top, from 16 to 18: run it on that release or a newer one.</li>
-<li><strong>Stata 17 or later</strong> for three of our packages: <code>googlechart</code>, <code>googlesheets</code>, and <code>sparkta2</code>. The control file <code>00_control.do</code> declares Stata 18. To run it on Stata 16 or 17, change its <code>version</code> and <code>set scheme</code> lines as Chapter 2 shows.</li>
+<li><strong>Stata 17 or later</strong> for <code>googlechart</code>, <code>googlesheets</code>, and <code>sparkta2</code>. The control file <code>00_control.do</code> declares Stata 18. To run it on Stata 16 or 17, change its <code>version</code> and <code>set scheme</code> lines as Chapter 2 shows.</li>
 <li><strong>Python 3</strong> only for the chapters that call it (see <a href="#python">Python</a> below).</li>
 <li><strong>An internet connection</strong> for the blocks that download data.</li>
 </ul>
@@ -869,7 +869,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="python" class="level2">
 <h2 class="anchored" data-anchor-id="python">Python</h2>
-<p>Two kinds of tools in the book use Python, with different requirements.</p>
+<p>What Python must provide depends on the tool.</p>
 <ul>
 <li><strong>Stata’s built-in Python integration</strong> (<code>dashboardbuilder</code>, <code>driftcheck</code>, and the streaming example in Chapter 4). Type <code>python query</code> to see which interpreter Stata uses. The interpreter must be a shared-library build; if it fails to load, point Stata at a working one with <code>python set exec</code>. Chapter 4’s sieve also needs <code>pip install ijson</code> in that Python.</li>
 <li><strong>A <code>python3</code> on the system path, or <code>python</code> on Windows</strong> (<code>webapi</code> and <code>googlesheets</code>). The only requirement is that <code>shell python3 --version</code> prints a version. On Windows, type <code>shell python --version</code>. <code>webapi</code> needs nothing beyond Python’s standard library; <code>googlesheets</code> builds its own private environment on first run.</li>

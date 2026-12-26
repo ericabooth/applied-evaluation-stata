@@ -846,7 +846,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Compare two numbers: the <code>Obs</code> column of <code>codebook, compact</code> for your variable and the total that <code>display _N</code> prints. If they differ, <code>misstable summarize</code> shows how many values are missing.</p>
+<p>Compare the <code>Obs</code> column of <code>codebook, compact</code> for your variable with the total that <code>display _N</code> prints. If they differ, <code>misstable summarize</code> shows how many values are missing.</p>
 </div>
 </div>
 </div>
@@ -862,7 +862,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Load your export, run the compact codebook on every variable, and print the number of observations in the file. Any variable whose <code>Obs</code> is smaller than that total has missing values. Your own export is the real test. The worked version below uses Stata’s <code>auto</code> data, which ships with Stata, so you can see what a gap looks like:</p>
+<p>Load your export, run the compact codebook on every variable, and print the number of observations in the file. Any variable whose <code>Obs</code> is smaller than that total has missing values. Do the exercise with your own export. The worked version below uses Stata’s <code>auto</code> data, which ships with Stata, so you can see what a gap looks like:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> auto, <span class="kw">clear</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">codebook</span>, compact</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"Observations in the file: "</span> _N</span>
@@ -876,7 +876,7 @@ mpg            74     21   21.2973    12     41  Mileage (mpg)
 rep78          69      5  3.405797     1      5  Repair record 1978
 ...
 Observations in the file: 74</code></pre>
-<p><code>misstable summarize</code> confirms that <code>rep78</code> has 5 missing values (<code>Obs=.</code> is 5). A repair-record average built on this variable describes 69 cars, and any table that reports it should say so. Stata 16.1 prints the labels with slightly different capitalization, and the counts are the same in both releases.</p>
+<p><code>misstable summarize</code> confirms that <code>rep78</code> has 5 missing values (<code>Obs=.</code> is 5). A repair-record average built on this variable describes 69 cars, and any table that reports it should say so. Stata 16.1 prints the labels with slightly different capitalization, and the counts are the same in StataNow 19.5.</p>
 <p>On your own export, follow these steps for the row you chose:</p>
 <ul>
 <li>If <code>Obs</code> equals <code>_N</code>, the column is complete, and you can build on it.</li>
@@ -934,7 +934,7 @@ wage       2246    967  7.766949  1.004952  40.74659  Hourly wage
   15</code></pre>
 <p><code>tenure</code> has 259 distinct values. The maximum, 25.91667, is 311 months divided by 12, and every value of <code>tenure</code> times 12 is a whole number. The variable records whole months of job tenure and expresses them in years, so a range of 0 to about 26 years allows up to 312 distinct values, of which 259 occur in the sample. If your guess was far off, the lesson is to read the unit of a variable before you assume it.</p>
 <p>The <code>Obs</code> column shows 2,231 for <code>tenure</code> against 2,246 for <code>wage</code>. The gap of 15 is the number of women with no recorded tenure, and <code>count if missing(tenure)</code> confirms it. <code>misstable summarize</code> shows that <code>tenure</code> is one of six variables with missing values in this file (<code>union</code> has the most, 368). Any statistic that uses <code>tenure</code>, including a regression with <code>tenure</code> on the right-hand side, drops those 15 women, so it describes 2,231 women instead of the 2,246 the file contains. Report that count with the result.</p>
-<p>Stata 16.1 ships an older copy of <code>nlsw88</code> with lowercase labels (<code>job tenure (years)</code>), as <a href="../chapters/ch01.html">Section 1.3.1</a> notes. The counts are identical in both releases.</p>
+<p>Stata 16.1 ships an older copy of <code>nlsw88</code> with lowercase labels (<code>job tenure (years)</code>), as <a href="../chapters/ch01.html">Section 1.3.1</a> notes. The counts are the same in StataNow 19.5.</p>
 </div>
 </div>
 </div>
@@ -970,7 +970,7 @@ wage       2246    967  7.766949  1.004952  40.74659  Hourly wage
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Put the county codes in a loop around the chapter’s four commands. The <code>assert</code> line stops the run if the <code>keep</code> line leaves anything other than one row, and the short <code>sleep</code> paces the requests to the BLS server (<a href="../chapters/ch03.html">Section 3.2</a> explains why):</p>
+<p>Put the county codes in a loop around the chapter’s commands. The <code>assert</code> line stops the run if the <code>keep</code> line leaves anything other than one row, and the short <code>sleep</code> paces the requests to the BLS server (<a href="../chapters/ch03.html">Section 3.2</a> explains why):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> url <span class="st">"https://data.bls.gov/cew/data/api"</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">foreach</span> fips <span class="cf">in</span> <span class="dv">48453</span> <span class="dv">48201</span> <span class="dv">48141</span> {</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">import</span> delimited <span class="st">"</span><span class="va">`url'</span><span class="st">/2023/1/area/</span><span class="va">`fips'</span><span class="st">.csv"</span>, <span class="co">///</span></span>
@@ -986,7 +986,7 @@ wage       2246    967  7.766949  1.004952  40.74659  Hourly wage
         48201            1900
         48141             874</code></pre>
 <p>Harris County (Houston) has the highest average of the three, at $1,900 a week, slightly above Travis County (Austin) at $1,862. El Paso County averages $874, less than half the Harris figure. These are the values the BLS returned when we ran the code. The BLS revises recent quarters, so a later pull can differ by a few dollars.</p>
-<p>Two cautions apply to how you describe the numbers. The QCEW counts jobs covered by unemployment insurance, so the figure is an average wage per job, and it does not describe what residents earn (<a href="../chapters/ch01.html">Section 1.5</a>). And a county with a lower average wage may have a different mix of industries, so the gap describes the local job market without explaining it. <a href="../chapters/ch03.html">Section 3.6</a> extends the same commands to a five-county comparison.</p>
+<p>Take care in how you describe the numbers. The QCEW counts jobs covered by unemployment insurance, so the figure is an average wage per job, and it does not describe what residents earn (<a href="../chapters/ch01.html">Section 1.5</a>). And a county with a lower average wage may have a different mix of industries, so the gap describes the local job market without explaining it. <a href="../chapters/ch03.html">Section 3.6</a> extends the same commands to a five-county comparison.</p>
 </div>
 </div>
 </div>
@@ -1159,7 +1159,7 @@ no potential problems in dataset .../auto.dta</code></pre>
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Your map is about your own role, so there is no single right answer. The example below uses the rural-reach program from this chapter. Its three parts follow the literature in <a href="../chapters/ch01.html">Section 1.4</a>.</p>
+<p>Your map is about your own role, so there is no single right answer. The example below uses the rural-reach program from this chapter. It follows the literature in <a href="../chapters/ch01.html">Section 1.4</a>.</p>
 <p><strong>Example map: embedded evaluator for a youth program with five host sites</strong></p>
 <p><em>Intended users and their decision (utilization-focused evaluation, Patton).</em> The next deliverable is the rural-reach exhibit. Its intended users are the program officer at the foundation and the program director. They decide, at the board meeting whose packet closes on Wednesday, where next year’s host sites go. The director also uses the exhibit to decide which site managers get recruitment help this fall. The use I expect is instrumental (a site decision). I also expect conceptual use: the board starts to read a shortfall as a siting question instead of a recruitment failure.</p>
 <p><em>Problem of practice (research-practice partnerships, Coburn and Penuel).</em> The program is organized around one problem the staff named themselves: rural students in the region enroll at lower rates than suburban students who live near a host site. My analyses are chosen because they bear on that problem. A question that does not bear on it (for example, a comparison of satisfaction scores across sites) goes on a later list.</p>

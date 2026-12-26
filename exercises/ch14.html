@@ -903,7 +903,7 @@ window.Quarto = {
 distinct cells: 115
 . count if k &lt; 5
   56</code></pre>
-<p>Eleven of the 2,246 people are one of a kind on these four columns, and 56 are in cells of fewer than five. The two releases of Stata give the same counts. State the result the way Section 14.1.1 does: 11 records have unique combinations of these four fields within this file, and naming any of them would also take outside information and knowledge that the person is in the file.</p>
+<p>Eleven of the 2,246 people are one of a kind on these four columns, and 56 are in cells of fewer than five. Stata 16.1 and StataNow 19.5 give the same counts. State the result the way Section 14.1.1 does: 11 records have unique combinations of these four fields within this file, and naming any of them would also take outside information and knowledge that the person is in the file.</p>
 <p>A good answer to this exercise covers these points:</p>
 <ul>
 <li>The four columns are listed by name, with a sentence on why a partner could hold each one.</li>
@@ -1066,7 +1066,7 @@ graduates 2  -&gt;  nongraduates 15
 graduates 3  -&gt;  nongraduates 14
 graduates 4  -&gt;  nongraduates 13</code></pre>
 <p>Now blank the nongraduate cell as well. The column shows two blanks and a total of 17. A reader who knows the rule knows the graduate cell is a primary blank (1 to 4) and that the two cells sum to 17, so four splits remain possible, from 1 and 16 to 4 and 13. The reader can bound the graduate cell but cannot recover it, and the leak through the column total is closed.</p>
-<p>Check the other direction before you call the table safe. The graduate row also prints a total (39), with mining 0 and manufacturing 33 visible, so the two graduate blanks in agriculture and construction sum to 6. Each is between 1 and 4, which leaves three possible splits (2 and 4, 3 and 3, 4 and 2), so the row does not recover either cell. This row check is the reason the chapter says <code>suppress</code> protects one grouping dimension per run and a two-way table with both sets of totals needs a run in each direction.</p>
+<p>Check the other direction before you call the table safe. The graduate row also prints a total (39), with mining 0 and manufacturing 33 visible, so the two graduate blanks in agriculture and construction sum to 6. Each is between 1 and 4, which leaves three possible splits (2 and 4, 3 and 3, 4 and 2), so the row does not recover either cell. This row check is the reason the chapter says <code>suppress</code> protects one grouping dimension per run and a two-way table with both sets of totals needs a run in each direction. Two runs together still do not make a two-way table safe, because a reader can combine row and column totals; use software built for two-way suppression before you publish both sets.</p>
 </div>
 </div>
 </div>
@@ -1234,7 +1234,7 @@ Cells with one sensitive value (l=1):        38  (attribute-disclosure risk)</co
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The worked examples build two products from <code>nlsw88</code>: a record-level file scanned on four quasi-identifiers and coarsened, and the goods-producing cross-tabulation. The row below covers both. Two numbers in it come from runs made for this answer: the file’s <code>datasignature</code>, which identifies the file version, and the scan after coarsening industry to three groups.</p>
+<p>The worked examples build two products from <code>nlsw88</code>: a record-level file scanned on four quasi-identifiers and coarsened, and the goods-producing cross-tabulation. The row below covers both. The file’s <code>datasignature</code>, which identifies the file version, and the scan after coarsening industry to three groups come from runs made for this answer.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">datasignature</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">recode</span> industry (<span class="dv">1</span>/<span class="dv">4</span>=<span class="dv">1</span> <span class="st">"Goods"</span>) (<span class="dv">5</span>/<span class="dv">11</span>=<span class="dv">2</span> <span class="st">"Services"</span>) (<span class="dv">12</span>=<span class="dv">3</span> <span class="st">"Public"</span>), <span class="kw">gen</span>(ind3)</span>

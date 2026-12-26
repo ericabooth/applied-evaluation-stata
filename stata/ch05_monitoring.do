@@ -231,7 +231,7 @@ di "CARELESS_SCREEN_OK"
 
 *==============================================================================*
 * (g) reachcheck demo: sample composition vs supposed frame margins
-*     Printed in ch05 "The one-line frame comparison".
+*     Printed in ch05 "A quick frame comparison".
 *==============================================================================*
 adopath ++ "`c(pwd)'/reachcheck"
 sysuse nlsw88, clear

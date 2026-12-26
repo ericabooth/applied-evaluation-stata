@@ -83,7 +83,7 @@ export delimited using staff_edited.csv, nolabel quote replace
 *    it names q4 (renamed) and q4_manage/overworked (added).
 *------------------------------------------------------------------------------*
 import delimited using staff_edited.csv, varnames(1) ///
-    case(preserve) bindquote(strict) clear
+    case(preserve) bindquote(strict) asdouble clear
 do staff_relabel
 
 * confirm the round-trip restored the labels on the columns that kept their names
