@@ -1261,7 +1261,7 @@ n \;\ge\; \frac{M\, r^{\ast}}{1 - r^{\ast}} .
 <span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>  |    <span class="dv">6</span>   <span class="dv">377</span>   <span class="fl">0.398</span>   <span class="fl">0.407</span>     <span class="fl">0.367</span>     <span class="fl">0.447</span>   <span class="fl">0.960</span>      <span class="dv">1</span> |</span>
 <span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>  |   <span class="dv">39</span>   <span class="dv">348</span>   <span class="fl">0.457</span>   <span class="fl">0.462</span>     <span class="fl">0.420</span>     <span class="fl">0.505</span>   <span class="fl">0.316</span>      <span class="dv">0</span> |</span>
 <span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>  +---------------------------------------------------------------+</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Fourth, list the small sites from the raw bottom five as the scorecard will show them:</p>
+<p>Fourth, list the evaluator’s working columns for the small sites from the raw bottom five. The board’s copy leaves out the raw rate and the probability for sites 24 and 48, which are pooled:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sort</span> site</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">list</span> site n raw_c eb_c eb_c_lb eb_c_ub pb_c status <span class="co">///</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> inlist(site, <span class="dv">24</span>, <span class="dv">48</span>, <span class="dv">8</span>), noobs</span>
@@ -1343,7 +1343,7 @@ n \;\ge\; \frac{M\, r^{\ast}}{1 - r^{\ast}} .
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(M = 25.87\)</span>, so <span class="math inline">\(n \ge 25.87 \times 0.8/0.2 = 103.47\)</span>, and the smallest whole caseload is 104.</p>
+<p><span class="math inline">\(M = 25.87\)</span>, so <span class="math inline">\(n \ge 25.87 \times 0.8/0.2 = 103.48\)</span>, and the smallest whole caseload is 104.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>rateshrink, success(y_comp) denominator(n) <span class="kw">generate</span>(tmp) minrel(<span class="fl">0.8</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> r(minn)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">count</span> <span class="cf">if</span> n &lt; r(minn)</span>

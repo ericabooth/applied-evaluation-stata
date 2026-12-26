@@ -11,10 +11,9 @@
 * suppress, synthgen, and rawsweep first on the ado-path; without those
 * folders, the installed copies run.
 *
-* Prerequisites (once), from the authors' GitHub as 01_install.do does:
-*   local gh "https://raw.githubusercontent.com/ericabooth"
+* Prerequisites (once; 01_install.do installs all three):
 *   foreach p in riskscan suppress synthgen {
-*       net install `p', from("`gh'/`p'-stata-public/main/") replace
+*       ssc install `p', replace
 *   }
 *   rawsweep is in code/rawsweep (part 8 puts that folder on the ado-path).
 *
@@ -65,7 +64,7 @@ preserve
 restore
 
 *--- 3b. The packaged command reproduces the hand computation ----------------*
-* riskscan installs from the authors' GitHub (01_install.do). It runs on the
+* riskscan is on SSC (01_install.do installs it). It runs on the
 * person-level file, so it comes after the restore above.
 * These counts are for industry. For Exercise 2, change industry to
 * occupation here and in the egen line of part 1, and delete the assert.
@@ -134,7 +133,7 @@ di "--- SUPPRESSION SOURCE TABLE (collgrad x goods industry) ---"
 tabulate collgrad industry if industry<=4
 
 * Demonstrate primary + complementary suppression with a tiny algorithm on the
-* 2x4 goods table. Threshold: blank positive cells < 5 (primary). Then, in any row or
+* 2x4 goods table. Threshold: blank positive cells < 5 (primary). Then, in any
 * column that has exactly one blank against a visible total, blank a second cell
 * (complementary) so the total can no longer be differenced to the hidden value.
 preserve

@@ -827,7 +827,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Every package below is free. The companion <code>01_install.do</code> installs all of the packages the companion code calls. The chapters line on each card lists the chapters and worked appendices (D to F) that use the package. Appendix C describes all of the authors’ packages.</p>
+<p>Every package below is free. The companion <code>01_install.do</code> installs all of the packages the companion code calls. If SSC does not list one of them yet, that file installs it from the authors’ GitHub instead. The chapters line on each card lists the chapters and worked appendices (D to F) that use the package. Appendix C describes all of the authors’ packages.</p>
 <section id="the-authors-packages-on-ssc" class="level2">
 <h2 class="anchored" data-anchor-id="the-authors-packages-on-ssc">The authors’ packages on SSC</h2>
 <p>Install with <code>ssc install &lt;name&gt;</code>.</p>
@@ -842,7 +842,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="googlechart"><code>googlechart</code></h3>
 <p>Fourteen interactive chart types from one command.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install googlechart</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch10.html">10</a>, <a href="../chapters/ch12.html">12</a></p>
+<p>Chapters: <a href="../chapters/ch10.html">10</a>, <a href="../chapters/ch12.html">12</a><br>
+Needs Stata 17 or later. The pages load Google’s chart library, so a reader needs an internet connection to open them.</p>
 </section>
 <section id="statashiny" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="statashiny"><code>statashiny</code></h3>
@@ -916,98 +917,130 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install importr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch04.html">4</a></p>
 </section>
+<section id="peerpick" class="level3 pkg-card">
+<h3 class="anchored" data-anchor-id="peerpick"><code>peerpick</code></h3>
+<p>Pick a comparison group for one unit by any of 10 methods, compare the methods in one table, and check the choice with a balance table, a specification curve, placebo gaps, and a stability check.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install peerpick</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch08.html">8</a>, <a href="../chapters/appe.html">Appendix E</a><br>
+<code>ssc install peerpick, all</code> also copies the example county data.</p>
+</section>
+<section id="datadeposit" class="level3 pkg-card">
+<h3 class="anchored" data-anchor-id="datadeposit"><code>datadeposit</code></h3>
+<p>Archive-style folders of data, codebook, and setup scripts that open the same way in Stata, R, Python, and Excel.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install datadeposit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch15.html">15</a><br>
+The <a href="https://github.com/ericabooth/datadeposit">repository</a> contains the R and Python packages.</p>
+</section>
+<section id="tripcheck" class="level3 pkg-card">
+<h3 class="anchored" data-anchor-id="tripcheck"><code>tripcheck</code></h3>
+<p>Plant one defect at a time in a dataset, or one fault at a time in a do-file or an ado-file, rerun your checks, and report which ones they caught and which they missed.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install tripcheck</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch13.html">13</a>, <a href="../chapters/ch15.html">15</a></p>
+</section>
+<section id="driftcheck" class="level3 pkg-card">
+<h3 class="anchored" data-anchor-id="driftcheck"><code>driftcheck</code></h3>
+<p>Save checked answers, numbers, estimates, weights, files, or code as a reference dataset with a checksum, and stop a later run that departs from it by more than a limit you set.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install driftcheck</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch13.html">13</a>, <a href="../chapters/appf.html">Appendix F</a><br>
+<code>ssc install driftcheck, all</code> also copies the example files, including the two that Chapter 13 uses. Needs Python linked to Stata, with no extra Python packages.</p>
+</section>
+<section id="googlesheets" class="level3 pkg-card">
+<h3 class="anchored" data-anchor-id="googlesheets"><code>googlesheets</code></h3>
+<p>Read, write, format, and chart Google Sheets from Stata.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install googlesheets</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch11.html">11</a><br>
+Needs Stata 17 or later and a one-time Google sign-in.</p>
+</section>
+<section id="dashboardbuilder" class="level3 pkg-card">
+<h3 class="anchored" data-anchor-id="dashboardbuilder"><code>dashboardbuilder</code></h3>
+<p>Self-contained KPI dashboards with tiles, tabs, a benchmark selector, and per-panel CSV and PNG export, without a CDN.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install dashboardbuilder</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch12.html">12</a><br>
+Chapter 12 needs version 1.3.5 or later.</p>
+</section>
 </div>
 </section>
 <section id="the-13-packages-built-for-the-book" class="level2">
 <h2 class="anchored" data-anchor-id="the-13-packages-built-for-the-book">The 13 packages built for the book</h2>
-<p>Each has its own <code>-stata-public</code> repository with tests and help; four are on SSC as well.</p>
+<p>All 13 are on SSC. Install with <code>ssc install &lt;name&gt;</code>.</p>
 <div class="pkg-grid">
 <section id="projectbuilder" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="projectbuilder"><code>projectbuilder</code></h3>
 <p>Scaffold the project layout of Chapter 2.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install projectbuilder</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install projectbuilder</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch02.html">2</a>, <a href="../chapters/ch06.html">6</a></p>
 </section>
 <section id="combineall" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="combineall"><code>combineall</code></h3>
 <p>Append, merge, or convert a whole folder, with vintage-aware harmonization.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install combineall</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install combineall</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch03.html">3</a>, <a href="../chapters/ch04.html">4</a>, <a href="../chapters/ch06.html">6</a></p>
 </section>
 <section id="datadictionary" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="datadictionary"><code>datadictionary</code></h3>
 <p>The over-time data codebook: per-wave statistics, missingness, value-label changes, Excel export.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install datadictionary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install datadictionary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch05.html">5</a>, <a href="../chapters/ch06.html">6</a>, <a href="../chapters/ch13.html">13</a></p>
 </section>
 <section id="reshapehelper" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="reshapehelper"><code>reshapehelper</code></h3>
 <p>Diagnose the data and suggest the likely reshape command.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install reshapehelper</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install reshapehelper</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Chapters: <a href="../chapters/ch06.html">6</a></p>
 </section>
 <section id="cxchangelog" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="cxchangelog"><code>cxchangelog</code></h3>
 <p>Cross-wave survey codebooks.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install cxchangelog, <span class="co">///</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/cxchangelog-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch05.html">5</a> · <a href="https://github.com/ericabooth/cxchangelog-stata-public">repository</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install cxchangelog</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch05.html">5</a></p>
 </section>
 <section id="undummy" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="undummy"><code>undummy</code></h3>
 <p>Recombine one-hot columns into one categorical variable.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install undummy, <span class="co">///</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/undummy-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch05.html">5</a> · <a href="https://github.com/ericabooth/undummy-stata-public">repository</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install undummy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch05.html">5</a></p>
 </section>
 <section id="rateshrink" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="rateshrink"><code>rateshrink</code></h3>
 <p>Empirical-Bayes rate stabilization with reliability and reporting floors.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install rateshrink, <span class="co">///</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/rateshrink-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch07.html">7</a>, <a href="../chapters/ch15.html">15</a> · <a href="https://github.com/ericabooth/rateshrink-stata-public">repository</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install rateshrink</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch07.html">7</a>, <a href="../chapters/ch15.html">15</a></p>
 </section>
 <section id="conformalpred" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="conformalpred"><code>conformalpred</code></h3>
 <p>Distribution-free prediction intervals.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install conformalpred, <span class="co">///</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/conformalpred-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch07.html">7</a> · <a href="https://github.com/ericabooth/conformalpred-stata-public">repository</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install conformalpred</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch07.html">7</a></p>
 </section>
 <section id="hlmr2" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="hlmr2"><code>hlmr2</code></h3>
 <p>Nakagawa multilevel R-squared.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install hlmr2, <span class="co">///</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/hlmr2-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch07.html">7</a> · <a href="https://github.com/ericabooth/hlmr2-stata-public">repository</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install hlmr2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch07.html">7</a></p>
 </section>
 <section id="roisim" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="roisim"><code>roisim</code></h3>
 <p>Monte Carlo return on investment.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install roisim, <span class="co">///</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/roisim-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch08.html">8</a> · <a href="https://github.com/ericabooth/roisim-stata-public">repository</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install roisim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch08.html">8</a></p>
 </section>
 <section id="suppress" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="suppress"><code>suppress</code></h3>
 <p>Small-cell and complementary suppression.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install suppress, <span class="co">///</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/suppress-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch14.html">14</a> · <a href="https://github.com/ericabooth/suppress-stata-public">repository</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install suppress</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch14.html">14</a></p>
 </section>
 <section id="riskscan" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="riskscan"><code>riskscan</code></h3>
 <p>A k-anonymity scan.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install riskscan, <span class="co">///</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/riskscan-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch14.html">14</a> · <a href="https://github.com/ericabooth/riskscan-stata-public">repository</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install riskscan</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch14.html">14</a></p>
 </section>
 <section id="synthgen" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="synthgen"><code>synthgen</code></h3>
 <p>Synthetic stand-ins that approximate rank associations, with fidelity and match diagnostics.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install synthgen, <span class="co">///</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/synthgen-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch14.html">14</a> · <a href="https://github.com/ericabooth/synthgen-stata-public">repository</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install synthgen</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Chapters: <a href="../chapters/ch14.html">14</a></p>
 </section>
 </div>
 </section>
@@ -1015,53 +1048,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="the-authors-packages-on-github">The authors’ packages on GitHub</h2>
 <p>Install with <code>net install</code> from the repository, as shown.</p>
 <div class="pkg-grid">
-<section id="peerpick" class="level3 pkg-card">
-<h3 class="anchored" data-anchor-id="peerpick"><code>peerpick</code></h3>
-<p>Pick a comparison group for one unit by any of 10 methods, compare the methods in one table, and check the choice with a balance table, a specification curve, placebo gaps, and a stability check.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install peerpick, <span class="co">///</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/peerpick-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch08.html">8</a>, <a href="../chapters/appe.html">Appendix E</a> · <a href="https://github.com/ericabooth/peerpick-stata-public">repository</a><br>
-<code>net get peerpick</code>, with the same address, copies the example county data.</p>
-</section>
-<section id="datadeposit" class="level3 pkg-card">
-<h3 class="anchored" data-anchor-id="datadeposit"><code>datadeposit</code></h3>
-<p>Archive-style folders of data, codebook, and setup scripts that open the same way in Stata, R, Python, and Excel.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install datadeposit, <span class="co">///</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/datadeposit/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch15.html">15</a> · <a href="https://github.com/ericabooth/datadeposit">repository</a><br>
-The repository also contains the R and Python packages.</p>
-</section>
-<section id="tripcheck" class="level3 pkg-card">
-<h3 class="anchored" data-anchor-id="tripcheck"><code>tripcheck</code></h3>
-<p>Plant one defect at a time in a dataset, or one fault at a time in a do-file or an ado-file, rerun your checks, and report which ones they caught and which they missed.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install tripcheck, <span class="co">///</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/tripcheck-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch13.html">13</a>, <a href="../chapters/ch15.html">15</a> · <a href="https://github.com/ericabooth/tripcheck-stata-public">repository</a></p>
-</section>
-<section id="driftcheck" class="level3 pkg-card">
-<h3 class="anchored" data-anchor-id="driftcheck"><code>driftcheck</code></h3>
-<p>Save checked answers with a data signature as a reference, and stop a later run whose answers depart from it.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install driftcheck, <span class="co">///</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/driftcheck-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch13.html">13</a>, <a href="../chapters/appf.html">Appendix F</a> · <a href="https://github.com/ericabooth/driftcheck-stata-public">repository</a><br>
-<code>net get driftcheck</code>, with the same address, copies the example files, including the two that Chapter 13 uses. Needs Python linked to Stata, with no extra Python packages.</p>
-</section>
-<section id="googlesheets" class="level3 pkg-card">
-<h3 class="anchored" data-anchor-id="googlesheets"><code>googlesheets</code></h3>
-<p>Read, write, format, and chart Google Sheets from Stata.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install googlesheets, <span class="co">///</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/googlesheets-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch11.html">11</a> · <a href="https://github.com/ericabooth/googlesheets-stata-public">repository</a><br>
-Also on SSC: <code>ssc install googlesheets</code>. Needs Stata 17 or later and a one-time Google sign-in.</p>
-</section>
-<section id="dashboardbuilder" class="level3 pkg-card">
-<h3 class="anchored" data-anchor-id="dashboardbuilder"><code>dashboardbuilder</code></h3>
-<p>Self-contained KPI dashboards with tiles, tabs, a benchmark selector, and per-panel CSV and PNG export, without a CDN.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install dashboardbuilder, <span class="co">///</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"https://raw.githubusercontent.com/ericabooth/dashboardbuilder-stata-public/main/"</span>) <span class="kw">replace</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chapters: <a href="../chapters/ch12.html">12</a> · <a href="https://github.com/ericabooth/dashboardbuilder-stata-public">repository</a><br>
-Also on SSC: <code>ssc install dashboardbuilder</code>. Chapter 12 needs version 1.3.5 or later, which SSC has had since 10 December 2026.</p>
-</section>
 <section id="webdoc2" class="level3 pkg-card">
 <h3 class="anchored" data-anchor-id="webdoc2"><code>webdoc2</code></h3>
 <p>Bootstrap 5 dynamic HTML reports over webdoc.</p>

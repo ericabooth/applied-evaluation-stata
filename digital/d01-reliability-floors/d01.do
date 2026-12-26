@@ -25,10 +25,9 @@
 * so, because no real scorecard has them.
 *
 * Runs on Stata 16.1 and later.  Requires rateshrink 0.2.0 or later:
-*   local gh "https://raw.githubusercontent.com/ericabooth"
-*   net install rateshrink, from("`gh'/rateshrink-stata-public/main/") replace
+*   ssc install rateshrink, replace
 * Writes two files to the working folder: d01_sites.dta (the simulated
-* scorecard) and d01_scorecard.csv (the published table of part 6).
+* scorecard) and d01_scorecard.csv (the evaluator's full table of part 6).
 *==============================================================================*
 
 version 16
@@ -361,7 +360,7 @@ assert r(N) == 4
 * the raw bottom five that are also in the ranked bottom five
 count if inlist(site, 24, 20, 48, 8, 3) & rank_c <= 5
 assert r(N) == 2
-* the three small sites from the raw bottom five, as the scorecard shows them
+* the three small sites from the raw bottom five, with the working columns
 sort site
 list site n raw_c eb_c eb_c_lb eb_c_ub pb_c status ///
     if inlist(site, 24, 48, 8), noobs

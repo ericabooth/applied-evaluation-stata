@@ -1154,7 +1154,7 @@ ind1: k=1 people = 0
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Install <code>riskscan</code> with the <code>net install</code> line that Appendix C prints, with <code>riskscan</code> in both places where that line says <code>sparkta2</code>. Then type <code>return list</code> after the scan to see <code>r(below)</code> and, with <code>sensitive()</code>, <code>r(l1_cells)</code>. Remember that every cell with <span class="math inline">\(k=1\)</span> also has <span class="math inline">\(l=1\)</span>, so compare the <span class="math inline">\(l=1\)</span> count with the 24 singleton cells.</p>
+<p>Install <code>riskscan</code> with <code>ssc install riskscan</code>. Then type <code>return list</code> after the scan to see <code>r(below)</code> and, with <code>sensitive()</code>, <code>r(l1_cells)</code>. Remember that every cell with <span class="math inline">\(k=1\)</span> also has <span class="math inline">\(l=1\)</span>, so compare the <span class="math inline">\(l=1\)</span> count with the 24 singleton cells.</p>
 </div>
 </div>
 </div>
@@ -1170,14 +1170,13 @@ ind1: k=1 people = 0
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Install <code>riskscan</code> from the authors’ GitHub with the house idiom, then scan:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> gh <span class="st">"https://raw.githubusercontent.com/ericabooth"</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install riskscan, from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/riskscan-stata-public/main/"</span>) <span class="kw">replace</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>riskscan race married collgrad industry</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> r(below)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>riskscan race married collgrad industry, sensitive(union)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> r(l1_cells)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Install <code>riskscan</code> from SSC, then scan:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install riskscan</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">sysuse</span> nlsw88, <span class="kw">clear</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>riskscan race married collgrad industry</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> r(below)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>riskscan race married collgrad industry, sensitive(union)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> r(l1_cells)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>Records below threshold (k&lt;5):               87
 l-diversity on sensitive variable: union
 Cells with one sensitive value (l=1):        38  (attribute-disclosure risk)</code></pre>

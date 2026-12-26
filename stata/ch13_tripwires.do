@@ -6,7 +6,7 @@
 *     planted one at a time; two are missed until the wage check gets a range
 * (c) driftcheck on the twenty notes with checked barrier codes: the later
 *     batch agrees on 16 of 20 and stops the run
-* Needs: tripcheck and driftcheck (the authors' GitHub). 01_install.do
+* Needs: tripcheck and driftcheck (both on SSC). 01_install.do
 * installs both, and the lines below install either one if it is missing.
 * Works in a scratch folder, ch13_tripwires, under Stata's temporary folder,
 * so it leaves nothing in code/, and returns to the folder you started in,
@@ -19,6 +19,7 @@ set more off
 local gh "https://raw.githubusercontent.com/ericabooth"
 foreach pkg in tripcheck driftcheck {
     capture which `pkg'
+    if _rc capture noisily ssc install `pkg', replace
     if _rc net install `pkg', from("`gh'/`pkg'-stata-public/main/") replace
 }
 

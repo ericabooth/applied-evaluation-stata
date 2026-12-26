@@ -51,8 +51,8 @@ else {
 
 *==============================================================================*
 * (b) undummy: the round trip printed in "Recombining mutually exclusive
-*     indicator columns" (one split, one recombine). undummy installs from
-*     the authors' GitHub (01_install.do). Without it, the part is skipped
+*     indicator columns" (one split, one recombine). undummy is on
+*     SSC (01_install.do installs it). Without it, the part is skipped
 *     with a message, so a scheduled run of this file still reaches DONE.
 *==============================================================================*
 capture which undummy

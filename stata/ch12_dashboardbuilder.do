@@ -20,16 +20,13 @@
 *   or googlesheets (Ch.11); webdoc2 (Ch.12) can embed the finished page in a
 *   portal with one wdiframe line.
 *
-* PREREQUISITE (once): dashboardbuilder 1.3.5 or later, from GitHub as the
-* box in Chapter 12 shows:
-*   local gh "https://raw.githubusercontent.com/ericabooth"
-*   net install dashboardbuilder, ///
-*       from("`gh'/dashboardbuilder-stata-public/main/") replace
-*   SSC has had the same release since 10 December 2026. Releases
+* PREREQUISITE (once): dashboardbuilder 1.3.5 or later:
+*   ssc install dashboardbuilder, replace
+*   Releases
 *   before 1.3.5 draw an empty box above the first panel, and releases
 *   before 1.3.3 store r(bytes) as text, which makes the asserts below stop
 *   with a type mismatch. The version check at the top of the file stops
-*   with the install lines above if an older release is installed.
+*   with that install line if an older release is installed.
 *   Requires Stata 16+ and a Python 3 visible to Stata (standard library only).
 *   Verified 2026-12-06 with dashboardbuilder 1.3.5 on StataNow 19.5 and on
 *   Stata 16.1 (with -set python_exec- pointing at a Python 3.12).
@@ -43,7 +40,7 @@ clear all
 set more off
 
 * Version check: read the "*! version" line of the installed ado-file and
-* stop with the install lines if it is older than 1.3.5.
+* stop with the install line if it is older than 1.3.5.
 capture findfile dashboardbuilder.ado
 if _rc {
     display as error "dashboardbuilder is not installed"
@@ -61,9 +58,7 @@ else {
 }
 if `dbv' < 10305 {
     display as error "ch12_dashboardbuilder.do needs dashboardbuilder 1.3.5 or later."
-    display as error "Install the current release from GitHub:"
-    display as error `"  local gh "https://raw.githubusercontent.com/ericabooth""'
-    display as error `"  net install dashboardbuilder, from("\`gh'/dashboardbuilder-stata-public/main/") replace"'
+    display as error "Install the current release: ssc install dashboardbuilder, replace"
     exit 499
 }
 

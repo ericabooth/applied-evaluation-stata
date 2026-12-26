@@ -13,8 +13,8 @@
 *      re-ingestion receipt.
 * No API key or platform access required.
 *
-* PREREQUISITE (once): ssc install datadictionary, and cxchangelog from the
-* authors' GitHub (both are in 01_install.do). Run from the code/ folder: the
+* PREREQUISITE (once): ssc install datadictionary and ssc install
+* cxchangelog (both are in 01_install.do). Run from the code/ folder: the
 * file works in a temporary folder and returns to code/ at the end.
 *==============================================================================*
 version 16

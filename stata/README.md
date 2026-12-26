@@ -19,11 +19,10 @@ Chapter 2 shows.
 2. Open `00_control.do` and edit the single `global root` line to point at the
    project folder. That is the only path you ever edit.
 3. Run `01_install.do` once. It installs the community-contributed packages
-   and the authors' packages that these do-files call, from SSC or from the
-   authors' GitHub. On Stata 17 or later it also installs `googlesheets` and
-   `sparkta2`. `ch12_dashboardbuilder.do` needs `dashboardbuilder` 1.3.5 or
-   later, so `01_install.do` replaces any older copy. The Chapter 12 box and the
-   header of `ch12_dashboardbuilder.do` give the same lines.
+   and the authors' packages that these do-files call, from SSC, plus `webdoc2`
+   from the authors' GitHub. On Stata 17 or later it also installs `googlesheets` (SSC)
+   and `sparkta2` (GitHub). `ch12_dashboardbuilder.do` needs `dashboardbuilder` 1.3.5 or
+   later, so `01_install.do` replaces any older copy.
 
 ## The 13 book packages
 
@@ -43,9 +42,8 @@ prediction intervals), `hlmr2` (Nakagawa multilevel R-squared), `roisim` (Monte 
 (k-anonymity scan), and `synthgen` (rank-preserving synthetic stand-ins).
 Each folder contains the ado, a SMCL help file, a `test_<name>.do` battery that
 runs on synthetic data or Stata's example data, and installation files.
-`projectbuilder`, `combineall`, `datadictionary`, and `reshapehelper` are on
-SSC; the other nine install from the authors' GitHub (`<name>-stata-public`
-repositories). `01_install.do` installs all 13.
+All 13 install from SSC with `ssc install <name>`, and `01_install.do`
+installs all of them.
 
 `projectbuilder` composes the others: it calls `convertanything` to turn a
 raw drop into `.dta`, then `combineall` to append those into the analytic

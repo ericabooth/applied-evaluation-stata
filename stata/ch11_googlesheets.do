@@ -15,10 +15,7 @@
 * found". Section 8 (Google Forms) runs only when a Google Form is linked to
 * the Sheet; otherwise it prints a note.
 *
-* Install once (from GitHub, as the Chapter 11 box shows):
-*   local gh "https://raw.githubusercontent.com/ericabooth"
-*   net install googlesheets, ///
-*       from("`gh'/googlesheets-stata-public/main/") replace
+* Install once: ssc install googlesheets
 *
 * Data: County Health Rankings & Roadmaps (CHR&R) 2025 state extract,
 *   51 rows (50 states + DC). Columns A-K:

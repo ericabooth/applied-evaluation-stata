@@ -1166,7 +1166,7 @@ r(9);</code></pre>
 </section>
 <section id="exercise-15.6" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-15.6">Exercise 15.6</h2>
-<p><em>Read a real tool against the checklist.</em> Install <code>rateshrink</code> with the house install idiom, then open the package’s help file and <code>.ado</code> header, and the README and test battery in its GitHub repository, to confirm that every checklist row is present: help file with runnable example, version line, test battery, <code>.pkg</code>/<code>stata.toc</code> pair, README, install URL, and semantic version. Next, run the worked example of this chapter and compare <code>r(meanrel)</code> and <code>r(maxmove)</code> with the values in the <code>rateshrink</code> box.</p>
+<p><em>Read a real tool against the checklist.</em> Install <code>rateshrink</code> from SSC, then open the package’s help file and <code>.ado</code> header, and the README and test battery in its GitHub repository, to confirm that every checklist row is present: help file with runnable example, version line, test battery, <code>.pkg</code>/<code>stata.toc</code> pair, README, install line, and semantic version. Next, run the worked example of this chapter and compare <code>r(meanrel)</code> and <code>r(maxmove)</code> with the values in the <code>rateshrink</code> box.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1179,7 +1179,7 @@ r(9);</code></pre>
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Use the install lines from the <code>rateshrink</code> box in <a href="../chapters/ch15.html">Section 15.4.1</a>, then <code>which rateshrink</code> for the version line and <code>net describe</code> for the package file. Walk the seven rows of Table 15.1 in order and note where you found each one.</p>
+<p>Type <code>ssc install rateshrink</code>, then <code>which rateshrink</code> for the version line and <code>ssc describe rateshrink</code> for the package file. Walk the seven rows of Table 15.1 in order and note where you found each one.</p>
 </div>
 </div>
 </div>
@@ -1195,22 +1195,20 @@ r(9);</code></pre>
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Install with the house idiom, read the header and package description, and run the worked passage:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> gh <span class="st">"https://raw.githubusercontent.com/ericabooth"</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install rateshrink, <span class="co">///</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/rateshrink-stata-public/main/"</span>) <span class="kw">replace</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="kw">which</span> rateshrink</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> <span class="kw">describe</span> rateshrink, from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/rateshrink-stata-public/main/"</span>)</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">help</span> rateshrink</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> seed <span class="dv">20260706</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> obs <span class="dv">50</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> n = <span class="dv">5</span> + int(<span class="dv">495</span>*runiform()^<span class="dv">2</span>)</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> y = rbinomial(n, rbeta(<span class="dv">8</span>, <span class="dv">32</span>))</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>rateshrink, success(y) denominator(n) <span class="co">///</span></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">generate</span>(pshrunk) ci(<span class="dv">95</span>) rel(reliab)</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> %<span class="fl">5.3</span>f r(meanrel) <span class="st">"  "</span> %<span class="fl">5.3</span>f r(maxmove)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Install the package from SSC, read the header and package description, and run the worked passage:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install rateshrink</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">which</span> rateshrink</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> <span class="kw">describe</span> rateshrink</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="kw">help</span> rateshrink</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">clear</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> seed <span class="dv">20260706</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="kw">set</span> obs <span class="dv">50</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> n = <span class="dv">5</span> + int(<span class="dv">495</span>*runiform()^<span class="dv">2</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> y = rbinomial(n, rbeta(<span class="dv">8</span>, <span class="dv">32</span>))</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>rateshrink, success(y) denominator(n) <span class="co">///</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">generate</span>(pshrunk) ci(<span class="dv">95</span>) rel(reliab)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> %<span class="fl">5.3</span>f r(meanrel) <span class="st">"  "</span> %<span class="fl">5.3</span>f r(maxmove)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>*! version 0.3.0  19dec2026  Eric A. Booth, Sr Researcher, Texas 2036
 ...
   Beta-binomial reliability in reliab (mean =  0.4799)
@@ -1241,19 +1239,19 @@ r(9);</code></pre>
 </tr>
 <tr class="odd">
 <td>Test battery</td>
-<td><code>test_rateshrink.do</code> in the GitHub repository, 15 numbered test blocks</td>
+<td><code>test_rateshrink.do</code> in the package’s repository, 15 numbered test blocks</td>
 </tr>
 <tr class="even">
 <td><code>.pkg</code> and <code>stata.toc</code></td>
-<td>both in the repository; <code>net describe</code> reads them and lists <code>rateshrink.ado</code> and <code>rateshrink.sthlp</code></td>
+<td>both in the repository; <code>ssc describe</code> reads the <code>.pkg</code> file on SSC and lists <code>rateshrink.ado</code> and <code>rateshrink.sthlp</code></td>
 </tr>
 <tr class="odd">
 <td>README</td>
 <td><code>README.md</code> in the repository, with the method, its limits, and the install line</td>
 </tr>
 <tr class="even">
-<td>Install URL</td>
-<td>the raw GitHub folder in the <code>from()</code> option above</td>
+<td>Install line</td>
+<td><code>ssc install rateshrink</code></td>
 </tr>
 <tr class="odd">
 <td>Semantic version</td>
@@ -1262,7 +1260,7 @@ r(9);</code></pre>
 </tbody>
 </table>
 <p>All seven rows are present.</p>
-<p>The command installs into your PLUS folder and replaces any earlier <code>rateshrink</code>. If an analysis depends on an older release, record that release before you upgrade, as <a href="../chapters/ch15.html">Section 15.7</a> recommends.</p>
+<p>The command installs into your PLUS folder. Add the <code>replace</code> option to update an earlier <code>rateshrink</code>. If an analysis depends on an older release, record that release before you upgrade, as <a href="../chapters/ch15.html">Section 15.7</a> recommends.</p>
 </div>
 </div>
 </div>
@@ -1408,6 +1406,7 @@ datadeposit verify: problems found</code></pre>
 <pre class="text"><code>datadeposit wrote .../nlsw88_deposit_v3
   Stata round trip (csv + setup.do vs. the data): passed
 files: 17 checked, 0 problems
+round trip nlsw88: passed
 datadeposit verify: all checks passed</code></pre>
 <p>The example starts from <code>nlsw88_deposit_v2</code> because <code>ch15_deposit.do</code> has already written a version 2 (the wage change); starting from version 1 would stop with an error, since version 2 exists. In a real project, start from the latest version. Both Stata releases give the results above. The label <code>hourly wage</code> in lowercase is the Stata 16.1 copy of <code>nlsw88</code>; StataNow 19.5 prints <code>Hourly wage</code>, and the steps are the same.</p>
 </div>

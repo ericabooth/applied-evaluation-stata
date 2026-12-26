@@ -289,7 +289,10 @@ if "`freeze'" != "0" {
 }
 
 local gh "https://raw.githubusercontent.com/ericabooth"
-net get peerpick, from("`gh'/peerpick-stata-public/main/") replace
+* the example data that ssc install peerpick, all copies; if SSC does not list
+* peerpick yet, they come from the authors' repository
+capture net get peerpick, from("http://fmwww.bc.edu/repec/bocode/p/") replace
+if _rc net get peerpick, from("`gh'/peerpick-stata-public/main/") replace
 
 * Webb County among ten metro peers (Mahalanobis distance)
 use tx_counties, clear

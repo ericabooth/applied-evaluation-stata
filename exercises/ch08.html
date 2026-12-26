@@ -1165,7 +1165,7 @@ there).
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Install <code>roisim</code> with the <code>net install</code> line in <a href="../chapters/ch08.html">Section 8.4.2</a>, run the call without <code>reps()</code> (the default is 10,000), and read the <code>swing</code> column of the tornado sweep it prints. Compare the effect row with the discount row.</p>
+<p>Install <code>roisim</code> with <code>ssc install roisim</code>, run the call without <code>reps()</code> (the default is 10,000), and read the <code>swing</code> column of the tornado sweep it prints. Compare the effect row with the discount row.</p>
 </div>
 </div>
 </div>
@@ -1182,13 +1182,11 @@ there).
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Install the command once, then run the worked ROI in one line:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cf">local</span> gh <span class="st">"https://raw.githubusercontent.com/ericabooth"</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">net</span> install roisim, <span class="co">///</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    from(<span class="st">"</span><span class="va">`gh'</span><span class="st">/roisim-stata-public/main/"</span>) <span class="kw">replace</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>roisim, effect(<span class="dv">3000</span>) se(<span class="dv">900</span>) costlow(<span class="dv">3800</span>) costhigh(<span class="dv">4600</span>) <span class="co">///</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    discountrange(<span class="fl">0.02</span> <span class="fl">0.07</span>) horizonrange(<span class="dv">3</span> <span class="dv">5</span>) seed(<span class="dv">20260706</span>)</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"median ROI = "</span> %<span class="fl">5.3</span>f r(p50)</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"Pr(ROI&gt;0)  = "</span> %<span class="fl">5.3</span>f r(prpos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ssc</span> install roisim</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>roisim, effect(<span class="dv">3000</span>) se(<span class="dv">900</span>) costlow(<span class="dv">3800</span>) costhigh(<span class="dv">4600</span>) <span class="co">///</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    discountrange(<span class="fl">0.02</span> <span class="fl">0.07</span>) horizonrange(<span class="dv">3</span> <span class="dv">5</span>) seed(<span class="dv">20260706</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"median ROI = "</span> %<span class="fl">5.3</span>f r(p50)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="st">"Pr(ROI&gt;0)  = "</span> %<span class="fl">5.3</span>f r(prpos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The output (roisim 0.1.1), trimmed:</p>
 <pre class="text"><code>  percentiles of the simulated ROI
       1%      5%     10%     25%     50%     75%     90%     95%     99%
