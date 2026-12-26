@@ -122,7 +122,7 @@ preserve
 restore
 
 googlesheets addchart using "$SS", sheet("Top15 uninsured") type(bar) ///
-    domain(A2:A16) series(B2:B16) names("Uninsured (%)") ///
+    domain(A2:A16) series(B2:B16) ///
     title("States with the highest uninsured rate") ///
     xlabel("Uninsured (%)") ///
     legendpos(NONE) ///
@@ -130,7 +130,7 @@ googlesheets addchart using "$SS", sheet("Top15 uninsured") type(bar) ///
 
 * Chart 2 -- scatter of median income (E) vs premature death (F).
 googlesheets addchart using "$SS", sheet("CHR states 2025") type(scatter) ///
-    domain(E2:E52) series(F2:F52) names("State") ///
+    domain(E2:E52) series(F2:F52) ///
     title("Higher income, fewer years of life lost") ///
     xlabel("Median household income (USD)") ///
     ylabel("Years of life lost per 100,000") ///
