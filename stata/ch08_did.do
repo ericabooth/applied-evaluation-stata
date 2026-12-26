@@ -251,7 +251,7 @@ di "FIGURE_EVENT_SAVED"
 *     and an HTML simulator), and the ledger() call writes ledger/twins.csv
 *     there, so none of them is written to code/. The part returns to the
 *     starting folder at the end.
-*     The chapter's numbers come from peerpick 0.3.0 (24 December 2026) and
+*     The chapter's numbers come from peerpick 0.3.1 (26 December 2026) and
 *     its example file, and roisim 0.1.3. You may have a newer release of
 *     either. The first check stops the file only if a copy is older. The
 *     checks after it stop the file if one of the chapter's numbers changes.
@@ -264,7 +264,7 @@ cd "`tmp'/ch08_peerpick"
 
 * freeze: the releases the chapter's numbers come from, or newer ones
 if "`freeze'" != "0" {
-    foreach pv in "peerpick 0.3.0" "roisim 0.1.3" {
+    foreach pv in "peerpick 0.3.1" "roisim 0.1.3" {
         gettoken pkg ver : pv
         local ver = strtrim("`ver'")
         quietly findfile `pkg'.ado
@@ -295,7 +295,7 @@ if _rc net get peerpick, from("`gh'/peerpick-stata-public/main/") replace
 
 * Webb County among ten metro peers (Mahalanobis distance)
 use tx_counties, clear
-* freeze: the example file as of 9 November 2026 (unchanged in 0.3.0): all
+* freeze: the example file as of 9 November 2026 (unchanged in 0.3.1): all
 * 254 Texas counties; Webb's percent Hispanic is 95; the four metro counties
 * nearest it on that factor are the border counties Cameron, El Paso,
 * Hidalgo, and Maverick
