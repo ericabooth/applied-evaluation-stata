@@ -12,7 +12,7 @@ Starts on book page 211 · 9 printed code blocks · 8 figures · [8 exercises](.
 
 ## What this chapter does {.unnumbered}
 
-In this chapter, we build small panels for comparing trends, an offline county map, an interactive state map, a searchable table, and an animated chart. We then test whether the intended readers can use the pages and document how to refresh them. Along the way, we choose each form by what the reader has to do with it, and we keep the source data, code, and dated output needed to reproduce each release.[^1]
+In this chapter, we build small panels for comparing trends, an offline county map, an interactive state map, a searchable table, an animated chart, and a diverging bar chart. We then test whether the intended readers can use the pages and document how to refresh them. Along the way, we choose each form by what the reader has to do with it, and we keep the source data, code, and dated output needed to reproduce each release.[^1]
 
 [^1]: Some chart pages load a plotting library from an outside server when opened. Test the page on the client's network before delivery, because a blocked request can leave the chart blank.
 

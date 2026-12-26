@@ -88,7 +88,7 @@ display as result "Deliverable saved: chr_2024_clean.dta, cap_ypll_poverty.png"
 
 *--- 7. Compared with whom (Chapter 8, Section on the pool, factors, method) --
 * Optional: a peer benchmark for one county on the same file.  Needs peerpick
-* (net install peerpick, from("https://raw.githubusercontent.com/ericabooth/peerpick-stata-public/main/")).
+* (ssc install peerpick; 01_install.do installs it).
 capture which peerpick
 if !_rc {
     destring populationrawvalue, gen(popn) force

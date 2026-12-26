@@ -235,17 +235,16 @@ Install `riskscan` and run it on `nlsw88` with the four quasi-identifiers of the
 ::: {.callout-tip collapse="true"}
 ## Hint
 
-Install `riskscan` with the `net install` line that Appendix C prints, with `riskscan` in both places where that line says `sparkta2`. Then type `return list` after the scan to see `r(below)` and, with `sensitive()`, `r(l1_cells)`. Remember that every cell with $k=1$ also has $l=1$, so compare the $l=1$ count with the 24 singleton cells.
+Install `riskscan` with `ssc install riskscan`. Then type `return list` after the scan to see `r(below)` and, with `sensitive()`, `r(l1_cells)`. Remember that every cell with $k=1$ also has $l=1$, so compare the $l=1$ count with the 24 singleton cells.
 :::
 
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Install `riskscan` from the authors' GitHub with the house idiom, then scan:
+Install `riskscan` from SSC, then scan:
 
 ```stata
-local gh "https://raw.githubusercontent.com/ericabooth"
-net install riskscan, from("`gh'/riskscan-stata-public/main/") replace
+ssc install riskscan
 sysuse nlsw88, clear
 riskscan race married collgrad industry
 display r(below)

@@ -23,10 +23,10 @@
 - q: "An R colleague reads your survey `.dta` file with the `haven` package. According to the chapter, what do they lose?"
   options:
     - "The variable labels and the value labels"
-    - "The notes and characteristics, where survey exports usually store question wording"
+    - "The characteristics, where survey exports usually store question wording"
     - "Numeric precision beyond the display format of each variable"
     - "Every observation that has a missing value"
   answer: 1
-  why: "`haven` keeps the variable and value labels but drops notes and characteristics, and a code such as `.d` for Don't know often arrives as an ordinary missing value. A `datadeposit` folder adds setup scripts that rebuild the labeled data, question wording included, in R and Python."
+  why: "`haven` keeps the variable and value labels but drops the characteristics and the notes on variables. A `datadeposit` folder adds setup scripts that rebuild the labeled data, question wording included, in R and Python."
   section: "Handing the file to colleagues who work in other statistical software"
   source: "53_ch15.tex:366"

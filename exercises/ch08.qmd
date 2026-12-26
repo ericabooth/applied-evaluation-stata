@@ -302,7 +302,7 @@ The board cares about the loss side. The share of draws with a negative ROI rise
 ::: {.callout-tip collapse="true"}
 ## Hint
 
-Install `roisim` with the `net install` line in [Section 8.4.2](../chapters/ch08.qmd), run the call without `reps()` (the default is 10,000), and read the `swing` column of the tornado sweep it prints. Compare the effect row with the discount row.
+Install `roisim` with `ssc install roisim`, run the call without `reps()` (the default is 10,000), and read the `swing` column of the tornado sweep it prints. Compare the effect row with the discount row.
 :::
 
 ::: {.callout-note collapse="true"}
@@ -311,9 +311,7 @@ Install `roisim` with the `net install` line in [Section 8.4.2](../chapters/ch08
 Install the command once, then run the worked ROI in one line:
 
 ```stata
-local gh "https://raw.githubusercontent.com/ericabooth"
-net install roisim, ///
-    from("`gh'/roisim-stata-public/main/") replace
+ssc install roisim
 roisim, effect(3000) se(900) costlow(3800) costhigh(4600) ///
     discountrange(0.02 0.07) horizonrange(3 5) seed(20260706)
 display "median ROI = " %5.3f r(p50)

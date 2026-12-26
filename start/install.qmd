@@ -45,7 +45,7 @@ Run the companion file once per machine:
 do 01_install.do
 ```
 
-It installs the packages the companion do-files call, and it skips any you already have. It leaves out `googlesheets` and `sparkta2` on Stata 16, because both need Stata 17. Install any other package, such as `validemail` or `scrapessc`, with its line on the Packages page. Every package is free. The [Packages](../packages/index.qmd) page lists every command with its install line and the chapters that use it.
+It installs the packages the companion do-files call, and it skips any you already have. On Stata 16 it leaves out `googlesheets` and `sparkta2`, which need Stata 17. It does install `googlechart`, which also needs Stata 17 and stops with `r(9)` on Stata 16. Install any other package, such as `validemail` or `scrapessc`, with its line on the Packages page. Every package is free. The [Packages](../packages/index.qmd) page lists every command with its install line and the chapters that use it.
 
 ## Store API keys outside your do-files
 

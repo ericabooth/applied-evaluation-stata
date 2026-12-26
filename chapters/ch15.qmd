@@ -21,7 +21,7 @@ Stata 16 or later, and
 
 - an internet connection for the blocks that download data or install packages
 - R with its `haven` package, or Python with `pandas`, only for the lines that open the deposit in those languages (`datadeposit` also uses R to write the `.rds` copy, and skips that file if R is not installed)
-- the packages its blocks call: [`writeinput`](../packages/index.qmd#writeinput), [`rateshrink`](../packages/index.qmd#rateshrink), [`datadeposit`](../packages/index.qmd#datadeposit), [`tripcheck`](../packages/index.qmd#tripcheck)
+- the packages its blocks call: [`writeinput`](../packages/index.qmd#writeinput), [`datadeposit`](../packages/index.qmd#datadeposit), [`tripcheck`](../packages/index.qmd#tripcheck), [`rateshrink`](../packages/index.qmd#rateshrink)
 
 Get this chapter's files with `net from https://ericabooth.github.io/applied-evaluation-stata/stata/` and then `net get apeus_ch15`. `net get` copies the do-files only, so also run `copy https://ericabooth.github.io/applied-evaluation-stata/stata/ch15_deposit.py ch15_deposit.py` and `copy https://ericabooth.github.io/applied-evaluation-stata/stata/ch15_deposit.R ch15_deposit.R`. Some of its do-files also read data files or companion commands that come only with the full download. [Install and set up](../start/install.qmd) has the details.
 :::
@@ -39,7 +39,7 @@ Three questions on the chapter's main decisions. Choose an answer to see why it 
 ```
 
 ```{=html}
-<div class="quiz" data-answer="1"><p class="quiz-q"><span class="quiz-n">Q3</span> An R colleague reads your survey <code>.dta</code> file with the <code>haven</code> package. According to the chapter, what do they lose?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">The variable labels and the value labels</button></li><li><button type="button" data-i="1">The notes and characteristics, where survey exports usually store question wording</button></li><li><button type="button" data-i="2">Numeric precision beyond the display format of each variable</button></li><li><button type="button" data-i="3">Every observation that has a missing value</button></li></ol><p class="quiz-why" hidden><code>haven</code> keeps the variable and value labels but drops notes and characteristics, and a code such as <code>.d</code> for Don&#x27;t know often arrives as an ordinary missing value. A <code>datadeposit</code> folder adds setup scripts that rebuild the labeled data, question wording included, in R and Python. <span class=quiz-sec>Section: Handing the file to colleagues who work in other statistical software</span></p></div>
+<div class="quiz" data-answer="1"><p class="quiz-q"><span class="quiz-n">Q3</span> An R colleague reads your survey <code>.dta</code> file with the <code>haven</code> package. According to the chapter, what do they lose?</p><ol class="quiz-opts" type="A"><li><button type="button" data-i="0">The variable labels and the value labels</button></li><li><button type="button" data-i="1">The characteristics, where survey exports usually store question wording</button></li><li><button type="button" data-i="2">Numeric precision beyond the display format of each variable</button></li><li><button type="button" data-i="3">Every observation that has a missing value</button></li></ol><p class="quiz-why" hidden><code>haven</code> keeps the variable and value labels but drops the characteristics and the notes on variables. A <code>datadeposit</code> folder adds setup scripts that rebuild the labeled data, question wording included, in R and Python. <span class=quiz-sec>Section: Handing the file to colleagues who work in other statistical software</span></p></div>
 ```
 
 ## The code, block by block {.unnumbered}
@@ -132,13 +132,11 @@ f dsload.sthlp
 ### 15.4 Taking one tool all the way through the checklist
 
 ```{=html}
-<div class="block-head" id="53_ch_05"><span class="bid">53_ch_05</span>  <span class="bmeta">p. 339</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2053_ch_05%20(Chapter%2015)">report a problem</a></div>
+<div class="block-head" id="53_ch_05"><span class="bid">53_ch_05</span>  <span class="bmeta">p. 337</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2053_ch_05%20(Chapter%2015)">report a problem</a></div>
 ```
 
 ``` {.stata}
-local gh "https://raw.githubusercontent.com/ericabooth"
-net install rateshrink, ///
-    from("`gh'/rateshrink-stata-public/main/") replace
+ssc install rateshrink
 ```
 
 ```{=html}
@@ -331,9 +329,7 @@ datadeposit, changes("Wages above 40 dollars an hour set to missing")
 ```
 
 ``` {.stata}
-local gh "https://raw.githubusercontent.com/ericabooth"
-net install datadeposit, ///
-    from("`gh'/datadeposit/main/") replace
+ssc install datadeposit
 ```
 
 ## Figures {.unnumbered}

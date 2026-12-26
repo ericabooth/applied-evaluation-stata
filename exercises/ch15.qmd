@@ -264,25 +264,23 @@ Before it stops, the do-file sets Stata back to the number of processor cores it
 
 ## Exercise 15.6
 
-*Read a real tool against the checklist.* Install `rateshrink` with the house install idiom, then open the package's help file and `.ado` header, and the README and test battery in its GitHub repository, to confirm that every checklist row is present: help file with runnable example, version line, test battery, `.pkg`/`stata.toc` pair, README, install URL, and semantic version. Next, run the worked example of this chapter and compare `r(meanrel)` and `r(maxmove)` with the values in the `rateshrink` box.
+*Read a real tool against the checklist.* Install `rateshrink` from SSC, then open the package's help file and `.ado` header, and the README and test battery in its GitHub repository, to confirm that every checklist row is present: help file with runnable example, version line, test battery, `.pkg`/`stata.toc` pair, README, install line, and semantic version. Next, run the worked example of this chapter and compare `r(meanrel)` and `r(maxmove)` with the values in the `rateshrink` box.
 
 ::: {.callout-tip collapse="true"}
 ## Hint
 
-Use the install lines from the `rateshrink` box in [Section 15.4.1](../chapters/ch15.qmd), then `which rateshrink` for the version line and `net describe` for the package file. Walk the seven rows of Table 15.1 in order and note where you found each one.
+Type `ssc install rateshrink`, then `which rateshrink` for the version line and `ssc describe rateshrink` for the package file. Walk the seven rows of Table 15.1 in order and note where you found each one.
 :::
 
 ::: {.callout-note collapse="true"}
 ## Answer
 
-Install with the house idiom, read the header and package description, and run the worked passage:
+Install the package from SSC, read the header and package description, and run the worked passage:
 
 ```stata
-local gh "https://raw.githubusercontent.com/ericabooth"
-net install rateshrink, ///
-    from("`gh'/rateshrink-stata-public/main/") replace
+ssc install rateshrink
 which rateshrink
-net describe rateshrink, from("`gh'/rateshrink-stata-public/main/")
+ssc describe rateshrink
 help rateshrink
 
 clear
@@ -312,15 +310,15 @@ The seven rows of Table 15.1, and where each one is found:
 |---|---|
 | Help file with runnable example | `help rateshrink` opens `rateshrink.sthlp`; its example runs as printed |
 | Version line | first line of `rateshrink.ado` (`which rateshrink`): `*! version 0.3.0  19dec2026` |
-| Test battery | `test_rateshrink.do` in the GitHub repository, 15 numbered test blocks |
-| `.pkg` and `stata.toc` | both in the repository; `net describe` reads them and lists `rateshrink.ado` and `rateshrink.sthlp` |
+| Test battery | `test_rateshrink.do` in the package's repository, 15 numbered test blocks |
+| `.pkg` and `stata.toc` | both in the repository; `ssc describe` reads the `.pkg` file on SSC and lists `rateshrink.ado` and `rateshrink.sthlp` |
 | README | `README.md` in the repository, with the method, its limits, and the install line |
-| Install URL | the raw GitHub folder in the `from()` option above |
+| Install line | `ssc install rateshrink` |
 | Semantic version | `0.3.0`, in the header, the `.pkg` title, and the README |
 
 All seven rows are present.
 
-The command installs into your PLUS folder and replaces any earlier `rateshrink`. If an analysis depends on an older release, record that release before you upgrade, as [Section 15.7](../chapters/ch15.qmd) recommends.
+The command installs into your PLUS folder. Add the `replace` option to update an earlier `rateshrink`. If an analysis depends on an older release, record that release before you upgrade, as [Section 15.7](../chapters/ch15.qmd) recommends.
 :::
 
 ## Exercise 15.7
@@ -452,6 +450,7 @@ datadeposit verify nlsw88_deposit_v3
 datadeposit wrote .../nlsw88_deposit_v3
   Stata round trip (csv + setup.do vs. the data): passed
 files: 17 checked, 0 problems
+round trip nlsw88: passed
 datadeposit verify: all checks passed
 ```
 

@@ -133,9 +133,7 @@ r(9);
 ```
 
 ``` {.stata}
-local gh "https://raw.githubusercontent.com/ericabooth"
-net install tripcheck, ///
-    from("`gh'/tripcheck-stata-public/main/") replace
+ssc install tripcheck
 ```
 
 ```{=html}
@@ -483,11 +481,7 @@ date       llm            prompt   output   check
 ```
 
 ``` {.stata}
-local gh "https://raw.githubusercontent.com/ericabooth"
-net install driftcheck, ///
-    from("`gh'/driftcheck-stata-public/main/") replace
-net get driftcheck, ///
-    from("`gh'/driftcheck-stata-public/main/") replace
+ssc install driftcheck, all replace
 ```
 
 ```{=html}

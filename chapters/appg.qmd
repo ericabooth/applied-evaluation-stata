@@ -16,7 +16,7 @@ This appendix lists the datasets the book's examples use, where each one comes f
 
 | Data | Where it comes from | One row per | Chapters |
 |---|---|---|---|
-| `auto` | Comes with Stata (`sysuse auto`); 1978 automobile listings | car model | [4](ch04.qmd), [5](ch05.qmd), [6](ch06.qmd), [8](ch08.qmd), [12](ch12.qmd), [15](ch15.qmd) |
+| `auto` | Comes with Stata (`sysuse auto`); 1978 automobile listings | car model | [1](ch01.qmd), [4](ch04.qmd), [5](ch05.qmd), [6](ch06.qmd), [8](ch08.qmd), [12](ch12.qmd), [15](ch15.qmd) |
 | `nlsw88` | Comes with Stata (`sysuse nlsw88`); 1988 NLS extract of working women | woman, age 34 to 46 | [1](ch01.qmd), [2](ch02.qmd), [5](ch05.qmd), [6](ch06.qmd), [7](ch07.qmd), [8](ch08.qmd), [9](ch09.qmd), [13](ch13.qmd), [14](ch14.qmd), [15](ch15.qmd) |
 | `nlswork` | Stata's website (`webuse nlswork`); NLS of Young Women panel, 1968 to 1988 | woman-year | [6](ch06.qmd) |
 | `nhanes2f` | Stata's website (`webuse nhanes2f`); NHANES II with survey design variables | respondent | [7](ch07.qmd) |

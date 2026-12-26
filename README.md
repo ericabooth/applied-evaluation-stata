@@ -91,8 +91,9 @@ longer matches the book:
 | `get-the-book.qmd`, `about/cite.qmd`, `about/librarians.qmd` | `_data/book.yml` |
 | `stata/` (the `net from` folder) and `_variables.yml` | the companion do-files and the counts quoted across the site |
 
-Everything else is written by hand: the home page, Start here, the digital chapters, workshops and
-modules, updates, reviews, instructors, authors, templates, and the 404 page.
+Everything else is written by hand: the home page, Start here, Common questions, the digital
+chapters, workshops and modules, updates, reviews, instructors, About the book, authors, Report a problem,
+code and data, references, templates, and the 404 page.
 
 The generator merges every `bookval_runall_<release>.txt` file listed in
 `tools/paths.yml`, oldest first, so a rerun of a few scripts updates the results on top of the last full run.
@@ -112,17 +113,17 @@ Rerun `bash build.sh` after a validation run so the release tags match it.
 - **An update or erratum.** Add a dated `.qmd` file to `updates/posts/`. It appears on the Updates
   page, on the home page, and in the RSS feed.
 - **An exercise answer.** Add `content/answers/chNN/exKK.md` (and, if you want one,
-  `exKK_hint.md`). The answer replaces the fill-in mark under its exercise. Run its code on Stata
-  16.1 and 19.5 before adding it, as for the book's own blocks.
+  `exKK_hint.md`). The answer replaces the fill-in mark under its exercise. Run its code before adding it.
 - **A quiz question.** Edit `content/quizzes/chNN.yml`. Each question has a stem, the options, the
   index of the right one (counting from 0), and the explanation shown after a correct answer.
 
 ## Still to fill in
 
-Each of these shows a fill-in mark until it is supplied (`check_site.py` lists the pages):
+Supply these before launch day:
 
-- **Store links** in `_data/book.yml`. Until a store's `url` is set, Amazon, Barnes & Noble, and
-  Google Play link to a search by the ISBN, and Leanpub shows a fill-in mark.
+- **Store links** in `_data/book.yml`. While `released` is false, each store shows the publication
+  date. After it is set to true, a store without a `url` links to a search by the ISBN (Amazon, Barnes & Noble,
+  and Google Play) or shows a fill-in mark (Leanpub).
 
 Further blurbs or reviews go in `reviews.qmd`. The biographies in `about/authors.qmd` match the book's
 About the Authors page, so change both together.

@@ -97,13 +97,11 @@ putexcel save
 ```
 
 ``` {.stata}
-local gh "https://raw.githubusercontent.com/ericabooth"
-net install googlesheets, ///
-    from("`gh'/googlesheets-stata-public/main/") replace
+ssc install googlesheets
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_05"><span class="bid">43_ch_05</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 243</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_05%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_05"><span class="bid">43_ch_05</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 242</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_05%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}

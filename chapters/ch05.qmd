@@ -64,9 +64,7 @@ import delimited "`sheet'/export?format=csv&gid=0", ///
 ```
 
 ``` {.stata}
-local gh "https://raw.githubusercontent.com/ericabooth"
-net install undummy, ///
-    from("`gh'/undummy-stata-public/main/") replace
+ssc install undummy
 ```
 
 ```{=html}
@@ -383,9 +381,7 @@ surveymap, branch(employed) nostrings ///
 ```
 
 ``` {.stata}
-local gh "https://raw.githubusercontent.com/ericabooth"
-net install cxchangelog, ///
-    from("`gh'/cxchangelog-stata-public/main/") replace
+ssc install cxchangelog
 ```
 
 ```{=html}

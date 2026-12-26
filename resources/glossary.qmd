@@ -106,7 +106,7 @@ These are the terms and commands in the index at the back of the book. Each page
 
 ## H
 
-- **`hlmr2`**, [162](../chapters/ch07.qmd)
+- **`hlmr2`**, [161](../chapters/ch07.qmd)
 - **`honestdid`**, [182](../chapters/ch08.qmd)
 
 ## I

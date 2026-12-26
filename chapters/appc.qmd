@@ -34,11 +34,14 @@ Every printed block, section by section, with its output where the book prints i
 ```
 
 ``` {.stata}
-foreach pkg in webapi googlechart statashiny            ///
-    projectbuilder combineall convertanything           ///
-    datadictionary reshapehelper statplot srctag        ///
-    surveymap nearmrg validemail writeinput             ///
-    editanything usepackage importr mergemap {
+foreach pkg in webapi googlechart googlesheets          ///
+    statashiny dashboardbuilder projectbuilder          ///
+    combineall convertanything datadictionary           ///
+    reshapehelper statplot srctag surveymap nearmrg     ///
+    validemail writeinput editanything usepackage       ///
+    importr mergemap cxchangelog undummy rateshrink     ///
+    conformalpred hlmr2 roisim suppress riskscan        ///
+    synthgen peerpick tripcheck driftcheck datadeposit {
     capture which `pkg'
     if _rc ssc install `pkg', replace
 }

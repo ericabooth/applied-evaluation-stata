@@ -400,7 +400,7 @@ list site n raw_c eb_c eb_c_lb eb_c_ub pb_c flag if rank_c <= 5, noobs
   +---------------------------------------------------------------+
 ```
 
-Fourth, list the small sites from the raw bottom five as the scorecard will show them:
+Fourth, list the evaluator's working columns for the small sites from the raw bottom five. The board's copy leaves out the raw rate and the probability for sites 24 and 48, which are pooled:
 
 ``` {.stata}
 sort site
@@ -464,7 +464,7 @@ Solve $n/(n+M) \ge 0.8$ for $n$, and round up to a whole caseload.
 ::: {.callout-note collapse="true"}
 ## Answer
 
-$M = 25.87$, so $n \ge 25.87 \times 0.8/0.2 = 103.47$, and the smallest whole caseload is 104.
+$M = 25.87$, so $n \ge 25.87 \times 0.8/0.2 = 103.48$, and the smallest whole caseload is 104.
 
 ``` {.stata}
 rateshrink, success(y_comp) denominator(n) generate(tmp) minrel(0.8)

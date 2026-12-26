@@ -193,9 +193,7 @@ statashiny, build ///
 ```
 
 ``` {.stata}
-local gh "https://raw.githubusercontent.com/ericabooth"
-net install dashboardbuilder, ///
-    from("`gh'/dashboardbuilder-stata-public/main/") replace
+ssc install dashboardbuilder
 ```
 
 ```{=html}

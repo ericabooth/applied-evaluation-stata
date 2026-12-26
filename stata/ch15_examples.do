@@ -13,8 +13,7 @@
 *     rateshrink.ado and runs test_rateshrink.do after each; all five are
 *     caught (the 0.1.2 battery caught two)
 * The timing benchmark is ch15_bench.do, and the deposit is ch15_deposit.do.
-* Needs: writeinput (SSC), and rateshrink and tripcheck (the authors'
-* GitHub). 01_install.do installs all three, and the lines below install any
+* Needs: writeinput, rateshrink, and tripcheck (all on SSC). 01_install.do installs all three, and the lines below install any
 * that is missing.
 * Run it from code/, or after 00_control.do (it then finds code/ as $code).
 * Works in a temporary folder, so it leaves nothing in code/, and returns to
@@ -34,9 +33,11 @@ capture which writeinput
 if _rc ssc install writeinput, replace
 local gh "https://raw.githubusercontent.com/ericabooth"
 capture which rateshrink
+if _rc capture noisily ssc install rateshrink, replace
 if _rc net install rateshrink, ///
     from("`gh'/rateshrink-stata-public/main/") replace
 capture which tripcheck
+if _rc capture noisily ssc install tripcheck, replace
 if _rc net install tripcheck, ///
     from("`gh'/tripcheck-stata-public/main/") replace
 

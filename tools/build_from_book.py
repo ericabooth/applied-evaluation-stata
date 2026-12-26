@@ -1074,7 +1074,7 @@ def write_commands(idx):
 
 def write_packages():
     groups = [("ours-ssc", "The authors' packages on SSC", "Install with `ssc install <name>`."),
-              ("built", "The 13 packages built for the book", "Each has its own `-stata-public` repository with tests and help; four are on SSC as well."),
+              ("built", "The 13 packages built for the book", "All 13 are on SSC. Install with `ssc install <name>`."),
               ("ours-github", "The authors' packages on GitHub", "Install with `net install` from the repository, as shown."),
               ("companion", "Commands in the companion code folder",
                "These are not packages: each has its own subfolder of `code/`, and the companion do-files add it to the ado-path. "
@@ -1087,7 +1087,7 @@ def write_packages():
     out = ["---", 'title: "Packages"', 'subtitle: "The commands the book teaches, where to get them, and which chapters use them"',
            "---", GEN, "",
            "Every package below is free. The companion `01_install.do` installs all of the packages the companion "
-           "code calls. The chapters line on each card lists the chapters and worked appendices (D to F) that use the package. Appendix C describes all of the authors' packages.", ""]
+           "code calls. If SSC does not list one of them yet, that file installs it from the authors' GitHub instead. The chapters line on each card lists the chapters and worked appendices (D to F) that use the package. Appendix C describes all of the authors' packages.", ""]
     for g, title, note in groups:
         out += [f"## {title}", "", note, "", ":::: {.pkg-grid}"]
         for p in [p for p in PACKAGES if p["group"] == g]:

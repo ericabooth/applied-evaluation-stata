@@ -1,11 +1,7 @@
 # Packages the book teaches, from Appendix C ("The book's toolkit").
 # group: ours-ssc | ours-github | built (the 13 built for the book) | companion (code/ folder) | other (other authors' packages Appendix C lists)
-# install: "ssc" or a GitHub repository under github.com/ericabooth (net install from raw.githubusercontent.com)
-# chapters: the chapters and worked appendices whose code, box, or margin note puts the package to use, as Appendix C and
-# the package's README list them. The build stops if a printed block or box title uses a package in a chapter not listed here.
-# via: the package that needs this one, when the chapter names only that package.
 - {name: webapi, group: ours-ssc, install: ssc, chapters: [3, 5, 12], what: "Fetch an authenticated JSON web API into Stata as a dataset, using only Python's standard library."}
-- {name: googlechart, group: ours-ssc, install: ssc, chapters: [10, 12], what: "Fourteen interactive chart types from one command."}
+- {name: googlechart, group: ours-ssc, install: ssc, chapters: [10, 12], what: "Fourteen interactive chart types from one command.", note: "Needs Stata 17 or later. The pages load Google's chart library, so a reader needs an internet connection to open them."}
 - {name: statashiny, group: ours-ssc, install: ssc, chapters: [12], what: "Serverless interactive HTML dashboards."}
 - {name: statplot, group: ours-ssc, install: ssc, chapters: [9], what: "One-call summary-statistic charts of a cleaned dataset, ranked, ordered, and labeled from its variable labels (with N. J. Cox)."}
 - {name: srctag, group: ours-ssc, install: ssc, chapters: [6], what: "Stamp each variable with its source lineage, then search, audit, and export the tags (installs srcfind too)."}
@@ -18,25 +14,29 @@
 - {name: editanything, group: ours-ssc, install: ssc, chapters: [15], what: "Open any text file for editing from the Stata command line; it finds the file on the ado-path and refuses to overwrite base files."}
 - {name: usepackage, group: ours-ssc, install: ssc, chapters: [2], what: "Give it the list of packages a do-file needs, and it finds, verifies, and installs them, searching SSC first and other archives when needed."}
 - {name: importr, group: ours-ssc, install: ssc, chapters: [4], what: "Read R data files into Stata (needs R with haven, or Python with pyreadr, pyreadstat, and pandas)."}
+- {name: peerpick, group: ours-ssc, install: ssc, chapters: [8, E], what: "Pick a comparison group for one unit by any of 10 methods, compare the methods in one table, and check the choice with a balance table, a specification curve, placebo gaps, and a stability check.", note: "`ssc install peerpick, all` also copies the example county data."}
+- {name: datadeposit, group: ours-ssc, install: ssc, chapters: [15], what: "Archive-style folders of data, codebook, and setup scripts that open the same way in Stata, R, Python, and Excel.", note: "The [repository](https://github.com/ericabooth/datadeposit) contains the R and Python packages."}
+- {name: tripcheck, group: ours-ssc, install: ssc, chapters: [13, 15], what: "Plant one defect at a time in a dataset, or one fault at a time in a do-file or an ado-file, rerun your checks, and report which ones they caught and which they missed."}
+- {name: driftcheck, group: ours-ssc, install: ssc, chapters: [13, F], what: "Save checked answers, numbers, estimates, weights, files, or code as a reference dataset with a checksum, and stop a later run that departs from it by more than a limit you set.", note: "`ssc install driftcheck, all` also copies the example files, including the two that Chapter 13 uses. Needs Python linked to Stata, with no extra Python packages."}
+- {name: googlesheets, group: ours-ssc, install: ssc, chapters: [11], what: "Read, write, format, and chart Google Sheets from Stata.", note: "Needs Stata 17 or later and a one-time Google sign-in."}
+- {name: dashboardbuilder, group: ours-ssc, install: ssc, chapters: [12], what: "Self-contained KPI dashboards with tiles, tabs, a benchmark selector, and per-panel CSV and PNG export, without a CDN.", note: "Chapter 12 needs version 1.3.5 or later."}
+# install: "ssc" or a GitHub repository under github.com/ericabooth (net install from raw.githubusercontent.com)
+# chapters: the chapters and worked appendices whose code, box, or margin note puts the package to use, as Appendix C and
+# the package's README list them. The build stops if a printed block or box title uses a package in a chapter not listed here.
+# via: the package that needs this one, when the chapter names only that package.
 - {name: projectbuilder, group: built, install: ssc, chapters: [2, 6], what: "Scaffold the project layout of Chapter 2."}
 - {name: combineall, group: built, install: ssc, chapters: [3, 4, 6], what: "Append, merge, or convert a whole folder, with vintage-aware harmonization."}
 - {name: datadictionary, group: built, install: ssc, chapters: [5, 6, 13], what: "The over-time data codebook: per-wave statistics, missingness, value-label changes, Excel export."}
 - {name: reshapehelper, group: built, install: ssc, chapters: [6], what: "Diagnose the data and suggest the likely reshape command."}
-- {name: cxchangelog, group: built, install: cxchangelog-stata-public, chapters: [5], what: "Cross-wave survey codebooks."}
-- {name: undummy, group: built, install: undummy-stata-public, chapters: [5], what: "Recombine one-hot columns into one categorical variable."}
-- {name: rateshrink, group: built, install: rateshrink-stata-public, chapters: [7, 15], what: "Empirical-Bayes rate stabilization with reliability and reporting floors."}
-- {name: conformalpred, group: built, install: conformalpred-stata-public, chapters: [7], what: "Distribution-free prediction intervals."}
-- {name: hlmr2, group: built, install: hlmr2-stata-public, chapters: [7], what: "Nakagawa multilevel R-squared."}
-- {name: roisim, group: built, install: roisim-stata-public, chapters: [8], what: "Monte Carlo return on investment."}
-- {name: suppress, group: built, install: suppress-stata-public, chapters: [14], what: "Small-cell and complementary suppression."}
-- {name: riskscan, group: built, install: riskscan-stata-public, chapters: [14], what: "A k-anonymity scan."}
-- {name: synthgen, group: built, install: synthgen-stata-public, chapters: [14], what: "Synthetic stand-ins that approximate rank associations, with fidelity and match diagnostics."}
-- {name: peerpick, group: ours-github, install: peerpick-stata-public, chapters: [8, E], what: "Pick a comparison group for one unit by any of 10 methods, compare the methods in one table, and check the choice with a balance table, a specification curve, placebo gaps, and a stability check.", note: "`net get peerpick`, with the same address, copies the example county data."}
-- {name: datadeposit, group: ours-github, install: datadeposit, chapters: [15], what: "Archive-style folders of data, codebook, and setup scripts that open the same way in Stata, R, Python, and Excel.", note: "The repository also contains the R and Python packages."}
-- {name: tripcheck, group: ours-github, install: tripcheck-stata-public, chapters: [13, 15], what: "Plant one defect at a time in a dataset, or one fault at a time in a do-file or an ado-file, rerun your checks, and report which ones they caught and which they missed."}
-- {name: driftcheck, group: ours-github, install: driftcheck-stata-public, chapters: [13, F], what: "Save checked answers with a data signature as a reference, and stop a later run whose answers depart from it.", note: "`net get driftcheck`, with the same address, copies the example files, including the two that Chapter 13 uses. Needs Python linked to Stata, with no extra Python packages."}
-- {name: googlesheets, group: ours-github, install: googlesheets-stata-public, chapters: [11], what: "Read, write, format, and chart Google Sheets from Stata.", note: "Also on SSC: `ssc install googlesheets`. Needs Stata 17 or later and a one-time Google sign-in."}
-- {name: dashboardbuilder, group: ours-github, install: dashboardbuilder-stata-public, chapters: [12], what: "Self-contained KPI dashboards with tiles, tabs, a benchmark selector, and per-panel CSV and PNG export, without a CDN.", note: "Also on SSC: `ssc install dashboardbuilder`. Chapter 12 needs version 1.3.5 or later, which SSC has had since 10 December 2026."}
+- {name: cxchangelog, group: built, install: ssc, chapters: [5], what: "Cross-wave survey codebooks."}
+- {name: undummy, group: built, install: ssc, chapters: [5], what: "Recombine one-hot columns into one categorical variable."}
+- {name: rateshrink, group: built, install: ssc, chapters: [7, 15], what: "Empirical-Bayes rate stabilization with reliability and reporting floors."}
+- {name: conformalpred, group: built, install: ssc, chapters: [7], what: "Distribution-free prediction intervals."}
+- {name: hlmr2, group: built, install: ssc, chapters: [7], what: "Nakagawa multilevel R-squared."}
+- {name: roisim, group: built, install: ssc, chapters: [8], what: "Monte Carlo return on investment."}
+- {name: suppress, group: built, install: ssc, chapters: [14], what: "Small-cell and complementary suppression."}
+- {name: riskscan, group: built, install: ssc, chapters: [14], what: "A k-anonymity scan."}
+- {name: synthgen, group: built, install: ssc, chapters: [14], what: "Synthetic stand-ins that approximate rank associations, with fidelity and match diagnostics."}
 - {name: webdoc2, group: ours-github, install: webdoc2-stata-public, chapters: [2, 12], what: "Bootstrap 5 dynamic HTML reports over webdoc.", note: "Needs `webdoc` first (`ssc install webdoc`). Optional: `net get webdoc2`, with the same address, copies the page header file so that you can edit it."}
 - {name: sparkta2, group: ours-github, install: sparkta2-stata-public, chapters: [10, 12], what: "Interactive maps and charts, each saved as one HTML file. With the `offline` option, the file opens without a network connection.", note: "Needs Stata 17 or later. The first call of each kind (county map, district map, chart) downloads the drawing code and any boundary file it needs."}
 - {name: scrapessc, group: ours-github, install: scrapessc-stata-public, chapters: [15], what: "Build a local catalog of SSC package metadata on a connected machine, so an analyst on a machine with no internet access can still search for packages."}
