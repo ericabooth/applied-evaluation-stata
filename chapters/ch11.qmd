@@ -217,7 +217,6 @@ restore
 googlesheets addchart using "$SS", ///
     sheet("Top15 uninsured") type(bar) ///
     domain(A2:A16) series(B2:B16) ///
-    names("Uninsured (%)") ///
     title("States with the highest uninsured rate") ///
     xlabel("Uninsured (%)") legendpos(NONE) ///
     targetsheet("Top15 uninsured") anchor(D2) ///
@@ -231,7 +230,7 @@ googlesheets addchart using "$SS", ///
 ``` {.stata}
 googlesheets addchart using "$SS", ///
     sheet("CHR states 2025") type(scatter) ///
-    domain(E2:E52) series(F2:F52) names("State") ///
+    domain(E2:E52) series(F2:F52) ///
     title("Higher income, fewer years of life lost") ///
     xlabel("Median household income (USD)") ///
     ylabel("Years of life lost per 100,000") ///
@@ -261,7 +260,7 @@ googlesheets import using "$SS", ///
 ```
 
 ```{=html}
-<div class="block-head" id="43_ch_17"><span class="bid">43_ch_17</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 247</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_17%20(Chapter%2011)">report a problem</a></div>
+<div class="block-head" id="43_ch_17"><span class="bid">43_ch_17</span> <span class="needs">Stata 17 or later</span> <span class="bmeta">p. 246</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2043_ch_17%20(Chapter%2011)">report a problem</a></div>
 ```
 
 ``` {.stata}

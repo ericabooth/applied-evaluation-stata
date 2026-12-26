@@ -153,9 +153,9 @@ googlechart, type(table)                          ///
                 child_poverty unemployment        ///
                 pct_rural)                         ///
     tablesearch                                   ///
-    download datatable downloadpos(below) ///
+    datatable downloadpos(below) ///
     title("2025 County Health Rankings: state measures (searchable)")  ///
-    width(980) height(480) noopen                 ///
+    height(480) noopen                 ///
     export("`OUT'/05_table.html")
 
 

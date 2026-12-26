@@ -50,7 +50,7 @@ local freeze 1
 
 *==============================================================================*
 * (a) Cut-score flip demo: two parallel forms, reliability .85, cut at p60.
-*     Printed in ch08 "The cut score: analyze the score, report the label".
+*     Printed in ch08 "Analyzing the score and reporting the label".
 *==============================================================================*
 clear
 set seed 20260704
