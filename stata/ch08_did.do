@@ -341,6 +341,23 @@ if "`freeze'" != "0" {
     quietly count if pp_status == 5 & strpos(county_name, "Loving") == 1
     assert r(N) == 1
 }
+* the peers one at a time: only the four border counties would pick Webb
+peerpick peers, mutual
+* freeze: the border peers' rates run from 29.0 to 38.8 percent, the other
+* six from 21.9 to 28.0
+if "`freeze'" != "0" {
+    quietly count if pp_peer == 1 & border == 1
+    assert r(N) == 4
+    quietly summarize unins if pp_peer == 1 & border == 1
+    assert abs(r(min) - 29.0) < 0.05 & abs(r(max) - 38.8) < 0.05
+    quietly summarize unins if pp_peer == 1 & border == 0
+    assert r(N) == 6
+    assert abs(r(min) - 21.9) < 0.05 & abs(r(max) - 28.0) < 0.05
+}
+* the other methods side by side, and how well each method's peers predict
+* the rates of the other metro counties
+peerpick compare, group(border)
+peerpick validate, outcome(unins) k(10) group(border)
 
 * the same comparison under other settings
 peerpick spec, k(5 10 15) distance(all) dropone
