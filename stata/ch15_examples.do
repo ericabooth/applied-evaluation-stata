@@ -33,9 +33,7 @@ capture which writeinput
 if _rc ssc install writeinput, replace
 local gh "https://raw.githubusercontent.com/ericabooth"
 capture which rateshrink
-if _rc capture noisily ssc install rateshrink, replace
-if _rc net install rateshrink, ///
-    from("`gh'/rateshrink-stata-public/main/") replace
+if _rc ssc install rateshrink, replace
 capture which tripcheck
 if _rc capture noisily ssc install tripcheck, replace
 if _rc net install tripcheck, ///

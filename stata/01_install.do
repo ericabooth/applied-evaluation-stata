@@ -46,10 +46,14 @@ if _rc ssc install libjson, replace            // educationdata dependency
 *   projectbuilder, combineall, datadictionary, reshapehelper (Ch 2, 4, 5, 6)
 *   statashiny (Ch 12), convertanything and importr (Ch 4; importr needs R
 *   with haven, or Python with pyreadr, pyreadstat, and pandas, to run),
-*   surveymap (Ch 5), and editanything and writeinput (Ch 15)
+*   surveymap and cxchangelog (Ch 5), rateshrink, conformalpred, and hlmr2
+*   (Ch 7), riskscan and synthgen (Ch 14), and editanything and writeinput
+*   (Ch 15)
 foreach pkg in webapi googlechart statplot nearmrg srctag mergemap ///
     projectbuilder combineall datadictionary reshapehelper ///
-    statashiny convertanything importr surveymap editanything writeinput {
+    statashiny convertanything importr surveymap cxchangelog ///
+    rateshrink conformalpred hlmr2 riskscan synthgen         ///
+    editanything writeinput {
     capture which `pkg'
     if _rc ssc install `pkg', replace
 }
@@ -58,8 +62,7 @@ foreach pkg in webapi googlechart statplot nearmrg srctag mergemap ///
 * 15). If SSC does not list one of them yet, the last line of the loop
 * installs it from the authors' own repository.
 local gh "https://raw.githubusercontent.com/ericabooth"
-foreach pkg in cxchangelog rateshrink conformalpred hlmr2 roisim ///
-    suppress riskscan undummy synthgen peerpick tripcheck driftcheck {
+foreach pkg in roisim suppress undummy peerpick tripcheck driftcheck {
     capture which `pkg'
     if _rc capture noisily ssc install `pkg', replace
     if _rc net install `pkg', from("`gh'/`pkg'-stata-public/main/") replace

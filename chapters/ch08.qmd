@@ -12,7 +12,7 @@ Starts on book page 165 · 20 printed code blocks · 4 figures · [7 exercises](
 
 ## What this chapter does {.unnumbered}
 
-"So did it work?" The question arrives in a room with funding attached, and a defensible answer depends less on the sophistication of your method than on the match between your claim and your design. This chapter is about making claims you can defend: describing comparisons carefully, reaching for a causal method only when the question demands one, pricing the result, and resisting the temptation to fish for findings.
+"So did it work?" The question usually comes up when funding is at stake, and a defensible answer depends more on how well your design matches your claim than on how sophisticated your method is. In this chapter, you learn to describe comparisons carefully, to use a causal method only when the question calls for one, to estimate what a program cost and returned, and to avoid fishing for findings.
 
 ::: {.callout-note collapse="false" icon="false"}
 ## What you need

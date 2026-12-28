@@ -12,7 +12,7 @@ Starts on book page 107 · 38 printed code blocks · 6 figures · [7 exercises](
 
 ## What this chapter does {.unnumbered}
 
-In this chapter, we link files, document their sources, and arrange repeated observations into a panel, a dataset that follows the same units over time. When an estimation sample comes out smaller than the roster it started from, we also read the build back from its own code to find where the rows went. We then examine transitions between statuses and patterns of missing observations, and we consider when a database would help us manage the files. You will learn to check a new extract against the previous release and to document how the panel was built, so that a later analyst can reproduce both the data and the decisions behind it.
+In this chapter, we link files, document their sources, and arrange repeated observations into a panel, a dataset that follows the same units over time. When an estimation sample comes out smaller than the roster it started from, we also read the build back from its own code to find where the rows went. We then examine transitions between statuses and patterns of missing observations, and we consider when a database would help us manage the files. You will learn to check a new extract against the previous release and to document how the panel was built, so that a later analyst can rebuild the data and review the decisions behind them.
 
 ::: {.callout-note collapse="false" icon="false"}
 ## What you need
