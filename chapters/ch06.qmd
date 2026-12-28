@@ -7,7 +7,7 @@ bibliography: ../resources/book.bib
 ---
 
 ::: {.chapter-meta}
-Starts on book page 107 · 36 printed code blocks · 6 figures · [7 exercises](../exercises/ch06.qmd)
+Starts on book page 107 · 38 printed code blocks · 6 figures · [7 exercises](../exercises/ch06.qmd)
 :::
 
 ## What this chapter does {.unnumbered}
@@ -617,6 +617,33 @@ graph hbar (mean) pctmiss, ///
     blabel(bar, format(%3.0f)) ///
     ytitle("percent of 200 sampled rows missing")
 graph export "ch06_missmap.png", replace width(2400)
+```
+
+```{=html}
+<div class="block-head" id="24_ch_37"><span class="bid">24_ch_37</span>  <span class="bmeta">p. 140</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_37%20(Chapter%206)">report a problem</a></div>
+```
+
+``` {.stata}
+webuse nlswork, clear
+tabstat ln_wage hours union if year <= 75, ///
+    by(year) statistics(n) nototal
+```
+
+```{=html}
+<div class="block-head" id="24_ch_38"><span class="bid">24_ch_38</span> <span class="kind">Output</span>  <span class="bmeta">p. 140</span> <a class="bmeta" href="https://github.com/ericabooth/Book-Manuscript-Applied-Evaluation-Stata/issues/new?title=Block%2024_ch_38%20(Chapter%206)">report a problem</a></div>
+```
+
+``` {.text}
+    year |   ln_wage     hours     union
+---------+------------------------------
+      68 |      1375      1374         0
+      69 |      1232      1231         0
+      70 |      1686      1685       798
+      71 |      1851      1851       928
+      72 |      1693      1692      1244
+      73 |      1981      1981      1055
+      75 |      2141      2131         0
+----------------------------------------
 ```
 
 ## Figures {.unnumbered}

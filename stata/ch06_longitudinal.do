@@ -279,6 +279,47 @@ graph export "$figures/ch06_missmap.png", ///
     replace width(2400)
 di "MISSMAP_SAVED"
 
+* Neither view shows WHEN the gaps occur. Count the nonmissing values of each
+* variable by year: union has no values in 1968, 1969, or 1975.
+webuse nlswork, clear
+tabstat ln_wage hours union if year <= 75, ///
+    by(year) statistics(n) nototal
+count if inlist(year, 68, 69, 75)
+assert r(N) == 4748
+assert missing(union) if inlist(year, 68, 69, 75)
+quietly count if missing(ln_wage)
+assert r(N) == 0
+* a regression that includes union leaves those years out without a warning
+regress ln_wage hours union
+tabulate year if e(sample)
+count if e(sample) & inlist(year, 68, 69, 75)
+assert r(N) == 0
+* why a year can go missing: one file stores the variable as text, and
+* -append, force- replaces the text with missing values
+preserve
+keep if year == 71
+tostring hours, replace
+tempfile textyear
+save "`textyear'"
+restore, preserve
+keep if year == 70
+capture append using "`textyear'"
+assert _rc == 106              // without force, append stops
+append using "`textyear'", force
+tabstat hours, by(year) statistics(n) nototal
+count if !missing(hours) & year == 71
+assert r(N) == 0
+* the repair: convert the text to numbers, then append again
+use "`textyear'", clear
+destring hours, replace
+save "`textyear'", replace
+restore, preserve
+keep if year == 70
+append using "`textyear'"
+count if !missing(hours) & year == 71
+assert r(N) == 1851
+restore
+
 *=============================================================================*
 * (7) Exercise 2: which panel commands need the time variable                  *
 *=============================================================================*

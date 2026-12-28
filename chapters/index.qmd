@@ -24,7 +24,7 @@ Each chapter page lists the chapter's code blocks under the section where they a
 | 3 | [Downloading public data through APIs](ch03.qmd) | 19 | 3 | [6](../exercises/ch03.qmd) |
 | 4 | [Harvesting data when there is no API](ch04.qmd) | 13 | 2 | [7](../exercises/ch04.qmd) |
 | 5 | [Working with survey platforms](ch05.qmd) | 28 | 7 | [6](../exercises/ch05.qmd) |
-| 6 | [Building longitudinal data you can trust](ch06.qmd) | 36 | 6 | [7](../exercises/ch06.qmd) |
+| 6 | [Building longitudinal data you can trust](ch06.qmd) | 38 | 6 | [7](../exercises/ch06.qmd) |
 
 ## Part III: Turning Data into Evidence
 

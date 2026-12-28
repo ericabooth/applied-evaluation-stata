@@ -389,10 +389,10 @@ def load_results():
     """Merge every results file for a release, oldest first, so a later rerun of a few scripts
     updates those scripts without hiding the full run. The heading comes from the largest file."""
     res = {}
-    # only rows for scripts in the current validation/ folder count: a renumbered or removed
-    # script's old row is stale
-    current = {f.name.split(".", 1)[0] for f in (BOOK / "validation").iterdir()
-               if re.match(r"\d{4}_", f.name)}
+    # only rows for scripts in the current validation/ folder count, matched on the name after the
+    # number, because the numbers move when a block is added
+    current = {f.name.split(".", 1)[0][5:]: f.name.split(".", 1)[0]
+               for f in (BOOK / "validation").iterdir() if re.match(r"\d{4}_", f.name)}
     for ver, cands in PATHS["results"].items():
         found = [pathlib.Path(g) for p in cands for g in glob.glob(os.path.expanduser(p))]
         files = sorted({q for q in found if q.is_file()}, key=lambda q: q.stat().st_mtime)
@@ -402,8 +402,8 @@ def load_results():
             n = 0
             for line in txt.split("\n")[1:]:
                 m = re.match(r"(\d{4})_(\S+?)\t(pass|skip|FAIL|not run)(.*)", line)
-                if m and m.group(1) + "_" + m.group(2) in current:
-                    rows[m.group(1) + "_" + m.group(2)] = (m.group(3), m.group(4).strip())
+                if m and m.group(2) in current:
+                    rows[current[m.group(2)]] = (m.group(3), m.group(4).strip())
                     n += 1
             sizes.append((n, q, txt.split("\n", 1)[0]))
         if rows:
